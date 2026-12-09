@@ -11084,11 +11084,11 @@
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_enum_negative.avro')"
     },
     {
-     "error": "Invalid Input Error: Incorrect sync bytes\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Incorrect sync bytes\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_sync_marker.avro')"
     },
     {
-     "error": "Invalid Input Error: Avro file block exceeds memory buffer\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Avro file block exceeds memory buffer\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_truncated.avro')"
     },
     {
@@ -11303,7 +11303,7 @@
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_deflate.avro')"
     },
     {
-     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error decompressing block with deflate, possible data error\n\nLINE 1: FROM read_avro('<slt:ignore>\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error decompressing block with deflate, possible data error\n\n<slt:ignore>",
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_deflate_end.avro')"
     },
     {
@@ -11311,7 +11311,7 @@
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_checksum.avro')"
     },
     {
-     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with Snappy\n\nLINE 1: FROM read_a<slt:ignore>",
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with Snappy\n\n<slt:ignore>",
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_data.avro')"
     },
     {
@@ -11323,7 +11323,7 @@
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_length.avro')"
     },
     {
-     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Cannot allocate memory for snappy\n\nLINE 1: FROM read_avro('<slt:ignore>",
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Cannot allocate memory for snappy\n\n<slt:ignore>",
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_short.avro')"
     },
     {
@@ -11335,7 +11335,7 @@
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_zstandard_content_size.avro')"
     },
     {
-     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Truncated zstandard block\n\nLINE 1: FROM read_avro('<slt:ignore>\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Truncated zstandard block\n\n<slt:ignore>",
      "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_zstandard_end.avro')"
     },
     {
@@ -11498,23 +11498,23 @@
    ],
    "relaxed": [
     {
-     "error": "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long\n\nLINE 1: FROM read_avro('<slt:ignore>/header_long_number.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_long_number.avro')"
     },
     {
-     "error": "Invalid Input Error: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: Varint too long\n\nLINE 1: FROM read_avro('<slt:ignore>/header_min_count.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: Varint too long\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_min_count.avro')"
     },
     {
-     "error": "Invalid Input Error: Cannot read file header: Cannot read map key: Cannot allocate buffer for string value\n\nLINE 1: FROM read_avro('<slt:ignore>/header_negative_length.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map key: Cannot allocate buffer for string value\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_negative_length.avro')"
     },
     {
-     "error": "<slt:ignore>Invalid Input Error: File header doesn't contain a schema\n\nLINE 1: FROM read_avro('<slt:ignore>/header_no_schema.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "error": "<slt:ignore>Invalid Input Error: File header doesn't contain a schema\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_no_schema.avro')"
     },
     {
-     "error": "Invalid Input Error: Cannot read 4 bytes from memory buffer\n\nLINE 1: FROM read_avro('<slt:ignore>/header_three_bytes.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Cannot read 4 bytes from memory buffer\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_three_bytes.avro')"
     }
    ],
@@ -12079,23 +12079,23 @@
    ],
    "relaxed": [
     {
-     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_duration.avro')"
     },
     {
-     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_micros.avro')"
     },
     {
-     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_millis.avro')"
     },
     {
-     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_negative.avro')"
     },
     {
-     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_timestamp_millis.avro')"
     }
    ],
@@ -25659,7 +25659,7 @@
    ],
    "relaxed": [
     {
-     "error": "Binder Error: \"read_single_csv_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_csv_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Binder Error: \"read_single_csv_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_single_csv_file(['${TEST_RESOURCES}/duckdb/data/csv/glob/a1/a1.csv'])"
     }
    ],
@@ -35553,7 +35553,7 @@
    ],
    "relaxed": [
     {
-     "error": "Binder Error: \"read_single_parquet_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_parquet_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Binder Error: \"read_single_parquet_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_single_parquet_file(['${TEST_RESOURCES}/duckdb/data/parquet-testing/lineitem-top10000.gzip.parquet'])"
     }
    ],
@@ -74937,7 +74937,7 @@
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_nan.ndjson', columns := {l: 'BIGINT[]'});"
     },
     {
-     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/list_nul.ndjson', columns ...<slt:ignore>",
+     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_nul.ndjson', columns := {l: 'BIGINT[]'});"
     },
     {
@@ -74949,7 +74949,7 @@
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/struct_nan.ndjson', columns := {s: 'STRUCT(a BIGINT)'});"
     },
     {
-     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/struct_nul.ndjson', columns...<slt:ignore>",
+     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/struct_nul.ndjson', columns := {s: 'STRUCT(a BIGINT)'});"
     }
    ],
@@ -75021,7 +75021,7 @@
      "sql": "SELECT * FROM read_json_objects('${__TEST_DIR__}/latin1.json');"
     },
     {
-     "error": "Binder Error: Invalid named parameter \"strict\" for function read_ndjson_objects\n\nLINE 1: ... read_ndjson_objects('<slt:ignore>/plus.ndjson', strict := true);\n                                                                         ^^^^",
+     "error": "Binder Error: Invalid named parameter \"strict\" for function read_ndjson_objects\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_ndjson_objects('${__TEST_DIR__}/plus.ndjson', strict := true);"
     }
    ],
@@ -75129,7 +75129,7 @@
    ],
    "relaxed": [
     {
-     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/scalars_bad.json\", at byte 1 in record/value 3: invalid literal. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/scalars_bad.json');\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/scalars_bad.json\", at byte 1 in record/value 3: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_json('${__TEST_DIR__}/scalars_bad.json');"
     },
     {
@@ -75425,19 +75425,19 @@
    ],
    "relaxed": [
     {
-     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_element.json\", at byte 7 in record/value 3: invalid literal. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/bad_element.json', format :=...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_element.json\", at byte 7 in record/value 3: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_json('${__TEST_DIR__}/bad_element.json', format := 'array', columns := {a: 'INTEGER'});"
     },
     {
-     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/missing_comma.json\", at byte 9 in record/value 3: unexpected character. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/missing_comma.json', format ...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/missing_comma.json\", at byte 9 in record/value 3: unexpected character. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_json('${__TEST_DIR__}/missing_comma.json', format := 'array', columns := {a: 'INTEGER'});"
     },
     {
-     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_first.ndjson\", at byte 7 in line 2: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/bad_first.ndjson', columns...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_first.ndjson\", at byte 7 in line 2: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/bad_first.ndjson', columns := {a: 'BOOLEAN'});"
     },
     {
-     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_second.ndjson\", at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/bad_second.ndjson', columns...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_second.ndjson\", at byte 7 in line 3: invalid literal. \n\n<slt:ignore>",
      "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/bad_second.ndjson', columns := {a: 'INTEGER'});"
     }
    ],
@@ -76090,7 +76090,7 @@
    ],
    "relaxed": [
     {
-     "error": "Binder Error: \"read_single_json_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_json_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Binder Error: \"read_single_json_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\n<slt:ignore>",
      "sql": "SELECT * FROM read_single_json_file(['${TEST_RESOURCES}/duckdb/data/json/example_n.ndjson'])"
     }
    ],
@@ -92635,7 +92635,7 @@
    ],
    "relaxed": [
     {
-     "error": "Binder Error: 'schema' cannot be combined with union_by_name=true\n\nLINE 2: FROM read_parquet('<slt:ignore>/integers.parquet', schema...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "error": "Binder Error: 'schema' cannot be combined with union_by_name=true\n\n<slt:ignore>",
      "sql": "SELECT *\nFROM read_parquet('${__TEST_DIR__}/integers.parquet', schema=map {\n                    0: {name: 'renamed_i', type: 'BIGINT', default_value: NULL},\n                    1: {name: 'new_column', type: 'UTINYINT', default_value: 43}\n                  }, union_by_name=true)"
     }
    ],
@@ -143712,16 +143712,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "window/test_window_filtered_count.test_slow": {
-   "area": "*",
+   "area": "window/test_window_filtered_count.test_slow",
    "blob": "734fb8413e23795009a35c7168dd7a1135f0e4c3",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/window/test_window_filtered_count.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/window/test_window_filtered_count.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the fork's running count of a filtered frame: DuckDB 2.0.1 counts row by row, past the file's max_execution_time: our own test"
   },
   "window/test_window_finalize_race.test": {
    "area": "*",

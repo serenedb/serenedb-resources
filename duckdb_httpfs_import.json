@@ -1717,23 +1717,6 @@
   "httpfs/ca_cert_file.test": {
    "area": "*",
    "blob": "94a08d871080704ba6cbed224e67cdf178f7dee2",
-   "differences": {
-    "duck": [
-     {
-      "kind": "error",
-      "line": 59,
-      "reference": [
-       "statement error",
-       "IO Error: Cannot open file \"/home/mbkkt/interim/move-tests-logs/README.md\": No such file or directory"
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*SSL.*"
-      ],
-      "sql": "FROM read_blob('https://duckdb.org/')"
-     }
-    ]
-   },
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 15: the expected error's kind is left out: serened's errors do not carry it",
@@ -1744,12 +1727,6 @@
     {
      "dest": "duck",
      "path": "any/duck/duckdb_httpfs/httpfs/ca_cert_file.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "IO Error: Cannot open file \"<slt:ignore>\": No such file or directory",
-     "sql": "FROM read_blob('https://duckdb.org/')"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
