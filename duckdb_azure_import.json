@@ -17,7 +17,7 @@
      "path": "sdb/duck/duckdb_azure/azure_azure.test_slow"
     }
    ],
-   "why": "checks query plans"
+   "why": "needs azurite, which the references lack: serened's test"
   },
   "azure_etag.test": {
    "area": "*",
@@ -34,7 +34,7 @@
      "path": "sdb/duck/duckdb_azure/azure_etag_azure.test_slow"
     }
    ],
-   "why": "checks query plans"
+   "why": "needs azurite, which the references lack: serened's test"
   },
   "azure_glob.test": {
    "area": "*",
@@ -42,7 +42,17 @@
    "edits": [
     "line 6: `require azure`: serened links azure, dropped",
     "line 8: `require parquet`: serened links parquet, dropped",
-    "line 10: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped"
+    "line 10: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 16: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 24: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 35: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 41: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 49: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 55: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 60: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 66: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 75: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
    ],
    "parts": [
     {
@@ -50,7 +60,7 @@
      "path": "sdb/duck/duckdb_azure/azure_glob_azure.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs azurite, which the references lack: serened's test"
   },
   "azure_scope_and_full_path.test": {
    "area": "*",
@@ -278,7 +288,7 @@
      "path": "sdb/duck/duckdb_azure/http_azure.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs azurite, which the references lack: serened's test"
   },
   "http_log_redaction.test": {
    "area": "*",
@@ -305,7 +315,7 @@
      "path": "sdb/duck/duckdb_azure/http_log_redaction_azure.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs azurite, which the references lack: serened's test"
   },
   "proxy/azure_proxy.test": {
    "area": "*",
@@ -322,7 +332,7 @@
      "path": "sdb/duck/duckdb_azure/proxy/azure_proxy_azure.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs azurite, proxies, which the references lack: serened's test"
   },
   "proxy/azure_proxy_auth.test": {
    "area": "*",
@@ -339,7 +349,7 @@
      "path": "sdb/duck/duckdb_azure/proxy/azure_proxy_auth_azure.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs azurite, proxies, which the references lack: serened's test"
   },
   "proxy/azure_proxy_auth_secrets.test": {
    "area": "*",

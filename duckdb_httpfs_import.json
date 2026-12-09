@@ -61,6 +61,7 @@
     "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 60: DuckDB's `memory` catalog is the file's database",
     "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 36: 12 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 36-69, are left out",
     "line 21: creates a secret, which is server-wide in serened: the file runs on a server of its own",
@@ -163,7 +164,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/csv/glob/s3_copy_csv_glob_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/csv/glob/read_csv_glob_s3.test": {
    "area": "copy/*",
@@ -191,7 +192,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/csv/glob/s3_read_csv_glob_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/csv/parallel/csv_parallel_httpfs.test": {
    "area": "copy/*",
@@ -199,7 +200,9 @@
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 7: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -261,7 +264,9 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 29: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -292,7 +297,8 @@
    "blob": "5d22304d84ede5b3b70bb3b432881330670d3fba",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 100: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 100: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 100: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -324,6 +330,7 @@
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11: the expected rows are sorted as the runner sorts the rows it gets",
     "line 28: the expected error's kind is left out: serened's errors do not carry it",
     "line 41: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -414,10 +421,12 @@
     "line 21: `restart` of an in-memory database, dropped",
     "line 23: `require httpfs`: serened links httpfs, dropped",
     "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 28: the expected rows are sorted as the runner sorts the rows it gets",
     "line 35: `restart` of an in-memory database, dropped",
     "line 45: `require httpfs`: serened links httpfs, dropped",
     "line 59: `restart` of an in-memory database, dropped",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: the expected rows are sorted as the runner sorts the rows it gets",
     "line 72: `restart` of an in-memory database, dropped"
    ]
   },
@@ -611,7 +620,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/parquet/parquet_http_prefetch_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/parquet/parquet_lazy_glob.test_slow": {
    "area": "copy/*",
@@ -633,7 +642,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/parquet/parquet_lazy_glob_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/parquet/snowflake_lineitem.test": {
    "area": "copy/*",
@@ -707,8 +716,11 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
     "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30: the expected rows are sorted as the runner sorts the rows it gets",
     "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 46: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -726,9 +738,13 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40: the expected rows are sorted as the runner sorts the rows it gets",
     "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46: the expected rows are sorted as the runner sorts the rows it gets",
     "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 52: the expected rows are sorted as the runner sorts the rows it gets",
     "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59: the expected rows are sorted as the runner sorts the rows it gets",
     "line 77: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -779,7 +795,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/csv_s3_file_size_bytes_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/download_config.test": {
    "area": "copy/*",
@@ -810,7 +826,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/download_config_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/fully_qualified_s3_url.test": {
    "area": "copy/*",
@@ -845,7 +861,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/glob_s3_paging.test_slow": {
    "area": "copy/*",
@@ -908,7 +924,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/glob_s3_parallel_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/glob_s3_recursive.test_slow": {
    "area": "copy/*",
@@ -1310,7 +1326,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_hive_partition_s3.test_slow"
     }
    ],
-   "why": "checks query plans"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/s3_presigned_read.test": {
    "area": "copy/*",
@@ -1328,6 +1344,7 @@
     "line 25: `require-env S3_SMALL_PARQUET_PRESIGNED_URL`: holds as in today's CI, dropped",
     "line 28: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30: the expected rows are sorted as the runner sorts the rows it gets",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -1336,7 +1353,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_presigned_read_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/s3_presigned_read.test_slow": {
    "area": "copy/*",
@@ -1360,7 +1377,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_presigned_read_slow_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/s3_remove_files.test": {
    "area": "copy/*",
@@ -1384,7 +1401,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_remove_files_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/s3_version_id_param.test": {
    "area": "copy/*",
@@ -1446,7 +1463,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/starstar_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/upload_file_parallel.test_slow": {
    "area": "copy/*",
@@ -1472,7 +1489,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_file_parallel_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/upload_large_file.test_slow": {
    "area": "copy/*",
@@ -1523,7 +1540,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_large_json_file_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/upload_small_file.test": {
    "area": "copy/*",
@@ -1542,9 +1559,12 @@
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32: the expected rows are sorted as the runner sorts the rows it gets",
     "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50: the expected rows are sorted as the runner sorts the rows it gets",
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 76: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 76: the expected rows are sorted as the runner sorts the rows it gets",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -1553,7 +1573,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_small_file_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/url_encode.test": {
    "area": "copy/*",
@@ -1578,7 +1598,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/version_id_pinning.test": {
    "area": "copy/*",
@@ -1595,12 +1615,15 @@
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: the expected rows are sorted as the runner sorts the rows it gets",
     "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 104: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 113: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 113: the expected rows are sorted as the runner sorts the rows it gets",
     "line 122: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122: the expected rows are sorted as the runner sorts the rows it gets",
     "line 122: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 135: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 135: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -1631,12 +1654,16 @@
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: the expected rows are sorted as the runner sorts the rows it gets",
     "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 66: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66: the expected rows are sorted as the runner sorts the rows it gets",
     "line 75: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 83: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 83: the expected rows are sorted as the runner sorts the rows it gets",
     "line 92: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 92: the expected rows are sorted as the runner sorts the rows it gets",
     "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 103: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 103: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -1651,7 +1678,7 @@
      "path": "sdb/duck/duckdb_httpfs/copy/s3/version_id_pinning_enabled_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/test_remote_head_forbidden.test": {
    "area": "copy/*",
@@ -1713,7 +1740,7 @@
      "path": "sdb/duck/duckdb_httpfs/curl_client/test_relative_path_parsing.test"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs http, which the references lack: serened's test"
   },
   "delete/test_issue_1834.test_slow": {
    "area": "*",
@@ -1883,7 +1910,7 @@
      "path": "sdb/duck/duckdb_httpfs/httpfs/curl_space_encoding_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "httpfs/globbing.test": {
    "area": "*",
@@ -2020,7 +2047,7 @@
      "path": "sdb/duck/duckdb_httpfs/json/table/internal_issue_6807_s3.test_slow"
     }
    ],
-   "why": "no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "json/table/read_json.test": {
    "area": "json/*",
@@ -2099,6 +2126,7 @@
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require httpfs`: serened links httpfs, dropped",
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14: the expected rows are sorted as the runner sorts the rows it gets",
     "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
@@ -2986,7 +3014,7 @@
      "path": "sdb/duck/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
     }
    ],
-   "why": "no pg run; no duck run; no good split"
+   "why": "needs s3, which the references lack: serened's test"
   }
  },
  "upstream": "24ccb6b9a37b0929d159a9841db601bf329341ad"

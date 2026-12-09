@@ -56,6 +56,7 @@
    "edits": [
     "line 5: `require inet`: serened links inet, dropped",
     "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 8: the expected rows are sorted as the runner sorts the rows it gets",
     "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 69: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -64,13 +65,17 @@
     "line 255: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 326: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 336: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 336: the expected rows are sorted as the runner sorts the rows it gets",
     "line 349: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 349: the expected rows are sorted as the runner sorts the rows it gets",
     "line 383: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 396: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 396: the expected rows are sorted as the runner sorts the rows it gets",
     "line 415: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 424: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 430: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 443: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 443: the expected rows are sorted as the runner sorts the rows it gets",
     "line 487: the expected error's kind is left out: serened's errors do not carry it",
     "line 492: the expected error's kind is left out: serened's errors do not carry it"
    ],
@@ -117,7 +122,8 @@
     "line 5: `require inet`: serened links inet, dropped",
     "line 117: the expected error's kind is left out: serened's errors do not carry it",
     "line 132: the expected error's kind is left out: serened's errors do not carry it",
-    "line 137: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 137: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 137: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -223,8 +229,10 @@
     "line 8: `require no_extension_autoloading`: serened links its extensions, dropped",
     "line 11: `load`: serened keeps the test's database itself, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 16: the expected rows are sorted as the runner sorts the rows it gets",
     "line 25: `restart` restarts serened: each connection opens a new session on its next record",
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27: the expected rows are sorted as the runner sorts the rows it gets",
     "line 36: `restart` restarts serened: each connection opens a new session on its next record"
    ],
    "parts": [
@@ -254,7 +262,8 @@
    "blob": "8eec0c67f74ec0c330f5c0c8e364051f79c4d1bb",
    "edits": [
     "line 5: `require inet`: serened links inet, dropped",
-    "line 98: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 98: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 98: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -262,7 +271,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_inet_type.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "2 records fail on pg; 4 records fail on duck; no good split"
   },
   "inet/test_ipv6_inet_functions.test": {
    "area": "*",
@@ -299,7 +308,8 @@
     "line 5: `require inet`: serened links inet, dropped",
     "line 117: the expected error's kind is left out: serened's errors do not carry it",
     "line 123: the expected error's kind is left out: serened's errors do not carry it",
-    "line 128: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 128: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 128: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -347,9 +357,11 @@
     "line 9: `require notwindows`: a DuckDB test configuration, dropped",
     "line 12: `load`: serened keeps the test's database itself, dropped",
     "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 17: the expected rows are sorted as the runner sorts the rows it gets",
     "line 26: `restart` restarts serened: each connection opens a new session on its next record",
     "line 29: `require no_extension_autoloading`: serened links its extensions, dropped",
     "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31: the expected rows are sorted as the runner sorts the rows it gets",
     "line 40: `restart` restarts serened: each connection opens a new session on its next record"
    ],
    "parts": [

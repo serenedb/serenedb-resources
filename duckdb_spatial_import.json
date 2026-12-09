@@ -195,8 +195,11 @@
    "edits": [
     "line 4: `require spatial`: serened links spatial, DuckDB loads it",
     "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 28: the expected rows are sorted as the runner sorts the rows it gets",
     "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47: the expected rows are sorted as the runner sorts the rows it gets",
     "line 66: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66: the expected rows are sorted as the runner sorts the rows it gets",
     "line 96: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 109: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 134: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -434,8 +437,11 @@
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 68: the expected rows are sorted as the runner sorts the rows it gets",
     "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 80: the expected rows are sorted as the runner sorts the rows it gets",
     "line 96: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96: the expected rows are sorted as the runner sorts the rows it gets",
     "line 112: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 122: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -523,7 +529,9 @@
     "line 4: `require spatial`: serened links spatial, DuckDB loads it",
     "line 6: `require json`: serened links json, dropped",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 29: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -632,7 +640,8 @@
     "line 4: `require spatial`: serened links spatial, DuckDB loads it",
     "line 43: the expected error's kind is left out: serened's errors do not carry it",
     "line 48: the expected error's kind is left out: serened's errors do not carry it",
-    "line 87: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 87: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 87: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -724,9 +733,13 @@
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24: the expected rows are sorted as the runner sorts the rows it gets",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: the expected rows are sorted as the runner sorts the rows it gets",
     "line 103: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 142: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 103: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 142: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 142: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -938,9 +951,13 @@
     "line 69: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 80: the expected rows are sorted as the runner sorts the rows it gets",
     "line 93: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 93: the expected rows are sorted as the runner sorts the rows it gets",
     "line 106: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 118: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 106: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 118: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 118: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -969,7 +986,8 @@
    "blob": "f1baaf5a661c5f583958df68e1dc23a8b31b0952",
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -1163,10 +1181,12 @@
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 4: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11: the expected rows are sorted as the runner sorts the rows it gets",
     "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 45: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: the expected rows are sorted as the runner sorts the rows it gets",
     "line 78: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
@@ -1225,7 +1245,8 @@
    "edits": [
     "line 3: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 22: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -1240,15 +1261,16 @@
    "blob": "3b4e4c822f730ddc9c03984cebbfb2ca33939e1e",
    "edits": [
     "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 23: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_exteriorring.test"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_exteriorring.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "4 records fail on pg; 4 records fail on duck; no good split"
   },
   "geometry/st_flipcoordinates.test": {
    "area": "*",
@@ -1506,7 +1528,9 @@
    "edits": [
     "line 2: `require spatial`: serened links spatial, DuckDB loads it",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 25: the expected rows are sorted as the runner sorts the rows it gets",
     "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44: the expected rows are sorted as the runner sorts the rows it gets",
     "line 69: the expected error's kind is left out: serened's errors do not carry it",
     "line 74: the expected error's kind is left out: serened's errors do not carry it",
     "line 79: the expected error's kind is left out: serened's errors do not carry it",
@@ -1583,8 +1607,11 @@
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26: the expected rows are sorted as the runner sorts the rows it gets",
     "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 53: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 68: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -1600,7 +1627,9 @@
    "edits": [
     "line 2: `require spatial`: serened links spatial, DuckDB loads it",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 23: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 49: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -1862,7 +1891,8 @@
    "edits": [
     "line 3: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 22: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -1892,7 +1922,8 @@
    "edits": [
     "line 29: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 48: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -2204,7 +2235,8 @@
    "blob": "b36e1a49457bb4d729bf1bbe0f06334d38c3e14d",
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 23: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
