@@ -3892,15 +3892,16 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 31: inspects DuckDB's storage, left out"
+    "line 31: inspects DuckDB's storage, left out",
+    "line 21: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/alter/add_col/test_add_col_compression.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/alter/add_col/test_add_col_compression.test"
     }
    ],
-   "why": "4 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "alter/add_col/test_add_col_constraints.test": {
    "area": "*",
@@ -4211,7 +4212,8 @@
     "line 38: the expected error's kind is left out: serened's errors do not carry it",
     "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 88: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 111: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 111: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 56: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -4225,17 +4227,17 @@
      "path": "any/pg/duckdb/alter/add_col/test_add_col_serial.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "20-21",
       "43-100",
       "108-114"
      ],
-     "path": "sdb/duck/alter/add_col/test_add_col_serial.test"
+     "path": "recovery/duckdb/alter/add_col/test_add_col_serial.test"
     }
    ],
-   "why": "split: pg 21 records, sdb 21 records"
+   "why": "split: pg 21 records, recovery 21 records"
   },
   "alter/add_col/test_add_col_stats.test": {
    "area": "*",
@@ -4453,7 +4455,8 @@
     "line 60: the expected error's kind is left out: serened's errors do not carry it",
     "line 85: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 103: the expected error's kind is left out: serened's errors do not carry it"
+    "line 103: the expected error's kind is left out: serened's errors do not carry it",
+    "line 85: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -4478,7 +4481,7 @@
      "path": "any/duck/alter/add_pk/test_add_pk.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "19-20",
@@ -4486,10 +4489,10 @@
       "65-74",
       "81-96"
      ],
-     "path": "sdb/duck/alter/add_pk/test_add_pk.test"
+     "path": "recovery/duckdb/alter/add_pk/test_add_pk.test"
     }
    ],
-   "why": "split: pg 21 records, duck 11 records, sdb 14 records"
+   "why": "split: pg 21 records, duck 11 records, recovery 14 records"
   },
   "alter/add_pk/test_add_pk_alter_in_tx.test": {
    "area": "*",
@@ -5077,7 +5080,8 @@
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 79: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 90: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 98: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 98: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 90: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -5097,7 +5101,7 @@
      "path": "any/duck/alter/alter_col/test_drop_not_null.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-11",
       "23-27",
@@ -5105,10 +5109,10 @@
       "70-77",
       "86-101"
      ],
-     "path": "sdb/duck/alter/alter_col/test_drop_not_null.test"
+     "path": "recovery/duckdb/alter/alter_col/test_drop_not_null.test"
     }
    ],
-   "why": "split: pg 11 records, duck 17 records, sdb 18 records"
+   "why": "split: pg 11 records, duck 17 records, recovery 18 records"
   },
   "alter/alter_col/test_drop_not_null_primary_key.test": {
    "area": "*",
@@ -5160,7 +5164,8 @@
     "line 57: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 80: the expected error's kind is left out: serened's errors do not carry it",
-    "line 85: the expected error's kind is left out: serened's errors do not carry it"
+    "line 85: the expected error's kind is left out: serened's errors do not carry it",
+    "line 57: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -5171,16 +5176,16 @@
      "path": "any/duck/alter/alter_col/test_set_collate.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "27-29",
       "56-88"
      ],
-     "path": "sdb/duck/alter/alter_col/test_set_collate.test"
+     "path": "recovery/duckdb/alter/alter_col/test_set_collate.test"
     }
    ],
-   "why": "split: duck 11 records, sdb 11 records"
+   "why": "split: duck 11 records, recovery 11 records"
   },
   "alter/alter_col/test_set_not_null.test": {
    "area": "*",
@@ -5189,7 +5194,8 @@
     "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 70: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 158: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 166: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 166: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 158: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -5221,7 +5227,7 @@
      "path": "any/duck/alter/alter_col/test_set_not_null.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-14",
       "20-22",
@@ -5235,10 +5241,10 @@
       "140-146",
       "154-169"
      ],
-     "path": "sdb/duck/alter/alter_col/test_set_not_null.test"
+     "path": "recovery/duckdb/alter/alter_col/test_set_not_null.test"
     }
    ],
-   "why": "split: pg 22 records, duck 30 records, sdb 29 records"
+   "why": "split: pg 22 records, duck 30 records, recovery 29 records"
   },
   "alter/alter_col/test_set_not_null_after_delete.test": {
    "area": "*",
@@ -5724,7 +5730,8 @@
     "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 54: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 98: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 98: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -5735,7 +5742,7 @@
      "path": "any/pg/duckdb/alter/default/test_set_default.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-15",
       "27-31",
@@ -5743,10 +5750,10 @@
       "70-78",
       "94-109"
      ],
-     "path": "sdb/duck/alter/default/test_set_default.test"
+     "path": "recovery/duckdb/alter/default/test_set_default.test"
     }
    ],
-   "why": "split: pg 18 records, sdb 16 records"
+   "why": "split: pg 18 records, recovery 16 records"
   },
   "alter/drop_col/test_drop_col.test": {
    "area": "*",
@@ -6379,7 +6386,8 @@
     "line 112: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 112: the expected rows are sorted as the runner sorts the rows it gets",
     "line 136: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 151: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 151: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 136: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -6390,7 +6398,7 @@
      "path": "any/pg/duckdb/alter/rename_table/test_rename_table.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-15",
       "27-28",
@@ -6400,7 +6408,7 @@
       "118-142",
       "150-154"
      ],
-     "path": "sdb/duck/alter/rename_table/test_rename_table.test"
+     "path": "recovery/duckdb/alter/rename_table/test_rename_table.test"
     },
     {
      "dest": "duck",
@@ -6416,7 +6424,7 @@
      "path": "any/duck/alter/rename_table/test_rename_table.test"
     }
    ],
-   "why": "split: pg 34 records, sdb 26 records, duck 25 records"
+   "why": "split: pg 34 records, recovery 26 records, duck 25 records"
   },
   "alter/rename_table/test_rename_table_case.test": {
    "area": "*",
@@ -9588,15 +9596,16 @@
     "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 38: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/attach/external_resource_discovery.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/attach/external_resource_discovery.test"
     }
    ],
-   "why": "9 records fail on pg; 4 records fail on duck; no good split"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "attach/external_resource_lifecycle.test": {
    "area": "attach/*",
@@ -12527,15 +12536,16 @@
    "blob": "92cf31c1f5606230e92e92416f9c33a2e108debe",
    "edits": [
     "line 150: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 162: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 162: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 150: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/binder/test_case_insensitive_binding.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/binder/test_case_insensitive_binding.test"
     }
    ],
-   "why": "28 records fail on pg; 2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "binder/test_duplicate_in_set_operation.test": {
    "area": "*",
@@ -14307,15 +14317,16 @@
     "line 39: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 54: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 54: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 39: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/comment_on_dependencies.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/comment_on_dependencies.test"
     }
    ],
-   "why": "7 records fail on pg; 4 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/comment_on_extended.test": {
    "area": "*",
@@ -14363,15 +14374,16 @@
     "line 99: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 108: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 117: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 126: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 126: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 99: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/comment_on_pg_description.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/comment_on_pg_description.test"
     }
    ],
-   "why": "18 records fail on pg; 9 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/comment_on_wal.test": {
    "area": "*",
@@ -15514,7 +15526,8 @@
    "area": "*",
    "blob": "af6507bd271db128d9f5266de2bdb8dd7a979473",
    "edits": [
-    "line 66: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 66: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 66: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -15526,17 +15539,17 @@
      "path": "any/duck/catalog/function/test_macro_overloads.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-13",
       "31-35",
       "48-52",
       "65-78"
      ],
-     "path": "sdb/duck/catalog/function/test_macro_overloads.test"
+     "path": "recovery/duckdb/catalog/function/test_macro_overloads.test"
     }
    ],
-   "why": "split: duck 11 records, sdb 4 records"
+   "why": "split: duck 11 records, recovery 4 records"
   },
   "catalog/function/test_macro_positional_reference.test": {
    "area": "*",
@@ -15644,15 +15657,16 @@
    "area": "*",
    "blob": "87754d66900d55a3bf2887f7fa8d1626442120f0",
    "edits": [
-    "line 15: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/function/test_procedure_definition_concurrent.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/function/test_procedure_definition_concurrent.test"
     }
    ],
-   "why": "1 records fail on pg; 3 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/function/test_recursive_macro.test": {
    "area": "*",
@@ -15729,7 +15743,8 @@
    "blob": "cc0bfe180f180765e97a05135173a102bac2815e",
    "edits": [
     "line 275: the expected error's kind is left out: serened's errors do not carry it",
-    "line 370: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 370: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 370: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -15754,7 +15769,7 @@
      "path": "any/pg/duckdb/catalog/function/test_simple_macro.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "29-34",
@@ -15776,10 +15791,10 @@
       "357-362",
       "369-375"
      ],
-     "path": "sdb/duck/catalog/function/test_simple_macro.test"
+     "path": "recovery/duckdb/catalog/function/test_simple_macro.test"
     }
    ],
-   "why": "split: duck 78 records, pg 8 records, sdb 26 records"
+   "why": "split: duck 78 records, pg 8 records, recovery 26 records"
   },
   "catalog/function/test_sql_function_having_parameter.test": {
    "area": "*",
@@ -15899,7 +15914,8 @@
    "area": "*",
    "blob": "ee0f4f21ba862b4f4f8c1a8c405c25ae647e16a2",
    "edits": [
-    "line 172: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 172: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 172: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -15911,9 +15927,7 @@
       "75-92",
       "99-116",
       "123-124",
-      "131-148",
-      "155-156",
-      "163-187"
+      "131-145"
      ],
      "path": "sdb/duck/catalog/function/test_sql_function_returns_type.test"
     },
@@ -15931,9 +15945,34 @@
       "147-161"
      ],
      "path": "any/pg/duckdb/catalog/function/test_sql_function_returns_type.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "1-6",
+      "13-14",
+      "21-22",
+      "29-30",
+      "42-43",
+      "50-51",
+      "64-68",
+      "75-76",
+      "83-84",
+      "91-92",
+      "99-100",
+      "107-108",
+      "115-116",
+      "123-124",
+      "131-132",
+      "139-140",
+      "147-148",
+      "155-156",
+      "163-187"
+     ],
+     "path": "recovery/duckdb/catalog/function/test_sql_function_returns_type.test"
     }
    ],
-   "why": "split: sdb 37 records, pg 21 records"
+   "why": "split: sdb 29 records, pg 21 records, recovery 25 records"
   },
   "catalog/function/test_sql_function_set_returning_body.test": {
    "area": "*",
@@ -15978,7 +16017,8 @@
    "blob": "d6ed7b83e617a484a935d00c9238f9c9dbd5e401",
    "edits": [
     "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 115: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 115: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -15989,17 +16029,17 @@
      "path": "any/duck/catalog/function/test_table_macro.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-30",
       "55-89",
       "96-98",
       "113-120"
      ],
-     "path": "sdb/duck/catalog/function/test_table_macro.test"
+     "path": "recovery/duckdb/catalog/function/test_table_macro.test"
     }
    ],
-   "why": "split: duck 27 records, sdb 21 records"
+   "why": "split: duck 27 records, recovery 21 records"
   },
   "catalog/function/test_table_macro_args.test": {
    "area": "*",
@@ -16284,7 +16324,8 @@
     ]
    },
    "edits": [
-    "line 95: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 95: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 95: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -16304,7 +16345,7 @@
      "path": "any/pg/duckdb/catalog/nested_schema/nested_constraints.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-15",
       "27-33",
@@ -16313,10 +16354,10 @@
       "77-83",
       "90-98"
      ],
-     "path": "sdb/duck/catalog/nested_schema/nested_constraints.test"
+     "path": "recovery/duckdb/catalog/nested_schema/nested_constraints.test"
     }
    ],
-   "why": "split: duck 19 records, pg 2 records, sdb 14 records"
+   "why": "split: duck 19 records, pg 2 records, recovery 14 records"
   },
   "catalog/nested_schema/nested_entries.test": {
    "area": "*",
@@ -16829,15 +16870,16 @@
    "blob": "6bcf21fc14d91fe88bcfb318d457d23a1aa41c43",
    "edits": [
     "line 4: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 14: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/sequence/test_duckdb_sequences.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/sequence/test_duckdb_sequences.test"
     }
    ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/sequence/test_sequence.test": {
    "area": "*",
@@ -17139,15 +17181,16 @@
     "line 13: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 41: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 13: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/test_alter_oid_stability.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/test_alter_oid_stability.test"
     }
    ],
-   "why": "4 records fail on pg; 4 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/test_catalog_errors.test": {
    "area": "*",
@@ -17530,7 +17573,8 @@
    "edits": [
     "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 32: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -17541,15 +17585,15 @@
      "path": "any/duck/catalog/test_temporary_index.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-9",
       "21-48"
      ],
-     "path": "sdb/duck/catalog/test_temporary_index.test"
+     "path": "recovery/duckdb/catalog/test_temporary_index.test"
     }
    ],
-   "why": "split: duck 4 records, sdb 8 records"
+   "why": "split: duck 4 records, recovery 8 records"
   },
   "catalog/test_temporary_schema.test": {
    "area": "*",
@@ -17648,7 +17692,8 @@
    "edits": [
     "line 117: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 130: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 135: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 135: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 117: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -17659,7 +17704,7 @@
      "path": "any/duck/catalog/view/secure_view.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "30-32",
@@ -17671,7 +17716,7 @@
       "91-96",
       "116-120"
      ],
-     "path": "sdb/duck/catalog/view/secure_view.test"
+     "path": "recovery/duckdb/catalog/view/secure_view.test"
     },
     {
      "dest": "pg",
@@ -17683,7 +17728,7 @@
      "path": "any/pg/duckdb/catalog/view/secure_view.test"
     }
    ],
-   "why": "split: duck 24 records, sdb 13 records, pg 8 records"
+   "why": "split: duck 24 records, recovery 13 records, pg 8 records"
   },
   "catalog/view/secure_view_persistence.test": {
    "area": "*",
@@ -17802,15 +17847,16 @@
    "area": "*",
    "blob": "e5fc633303568ce2b4e4ce260150eaaa716d390c",
    "edits": [
-    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 31: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/view/test_view_duplicate_columns.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/view/test_view_duplicate_columns.test"
     }
    ],
-   "why": "6 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/view/test_view_schema_change.test": {
    "area": "*",
@@ -17858,15 +17904,16 @@
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 89: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 89: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/view/test_view_sql.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/view/test_view_sql.test"
     }
    ],
-   "why": "12 records fail on pg; 7 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/view/test_view_sql_with_dependencies.test": {
    "area": "*",
@@ -18752,15 +18799,16 @@
    "area": "*",
    "blob": "ce10bb6984ab0ae03c7b1f3a49e238a096099182",
    "edits": [
-    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 17: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/deferred/test_alter_constraint_check_mode.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/deferred/test_alter_constraint_check_mode.test"
     }
    ],
-   "why": "4 records fail on pg; 4 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/deferred/test_constraint_check_mode_persistence.test": {
    "area": "*",
@@ -18917,15 +18965,16 @@
    "blob": "e6e42a677f06ace6542bc97dc7e83706f6a6114a",
    "edits": [
     "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 28: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 17: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/deferred/test_deferred_metadata.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/deferred/test_deferred_metadata.test"
     }
    ],
-   "why": "6 records fail on pg; 6 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/deferred/test_deferred_persistence.test": {
    "area": "*",
@@ -18970,15 +19019,16 @@
     "line 32: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 59: `debug_verify_statement`: a DuckDB test configuration, dropped"
+    "line 59: `debug_verify_statement`: a DuckDB test configuration, dropped",
+    "line 38: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/deferred/test_deferred_syntax.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/deferred/test_deferred_syntax.test"
     }
    ],
-   "why": "14 records fail on pg; 14 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/deferred/test_deferred_trigger.test": {
    "area": "*",
@@ -19031,15 +19081,16 @@
    "blob": "366fb3e1d72f72fd294036ad238340a9c9aba27d",
    "edits": [
     "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 28: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/foreignkey/fk_20530.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/foreignkey/fk_20530.test"
     }
    ],
-   "why": "4 records fail on pg; 2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/foreignkey/fk_4309.test": {
    "area": "*",
@@ -19167,15 +19218,16 @@
    "area": "*",
    "blob": "cf6dc8b218c07294ebced9fc70ed8d2f507df80c",
    "edits": [
-    "line 12: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 12: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/foreignkey/fk_4365.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/foreignkey/fk_4365.test"
     }
    ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/foreignkey/fk_case_insensitivity.test": {
    "area": "*",
@@ -19223,15 +19275,16 @@
    "blob": "821b1d1c12b60d9d13c50b3fcf1f9b62ed0c6bbb",
    "edits": [
     "line 8: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 15: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/foreignkey/fk_self_reference_tostring.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/foreignkey/fk_self_reference_tostring.test"
     }
    ],
-   "why": "2 records fail on pg; 2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/foreignkey/foreign_key_matching_columns.test": {
    "area": "*",
@@ -20377,15 +20430,16 @@
     "line 67: the expected error's kind is left out: serened's errors do not carry it",
     "line 87: the expected error's kind is left out: serened's errors do not carry it",
     "line 92: the expected error's kind is left out: serened's errors do not carry it",
-    "line 97: the expected error's kind is left out: serened's errors do not carry it"
+    "line 97: the expected error's kind is left out: serened's errors do not carry it",
+    "line 20: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/constraints/test_named_column_constraints.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/constraints/test_named_column_constraints.test"
     }
    ],
-   "why": "3 records fail on pg; 6 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "constraints/test_not_null.test": {
    "area": "*",
@@ -38157,15 +38211,16 @@
    "area": "*",
    "blob": "73bd27f77772ebafa26495ec5f0dc60653fafee2",
    "edits": [
-    "line 5: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 5: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 5: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/cte/materialized/internal_3004.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/materialized/internal_3004.test"
     }
    ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "cte/materialized/materialized_cte_limit_early_batch.test": {
    "area": "*",
@@ -40817,15 +40872,16 @@
     "line 16: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 19: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 33: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 46: the expected error's kind is left out: serened's errors do not carry it"
+    "line 46: the expected error's kind is left out: serened's errors do not carry it",
+    "line 19: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/export/export_indexes.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/export/export_indexes.test"
     }
    ],
-   "why": "10 records fail on pg; 6 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "export/export_macros.test": {
    "area": "*",
@@ -42140,43 +42196,46 @@
    "area": "*",
    "blob": "99872864e5a11f32099605f4432d5c87f3aa5296",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 10: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/alter_table.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/alter_table.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/copy.test": {
    "area": "*",
    "blob": "6f381637be35b24717fb0d102a7e2edc8af7706a",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/copy.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/copy.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/create_function.test": {
    "area": "*",
    "blob": "06f1c43e18c1aecb0c23d4f9609d55c540ddda8b",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/create_function.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/create_function.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/create_schema.test": {
    "area": "*",
@@ -42204,15 +42263,16 @@
    "area": "*",
    "blob": "9e03460497b35ae51d08207ba698515ba75502cc",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/create_sequence.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/create_sequence.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/create_table.test": {
    "area": "*",
@@ -42235,128 +42295,121 @@
    "area": "*",
    "blob": "01fb13718499ff5a2f0447793b9eb5e372dfb715",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/create_type.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/create_type.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/drop.test": {
    "area": "*",
    "blob": "359d273a099c3c2519961e4d3058fed6f96bd313",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/drop.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/drop.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/expressions.test": {
    "area": "*",
    "blob": "6ac76a524b13c0c96d441c9dff6114954c529e4a",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/expressions.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/expressions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/identical_schema_table.test": {
    "area": "*",
    "blob": "8ba66c7ff70ac3d08a81f9f13057078a15355026",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 13: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/identical_schema_table.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/identical_schema_table.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/insert_into.test": {
    "area": "*",
    "blob": "9ed7553262bf458441ab68641931b8b8bff1481f",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/insert_into.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/insert_into.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/pragma.test": {
    "area": "*",
    "blob": "774e4f9aa8d579ad223ecafaec77594aa17cb5f8",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/pragma.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/pragma.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/scalar_functions.test": {
    "area": "*",
    "blob": "3bfbab5bc85634623d0cb7aabc7c1cf61f965544",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/scalar_functions.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/scalar_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/select.test": {
    "area": "*",
    "blob": "4fdf074cbf94bba9d0d425b99acc3c7a7012a6a7",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 252,
-      "reference": [
-       "MyColumn\t7"
-      ],
-      "source": [
-       "my_column\t7"
-      ],
-      "sql": "SELECT suggestion, suggestion_start FROM sql_auto_complete('SELECT My') LIMIT 1;"
-     }
-    ]
-   },
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/select.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/select.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/setting.test": {
    "area": "*",
@@ -42364,29 +42417,31 @@
    "edits": [
     "line 5: `require autocomplete`: serened links autocomplete, dropped",
     "line 7: `require icu`: serened links icu, dropped",
-    "line 9: `require no_extension_autoloading`: serened links its extensions, dropped"
+    "line 9: `require no_extension_autoloading`: serened links its extensions, dropped",
+    "line 11: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/setting.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/setting.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/show.test": {
    "area": "*",
    "blob": "cde6e8675ffe3c2dc63beae2febab8fa2451df2c",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/show.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/show.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/sql_format.test": {
    "area": "*",
@@ -42513,29 +42568,31 @@
    ],
    "edits": [
     "line 5: `require notwindows`: a DuckDB test configuration, dropped",
-    "line 7: `require autocomplete`: serened links autocomplete, dropped"
+    "line 7: `require autocomplete`: serened links autocomplete, dropped",
+    "line 10: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/suggest_file.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/suggest_file.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/table_functions.test": {
    "area": "*",
    "blob": "5d1c798b4703c541ed5e2876f32351db8fa1826b",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/table_functions.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/table_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/tpch.test": {
    "area": "*",
@@ -42544,43 +42601,46 @@
     "line 5: `require autocomplete`: serened links autocomplete, dropped",
     "line 7: `set variable sf`: substituted with its value",
     "line 9: `include test/sql/tpch/tpch_setup.test_template` is inlined",
-    "line 1: `require tpch`: serened links tpch, dropped"
+    "line 1: `require tpch`: serened links tpch, dropped",
+    "line 11: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/tpch.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/tpch.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/views.test": {
    "area": "*",
    "blob": "d1c3e37de006169d59b88cd8d4690935847b5a4c",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 10: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/views.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/views.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/autocomplete/window.test": {
    "area": "*",
    "blob": "b34dc0410df76bd843e7872eb116a0e0b913ea31",
    "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
+    "line 5: `require autocomplete`: serened links autocomplete, dropped",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/autocomplete/window.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/autocomplete/window.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "function/blob/base64.test": {
    "area": "*",
@@ -56517,15 +56577,16 @@
    "area": "*",
    "blob": "aa08a87e67c5eafd6bf827a97909c99e072c73cd",
    "edits": [
-    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 14: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/fuzzer/pedro/constraints_temp_table.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/fuzzer/pedro/constraints_temp_table.test"
     }
    ],
-   "why": "2 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "fuzzer/pedro/correlated_in_segv.test": {
    "area": "*",
@@ -59070,7 +59131,8 @@
    "edits": [
     "line 23: the expected error's kind is left out: serened's errors do not carry it",
     "line 45: the expected error's kind is left out: serened's errors do not carry it",
-    "line 53: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 53: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -59081,15 +59143,15 @@
      "path": "any/pg/duckdb/generated_columns/virtual/drop_column_rollback.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-21",
       "33-56"
      ],
-     "path": "sdb/duck/generated_columns/virtual/drop_column_rollback.test"
+     "path": "recovery/duckdb/generated_columns/virtual/drop_column_rollback.test"
     }
    ],
-   "why": "split: pg 8 records, sdb 13 records"
+   "why": "split: pg 8 records, recovery 13 records"
   },
   "generated_columns/virtual/drop_dependency.test": {
    "area": "*",
@@ -60569,15 +60631,16 @@
    "blob": "0000ef6c4fabe6a79a887ed6e8301a26d9e58a9c",
    "edits": [
     "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 23: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/index/art/create_drop/test_art_partial_index_empty_build.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/index/art/create_drop/test_art_partial_index_empty_build.test"
     }
    ],
-   "why": "1 records fail on pg; 6 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "index/art/create_drop/test_art_recreate_unique_index_local_identity.test": {
    "area": "index/*",
@@ -62882,7 +62945,8 @@
     "line 59: the expected error's kind is left out: serened's errors do not carry it",
     "line 64: the expected error's kind is left out: serened's errors do not carry it",
     "line 69: the expected error's kind is left out: serened's errors do not carry it",
-    "line 74: the expected error's kind is left out: serened's errors do not carry it"
+    "line 74: the expected error's kind is left out: serened's errors do not carry it",
+    "line 37: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -62894,12 +62958,12 @@
      "path": "any/duck/index/create_index_options.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-5",
       "17-44"
      ],
-     "path": "sdb/duck/index/create_index_options.test"
+     "path": "recovery/duckdb/index/create_index_options.test"
     },
     {
      "dest": "pg",
@@ -62910,7 +62974,7 @@
      "path": "any/pg/duckdb/index/create_index_options.test"
     }
    ],
-   "why": "split: duck 14 records, sdb 8 records, pg 2 records"
+   "why": "split: duck 14 records, recovery 8 records, pg 2 records"
   },
   "insert/big_insert_rollback.test_slow": {
    "area": "*",
@@ -68357,7 +68421,8 @@
     "line 104: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 113: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 118: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 127: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 127: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 113: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -68369,16 +68434,16 @@
      "path": "any/duck/join/mark/constant_mark_join.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-15",
       "81-82",
       "100-130"
      ],
-     "path": "sdb/duck/join/mark/constant_mark_join.test"
+     "path": "recovery/duckdb/join/mark/constant_mark_join.test"
     }
    ],
-   "why": "split: duck 22 records, sdb 10 records"
+   "why": "split: duck 22 records, recovery 10 records"
   },
   "join/mark/distinct_comparison.test": {
    "area": "*",
@@ -76395,7 +76460,8 @@
     "line 368: the expected rows are sorted as the runner sorts the rows it gets",
     "line 440: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 535: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 565: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 565: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 535: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -76407,15 +76473,15 @@
      "path": "any/duck/markdown/markdown_extraction_comprehensive.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-25",
       "529-544"
      ],
-     "path": "sdb/duck/markdown/markdown_extraction_comprehensive.test"
+     "path": "recovery/duckdb/markdown/markdown_extraction_comprehensive.test"
     }
    ],
-   "why": "split: duck 66 records, sdb 9 records"
+   "why": "split: duck 66 records, recovery 9 records"
   },
   "markdown/markdown_extraction_errors.test": {
    "area": "markdown/*",
@@ -78162,15 +78228,16 @@
     "line 45: the expected error's kind is left out: serened's errors do not carry it",
     "line 318: the expected error's kind is left out: serened's errors do not carry it",
     "line 373: the expected error's kind is left out: serened's errors do not carry it",
-    "line 424: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 424: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 424: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/match_recognize/test_match_recognize_clauses.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/match_recognize/test_match_recognize_clauses.test"
     }
    ],
-   "why": "57 records fail on pg; 54 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "match_recognize/test_match_recognize_composition.test": {
    "area": "*",
@@ -78490,15 +78557,27 @@
    "area": "*",
    "blob": "582ff756668d6ad5db32448f7e6debcce2dd29a7",
    "edits": [
-    "line 192: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 192: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 192: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-189"
+     ],
      "path": "sdb/duck/match_recognize/test_match_recognize_scope.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "156-163",
+      "191-214"
+     ],
+     "path": "recovery/duckdb/match_recognize/test_match_recognize_scope.test"
     }
    ],
-   "why": "20 records fail on pg; 17 records fail on duck; no good split"
+   "why": "split: sdb 22 records, recovery 4 records"
   },
   "match_recognize/test_match_recognize_series.test": {
    "area": "*",
@@ -84424,7 +84503,8 @@
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 39: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 61: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -84437,15 +84517,15 @@
      "path": "any/duck/optimizer/remove_redundant_order_keys_side_effects.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-46",
       "53-67"
      ],
-     "path": "sdb/duck/optimizer/remove_redundant_order_keys_side_effects.test"
+     "path": "recovery/duckdb/optimizer/remove_redundant_order_keys_side_effects.test"
     }
    ],
-   "why": "split: duck 6 records, sdb 14 records"
+   "why": "split: duck 6 records, recovery 14 records"
   },
   "optimizer/remove_redundant_order_keys_statistics.test": {
    "area": "optimizer/*",
@@ -86623,6 +86703,7 @@
     "line 220: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 371: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 385: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 371: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own",
     "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -86638,7 +86719,15 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-106",
+      "1-106"
+     ],
+     "path": "sdb/duck/optimizer/unused_window_columns.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "1-6",
+      "59-61",
       "198-200",
       "236-238",
       "245-247",
@@ -86651,10 +86740,10 @@
       "345-352",
       "359-388"
      ],
-     "path": "sdb/duck/optimizer/unused_window_columns.test"
+     "path": "recovery/duckdb/optimizer/unused_window_columns.test"
     }
    ],
-   "why": "split: duck 43 records, sdb 30 records"
+   "why": "split: duck 43 records, sdb 14 records, recovery 19 records"
   },
   "optimizer/upper_lower_zonemap_pruning.test": {
    "area": "optimizer/*",
@@ -88135,15 +88224,16 @@
     "line 78: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 70: inspects DuckDB's storage, left out",
-    "line 82: inspects DuckDB's storage, left out"
+    "line 82: inspects DuckDB's storage, left out",
+    "line 54: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/parallelism/interquery/concurrent_append_metadata_queries.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/parallelism/interquery/concurrent_append_metadata_queries.test_slow"
     }
    ],
-   "why": "10 records fail on pg; 4 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "parallelism/interquery/concurrent_append_scan_blob.test_slow": {
    "area": "parallelism/interquery/*",
@@ -91956,15 +92046,16 @@
    "blob": "13ed06a87c8e30852cb153b11b11a75b4c2a8420",
    "edits": [
     "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 16: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/parser/cte_printing.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/parser/cte_printing.test"
     }
    ],
-   "why": "2 records fail on pg; 2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "parser/custom_prefix_operator.test": {
    "area": "*",
@@ -92334,15 +92425,16 @@
     "line 43: the expected error's kind is left out: serened's errors do not carry it",
     "line 73: the expected error's kind is left out: serened's errors do not carry it",
     "line 107: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 110: `debug_verify_statement`: a DuckDB test configuration, dropped"
+    "line 110: `debug_verify_statement`: a DuckDB test configuration, dropped",
+    "line 107: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/parser/external_resource_roundtrip.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/parser/external_resource_roundtrip.test"
     }
    ],
-   "why": "15 records fail on pg; 1 records fail on duck; no good split"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "parser/fetch_first.test": {
    "area": "*",
@@ -92560,15 +92652,16 @@
    "area": "*",
    "blob": "346d6a5a161d1686eb970efa16d4aa01089ec28f",
    "edits": [
-    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 17: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-27"
      ],
-     "path": "sdb/duck/parser/qualified_underscore_digit.test"
+     "path": "recovery/duckdb/parser/qualified_underscore_digit.test"
     },
     {
      "dest": "duck",
@@ -92579,7 +92672,7 @@
      "path": "any/duck/parser/qualified_underscore_digit.test"
     }
    ],
-   "why": "split: sdb 6 records, duck 10 records"
+   "why": "split: recovery 6 records, duck 10 records"
   },
   "parser/question_mark_operators.test": {
    "area": "*",
@@ -92599,29 +92692,16 @@
    "area": "*",
    "blob": "3f0384f3567357c002d2a7bbeb1a07af960ca62c",
    "edits": [
-    "line 77: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 77: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 77: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-37",
-      "42-68"
-     ],
-     "path": "any/duck/parser/single_quoted_names.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-7",
-      "14-15",
-      "32-53",
-      "60-80"
-     ],
-     "path": "sdb/duck/parser/single_quoted_names.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/parser/single_quoted_names.test"
     }
    ],
-   "why": "split: duck 15 records, sdb 15 records"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "parser/star_expression.test": {
    "area": "*",
@@ -93590,7 +93670,8 @@
     "line 30: the expected error's kind is left out: serened's errors do not carry it",
     "line 41: an ART index is created as serened's own index",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 54: the expected error's kind is left out: serened's errors do not carry it"
+    "line 54: the expected error's kind is left out: serened's errors do not carry it",
+    "line 44: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -93601,15 +93682,15 @@
      "path": "any/duck/peg_parser/parser/index.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-23",
       "35-57"
      ],
-     "path": "sdb/duck/peg_parser/parser/index.test"
+     "path": "recovery/duckdb/peg_parser/parser/index.test"
     }
    ],
-   "why": "split: duck 8 records, sdb 11 records"
+   "why": "split: duck 8 records, recovery 11 records"
   },
   "peg_parser/parser/insert.test": {
    "area": "peg_parser/*",
@@ -100751,15 +100832,30 @@
    "edits": [
     "line 95: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 95: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own",
     "line 5: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-75"
+     ],
      "path": "sdb/duck/sql_export/explain_sql.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "10-11",
+      "18-19",
+      "46-47",
+      "64-65",
+      "77-119"
+     ],
+     "path": "recovery/duckdb/sql_export/explain_sql.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "split: sdb 17 records, recovery 14 records"
   },
   "sql_export/explain_sql_roundtrip.test": {
    "area": "sql_export/*",
@@ -100767,15 +100863,16 @@
    "edits": [
     "line 12: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 108: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 134: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 134: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 108: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/sql_export/explain_sql_roundtrip.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/explain_sql_roundtrip.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "sql_export/explain_sql_scopes.test": {
    "area": "sql_export/*",
@@ -100990,15 +101087,16 @@
     "line 85: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 97: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 118: `debug_verify_serializer`: a DuckDB test configuration, dropped",
-    "line 127: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 127: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 34: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/sql_export/mark_export_effects.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/mark_export_effects.test"
     }
    ],
-   "why": "5 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "sql_export/mark_results.test": {
    "area": "sql_export/*",
@@ -101570,15 +101668,45 @@
     "line 453: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 466: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 483: `debug_verify_statement`: a DuckDB test configuration, dropped",
+    "line 27: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own",
     "line 456: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
+     "dest": "recovery",
+     "lines": [
+      "1-442"
+     ],
+     "path": "recovery/duckdb/sql_export/sampling_values.test"
+    },
+    {
      "dest": "sdb",
+     "lines": [
+      "1-22",
+      "30-45",
+      "53-68",
+      "76-91",
+      "99-114",
+      "122-137",
+      "145-160",
+      "168-183",
+      "191-206",
+      "214-229",
+      "237-252",
+      "260-275",
+      "283-298",
+      "306-321",
+      "329-344",
+      "352-367",
+      "375-390",
+      "398-413",
+      "421-432",
+      "440-591"
+     ],
      "path": "sdb/duck/sql_export/sampling_values.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "split: recovery 150 records, sdb 134 records"
   },
   "sql_export/scalar_limit.test": {
    "area": "sql_export/*",
@@ -101668,6 +101796,7 @@
    "edits": [
     "line 154: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 172: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 154: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own",
     "line 206: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -101681,17 +101810,27 @@
      "path": "any/duck/sql_export/secure_view_sql_export.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-42",
       "142-164",
-      "171-182",
+      "171-175"
+     ],
+     "path": "recovery/duckdb/sql_export/secure_view_sql_export.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-42",
+      "142-147",
+      "159-164",
+      "177-182",
       "191-209"
      ],
      "path": "sdb/duck/sql_export/secure_view_sql_export.test"
     }
    ],
-   "why": "split: duck 34 records, sdb 28 records"
+   "why": "split: duck 34 records, recovery 20 records, sdb 25 records"
   },
   "sql_export/single_child_union.test": {
    "area": "sql_export/*",
@@ -101824,15 +101963,16 @@
     "line 76: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 85: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 88: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 95: `debug_verify_statement`: a DuckDB test configuration, dropped"
+    "line 95: `debug_verify_statement`: a DuckDB test configuration, dropped",
+    "line 16: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/sql_export/source_results.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/source_results.test"
     }
    ],
-   "why": "a split part fails on its reference (duck): whole file in sdb"
+   "why": "a split part fails on its reference (duck): whole file in recovery"
   },
   "sql_export/sql_export_join_scopes.test": {
    "area": "sql_export/*",
@@ -118493,15 +118633,16 @@
    "area": "table_function/*",
    "blob": "95b76f34aaa0d2bbf466eafc1d64beeedde0f5ca",
    "edits": [
-    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/database_oid.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/database_oid.test"
     }
    ],
-   "why": "1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_available_metrics.test": {
    "area": "table_function/*",
@@ -118535,15 +118676,16 @@
     "line 73: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 84: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 84: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_columns.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_columns.test"
     }
    ],
-   "why": "9 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_constraints.test": {
    "area": "table_function/*",
@@ -118551,30 +118693,32 @@
    "edits": [
     "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 17: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_constraints.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_constraints.test"
     }
    ],
-   "why": "3 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_constraints_fk.test": {
    "area": "table_function/*",
    "blob": "07f7c3bb6ac81960271e004ac2684b723e1399f7",
    "edits": [
     "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_constraints_fk.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_constraints_fk.test"
     }
    ],
-   "why": "1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_constraints_issue11284.test": {
    "area": "table_function/*",
@@ -118584,15 +118728,16 @@
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_constraints_issue11284.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_constraints_issue11284.test"
     }
    ],
-   "why": "5 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_constraints_issue12863.test": {
    "area": "table_function/*",
@@ -118639,15 +118784,16 @@
    "edits": [
     "line 6: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 16: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 6: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_dependencies.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_dependencies.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_dialects.test": {
    "area": "table_function/*",
@@ -118721,29 +118867,31 @@
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 56: `require json`: serened links json, dropped",
     "line 58: `require icu`: serened links icu, dropped",
-    "line 63: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 63: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 5: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_functions.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_functions.test_slow"
     }
    ],
-   "why": "9 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_functions_window.test": {
    "area": "table_function/*",
    "blob": "298f8e1d2c1df9718fe06d1ae81930851ce8c6d0",
    "edits": [
-    "line 4: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 4: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 4: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_functions_window.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_functions_window.test"
     }
    ],
-   "why": "1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_indexes.test": {
    "area": "table_function/*",
@@ -118752,15 +118900,16 @@
     "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_indexes.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_indexes.test"
     }
    ],
-   "why": "3 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_keywords.test": {
    "area": "table_function/*",
@@ -118845,15 +118994,26 @@
    "edits": [
     "line 5: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 13: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 18: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 18: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 13: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-8"
+     ],
      "path": "sdb/duck/table_function/duckdb_schemas.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "10-21"
+     ],
+     "path": "recovery/duckdb/table_function/duckdb_schemas.test"
     }
    ],
-   "why": "3 records fail on duck; no good split"
+   "why": "split: sdb 1 records, recovery 3 records"
   },
   "table_function/duckdb_sequences.test": {
    "area": "table_function/*",
@@ -118862,15 +119022,16 @@
     "line 5: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 5: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_sequences.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_sequences.test"
     }
    ],
-   "why": "3 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_settings.test": {
    "area": "table_function/*",
@@ -118919,30 +119080,32 @@
     "line 37: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 28: inspects DuckDB's storage, left out"
+    "line 28: inspects DuckDB's storage, left out",
+    "line 5: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_tables.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_tables.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_types.test": {
    "area": "table_function/*",
    "blob": "51dc8a11ec4678405ccd38b465ad4caed2ebd687",
    "edits": [
     "line 5: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 8: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 8: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 5: lists every database's catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/duckdb_types.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/duckdb_types.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_views.test": {
    "area": "table_function/*",
@@ -118952,15 +119115,26 @@
     "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 30: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 22: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-8"
+     ],
      "path": "sdb/duck/table_function/duckdb_views.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "10-52"
+     ],
+     "path": "recovery/duckdb/table_function/duckdb_views.test"
     }
    ],
-   "why": "5 records fail on duck; no good split"
+   "why": "split: sdb 1 records, recovery 8 records"
   },
   "table_function/external_resource_discovery.test": {
    "area": "table_function/*",
@@ -118973,15 +119147,16 @@
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 60: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 74: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 85: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 85: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/external_resource_discovery.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/external_resource_discovery.test"
     }
    ],
-   "why": "8 records fail on duck; no good split"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/external_resource_discovery_error.test": {
    "area": "table_function/*",
@@ -118991,15 +119166,16 @@
     "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 60: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 60: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 10: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/external_resource_discovery_error.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/external_resource_discovery_error.test"
     }
    ],
-   "why": "5 records fail on duck; no good split"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/external_resource_logging.test": {
    "area": "table_function/*",
@@ -119242,15 +119418,16 @@
    "area": "table_function/*",
    "blob": "b5b8fa3ab908c927681db77464f4e9c53a969729",
    "edits": [
-    "line 7: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 7: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 7: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/table_function/information_schema_types.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/information_schema_types.test"
     }
    ],
-   "why": "1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/issue_25882.test": {
    "area": "table_function/*",
@@ -119544,31 +119721,16 @@
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 70: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 100: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 6: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-28",
-      "58-85",
-      "93-103"
-     ],
-     "path": "sdb/duck/table_function/register_external_resource.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "11-14",
-      "21-23",
-      "30-68",
-      "75-80",
-      "87-91"
-     ],
-     "path": "any/duck/table_function/register_external_resource.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/register_external_resource.test"
     }
    ],
-   "why": "split: sdb 15 records, duck 13 records"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/set_returning_call_once_per_row.test": {
    "area": "table_function/*",
@@ -124480,15 +124642,16 @@
    "edits": [
     "line 9: `load`: serened keeps the test's database itself, dropped",
     "line 43: the expected error's kind is left out: serened's errors do not carry it",
-    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 48: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/transactions/test_create_drop_conflict_variation1.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/transactions/test_create_drop_conflict_variation1.test"
     }
    ],
-   "why": "3 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "transactions/test_create_drop_conflict_variation2.test": {
    "area": "transactions/*",
@@ -124496,15 +124659,16 @@
    "edits": [
     "line 9: `load`: serened keeps the test's database itself, dropped",
     "line 41: the expected error's kind is left out: serened's errors do not carry it",
-    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 46: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/transactions/test_create_drop_conflict_variation2.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/transactions/test_create_drop_conflict_variation2.test"
     }
    ],
-   "why": "4 records fail on pg; 1 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "transactions/test_ddl_after_dml.test": {
    "area": "transactions/*",
@@ -125389,7 +125553,8 @@
    },
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 112: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 112: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 112: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -125411,7 +125576,7 @@
      "path": "any/pg/duckdb/trigger/trigger_after_delete_referencing.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-24",
       "31-33",
@@ -125420,10 +125585,10 @@
       "75-92",
       "99-115"
      ],
-     "path": "sdb/duck/trigger/trigger_after_delete_referencing.test"
+     "path": "recovery/duckdb/trigger/trigger_after_delete_referencing.test"
     }
    ],
-   "why": "split: duck 30 records, pg 6 records, sdb 21 records"
+   "why": "split: duck 30 records, pg 6 records, recovery 21 records"
   },
   "trigger/trigger_after_insert.test": {
    "area": "*",
@@ -125468,7 +125633,8 @@
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 182: the expected error's kind is left out: serened's errors do not carry it",
-    "line 203: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 203: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 115: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -125490,7 +125656,7 @@
      "path": "any/pg/duckdb/trigger/trigger_after_insert_referencing.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-21",
       "33-35",
@@ -125499,10 +125665,10 @@
       "83-95",
       "102-118"
      ],
-     "path": "sdb/duck/trigger/trigger_after_insert_referencing.test"
+     "path": "recovery/duckdb/trigger/trigger_after_insert_referencing.test"
     }
    ],
-   "why": "split: duck 74 records, pg 6 records, sdb 18 records"
+   "why": "split: duck 74 records, pg 6 records, recovery 18 records"
   },
   "trigger/trigger_after_update.test": {
    "area": "*",
@@ -125631,7 +125797,8 @@
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 20: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -125651,14 +125818,14 @@
      "path": "any/duck/trigger/trigger_alter_table.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-77",
       "84-89",
       "96-98",
       "105-109"
      ],
-     "path": "sdb/duck/trigger/trigger_alter_table.test"
+     "path": "recovery/duckdb/trigger/trigger_alter_table.test"
     },
     {
      "dest": "pg",
@@ -125676,7 +125843,7 @@
      "path": "any/pg/duckdb/trigger/trigger_alter_table.test"
     }
    ],
-   "why": "split: duck 25 records, sdb 22 records, pg 20 records"
+   "why": "split: duck 25 records, recovery 22 records, pg 20 records"
   },
   "trigger/trigger_before_after_mixed.test": {
    "area": "*",
@@ -125747,15 +125914,16 @@
    "blob": "920074f7f9754d1e9dc28dfb1e49aaef899a3fd5",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 37: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 37: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/trigger/trigger_concurrent_rename.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/trigger/trigger_concurrent_rename.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "a split part fails on its reference (pg): whole file in recovery"
   },
   "trigger/trigger_dependency.test": {
    "area": "*",
@@ -125763,15 +125931,16 @@
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 76: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 76: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/trigger/trigger_dependency.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/trigger/trigger_dependency.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "a split part fails on its reference (pg): whole file in recovery"
   },
   "trigger/trigger_dependency_restart.test": {
    "area": "*",
@@ -128278,15 +128447,16 @@
    "blob": "161293781f4671ad5eab7a81d2285b48f300904f",
    "edits": [
     "line 5: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 5: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/types/enum/test_enum_duckdb_types.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/types/enum/test_enum_duckdb_types.test"
     }
    ],
-   "why": "2 records fail on pg; 2 records fail on duck; no good split"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "types/enum/test_enum_from_query.test_slow": {
    "area": "*",
@@ -133444,7 +133614,8 @@
     "line 52: the expected error's kind is left out: serened's errors do not carry it",
     "line 57: the expected error's kind is left out: serened's errors do not carry it",
     "line 62: the expected error's kind is left out: serened's errors do not carry it",
-    "line 68: the expected error's kind is left out: serened's errors do not carry it"
+    "line 68: the expected error's kind is left out: serened's errors do not carry it",
+    "line 35: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -133456,11 +133627,11 @@
      "path": "any/duck/types/numeric/float_precision.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "31-44"
      ],
-     "path": "sdb/duck/types/numeric/float_precision.test"
+     "path": "recovery/duckdb/types/numeric/float_precision.test"
     },
     {
      "dest": "pg",
@@ -133471,7 +133642,7 @@
      "path": "any/pg/duckdb/types/numeric/float_precision.test"
     }
    ],
-   "why": "split: duck 7 records, sdb 2 records, pg 5 records"
+   "why": "split: duck 7 records, recovery 2 records, pg 5 records"
   },
   "types/numeric/hugeint_try_cast.test": {
    "area": "*",
@@ -135047,7 +135218,8 @@
    "edits": [
     "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 109: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 109: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 75: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
@@ -135058,12 +135230,12 @@
      "path": "any/duck/types/test_quotes.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-22",
       "41-112"
      ],
-     "path": "sdb/duck/types/test_quotes.test"
+     "path": "recovery/duckdb/types/test_quotes.test"
     },
     {
      "dest": "pg",
@@ -135074,7 +135246,7 @@
      "path": "any/pg/duckdb/types/test_quotes.test"
     }
    ],
-   "why": "split: duck 2 records, sdb 16 records, pg 7 records"
+   "why": "split: duck 2 records, recovery 16 records, pg 7 records"
   },
   "types/test_typeof.test": {
    "area": "*",
@@ -136177,15 +136349,14 @@
     "line 76: the expected error's kind is left out: serened's errors do not carry it",
     "line 83: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 90: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 96: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 96: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 83: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
      "dest": "sdb",
      "lines": [
-      "1-25",
-      "46-49",
-      "81-100"
+      "1-25"
      ],
      "path": "sdb/duck/types/type_constructors.test"
     },
@@ -136202,9 +136373,17 @@
       "34-79"
      ],
      "path": "any/duck/types/type_constructors.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "46-49",
+      "81-100"
+     ],
+     "path": "recovery/duckdb/types/type_constructors.test"
     }
    ],
-   "why": "split: sdb 8 records, pg 1 records, duck 8 records"
+   "why": "split: sdb 4 records, pg 1 records, duck 8 records, recovery 4 records"
   },
   "types/type_expression_roundtrip.test": {
    "area": "*",
