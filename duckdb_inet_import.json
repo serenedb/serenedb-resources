@@ -14,7 +14,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_cidr.test"
     }
    ],
-   "why": "6 records fail on pg; 14 records fail on duck; no good split"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "inet/test_inet_cast_validation.test": {
    "area": "*",
@@ -30,7 +30,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_inet_cast_validation.test"
     }
    ],
-   "why": "9 records fail on pg; 6 records fail on duck; no good split"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "inet/test_inet_equality.test": {
    "area": "*",
@@ -140,7 +140,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_inet_json.test"
     }
    ],
-   "why": "7 records fail on pg; 9 records fail on duck; no good split"
+   "why": "4 records fail on pg; 9 records fail on duck; no good split"
   },
   "inet/test_inet_nested.test": {
    "area": "*",
@@ -150,21 +150,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-25"
-     ],
-     "path": "sdb/duck/duckdb_inet/inet/test_inet_nested.test"
-    },
-    {
      "dest": "pg",
-     "lines": [
-      "27-30"
-     ],
      "path": "any/pg/duckdb_inet/inet/test_inet_nested.test"
     }
    ],
-   "why": "split: sdb 4 records, pg 1 records"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "inet/test_inet_operations.test": {
    "area": "*",
@@ -223,7 +213,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_inet_pg_ordering.test"
     }
    ],
-   "why": "25 records fail on pg; 16 records fail on duck; no good split"
+   "why": "11 records fail on pg; 16 records fail on duck; no good split"
   },
   "inet/test_inet_storage.test": {
    "area": "*",
@@ -272,7 +262,7 @@
      "path": "sdb/duck/duckdb_inet/inet/test_inet_type.test"
     }
    ],
-   "why": "2 records fail on pg; 4 records fail on duck; no good split"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "inet/test_ipv6_inet_functions.test": {
    "area": "*",
@@ -328,20 +318,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "lines": [
-      "1-25"
-     ],
      "path": "sdb/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "27-31"
-     ],
-     "path": "any/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
     }
    ],
-   "why": "split: sdb 4 records, duck 1 records"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "inet/test_ipv6_inet_operations.test": {
    "area": "*",

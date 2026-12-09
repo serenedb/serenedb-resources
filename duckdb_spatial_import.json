@@ -33,316 +33,68 @@
   "gdal/gdal_axis_order.test": {
    "area": "*",
    "blob": "086a3793d72ea095d0ef32f7e6416fbb344dd71e",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 30,
-      "reference": [
-       "010100000000000000000059400000000000000000"
-      ],
-      "source": [
-       "POINT (100 0)"
-      ],
-      "sql": "select geom from st_read('${__TEST_DIR__}/output.kml');"
-     }
-    ]
-   },
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-10",
-      "22-33"
-     ],
-     "path": "any/duck/duckdb_spatial/gdal/gdal_axis_order.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-20"
-     ],
-     "path": "sdb/duck/duckdb_spatial/gdal/gdal_axis_order.test"
-    }
-   ],
-   "why": "split: duck 6 records, sdb 5 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/gdal_filter_pushdown.test": {
    "area": "*",
    "blob": "4b8de39001d7fbd37d36e1dac69606eb69057aa4",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/gdal/gdal_filter_pushdown.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/gdal_read.test": {
    "area": "*",
    "blob": "a3c1fe91656b338503c740b83c2c65e2f18ed65f",
-   "data": [
-    "test/data/amsterdam_roads.fgb",
-    "test/data/amsterdam_roads_50.geojson"
-   ],
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 12: a write to DuckDB's data goes to the test's directory: the data is shared"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-9"
-     ],
-     "path": "any/duck/duckdb_spatial/gdal/gdal_read.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-1",
-      "8-31"
-     ],
-     "path": "sdb/duck/duckdb_spatial/gdal/gdal_read.test"
-    }
-   ],
-   "why": "split: duck 3 records, sdb 6 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/gdal_shapefile.test": {
    "area": "*",
    "blob": "372b08cf5594f4228c8f4f0b08e13c618ffb05a0",
-   "data": [
-    "test/data/nyc_export/geo_export_42c9a823-5465-4f85-80b3-b294002094f2.shp"
-   ],
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/gdal_shapefile.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/gdal_vsi.test": {
    "area": "*",
    "blob": "a6d6faed4bedc1c103f257de05d3791e0e22a7c6",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: `enable_external_access` is a server-wide setting in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/gdal/gdal_vsi.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_read_gdb.test": {
    "area": "*",
    "blob": "04f7f27f2a0e1f36b123ac2c48be4f5190c4643b",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 19,
-      "reference": [
-       "1\t10\t0101000000000000000000F03F0000000000000040"
-      ],
-      "source": [
-       "1\t10\tPOINT (1 2)"
-      ],
-      "sql": "FROM st_read('${__TEST_DIR__}/test.gdb');"
-     }
-    ]
-   },
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_read_gdb.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_read_gpkg_fid.test": {
    "area": "*",
    "blob": "f04319931feee247fba777129540919b197bd430",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_read_gpkg_fid.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_read_order.test": {
    "area": "*",
    "blob": "99e340f32e29d4858a5527fa026a2b3a4358787e",
-   "data": [
-    "test/data/amsterdam_roads.fgb"
-   ],
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 4,
-      "reference": [
-       "service\t010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41"
-      ],
-      "source": [
-       "service\tLINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)"
-      ],
-      "sql": "SELECT kind, geom FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
-     },
-     {
-      "kind": "values",
-      "line": 9,
-      "reference": [
-       "010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41\tservice"
-      ],
-      "source": [
-       "LINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)\tservice"
-      ],
-      "sql": "SELECT geom, kind FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
-     },
-     {
-      "kind": "values",
-      "line": 14,
-      "reference": [
-       "010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41"
-      ],
-      "source": [
-       "LINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)"
-      ],
-      "sql": "SELECT geom FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
-     },
-     {
-      "kind": "values",
-      "line": 24,
-      "reference": [
-       "service\t010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41\tservice"
-      ],
-      "source": [
-       "service\tLINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)\tservice"
-      ],
-      "sql": "SELECT kind, geom, kind FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
-     }
-    ]
-   },
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_read_order.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_read_xlsx.test": {
    "area": "*",
    "blob": "fd4692bc3884fde373a1f98b54e10d8038ef59a6",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_read_xlsx.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_write_basic.test": {
    "area": "*",
    "blob": "dc27f3916081ead353c68f1b8dadadac1da71d6f",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_write_basic.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "gdal/st_write_types.test": {
    "area": "*",
    "blob": "0fbacbb6b69a2b2de74589830e02a0ac4656c829",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 24,
-      "reference": [
-       "1\t10\t010100000000000000000000000000000000000000",
-       "2\t20\t01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
-       "3\t30\t0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000",
-       "4\t40\t0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F",
-       "5\t50\t01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840",
-       "6\t60\t0106000000020000000103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000010300000001000000050000000000000000000040000000000000004000000000000008400000000000000040000000000000084000000000000008400000000000000040000000000000084000000000000000400000000000000040"
-      ],
-      "source": [
-       "1\t10.0\tPOINT (0 0)",
-       "2\t20.0\tLINESTRING (0 0, 1 1)",
-       "3\t30.0\tPOLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))",
-       "4\t40.0\tMULTIPOINT (0 0, 1 1)",
-       "5\t50.0\tMULTILINESTRING ((0 0, 1 1), (2 2, 3 3))",
-       "6\t60.0\tMULTIPOLYGON (((0 0, 1 0, 1 1, 0 1, 0 0)), ((2 2, 3 2, 3 3, 2 3, 2 2)))"
-      ],
-      "sql": "SELECT id, value, geom,  FROM st_read('${__TEST_DIR__}/st_write_geometry.geojson') ORDER BY id"
-     },
-     {
-      "kind": "values",
-      "line": 36,
-      "reference": [
-       "1\t10\t010100000000000000000000000000000000000000",
-       "2\t20\t01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
-       "3\t30\t0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000",
-       "4\t40\t0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F",
-       "5\t50\t01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840",
-       "6\t60\t0106000000020000000103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000010300000001000000050000000000000000000040000000000000004000000000000008400000000000000040000000000000084000000000000008400000000000000040000000000000084000000000000000400000000000000040"
-      ],
-      "source": [
-       "1\t10.0\tPOINT (0 0)",
-       "2\t20.0\tLINESTRING (0 0, 1 1)",
-       "3\t30.0\tPOLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))",
-       "4\t40.0\tMULTIPOINT (0 0, 1 1)",
-       "5\t50.0\tMULTILINESTRING ((0 0, 1 1), (2 2, 3 3))",
-       "6\t60.0\tMULTIPOLYGON (((0 0, 1 0, 1 1, 0 1, 0 0)), ((2 2, 3 2, 3 3, 2 3, 2 2)))"
-      ],
-      "sql": "SELECT id, value, ST_GeomFromWKB(wkb_geometry),  FROM st_read('${__TEST_DIR__}/st_write_geometry.geojson', keep_wkb = tr"
-     }
-    ]
-   },
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/gdal/st_write_types.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "geometry/geometry_types.test": {
    "area": "*",
@@ -469,14 +221,8 @@
   "geometry/op_intersect.test": {
    "area": "*",
    "blob": "b170fdbbf2c6e2b551c4b764fc3aaf6bb96eec71",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/op_intersect.test"
-    }
-   ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "dropped": "holds no test",
+   "edits": []
   },
   "geometry/st_2d_fromwkb.test": {
    "area": "*",
@@ -1159,141 +905,16 @@
   "geometry/st_collect.test": {
    "area": "*",
    "blob": "85a3fb9662dbcfc805ca1f513697e34c6f5b7567",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 4,
-      "reference": [
-       "010700000000000000"
-      ],
-      "source": [
-       "NULL"
-      ],
-      "sql": "SElECT ST_Collect([]);"
-     },
-     {
-      "kind": "values",
-      "line": 10,
-      "reference": [
-       "010700000000000000"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION EMPTY"
-      ],
-      "sql": "SELECT ST_Collect([ST_GeomFromText('POINT EMPTY')]);"
-     },
-     {
-      "kind": "values",
-      "line": 16,
-      "reference": [
-       "0104000000010000000101000000000000000000F03F0000000000000040"
-      ],
-      "source": [
-       "MULTIPOINT (1 2)"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2)]);"
-     },
-     {
-      "kind": "values",
-      "line": 22,
-      "reference": [
-       "0104000000020000000101000000000000000000F03F0000000000000040010100000000000000000008400000000000001040"
-      ],
-      "source": [
-       "MULTIPOINT (1 2, 3 4)"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_Point(3, 4)]);"
-     },
-     {
-      "kind": "values",
-      "line": 28,
-      "reference": [
-       "0107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6))"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('LINESTRING(3 4, 5 6)')]);"
-     },
-     {
-      "kind": "values",
-      "line": 34,
-      "reference": [
-       "0107000000030000000101000000000000000000F03F000000000000004001030000000100000005000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F0000000000000000000000000000000000000000000000000107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION (POINT (1 2), POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0)), GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6)))"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'), ST_GeomFromText('GEOMETRYCOLLE"
-     },
-     {
-      "kind": "values",
-      "line": 40,
-      "reference": [
-       "0104000000010000000101000000000000000000F03F0000000000000040"
-      ],
-      "source": [
-       "MULTIPOINT (1 2)"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL]);"
-     },
-     {
-      "kind": "values",
-      "line": 46,
-      "reference": [
-       "0104000000010000000101000000000000000000F03F0000000000000040"
-      ],
-      "source": [
-       "MULTIPOINT (1 2)"
-      ],
-      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL, ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')]);"
-     },
-     {
-      "kind": "values",
-      "line": 52,
-      "reference": [
-       "010700000000000000"
-      ],
-      "source": [
-       "NULL"
-      ],
-      "sql": "SElECT ST_Collect([NULL, NULL]);"
-     },
-     {
-      "kind": "values",
-      "line": 59,
-      "reference": [
-       "01BC0B00000200000001B90B0000000000000000084000000000000010400000000000000000000000000000004001B90B00000000000000000000000000000000F03F00000000000000400000000000000000"
-      ],
-      "source": [
-       "MULTIPOINT ZM (3 4 0 2, 0 1 2 0)"
-      ],
-      "sql": "SELECT ST_Collect(['POINT M (3 4 2)'::GEOMETRY, 'POINT Z(0 1 2)'::GEOMETRY]) as merged;"
-     },
-     {
-      "kind": "values",
-      "line": 64,
-      "reference": [
-       "01BD0B00000100000001BA0B000002000000000000000000F03F0000000000000040000000000000000000000000000008400000000000001040000000000000144000000000000000000000000000001840"
-      ],
-      "source": [
-       "MULTILINESTRING ZM ((1 2 0 3, 4 5 0 6))"
-      ],
-      "sql": "SELECT ST_Collect(['LINESTRING M (1 2 3, 4 5 6)'::GEOMETRY, 'POINT Z EMPTY'::GEOMETRY]) as merged;"
-     }
-    ]
-   },
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geometry/st_collect.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_collect.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_collectionextract.test": {
    "area": "*",
@@ -1314,6 +935,7 @@
     ]
    },
    "edits": [
+    "line 69: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 93: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -1601,6 +1223,7 @@
    "area": "*",
    "blob": "ad626c0376ca945e77712afbedb2559c017d8258",
    "edits": [
+    "line 3: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -1621,11 +1244,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_exteriorring.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_exteriorring.test"
     }
    ],
-   "why": "4 records fail on pg; 4 records fail on duck; no good split"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_flipcoordinates.test": {
    "area": "*",
@@ -1906,11 +1529,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geometry/st_has.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_has.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_hilbert.test": {
    "area": "*",
@@ -1920,11 +1543,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geometry/st_hilbert.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_hilbert.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_interiorringn.test": {
    "area": "*",
@@ -1934,11 +1557,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_interiorringn.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_interiorringn.test"
     }
    ],
-   "why": "4 records fail on pg; 1 records fail on duck; no good split"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_intersects_extent.test": {
    "area": "*",
@@ -2237,6 +1860,7 @@
    "area": "*",
    "blob": "8100e1f2e677f097d2556148dbee7349989b7505",
    "edits": [
+    "line 3: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -2256,16 +1880,17 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geometry/st_ninteriorrings.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/st_ninteriorrings.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geometry/st_npoints.test": {
    "area": "*",
    "blob": "a5b33d2b6da240c02e444a4110d6b6f222fdb0a4",
    "edits": [
+    "line 29: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
     "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -2299,11 +1924,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_pointn.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_pointn.test"
     }
    ],
-   "why": "10 records fail on pg; 1 records fail on duck; no good split"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_predicate_filter_pushdown.test": {
    "area": "*",
@@ -2319,7 +1944,7 @@
      "path": "sdb/duck/duckdb_spatial/geometry/st_predicate_filter_pushdown.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "geometry/st_removerepeatedlines.test": {
    "area": "*",
@@ -2469,14 +2094,8 @@
   "geos/equals.test": {
    "area": "*",
    "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geos/equals.test"
-    }
-   ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "dropped": "holds no test",
+   "edits": []
   },
   "geos/geos_agg_error_handling.test": {
    "area": "*",
@@ -2516,11 +2135,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/predicates.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geos/predicates.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "geos/st_buffer.test": {
    "area": "*",
@@ -2539,45 +2158,14 @@
   "geos/st_concavehull.test": {
    "area": "*",
    "blob": "fbef9ada1f9b7ac2523bfdcb759946cc8b33e296",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_concavehull.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "geos/st_coverageclean.test": {
    "area": "*",
    "blob": "69ba834f84695c52586f05bb39e3100a4d7b040c",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 5,
-      "reference": [
-       "0107000000070000000103000000010000006B000000CDCCCC4C074620419A999999917DFE40EC51B81E0046204185EB51B8767DFE40333333B3F545204133333333537DFE40666666E6EB452041333333332F7DFE401F85EB51EA452041EC51B81E297DFE40CDCCCC4CE3452041666666660E7DFE4000000080E145204166666666067DFE40D7A3703DDF452041C3F5285CFB7CFE409A999919DC45204100000000EC7CFE4052B81E85D44520411F85EB51C87CFE409A999999C9452041CDCCCCCC947CFE40B81E856BC7452041B81E85EB897CFE40666666E6BF45204100000000647CFE4033333333B445204133333333277CFE40C3F5285CAA452041AE47E17AF07BFE409A9999999C45204100000000A47BFE40CDCCCC4C9B452041CDCCCCCC9C7BFE40000000809A45204133333333A37BFE40CDCCCC4C94452041CDCCCCCC7C7BFE409A99999991452041000000006C7BFE403D0AD7238A4520413D0AD7A33C7BFE4066666666884520419A999999317BFE40AE47E1FA82452041C3F5285C0F7BFE40666666E67D45204133333333EF7AFE40CDCCCCCC744520419A999999B97AFE40C3F5285C6E452041D7A3703D927AFE40CDCCCCCC6B45204166666666827AFE409A9999996345204100000000507AFE40000000005E452041666666662E7AFE40333333B358452041CDCCCCCC107AFE40333333B35145204133333333EF79FE40CDCCCCCC5045204133333333EB79FE40CDCCCC4C4A452041CDCCCCCCD079FE4066666666424520419A999999B579FE409A9999993E45204166666666AA79FE40CDCCCC4C38452041666666669A79FE409A9999192E452041333333337F79FE40666666E620452041CDCCCCCC6079FE409A9999991F45204166666666A679FE4077BE9F9A1E45204175931804BC79FE40986E12031E45204139B4C876CC79FE402FDD24C62845204162105839C879FE40E3A59BC42D452041713D0AD7C979FE4014AE47E134452041986E1283D879FE40333333333C45204133333333EB79FE40333333334045204133333333FB79FE4066666666444520419A9999990D7AFE40333333B34A452041666666662A7AFE4066666666514520419A9999994D7AFE40333333B352452041CDCCCCCC547AFE400000008053452041D7A3703D5A7AFE400000008064452041CDCCCCCCB87AFE409A9999196A45204100000000D87AFE40CDCCCCCC8E45204133333333CF7BFE409A99999996452041EC51B81EF57BFE40CDCCCC4C95452041CDCCCCCC087CFE40666666E6934520419A9999996D7CFE40000000009245204100000000F47CFE40EC51B89E9145204152B81E851B7DFE400000000091452041666666665A7DFE409A9999998F452041CDCCCCCCE07DFE40295C8F428F452041AE47E17A187EFE4052B81E058F452041E17A14AE3F7EFE40CDCCCCCC8E45204133333333637EFE403D0AD7A38E4520411F85EB517C7EFE4052B81E058E452041F6285C8FE67EFE401F85EBD18D452041EC51B81E097FFE407368912D8D452041986E1283167FFE40000000008E452041EC51B81E1D7FFE40CDCCCCCC8E45204166666666227FFE403D0AD7A38F45204133333333277FFE40A4703D8A90452041C3F5285C2B7FFE404C3789C1B245204123DBF97EA47FFE40A245B6B3E3452041B4C876BE5180FE40F4FDD4F8F2452041E92631088880FE40355EBA891046204104560E2DF080FE40A69BC46031462041FED478E96481FE40B81E85EB41462041B81E85EB9581FE40A69BC4A07C462041E7FBA9F16482FE40A4703D8A9F462041AE47E17AE082FE40CDCCCC4CA046204133333333D382FE40D7A370BDB5462041D7A3703D5681FE4000000080C0462041333333339780FE4033333333C346204114AE47E16680FE40C3F5285CC846204114AE47E10A80FE40295C8FC2C6462041A4703D0A0380FE40666666E6B146204100000000947FFE4048E17A149B46204114AE47E1467FFE40333333B38F4620419A999999217FFE40E17A142E86462041D7A3703D027FFE409A9999198346204100000000F87EFE40333333B37646204133333333077FFE40D7A3703D744620419A999999017FFE40C3F5285C61462041B81E85EBD57EFE40CDCCCCCC5F46204166666666D27EFE40666666664E4620419A999999817EFE4066666666504620419A999999557EFE4033333333434620419A999999297EFE400AD7A3703746204152B81E85077EFE40F853E3E52546204166666666CE7DFE406891EDBC244620414E621058CB7DFE405C8FC2F522462041C3F5285CEF7DFE40CDCCCCCC1846204166666666CE7DFE40713D0AD716462041C3F5285CC77DFE40666666661146204100000000B47DFE403D0AD7230C46204148E17A14A27DFE40CDCCCC4C074620419A999999917DFE400103000000010000000F000000F853E3E52546204166666666CE7DFE400AD7A3703746204152B81E85077EFE40333333F3434620415C8FC2F5007DFE40D7A370BD4D46204185EB51B8367CFE40E17A146E52462041894160E5CE7BFE4083C0CA6155462041F2D24D628E7BFE407368916D4C46204179E92631747BFE40CDCCCCCC484620419A999999697BFE40295C8F4242462041B81E85EB557BFE40333333333646204100000000587CFE40EC51B81E32462041295C8FC2B17CFE40CDCCCC4C2D462041000000001C7DFE4000000000274620419A999999A17DFE406891EDBC244620414E621058CB7DFE40F853E3E52546204166666666CE7DFE400103000000010000000B000000CDCCCC4C074620419A999999917DFE403D0AD7230C46204148E17A14A27DFE40333333331D462041CDCCCCCC347CFE409A9999192046204166666666F67BFE40F853E3E52A462041333333330F7BFE40F853E3651F4620418FC2F528EC7AFE4048E17A941C46204114AE47E1267BFE40333333331446204166666666D67BFE409A9999991246204100000000F87BFE40EC51B81E0046204185EB51B8767DFE40CDCCCC4C074620419A999999917DFE400103000000010000000B00000033333333434620419A999999297EFE40F853E36557462041CDCCCCCC907CFE40CDCCCCCC59462041333333335B7CFE40736891AD5E462041A4703D0AF37BFE40333333B36146204166666666B27BFE4083C0CA6155462041F2D24D628E7BFE40E17A146E52462041894160E5CE7BFE40D7A370BD4D46204185EB51B8367CFE40333333F3434620415C8FC2F5007DFE400AD7A3703746204152B81E85077EFE4033333333434620419A999999297EFE400103000000010000000C000000666666661146204100000000B47DFE40713D0AD716462041C3F5285CC77DFE40F853E3E5294620419A999999397CFE40F853E3652B462041333333331B7CFE40A4703D8A33462041E17A14AE6B7BFE4006819543364620416DE7FBA9317BFE40CDCCCCCC3246204133333333277BFE40F853E3E52A462041333333330F7BFE409A9999192046204166666666F67BFE40333333331D462041CDCCCCCC347CFE403D0AD7230C46204148E17A14A27DFE40666666661146204100000000B47DFE400103000000000000000103000000010000000E000000CDCCCCCC1846204166666666CE7DFE405C8FC2F522462041C3F5285CEF7DFE406891EDBC244620414E621058CB7DFE4000000000274620419A999999A17DFE40CDCCCC4C2D462041000000001C7DFE40EC51B81E32462041295C8FC2B17CFE40333333333646204100000000587CFE40295C8F4242462041B81E85EB557BFE4006819543364620416DE7FBA9317BFE40A4703D8A33462041E17A14AE6B7BFE40F853E3652B462041333333331B7CFE40F853E3E5294620419A999999397CFE40713D0AD716462041C3F5285CC77DFE40CDCCCCCC1846204166666666CE7DFE40"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION (POLYGON ((533251.65 124889.1, 533248.06 124887.42, 533242.85 124885.2, 533237.95 124882.95, 533237.16 124882.57, 533233.65 124880.9, 533232.75 124880.4, 533231.62 124879.71, 533230.05 124878.75, 533226.26 124876.52, 533220.8 124873.3, 533219.71 124872.62, 533215.95 124870.25, 533210.1 124866.45, 533205.18 124863.03, 533198.3 124858.25, 533197.65 124857.8, 533197.25 124858.2, 533194.15 124855.8, 533192.8 124854.75, 533189.07 124851.79, 533188.2 124851.1, 533185.49 124848.96, 533182.95 124846.95, 533178.4 124843.6, 533175.18 124841.14, 533173.9 124840.15, 533169.8 124837, 533167 124834.9, 533164.35 124833.05, 533160.85 124830.95, 533160.4 124830.7, 533157.15 124829.05, 533153.2 124827.35, 533151.3 124826.65, 533148.15 124825.65, 533143.05 124823.95, 533136.45 124822.05, 533135.8 124826.4, 533135.302 124827.751, 533135.006 124828.779, 533140.387 124828.514, 533142.884 124828.615, 533146.44 124829.532, 533150.1 124830.7, 533152.1 124831.7, 533154.2 124832.85, 533157.35 124834.65, 533160.7 124836.85, 533161.35 124837.3, 533161.75 124837.64, 533170.25 124843.55, 533173.05 124845.5, 533191.4 124860.95, 533195.3 124863.32, 533194.65 124864.55, 533193.95 124870.85, 533193 124879.25, 533192.81 124881.72, 533192.5 124885.65, 533191.8 124894.05, 533191.63 124897.53, 533191.51 124899.98, 533191.4 124902.2, 533191.32 124903.77, 533191.01 124910.41, 533190.91 124912.57, 533190.589 124913.407, 533191 124913.82, 533191.4 124914.15, 533191.82 124914.45, 533192.27 124914.71, 533209.378 124922.281, 533233.851 124933.109, 533241.486 124936.502, 533256.269 124943.011, 533272.689 124950.307, 533280.96 124953.37, 533310.314 124966.309, 533327.77 124974.03, 533328.15 124973.2, 533338.87 124949.39, 533344.25 124937.45, 533345.6 124934.43, 533348.18 124928.68, 533347.38 124928.19, 533336.95 124921.25, 533325.54 124916.43, 533319.85 124914.1, 533315.09 124912.14, 533313.55 124911.5, 533307.35 124912.45, 533306.12 124912.1, 533296.68 124909.37, 533295.9 124909.15, 533287.2 124904.1, 533288.2 124901.35, 533281.6 124898.6, 533275.72 124896.47, 533266.949 124892.9, 533266.369 124892.709, 533265.48 124894.96, 533260.4 124892.9, 533259.42 124892.46, 533256.7 124891.25, 533254.07 124890.13, 533251.65 124889.1)), POLYGON ((533266.949 124892.9, 533275.72 124896.47, 533281.975 124880.06, 533286.87 124867.42, 533289.215 124860.931, 533290.691 124856.899, 533286.214 124855.262, 533284.4 124854.6, 533281.13 124853.37, 533275.1 124869.5, 533273.06 124875.11, 533270.65 124881.75, 533267.5 124890.1, 533266.369 124892.709, 533266.949 124892.9)), POLYGON ((533251.65 124889.1, 533254.07 124890.13, 533262.6 124867.3, 533264.05 124863.4, 533269.449 124848.95, 533263.699 124846.76, 533262.29 124850.43, 533258.1 124861.4, 533257.3 124863.5, 533248.06 124887.42, 533251.65 124889.1)), POLYGON ((533281.6 124898.6, 533291.699 124873.05, 533292.9 124869.7, 533295.339 124863.19, 533296.85 124859.15, 533290.691 124856.899, 533289.215 124860.931, 533286.87 124867.42, 533281.975 124880.06, 533275.72 124896.47, 533281.6 124898.6)), POLYGON ((533256.7 124891.25, 533259.42 124892.46, 533268.949 124867.6, 533269.699 124865.7, 533273.77 124854.73, 533275.132 124851.104, 533273.4 124850.45, 533269.449 124848.95, 533264.05 124863.4, 533262.6 124867.3, 533254.07 124890.13, 533256.7 124891.25)), POLYGON EMPTY, POLYGON ((533260.4 124892.9, 533265.48 124894.96, 533266.369 124892.709, 533267.5 124890.1, 533270.65 124881.75, 533273.06 124875.11, 533275.1 124869.5, 533281.13 124853.37, 533275.132 124851.104, 533273.77 124854.73, 533269.699 124865.7, 533268.949 124867.6, 533259.42 124892.46, 533260.4 124892.9)))"
-      ],
-      "sql": "SELECT ST_CoverageClean( ["
-     }
-    ]
-   },
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_coverageclean.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "geos/st_isvalid.test": {
    "area": "*",
@@ -2596,82 +2184,20 @@
   "geos/st_maximuminscribedcircle.test": {
    "area": "*",
    "blob": "0a651b7760f94ce293707bdc168f7d897046ec49",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 8: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_maximuminscribedcircle.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "geos/st_minimumrotatedrectangle.test": {
    "area": "*",
    "blob": "06c31acf5fd84c5a4128e5e6630062ced28f7fc7",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_minimumrotatedrectangle.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "geos/st_polygonize.test": {
    "area": "*",
    "blob": "ad7a88046b4148138055622074b62701fc531089",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 3,
-      "reference": [
-       "010700000000000000"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION EMPTY"
-      ],
-      "sql": "SELECT ST_Polygonize([]);"
-     },
-     {
-      "kind": "values",
-      "line": 8,
-      "reference": [
-       "010700000000000000"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION EMPTY"
-      ],
-      "sql": "SELECT ST_Polygonize([st_point(0,0)]);"
-     },
-     {
-      "kind": "values",
-      "line": 13,
-      "reference": [
-       "0107000000010000000103000000010000000400000000000000000000000000000000000000000000000000F03F00000000000000400000000000000040000000000000F03F00000000000000000000000000000000"
-      ],
-      "source": [
-       "GEOMETRYCOLLECTION (POLYGON ((0 0, 1 2, 2 1, 0 0)))"
-      ],
-      "sql": "SELECT ST_Polygonize(['LINESTRING(0 0, 1 2, 2 1, 0 0)'::GEOMETRY]);"
-     }
-    ]
-   },
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_polygonize.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "geos/st_reverse.test": {
    "area": "*",
@@ -2720,274 +2246,80 @@
   "geos/st_voronoidiagram.test": {
    "area": "*",
    "blob": "027a8c9a6fa6557e393482754637bada69ccd38d",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geos/st_voronoidiagram.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "index/rtree_basic.test": {
    "area": "index/*",
    "blob": "dbadb87e8b755be45019247747ac72df0ad4ec94",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_basic.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_basic_data.test_slow": {
    "area": "index/*",
    "blob": "b0574aef6619c0ecf5e88c1dcbb415043d0370f4",
-   "data": [
-    "test/data/nyc_taxi/yellow_tripdata_2010-01-limit1mil.parquet"
-   ],
-   "edits": [
-    "line 4: `require parquet`: serened links parquet, dropped",
-    "line 6: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 28: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-21"
-     ],
-     "path": "any/duck/duckdb_spatial/index/rtree_basic_data.test_slow"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-13",
-      "20-36"
-     ],
-     "path": "sdb/duck/duckdb_spatial/index/rtree_basic_data.test_slow"
-    }
-   ],
-   "why": "split: duck 5 records, sdb 8 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_basic_points.test": {
    "area": "index/*",
    "blob": "8fd18aa49d42cea4ac441f84117322c86b6c5174",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 21: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-16"
-     ],
-     "path": "any/duck/duckdb_spatial/index/rtree_basic_points.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-11",
-      "18-29"
-     ],
-     "path": "sdb/duck/duckdb_spatial/index/rtree_basic_points.test"
-    }
-   ],
-   "why": "split: duck 4 records, sdb 7 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_block_reclaim.test_slow": {
    "area": "index/*",
    "blob": "d1bf8512ef98371f71d3b0c7fbf2f5a6c28133b5",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 24,
-      "reference": [
-       "50000\t01010000000050A1F4677CB24000002813C20B6040"
-      ],
-      "source": [
-       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
-      ],
-      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;;"
-     },
-     {
-      "kind": "values",
-      "line": 54,
-      "reference": [
-       "50000\t01010000000050A1F4677CB24000002813C20B6040"
-      ],
-      "source": [
-       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
-      ],
-      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;"
-     },
-     {
-      "kind": "values",
-      "line": 90,
-      "reference": [
-       "50000\t01010000000050A1F4677CB24000002813C20B6040"
-      ],
-      "source": [
-       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
-      ],
-      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;"
-     }
-    ]
-   },
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 6: `load`: serened keeps the test's database itself, dropped",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 16: inspects DuckDB's storage, left out",
-    "line 33: inspects DuckDB's storage, left out",
-    "line 45: inspects DuckDB's storage, left out",
-    "line 71: inspects DuckDB's storage, left out",
-    "line 84: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_block_reclaim.test_slow"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_conflict.test": {
    "area": "index/*",
    "blob": "232c2d2d33bd9e4caa96043d7fc879cdfc203cb3",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 6: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 12: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_conflict.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_crs.test": {
    "area": "index/*",
    "blob": "b2781fb4013f6b8ca6641cf34542410f5227f2f7",
-   "edits": [
-    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 40: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
-    "line 42: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/index/rtree_crs.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_crud.test": {
    "area": "index/*",
    "blob": "47f22bbef631da95f410547a63b0f74d39558e2c",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 10: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 13: a DML query's count is checked as `statement count`"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_crud.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_crud_noreinsert.test": {
    "area": "index/*",
    "blob": "348f9a293d4308a0c9172a53461fcf7473d87c9c",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_crud_noreinsert.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_delete_verification.test": {
    "area": "index/*",
    "blob": "348b87ae4f5383cfd02e4e58e03bd34dff1c9c93",
-   "edits": [
-    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 16: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_delete_verification.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_dump.test": {
    "area": "index/*",
    "blob": "09ce42c671a6cc97438019452e32fcd6a6d30085",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_dump.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_empty.test": {
    "area": "index/*",
    "blob": "cd352ca7697c4d036884b17d2cd5676a58cc7646",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 9: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_empty.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_filter_prune.test": {
    "area": "index/*",
    "blob": "3689bf16f506821cb3568ff8035de0038993d841",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_filter_prune.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_filter_pullup.test": {
    "area": "index/*",
@@ -3001,447 +2333,137 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/index/rtree_filter_pullup.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "index/rtree_filter_pullup_2.test": {
    "area": "index/*",
    "blob": "46cacf16cb06ac744f930ac69e2587cb3dbaab16",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup_2.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_filter_pullup_optional.test": {
    "area": "index/*",
    "blob": "6348d04144e3f172b8be295a954de2695d2f8bc4",
-   "edits": [
-    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
-    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-21",
-      "35-65"
-     ],
-     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup_optional.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-33"
-     ],
-     "path": "sdb/duck/duckdb_spatial/index/rtree_filter_pullup_optional.test"
-    }
-   ],
-   "why": "split: duck 12 records, sdb 7 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_generated_columns.test": {
    "area": "index/*",
    "blob": "dbcded37c6de0ad85f29c46d730dc824087463b5",
-   "edits": [
-    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
-    "line 24: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 40: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_generated_columns.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_insert.test_slow": {
    "area": "index/*",
    "blob": "d99f9613c383bc0901668edce9fc61b4da94549f",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 31: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_insert.test_slow"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_insert_empty.test": {
    "area": "index/*",
    "blob": "deda38dd03f2aeb1aa9d70de4373871f4912cef7",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 6: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_insert_empty.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_join_deferred.test": {
    "area": "index/*",
    "blob": "c1bfa1e58c9f4a8e372f3779101e434702d5eea0",
-   "edits": [
-    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
-    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 32: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-29",
-      "42-117"
-     ],
-     "path": "any/duck/duckdb_spatial/index/rtree_join_deferred.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-40"
-     ],
-     "path": "sdb/duck/duckdb_spatial/index/rtree_join_deferred.test"
-    }
-   ],
-   "why": "split: duck 22 records, sdb 9 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_join_deferred_projection.test": {
    "area": "index/*",
    "blob": "7facb54e897b3338775d6121be4bba56e8061667",
-   "edits": [
-    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_join_deferred_projection.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_limits.test": {
    "area": "index/*",
    "blob": "8bdab468a72069fdaa3eb1986a2e617b1618b21c",
-   "edits": [
-    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_limits.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_multi.test": {
    "area": "index/*",
    "blob": "f7c815aa7236bdcc0e030da87d8a61fa2c82f55a",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_multi.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_multiple_index.test": {
    "area": "index/*",
    "blob": "8941bbbd9ab9e5dfc4b577bdb258cec4a30296ac",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 22: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 26: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_multiple_index.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_parallel_scan.test": {
    "area": "index/*",
    "blob": "50ee38c563ed099df28005b4d3407b2656f3ff30",
-   "edits": [
-    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 22: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 26: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_parallel_scan.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_persistence.test_slow": {
    "area": "index/*",
    "blob": "cc414eef2b665749759e1bf460c5dc0bea64e6fd",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 29: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
-    "line 35: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/index/rtree_persistence.test_slow"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_persistence_load.test": {
    "area": "index/*",
    "blob": "9934e60ea1ef5a577c44366e0b85f77772d225b7",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 29: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 35: the expected error's kind is left out: serened's errors do not carry it",
-    "line 40: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
-    "line 46: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/index/rtree_persistence_load.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_persistence_wal.test": {
    "area": "index/*",
    "blob": "ac1079fbcd20f45d7869853926dca36a6edce2da",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 12: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 24: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 32: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 27: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
-    "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/index/rtree_persistence_wal.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_persistence_wal_append.test": {
    "area": "index/*",
    "blob": "8b9c09cb217ad2df1714d45f744dbd7a5f7812d5",
-   "edits": [
-    "line 12: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 14: `load`: serened keeps the test's database itself, dropped",
-    "line 16: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 19: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 25: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 37: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 39: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 71: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 77: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 79: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 43: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_spatial/index/rtree_persistence_wal_append.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_projection.test": {
    "area": "index/*",
    "blob": "93be63075f02af9dd157fb0d6d8c390ea7ea3102",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 18,
-      "reference": [
-       "351\t0101000000000061CD017D76400000A71FA66A7940",
-       "472\t01010000000000C4CE9323654000007892CC276040",
-       "775\t0101000000000072B1B3B365400000592B78787C40"
-      ],
-      "source": [
-       "351\tPOINT (359.812940005213 406.6655575297773)",
-       "472\tPOINT (169.11179292947054 129.24372218549252)",
-       "775\tPOINT (173.61568519845605 455.52933821454644)"
-      ],
-      "sql": "SELECT * FROM points WHERE ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500));"
-     },
-     {
-      "kind": "values",
-      "line": 25,
-      "reference": [
-       "0101000000000061CD017D76400000A71FA66A7940\t351",
-       "0101000000000072B1B3B365400000592B78787C40\t775",
-       "01010000000000C4CE9323654000007892CC276040\t472"
-      ],
-      "source": [
-       "POINT (169.11179292947054 129.24372218549252)\t472",
-       "POINT (173.61568519845605 455.52933821454644)\t775",
-       "POINT (359.812940005213 406.6655575297773)\t351"
-      ],
-      "sql": "SELECT geom, id FROM points WHERE ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500));"
-     },
-     {
-      "kind": "values",
-      "line": 39,
-      "reference": [
-       "351\t0101000000000061CD017D76400000A71FA66A7940\tt",
-       "472\t01010000000000C4CE9323654000007892CC276040\tt",
-       "775\t0101000000000072B1B3B365400000592B78787C40\tt"
-      ],
-      "source": [
-       "351\tPOINT (359.812940005213 406.6655575297773)\ttrue",
-       "472\tPOINT (169.11179292947054 129.24372218549252)\ttrue",
-       "775\tPOINT (173.61568519845605 455.52933821454644)\ttrue"
-      ],
-      "sql": "SELECT id, geom, ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500)) as contained FROM points WHERE ST_Intersects(geom,"
-     }
-    ]
-   },
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_projection.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_pushdown.test": {
    "area": "index/*",
    "blob": "74872bb65941528027f4fd6cccab9c8022f5a791",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_pushdown.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_scan_cost.test": {
    "area": "index/*",
    "blob": "43248e08152edd6ef243ecb1029e15e8dbb66e7b",
-   "edits": [
-    "line 7: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 14: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/index/rtree_scan_cost.test"
-    }
-   ],
-   "why": "checks query plans"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_single.test": {
    "area": "index/*",
    "blob": "27ddf39f41ae1efbfacec333afa99599ac66486c",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_single.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_struct_column.test": {
    "area": "index/*",
    "blob": "85092acc3a985559744099994e1a2520f4ca2cad",
-   "edits": [
-    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-18"
-     ],
-     "path": "sdb/duck/duckdb_spatial/index/rtree_struct_column.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-13",
-      "20-85"
-     ],
-     "path": "any/duck/duckdb_spatial/index/rtree_struct_column.test"
-    }
-   ],
-   "why": "split: sdb 5 records, duck 12 records"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "index/rtree_transaction.test": {
    "area": "index/*",
    "blob": "533cfa614d417bf76c11a8639b5909931206abb6",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/index/rtree_transaction.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "edits": []
   },
   "join/spatial_join_crs_pushdown.test": {
    "area": "*",
@@ -3461,33 +2483,16 @@
   "join/spatial_join_cte.test": {
    "area": "*",
    "blob": "6f47936e8fd55c1a7621ce3ff87fb87ed08002b4",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 6,
-      "reference": [
-       "1\t010300000001000000050000000000000000000040000000000000004000000000000000400000000000002040000000000000204000000000000020400000000000002040000000000000004000000000000000400000000000000040\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000",
-       "2\t010300000001000000050000000000000000000840000000000000084000000000000008400000000000001440000000000000144000000000000014400000000000001440000000000000084000000000000008400000000000000840\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000"
-      ],
-      "source": [
-       "1\tPOLYGON ((2 2, 2 8, 8 8, 8 2, 2 2))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))",
-       "2\tPOLYGON ((3 3, 3 5, 5 5, 5 3, 3 3))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))"
-      ],
-      "sql": "with bigger as ("
-     }
-    ]
-   },
    "edits": [
     "line 4: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/join/spatial_join_cte.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/join/spatial_join_cte.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "join/spatial_join_empty.test": {
    "area": "*",
@@ -3599,32 +2604,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-18",
-      "26-36"
-     ],
-     "path": "any/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
-    },
-    {
-     "dest": "pg",
-     "lines": [
-      "1-6",
-      "20-24"
-     ],
-     "path": "any/pg/duckdb_spatial/join/spatial_join_non_geometry_list.test"
-    },
-    {
      "dest": "sdb",
-     "lines": [
-      "1-12",
-      "26-31",
-      "38-55"
-     ],
      "path": "sdb/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
     }
    ],
-   "why": "split: duck 7 records, pg 2 records, sdb 10 records"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "join/spatial_join_null_build.test": {
    "area": "*",
@@ -3684,7 +2668,7 @@
      "path": "sdb/duck/duckdb_spatial/join/spatial_join_outer_split_batch.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "join/spatial_join_predicates.test": {
    "area": "*",
@@ -3749,19 +2733,8 @@
   "mvt/st_asmvt.test": {
    "area": "*",
    "blob": "a12ad38c536d1723fdc325991fcb9698a317b37e",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 91: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 100: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/mvt/st_asmvt.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "mvt/st_asmvt_encoding.test": {
    "area": "*",
@@ -3771,39 +2744,23 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/mvt/st_asmvt_encoding.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/mvt/st_asmvt_encoding.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "mvt/st_asmvt_linestring.test": {
    "area": "*",
    "blob": "9d3adee30b7517f4a2d23bebd4cda09e840eb209",
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/mvt/st_asmvt_linestring.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "mvt/st_asmvtgeom.test": {
    "area": "*",
    "blob": "5de96c0e0c153717604032faf627ee71b70c9be8",
-   "edits": [
-    "line 5: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/mvt/st_asmvtgeom.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "mvt/st_tileenvelope.test": {
    "area": "*",
@@ -3892,7 +2849,7 @@
      "path": "sdb/duck/duckdb_spatial/postgis/distance_operator.test"
     }
    ],
-   "why": "5 records fail on pg; 6 records fail on duck; no good split"
+   "why": "4 records fail on pg; 6 records fail on duck; no good split"
   },
   "postgis/st_boundary.test": {
    "area": "*",
@@ -3925,16 +2882,8 @@
   "postgis/st_coverageunion.test": {
    "area": "*",
    "blob": "5f38edef54304de72e4e4109fcdba280f2f7dab5",
-   "edits": [
-    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/postgis/st_coverageunion.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "postgis/st_interpolatepoint.test": {
    "area": "*",
@@ -3967,16 +2916,8 @@
   "postgis/st_linemerge.test": {
    "area": "*",
    "blob": "935c2e39bd85fa4f47c2021195bdc44684e056c8",
-   "edits": [
-    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/postgis/st_linemerge.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "postgis/st_locatealong.test": {
    "area": "*",
@@ -4023,47 +2964,20 @@
   "postgis/st_reduceprecision.test": {
    "area": "*",
    "blob": "cf7b54bdbc8cf9b252e6792e5f06975204e4ca98",
-   "edits": [
-    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/postgis/st_reduceprecision.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "edits": []
   },
   "proj.test": {
    "area": "*",
    "blob": "eed7edb7f17d1b1591560ec862dd06317b44578c",
-   "edits": [
-    "line 2: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/proj.test"
-    }
-   ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "shapefile/test_shapefile_read.test": {
    "area": "*",
    "blob": "23b101c331f3831f85155b95eee48c57883a88ac",
-   "data": [
-    "test/data/world-administrative-boundaries.geojson"
-   ],
-   "edits": [
-    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/shapefile/test_shapefile_read.test"
-    }
-   ],
-   "why": "3 records fail on pg; 3 records fail on duck; no good split"
+   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "edits": []
   },
   "st_area_spheroid.test": {
    "area": "*",

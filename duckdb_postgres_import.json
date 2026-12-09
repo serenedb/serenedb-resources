@@ -16,10 +16,19 @@
   "concurrent/concurrent_queries.test": {
    "area": "*",
    "blob": "890fad701e75dd42c788ea00f52f7a88f4b5b5d7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/concurrent/concurrent_queries_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "concurrent/concurrent_results.test": {
    "area": "*",
@@ -30,26 +39,55 @@
   "connection_pool/connection_pool.test_slow": {
    "area": "*",
    "blob": "99f680322640dd516b97d3fd8a43c4c1fdbc15c2",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 22: `threads`: a DuckDB test configuration, dropped",
+    "line 60: `threads`: a DuckDB test configuration, dropped",
+    "line 69: `pg_pool_enable_thread_local_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/connection_pool/connection_pool_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "connection_pool/connection_pool_configure.test": {
    "area": "*",
    "blob": "aebe2157b0e69396f6c7485a4dc276243af4ede8",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: `pg_pool_max_connections` is a server-wide setting in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/connection_pool/connection_pool_configure_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "connection_pool/connection_pool_options.test": {
    "area": "*",
    "blob": "988789ba0ea65f69e965cd72404847e23d34308e",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 27: `pg_pool_max_connections` is a server-wide setting in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/connection_pool/connection_pool_options_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "misc/autoload.test": {
    "area": "*",
@@ -68,95 +106,112 @@
   "misc/postgres_binary.test": {
    "area": "*",
    "blob": "f746539f13cefda2ddf3a1e3cc3629ecd86dfbd9",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 58: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 63: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_basic.test": {
    "area": "*",
    "blob": "9bceef1b95b2107ee31a0ae21cbeff53fee4c718",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_basic.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_basic.test"
     }
    ],
-   "why": "26 records fail on pg; 26 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_buffer.test": {
    "area": "*",
    "blob": "100d3bb75e7dbe3e9ed15f077c3bc00127902303",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_buffer.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_buffer.test"
     }
    ],
-   "why": "15 records fail on pg; 14 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_complex.test": {
    "area": "*",
    "blob": "b98121556fc873692aafa429120ac52432f4b0c8",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_complex.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_complex.test"
     }
    ],
-   "why": "10 records fail on pg; 10 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_copy_from.test": {
    "area": "*",
    "blob": "a230eb70e64337da7c727102241b967308046627",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_copy_from.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_copy_from.test"
     }
    ],
-   "why": "11 records fail on pg; 11 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_errors.test": {
    "area": "*",
    "blob": "464c977a5fad5e483b9be706d3cc8930ea2dc7b6",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
-    "line 14: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 14: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_errors.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_errors.test"
     }
    ],
-   "why": "4 records fail on pg; 2 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_binary_read_temporal.test": {
    "area": "*",
    "blob": "c6a5e7293fb98c84733ca9fb897b84e9c3e50c7e",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_temporal.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_temporal.test"
     }
    ],
-   "why": "14 records fail on pg; 14 records fail on duck; no good split"
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "misc/postgres_hstore.test": {
    "area": "*",
@@ -170,312 +225,1011 @@
    "parts": [
     {
      "dest": "sdb",
-     "lines": [
-      "1-137",
-      "156-210"
-     ],
      "path": "sdb/duck/duckdb_postgres/misc/postgres_hstore.test"
-    },
-    {
-     "dest": "pg",
-     "lines": [
-      "139-154"
-     ],
-     "path": "any/pg/duckdb_postgres/misc/postgres_hstore.test"
     }
    ],
-   "why": "split: sdb 30 records, pg 3 records"
+   "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "scanner/arrays.test": {
    "area": "*",
    "blob": "657a481c491893e4fb9f2cb96ce23266701594fc",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/arrays_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/bug63.test": {
    "area": "*",
    "blob": "28d275e4ef245bbb6f8456b58132daeca4792b18",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/bug63_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/bug69.test": {
    "area": "*",
    "blob": "40104ba7402900c9925eb18c652ed96891f5eec3",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/bug69_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/bug71.test": {
    "area": "*",
    "blob": "a2d61291594b814a5427be1a8dd014c8cee62b90",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/bug71_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/bug74.test": {
    "area": "*",
    "blob": "26385162f08b14326f6df345f7538deb491b6f1b",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/bug74_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/bug76.test": {
    "area": "*",
    "blob": "3f053d62122b74075f53ca61ccbe508fcbb413e7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/bug76_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/bug77.test": {
    "area": "*",
    "blob": "146765f6127eccc1d00d9fc8faba02bd23df82bf",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/bug77_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/count_star.test": {
    "area": "*",
    "blob": "91f93f6882ff470a8269165224703ca89227deec",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/count_star_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/daterange_array.test": {
    "area": "*",
    "blob": "c0620bc273ca9db88f693b947207a0f7b66aab7c",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/daterange_array_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/decimals.test_slow": {
    "area": "*",
    "blob": "cab4358451262cf614d98c0900cee0d511d6925d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 60: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 77: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 117: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 140: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 165: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 192: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 221: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 252: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 285: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 320: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 357: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 396: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 437: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 480: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 489: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 504: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 525: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 552: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 585: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 624: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 669: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 720: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 777: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 840: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 909: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 984: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1065: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1152: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1245: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1344: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1449: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1560: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1677: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1688: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1709: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1740: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1781: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1832: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1893: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 1964: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2045: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2136: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2237: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2348: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2469: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2600: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2741: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 2892: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3053: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3224: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3405: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3596: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3609: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3636: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3677: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3732: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3801: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3884: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 3981: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4092: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4217: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4356: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4509: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4676: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 4857: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5052: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5261: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5484: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5721: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6237: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6252: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6285: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6336: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6405: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6492: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6597: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6720: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 6861: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 7020: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 7197: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 7392: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 7605: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 7836: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 8085: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 8352: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 8637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 8940: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9261: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9600: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9617: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9656: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9717: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9800: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9905: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10032: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10181: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10352: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10545: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10760: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 10997: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11256: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11537: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11840: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12165: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12512: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12881: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13272: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13685: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13704: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13749: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13820: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 13917: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14040: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14189: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14364: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14565: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14792: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 15045: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 15324: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 15629: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 15960: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 16317: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 16700: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 17109: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 17544: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18005: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18492: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18513: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18564: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18645: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18756: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 18897: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 19068: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 19269: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 19500: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 19761: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 20052: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 20373: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 20724: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21105: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21516: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21957: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 22428: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 22929: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 23460: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24021: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24044: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24101: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24192: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24317: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24476: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24669: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24896: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 25157: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 25452: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 25781: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26144: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26541: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27437: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27936: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 28469: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 29036: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 29637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30272: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30297: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30360: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30461: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30600: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30777: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30992: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31245: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31536: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31865: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32232: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 33080: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 33561: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 34080: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 34637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 35232: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 35865: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 36536: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37245: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37272: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37341: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37452: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37605: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37800: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 38037: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 38316: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 38637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 39000: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 39405: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 39852: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40341: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40872: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 41445: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 42060: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 42717: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 43416: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44157: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44940: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44969: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45044: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45165: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45332: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45545: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45804: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46109: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46460: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46857: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47300: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47789: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 48324: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 48905: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 49532: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50205: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50924: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 51689: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 52500: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53357: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53388: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53469: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53600: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53781: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 54012: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 54293: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 54624: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 55005: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 55436: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 55917: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 56448: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 57029: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 57660: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 58341: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59072: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59853: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 60684: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61565: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62496: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62529: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62616: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62757: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62952: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 63201: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 63504: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 63861: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64272: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64737: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 65256: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 65829: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66456: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 67137: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 67872: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 68661: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 69504: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 70401: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 71352: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72357: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72392: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72485: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72636: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72845: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 73112: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 73437: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 73820: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 74261: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 74760: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 75317: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 75932: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 76605: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 77336: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 78125: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 78972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 79877: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 80840: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 81861: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 82940: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 82977: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 83076: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 83237: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 83460: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 83745: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 84092: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 84501: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 84972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 85505: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 86100: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 86757: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 87476: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 88257: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 89100: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90005: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 92001: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 93092: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 94245: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 94284: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 94389: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 94560: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 94797: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 95100: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 95469: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 95904: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96405: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96972: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 97605: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 98304: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 99069: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 99900: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 100797: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 101760: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 102789: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 103884: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 105045: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106272: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106313: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106424: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106605: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106856: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 107177: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 107568: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 108029: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 108560: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 109161: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 109832: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 110573: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 111384: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 112265: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 113216: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 114237: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 115328: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 116489: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 117720: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119021: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119064: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119181: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119372: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119637: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119976: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 120389: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 120876: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 121437: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122072: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122781: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 123564: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 124421: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 125352: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 126357: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 127436: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 128589: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 129816: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 131117: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/decimals_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/interval.test": {
    "area": "*",
    "blob": "866d0b28878dacefbc84ce59ca28b7f55ce91f80",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/interval_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/missing_table.test": {
    "area": "*",
    "blob": "7c044864a7a8a74ad389a976c48ed57ad580f5b7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/missing_table_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/nulls.test": {
    "area": "*",
    "blob": "c951df86e9ac5d2407210f9f323331358ccd9d29",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/nulls_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/numerics_nan_inf.test": {
    "area": "*",
    "blob": "a06c97cd2f6f1e55856db2d438b7caffbcae3303",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/numerics_nan_inf_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/partitioned_table.test": {
    "area": "*",
    "blob": "f25b568607b3f7801300abf116e4bdc98bb9bd94",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 20: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/partitioned_table_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/postgres_query.test": {
    "area": "*",
    "blob": "e2aca80410bdfcf105257f60e84a79a4ebd5774f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90: the expected error's kind is left out: serened's errors do not carry it",
+    "line 96: the expected error's kind is left out: serened's errors do not carry it",
+    "line 104: the expected error's kind is left out: serened's errors do not carry it",
+    "line 109: the expected error's kind is left out: serened's errors do not carry it",
+    "line 128: ATTACH creates our database",
+    "line 128: creates databases, which are server-wide: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/postgres_query_pgscan.test_slow"
+    }
+   ],
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "scanner/postgres_query_error.test": {
    "area": "*",
    "blob": "e752fe38451ac2b911092d245fe5623cdfe99c4d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 18: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/postgres_query_error_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/postgres_query_params.test": {
    "area": "*",
    "blob": "865293cce0f7862694bd44a6f1092274ed564fc2",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/postgres_query_params_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/remote_connect.test": {
    "area": "*",
    "blob": "3aa2fe156d71ac6126602996ed48031a9037c8f7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 43: a DML query's count is checked as `statement count`",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/remote_connect_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/ssl.test": {
    "area": "*",
    "blob": "c0b4569aa0c97c9c7efd59c31bedf0fe38e32b77",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/ssl_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/timestamp_range.test": {
    "area": "*",
    "blob": "4e05f0170dda5e70570aa3448de3d18f5ff54b25",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/timestamp_range_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/tpcds.test": {
    "area": "*",
    "blob": "5605b150db10bdd1b1f9281441efe6eb940b4e38",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require tpcds`: serened links tpcds, dropped",
-    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 16: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/tpcds_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "scanner/tpch.test_slow": {
    "area": "*",
    "blob": "b1a3ef982bb0cd96620eba8b6b634e9b1bf2974f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/tpch_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "scanner/types.test": {
    "area": "*",
    "blob": "df8aac10d0ce582de44b59c22f394ee1398ba199",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 42: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/types_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/alter_add_column_default.test": {
    "area": "storage/*",
    "blob": "544461c534e06aedde0e8b0016a8c5d32ee4635b",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 89: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 107: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/alter_add_column_default_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_alter.test": {
    "area": "storage/*",
    "blob": "5a5043055e59c40a81c26d14fde1f80660ff4e73",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_alter_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_alter_rollback.test": {
    "area": "storage/*",
    "blob": "860ec7d908cc91439531a9acbd5e519028f63072",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_alter_rollback_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_array_binary_copy.test": {
    "area": "storage/*",
    "blob": "12cede241b8c40b16e478f92c6df088a64a3eae6",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_array_binary_copy_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_backslash.test": {
    "area": "storage/*",
    "blob": "b44ba7abe7825130768f2f3f547b903d788995df",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_backslash_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_case_sensitive_columns.test": {
    "area": "storage/*",
    "blob": "33e2b65b4b59c3fe758c70173112b14570e2cea3",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_case_sensitive_columns_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_case_sensitive_tables.test": {
    "area": "storage/*",
    "blob": "d799c9751802eefc4e64612c41b9633408fa5bc8",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 34: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_case_sensitive_tables_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_case_variants.test": {
    "area": "storage/*",
    "blob": "7fe88888b9d81027c4acf689fb67c657a4d920f0",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_case_variants_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_checkpoint.test": {
    "area": "storage/*",
    "blob": "e885cb18bc318dab31d4d428982306ea747b49de",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_checkpoint_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_clear_then_scan.test": {
    "area": "storage/*",
    "blob": "bf5dc1e4cb9e59a300a053071ebd4f9cf4e55ef2",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 9: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 9: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 11: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 13: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_clear_then_scan_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_comments.test": {
    "area": "storage/*",
    "blob": "8f472376611a0b3003bb93e069991a6de8f63dd4",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_comments_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_composite_recursion.test": {
    "area": "storage/*",
    "blob": "a97e3b62403d20143439424b52e88ddf7dcd2494",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 11: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 11: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 13: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_composite_recursion_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_connect_display.test": {
    "area": "storage/*",
@@ -834,400 +1588,898 @@
   "storage/attach_connection_init.test": {
    "area": "storage/*",
    "blob": "ac79959f3bca0c0ee0c8811df5fbbb308145047d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 24: `threads`: a DuckDB test configuration, dropped",
+    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_connection_init_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_constraints.test": {
    "area": "storage/*",
    "blob": "a6fd087757f27c4df704a9ffe02b575d0fdbf90a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 70: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_constraints_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_copy_from_database.test": {
    "area": "storage/*",
    "blob": "823e48c09323b14d0339d4016d6d22c73997e0ef",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 43: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 49: ATTACH creates our database",
+    "line 49: creates databases, which are server-wide: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_copy_from_database_pgscan.test_slow"
+    }
+   ],
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "storage/attach_create_if_exists.test": {
    "area": "storage/*",
    "blob": "6395936255c4bab48b1fc1627133c301b4bea216",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_create_if_exists_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_create_index.test": {
    "area": "storage/*",
    "blob": "d28065ff60da0e66dee7331405bd83ffab38d937",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_create_index_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_create_uppercase_names.test": {
    "area": "storage/*",
    "blob": "907ed26338b432e96a180a3f8212d5c9fbb4223c",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_create_uppercase_names_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_database_list.test": {
    "area": "storage/*",
    "blob": "15a2842e09c71dfa21ad6e40b3db59a0ad12010d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_database_list_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_database_size.test": {
    "area": "storage/*",
    "blob": "5b316c3d38c211fd58464b5dcbd5fa3f12e13b5a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "about DuckDB's storage",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: inspects DuckDB's storage, left out"
    ]
   },
   "storage/attach_defaults.test": {
    "area": "storage/*",
    "blob": "ff0cc245133644b091e7cce467505fcef4ff3c02",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_defaults_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_delete.test": {
    "area": "storage/*",
    "blob": "ea2607157338890d26d91171087d6ee5f17fd371",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 18: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27: a DML query's count is checked as `statement count`",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40: a DML query's count is checked as `statement count`",
+    "line 45: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: a DML query's count is checked as `statement count`",
+    "line 61: a DML query's count is checked as `statement count`",
+    "line 82: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 89: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_delete_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_describe.test": {
    "area": "storage/*",
    "blob": "2c478b0f4bdef7d4f4edb6c9ea6392c8f5119d3b",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_describe_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_detach.test": {
    "area": "storage/*",
    "blob": "9a90bcb740d6d1a1615f5d513d68bce201e2d86f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_detach_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_drop.test": {
    "area": "storage/*",
    "blob": "e9e0addada2e7294fc25dc968bf16ff41752c59f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_drop_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_duckdb_indexes_constraint_type.test": {
    "area": "storage/*",
    "blob": "43ed05244514ebaca9cae07d2a65bfa37bf651e9",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_duckdb_indexes_constraint_type_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_early_connection_release.test": {
    "area": "storage/*",
    "blob": "ded364c02af0652eefeab28d437d75582bac01e7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_early_connection_release_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_existing_constraints.test": {
    "area": "storage/*",
    "blob": "a2139fbc6d41f86468054f9605b50e427e6b6392",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_existing_constraints_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_existing_enum.test": {
    "area": "storage/*",
    "blob": "267c53561dbe85a30aaaad1d3943310e690b24cc",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31: a DML query's count is checked as `statement count`",
+    "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_existing_enum_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_existing_multidimensional_array.test": {
    "area": "storage/*",
    "blob": "9918fdc7fbfb5775c8e30e52e723ddca1d03dcf8",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_existing_multidimensional_array_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_explicit_schema.test": {
    "area": "storage/*",
    "blob": "c19b15e5dd7542bfb2a7bdda69647c7a671d0fe5",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 77: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_explicit_schema_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_external_access.test": {
    "area": "storage/*",
    "blob": "c6bb8c3607ca5c09346ad9278098226bb776a0ee",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: `enable_external_access` is a server-wide setting in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_external_access_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/attach_filter_pushdown.test": {
    "area": "storage/*",
    "blob": "8a8fae2c02a15f0c2d51c4f1f642b6519906e847",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 34: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 74: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 87: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 114: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 175: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 27: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_filter_pushdown_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_filter_pushdown_nonfinite.test": {
    "area": "storage/*",
    "blob": "9187779abe81e76ade0418e74a17c29861d842ab",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 27: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_filter_pushdown_nonfinite_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_geometry.test": {
    "area": "storage/*",
    "blob": "c7bde9408eb23ac7af3d418e222fef875de49ed4",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_geometry_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_giant_numeric.test": {
    "area": "storage/*",
    "blob": "6544736d9d31e8c5afcabfbf66710589cf3f48f1",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 34: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_giant_numeric_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_if_not_exists.test": {
    "area": "storage/*",
    "blob": "1626080d738896a08e230313db483be1f8589151",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_if_not_exists_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_insert_from_scan_large.test": {
    "area": "storage/*",
    "blob": "dd2adc0c8a06817fa46ff045b4f90a09d6ae6674",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 16: a DML query's count is checked as `statement count`",
+    "line 21: a DML query's count is checked as `statement count`",
+    "line 31: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_insert_from_scan_large_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_isolation_level.test": {
    "area": "storage/*",
    "blob": "b660fbde1a95c8e25a75feba5069ab5f25c28f7e",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_isolation_level_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_issue_146.test": {
    "area": "storage/*",
    "blob": "1e1839890124f7f3665b983afdaacfe2618d6a38",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_issue_146_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_json.test": {
    "area": "storage/*",
    "blob": "ddacbb638af007e5beb28382ed08dc55810c2990",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_json_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_keywords.test": {
    "area": "storage/*",
    "blob": "f8f7813fe40e1e6013fd2bf471d84f18feca453b",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_keywords_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_large_delete.test_slow": {
    "area": "storage/*",
    "blob": "0e12d74444051af09faeb793721effb7e71c10ea",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 26: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_large_delete_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_like.test": {
    "area": "storage/*",
    "blob": "4363ea72460d39c9391f8c4a82d7f53bd2d606dc",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_like_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_list_tables.test": {
    "area": "storage/*",
    "blob": "3faa5cc441960d1c76e3837564be3d26b5abcb3a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_list_tables_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_main_schema.test": {
    "area": "storage/*",
    "blob": "5d9120d6a2c9cb81cd054a3cd24c586ac2d52439",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_main_schema_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_merge.test": {
    "area": "storage/*",
    "blob": "9d8d19cc684af59a243337ca82ffc8d1b720943f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 51: a DML query's count is checked as `statement count`",
+    "line 75: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_merge_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_multi_join.test": {
    "area": "storage/*",
    "blob": "6123976d5a1302f39f2848c7ddcde6f6dea15a96",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_multi_join_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_multi_join_large.test_slow": {
    "area": "storage/*",
    "blob": "8b0525c85844443e8fef7836cba25fcb7de18847",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_multi_join_large_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_non_existent.test": {
    "area": "storage/*",
    "blob": "ca95fa5c55628276f17293e5812a8b9ac677a59d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/storage/attach_non_existent_pgscan.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "storage/attach_null_byte.test": {
    "area": "storage/*",
    "blob": "bee36f8194215eb039c9afc8d8549c658ed9fbac",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 34: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_null_byte_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_numeric_as_varchar.test": {
    "area": "storage/*",
    "blob": "b04f4ff5a5e4d9057ed89148d4eb99fe2acd6077",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_numeric_as_varchar_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_oauth_token.test": {
    "area": "storage/*",
    "blob": "3d6e198b50726ea854872c5b0b34736f11be5d52",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env PGOAUTHTOKEN`, and today's CI sets no PGOAUTHTOKEN",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped"
    ]
   },
   "storage/attach_on_conflict.test": {
    "area": "storage/*",
    "blob": "3df4c5f566e4782f3f93cdba54aa2c8a0549606e",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 4: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 4: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 6: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 75: the expected error's kind is left out: serened's errors do not carry it",
+    "line 128: a DML query's count is checked as `statement count`",
+    "line 142: a DML query's count is checked as `statement count`",
+    "line 8: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_on_conflict_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_on_conflict_dropped_column.test": {
    "area": "storage/*",
    "blob": "d97b99fd8b8b17230f0024c8d6bd20ddc0ea73b3",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_on_conflict_dropped_column_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_order_pushdown.test": {
    "area": "storage/*",
    "blob": "164428226c926b9e7bdaba7069a4fabb295b1289",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_order_pushdown_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_pages_per_task.test_slow": {
    "area": "storage/*",
    "blob": "35175203183a0375ced3f466138c3592ff3650f1",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_pages_per_task_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_parallel_isolation_level.test": {
    "area": "storage/*",
    "blob": "0b6e6a40f94483790516d3cff1f116f4d3518034",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 24: `threads`: a DuckDB test configuration, dropped",
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 57: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_parallel_isolation_level_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_postgis.test": {
    "area": "storage/*",
    "blob": "f2c54ad17a4d89aafdabf11da8393fe3e447f288",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 10: `require-env HAS_POSTGIS`: holds as in today's CI, dropped",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 95: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 111: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 120: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgis, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_postgis_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_postgres_execute.test": {
    "area": "storage/*",
    "blob": "c38a29b876d79714a9c69e50e09e05734414443d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_postgres_execute_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_prefix.test": {
    "area": "storage/*",
    "blob": "2ec220652bad583d840ca8b4db21551a47c5ee13",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped"
    ]
   },
   "storage/attach_rds_iam.test": {
    "area": "storage/*",
    "blob": "e969ee98cf06f352427fecc0630b9d8863c69566",
-   "dropped": "`require-env AWS_RDS_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AWS_RDS_DATABASE_AVAILABLE`, and today's CI sets no AWS_RDS_DATABASE_AVAILABLE",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
    ]
@@ -1235,394 +2487,943 @@
   "storage/attach_read_only.test": {
    "area": "storage/*",
    "blob": "fe3abc6f9bb5875a05f1e9902f6f40367217bea9",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_read_only_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_rollback_throws.test": {
    "area": "storage/*",
    "blob": "d81d6ae3897dbdbf9dc031777d7d91551b2a7b28",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 9: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_rollback_throws_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_schema_param.test": {
    "area": "storage/*",
    "blob": "9a333a4325942c0ca7f3520a8284656d192dc0cb",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_schema_param_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_schema_param_list.test": {
    "area": "storage/*",
    "blob": "85815302cf1595146d7d9450962f243d98c2594f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 53: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 58: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 63: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 68: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 86: the expected error's kind is left out: serened's errors do not carry it",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_schema_param_list_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_schemas.test": {
    "area": "storage/*",
    "blob": "94d9bbfdd30402c896c1e56ab3015d4a01618fdb",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_schemas_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_secret.test": {
    "area": "storage/*",
    "blob": "0d479a9821327aa09786e1f329150e2c585acb5e",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 10: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_secret_pgscan.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "storage/attach_secret_storage.test": {
    "area": "storage/*",
    "blob": "23175b5bf04bd690313783e3accbb3c36f97b521",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 64: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 70: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 84: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 94: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 125: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 138: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 153: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 167: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 179: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 191: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 200: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 205: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_secret_storage_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_show_all_tables.test": {
    "area": "storage/*",
    "blob": "1627b34b0d7d7472eb06d31c9799c10236a88b7a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_show_all_tables_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_simple.test": {
    "area": "storage/*",
    "blob": "2ff5b4a0b7c4651101b1334e577d3129e98429c5",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 18: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_simple_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_temporary_table.test": {
    "area": "storage/*",
    "blob": "898e02f2cce0aec0dd4b78f855f0a05c7d0e57af",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped"
    ]
   },
   "storage/attach_text_array.test": {
    "area": "storage/*",
    "blob": "b95155702b6f44dd5ebc75468d6168ca2991476d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_text_array_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_text_protocol.test": {
    "area": "storage/*",
    "blob": "ab0a573a9e47515c932a549c6307d2045732b6ee",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_text_protocol_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_timeout_error.test": {
    "area": "storage/*",
    "blob": "167ab9477d6796b170e9a897de6b54a3b723daab",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_timeout_error_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_top_n.test": {
    "area": "storage/*",
    "blob": "7c69eb9b7a5fe73ca1509dc61633af3fb242b437",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_top_n_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_transactions.test": {
    "area": "storage/*",
    "blob": "495028643bdc32e1415cfa3eaa156e9a04685eb1",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 62: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 76: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 99: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 109: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 126: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 135: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 152: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 162: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 172: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_transactions_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types.test": {
    "area": "storage/*",
    "blob": "e3007433d4266b37daa4c4b50695593f5d4ddcb3",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 56: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 63: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_blob.test": {
    "area": "storage/*",
    "blob": "3a602bb6343cf661f66f1b62c434c6e07131b44a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_blob_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_char.test": {
    "area": "storage/*",
    "blob": "e198532b9c6f281230d6b4728076dd372fc7f5a2",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_char_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_complex_composite.test": {
    "area": "storage/*",
    "blob": "fe68cb75473a4921ba6cf9b83476a5bb641226c4",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_complex_composite_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_date.test": {
    "area": "storage/*",
    "blob": "99464f12e39190294f1fb7454040478d50efa3fe",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 74: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_date_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_decimal.test": {
    "area": "storage/*",
    "blob": "0b20f90f3938af9f0c8a020a903e2c5bdcaff91e",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 67: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 98: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 127: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 155: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 183: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_decimal_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_enum.test": {
    "area": "storage/*",
    "blob": "d35eaeb5d1ffd03bc8070a5411528953f8af714f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 102: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 121: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 82: ATTACH creates our database",
+    "line 82: creates databases, which are server-wide: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 71: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_enum_pgscan.test_slow"
+    }
+   ],
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "storage/attach_types_interval.test": {
    "area": "storage/*",
    "blob": "afe4640b5e9ba48de07bfc633d381b538e42a6d2",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_interval_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_json.test": {
    "area": "storage/*",
    "blob": "384cd9400bd1f694dc7abbe55ce566667209bbf8",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_json_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_lists.test": {
    "area": "storage/*",
    "blob": "15eb193aaddf0d162f8b7393ad021106ed4a6952",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 132: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 173: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_lists_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_macaddr.test": {
    "area": "storage/*",
    "blob": "37e20ae4c0172df27960b8b4ae1e02a7094e04f5",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 51: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_macaddr_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_multidimensional_array.test": {
    "area": "storage/*",
    "blob": "79c4f0c6adab52fdca0add430e35ec69786ed1d9",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 37: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 98: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 114: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 126: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 141: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_multidimensional_array_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_numerics.test": {
    "area": "storage/*",
    "blob": "848cf19d99db62bad4f8f969c08f77ef0ac8308f",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_numerics_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_struct.test": {
    "area": "storage/*",
    "blob": "3dc50f79650ad5e26ffbf17b5309cc3fd85c8048",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 42: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 144: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_struct_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_table_row.test": {
    "area": "storage/*",
    "blob": "0a5cf8766e650b7f3947d526fa0cb656fd414b12",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_table_row_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_time.test": {
    "area": "storage/*",
    "blob": "11670954b8eb7265481779942528ecc8ed90ae60",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 54: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_time_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_timestamp.test": {
    "area": "storage/*",
    "blob": "01c46daf615d73a148c15fc4a1d4502c967d8bd6",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 62: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 89: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 109: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 128: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 147: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_timestamp_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_uuid.test": {
    "area": "storage/*",
    "blob": "a53e887be77ac2c73a12eed46cddfa33d30b55a0",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_uuid_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_varchar.test": {
    "area": "storage/*",
    "blob": "d568b88a61945e19ce291ad9e3113c2553125e1a",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_varchar_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_types_varchar_fallback.test": {
    "area": "storage/*",
    "blob": "67329bee10ae70c77bb9b5ebd56b5f9e258ad507",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_types_varchar_fallback_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_ubigint.test": {
    "area": "storage/*",
    "blob": "d65d1043356cf250acf5cc7705047ce6418a01fe",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_ubigint_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_update.test": {
    "area": "storage/*",
    "blob": "120168067ff13126a537e4b3f3666ecc2eaf21c8",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66: a DML query's count is checked as `statement count`",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_update_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_upper_case.test": {
    "area": "storage/*",
    "blob": "e019782593fcf1f362562daf34e7fdccf3bd9a54",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_upper_case_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_use_binary_copy.test": {
    "area": "storage/*",
    "blob": "b689c2b3f1744f5e702a9c82ebac61a82c6c7d82",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_use_binary_copy_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_varchar_list_nulls.test": {
    "area": "storage/*",
    "blob": "7ce76858d86fc2b54470477ef5c2533d22c1ca76",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_varchar_list_nulls_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_verify_big_table.test_slow": {
    "area": "storage/*",
    "blob": "0b4620380d14d813847326d2d81527758bf89244",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_verify_big_table_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_views.test": {
    "area": "storage/*",
    "blob": "35e68d554a082b7c34b5ff511f626a67ae3b5c31",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/attach_views_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/bug136.test": {
    "area": "storage/*",
    "blob": "b48b8ffe407f1e99647831be11d31e44ff73676c",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/bug136_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/catalog_cache_external_ddl_visibility.test": {
    "area": "storage/*",
    "blob": "eee8c9385fbe9a341c6c1cf0772e73935e65c6a7",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `pg_staleness_query_enabled` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_cache_external_ddl_visibility_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/catalog_cache_identity_swap_detected.test": {
    "area": "storage/*",
    "blob": "6ad856c8440d59699745e4f53a6df0981af308bc",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: `pg_staleness_query_enabled` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_cache_identity_swap_detected_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/catalog_cache_staged_signature_cross_connection.test": {
    "area": "storage/*",
    "blob": "374ecc856e7e2b01e0d01849cdae026e00104290",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: `pg_staleness_query_enabled` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 71: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_cache_staged_signature_cross_connection_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/catalog_cache_staleness_wire_compat_gating.test": {
    "area": "storage/*",
    "blob": "5f90778416c4b8c893dce331e0caa6fec9ca7ba6",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: `pg_staleness_query_enabled` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 72: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 147: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 158: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 190: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 201: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 241: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_cache_staleness_wire_compat_gating_pgscan.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/catalog_scan_concurrent_clear_stress.test_slow": {
    "area": "storage/*",
    "blob": "d1fa28b130c502df329d0c9ff358c7656e1579dc",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: `require-env SANITIZER_BUILD`: holds as in today's CI, dropped",
+    "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_scan_concurrent_clear_stress_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/catalog_scan_entry_survives_clear.test": {
    "area": "storage/*",
    "blob": "d177137d07681e2047ba72529e213362ad885433",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/catalog_scan_entry_survives_clear_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/detach_prepared.test": {
    "area": "storage/*",
@@ -1633,74 +3434,182 @@
   "storage/filter_pushdown_blob_in.test": {
    "area": "storage/*",
    "blob": "15308c70336b22d67182391022d1b71b9c765a87",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/filter_pushdown_blob_in_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/information_schema_introspection.test": {
    "area": "storage/*",
    "blob": "2f888d9bbc834d5ff0a12a0393f92a3498fcadd3",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 33: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/information_schema_introspection_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/limit.test": {
    "area": "storage/*",
    "blob": "d554b9c4f537ceb3450df46d70559460424dd0bd",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 56: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/limit_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/limit_parallel_bug.test": {
    "area": "storage/*",
    "blob": "dc325a9e777850964425aa310a65e95f612e54a0",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 54: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/limit_parallel_bug_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/limit_pushdown.test": {
    "area": "storage/*",
    "blob": "5d2b95589eac86aaab8066aee56313bad713abf9",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 60: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 119: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 133: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/limit_pushdown_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/multi_scan_aggregate.test": {
    "area": "storage/*",
    "blob": "9ae996a94273c012b5786668da7fedd46937a72d",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/multi_scan_aggregate_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/postgres_execute_transaction.test": {
    "area": "storage/*",
    "blob": "a0bb24c81cfb0b4346ed0685a5abb7c85fbc3b24",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 66: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/postgres_execute_transaction_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/postgres_execute_use_transaction.test": {
    "area": "storage/*",
    "blob": "2c083720b364955fe115cbda068bc9b7faa51407",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: the expected error's kind is left out: serened's errors do not carry it",
+    "line 17: the expected error's kind is left out: serened's errors do not carry it",
+    "line 22: the expected error's kind is left out: serened's errors do not carry it",
+    "line 36: the expected error's kind is left out: serened's errors do not carry it",
+    "line 50: the expected error's kind is left out: serened's errors do not carry it",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/postgres_execute_use_transaction_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/postgres_query_use_transaction.test": {
    "area": "storage/*",
    "blob": "108e00c70ab48a22f6f4f781950514e21311f72c",
-   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
-   ]
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 35: the expected error's kind is left out: serened's errors do not carry it",
+    "line 51: the expected error's kind is left out: serened's errors do not carry it",
+    "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/storage/postgres_query_use_transaction_pgscan.test_slow"
+    }
+   ],
+   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   }
  },
  "upstream": "8b364323076ef6b2b93bf8f3b1b7d673c6db6f53"

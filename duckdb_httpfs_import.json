@@ -4,9 +4,16 @@
   "attach/attach_httpfs.test": {
    "area": "attach/*",
    "blob": "2574cd3d3645d6811bb8107208be9278d2a5c012",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 19: `require-env S3_ATTACH_DB_PRESIGNED_URL`: holds as in today's CI, dropped"
    ]
   },
   "attach/attach_remote.test": {
@@ -29,19 +36,43 @@
   "attach/attach_s3.test": {
    "area": "attach/*",
    "blob": "1d057da1fa3a84119ac0d511ce98aff4a73baf8a",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 19: `require-env S3_ATTACH_DB`: holds as in today's CI, dropped",
+    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ]
   },
   "attach/attach_s3_tpch.test_slow": {
    "area": "attach/*",
    "blob": "f1b8e4b26e07ecc7a61f9700a145d7e4264d452a",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `require tpch`: serened links tpch, dropped"
-   ]
+    "line 7: `require tpch`: serened links tpch, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: 12 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 36-69, are left out",
+    "line 21: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/attach/attach_s3_tpch_s3.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "connection_caching.test": {
    "area": "*",
@@ -109,18 +140,58 @@
   "copy/csv/glob/copy_csv_glob_s3.test": {
    "area": "copy/*",
    "blob": "ec581491e01d9c6ed92316ebc68186059acb5ae6",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "data/csv/glob/a1/a1.csv",
+    "data/csv/glob/a2/a2.csv",
+    "data/csv/glob/a3/b1.csv",
+    "data/csv/glob/i1/integer.csv"
+   ],
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/csv/glob/s3_copy_csv_glob_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/csv/glob/read_csv_glob_s3.test": {
    "area": "copy/*",
    "blob": "8dcb029abbb3aedff1979f5ad0935acb25119761",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "data/csv/glob/a1/a1.csv",
+    "data/csv/glob/a2/a2.csv",
+    "data/csv/glob/a3/b1.csv",
+    "data/csv/glob/i1/integer.csv"
+   ],
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/csv/glob/s3_read_csv_glob_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/csv/parallel/csv_parallel_httpfs.test": {
    "area": "copy/*",
@@ -314,11 +385,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "copy/csv/test_url_with_plus.test": {
    "area": "copy/*",
@@ -328,11 +399,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_url_with_plus.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/test_url_with_plus.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "copy/encryption/different_aes_engines.test": {
    "area": "copy/*",
@@ -353,8 +424,28 @@
   "copy/no_head_on_write.test": {
    "area": "copy/*",
    "blob": "a18b8def74f60f38ced4f346aea2a540900c64f5",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `require httpfs`: serened links httpfs, dropped",
+    "line 19: `require parquet`: serened links parquet, dropped",
+    "line 21: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 59: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/no_head_on_write_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/delta_byte_array_length_mismatch.test": {
    "area": "copy/*",
@@ -469,29 +560,80 @@
   "copy/parquet/parquet_glob_s3.test": {
    "area": "copy/*",
    "blob": "90d2f348453e9419792fd540d6b21609e6e65c8b",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "data/parquet-testing/glob/t1.parquet",
+    "data/parquet-testing/glob/t2.parquet",
+    "data/parquet-testing/glob2/t1.parquet"
+   ],
    "edits": [
+    "line 33: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 104: `threads`: a DuckDB test configuration, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 157: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/parquet/s3_parquet_glob_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/parquet_http_prefetch.test": {
    "area": "copy/*",
    "blob": "81e4170996d9e69a64f5969db635ffe91f57a2a8",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/parquet/parquet_http_prefetch_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/parquet/parquet_lazy_glob.test_slow": {
    "area": "copy/*",
    "blob": "8b474ccda1ba879d836727fa9aa63a74b48d6b2b",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/parquet/parquet_lazy_glob_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/parquet/snowflake_lineitem.test": {
    "area": "copy/*",
@@ -502,31 +644,61 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "copy/parquet/test_parquet_force_download.test": {
    "area": "copy/*",
    "blob": "87bc98452296198bbdbf2b70d1177455df3a3382",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `require tpch`: serened links tpch, dropped",
-    "line 15: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own"
-   ]
+    "line 15: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 41: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 45: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 47: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 49: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 51: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 53: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 58: `threads`: a DuckDB test configuration, dropped",
+    "line 80: `threads`: a DuckDB test configuration, dropped",
+    "line 83: `verify_parallelism`: a DuckDB test configuration, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/parquet/test_parquet_force_download_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/test_parquet_force_download_threshold.test": {
    "area": "copy/*",
    "blob": "0a16a379fb7f26dfaaffae25933960e60d3a379a",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 16: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 30: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 33: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/parquet/test_parquet_force_download_threshold_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/test_parquet_remote.test": {
    "area": "copy/*",
@@ -588,46 +760,155 @@
   "copy/s3/csv_s3_file_size_bytes.test": {
    "area": "copy/*",
    "blob": "054c887989988ae81f22621cf1d43bd974218bd3",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 25: `require no_vector_verification`: a DuckDB test configuration, dropped",
+    "line 30: `threads`: a DuckDB test configuration, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/csv_s3_file_size_bytes_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/download_config.test": {
    "area": "copy/*",
    "blob": "f6ab6939dd2c1a2db4d75a26187e0773894a7022",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 78: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 91: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 14: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 16: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 18: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 20: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 23: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 62: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 70: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 81: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 97: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 105: the expected error's kind is left out: serened's errors do not carry it",
+    "line 120: the expected error's kind is left out: serened's errors do not carry it",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/download_config_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/fully_qualified_s3_url.test": {
    "area": "copy/*",
    "blob": "52b44f87de85d2b9838077f77283ff4acb963744",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 30: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 106: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 168: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 174: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 187: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 202: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 36: the expected error's kind is left out: serened's errors do not carry it",
+    "line 45: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 56: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 89: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 97: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/glob_s3_paging.test_slow": {
    "area": "copy/*",
    "blob": "19826a5ae65e0defc5573836b1cb0dd6b4dc2189",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 34: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 136: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/glob_s3_paging_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/glob_s3_parallel.test_slow": {
    "area": "copy/*",
    "blob": "5aecfc65eb34d7c9ba5df0d3c387fd1e17537a58",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 23: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 48: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 58: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 82: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 90: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 103: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 21: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 23: `threads`: a DuckDB test configuration, dropped",
+    "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 129: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 139: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 146: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 151: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 161: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/glob_s3_parallel_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/glob_s3_recursive.test_slow": {
    "area": "copy/*",
@@ -645,211 +926,732 @@
     "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 123: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 138: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 138: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/glob_s3_recursive.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/glob_s3_recursive.test_slow"
     }
    ],
-   "why": "23 records fail on pg; 10 records fail on duck; no good split"
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "copy/s3/hive_partitioned_write_s3.test": {
    "area": "copy/*",
    "blob": "f731debccce3ce03ce7503476f39c830109424bb",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 154: the expected error's kind is left out: serened's errors do not carry it",
+    "line 161: the expected error's kind is left out: serened's errors do not carry it",
+    "line 180: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 24: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/s3_hive_partitioned_write_s3.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "copy/s3/hive_partitioned_write_s3.test_slow": {
    "area": "copy/*",
    "blob": "0ba7c04548605e177f78cc74e5885b1837df72a5",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "extension/tpch/dbgen/answers/sf1/q01.csv",
+    "extension/tpch/dbgen/answers/sf1/q02.csv",
+    "extension/tpch/dbgen/answers/sf1/q03.csv",
+    "extension/tpch/dbgen/answers/sf1/q04.csv",
+    "extension/tpch/dbgen/answers/sf1/q05.csv",
+    "extension/tpch/dbgen/answers/sf1/q06.csv",
+    "extension/tpch/dbgen/answers/sf1/q07.csv",
+    "extension/tpch/dbgen/answers/sf1/q08.csv",
+    "extension/tpch/dbgen/answers/sf1/q10.csv",
+    "extension/tpch/dbgen/answers/sf1/q11.csv",
+    "extension/tpch/dbgen/answers/sf1/q12.csv",
+    "extension/tpch/dbgen/answers/sf1/q13.csv",
+    "extension/tpch/dbgen/answers/sf1/q14.csv",
+    "extension/tpch/dbgen/answers/sf1/q15.csv",
+    "extension/tpch/dbgen/answers/sf1/q16.csv",
+    "extension/tpch/dbgen/answers/sf1/q17.csv",
+    "extension/tpch/dbgen/answers/sf1/q18.csv",
+    "extension/tpch/dbgen/answers/sf1/q19.csv",
+    "extension/tpch/dbgen/answers/sf1/q20.csv",
+    "extension/tpch/dbgen/answers/sf1/q21.csv",
+    "extension/tpch/dbgen/answers/sf1/q22.csv"
+   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `require tpch`: serened links tpch, dropped"
-   ]
+    "line 9: `require tpch`: serened links tpch, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 26: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/s3_hive_partitioned_write_slow_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/http_log.test": {
    "area": "copy/*",
    "blob": "0130be838e2d3fd0ddb7f96fbb78b44fcd2315d5",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 31: `logging_level` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/http_log_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/http_proxy.test": {
    "area": "copy/*",
    "blob": "fb19adbeb7bd8ae17fd29d7d99e9496d29385f02",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env HTTP_PROXY`, and today's CI sets no HTTP_PROXY",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env HTTP_PROXY_PUBLIC`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 36: `http_proxy` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 45: the expected error's kind is left out: serened's errors do not carry it"
    ]
   },
   "copy/s3/http_secret.test": {
    "area": "copy/*",
    "blob": "8411a9ddfd87f40b223c77f99b286c736745f64d",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 64: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 30: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/http_secret_s3.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "copy/s3/metadata_cache.test": {
    "area": "copy/*",
    "blob": "20f7f85c45edd990cc4132a2411ee1b930cfeea3",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 43: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/metadata_cache_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/parquet_s3_tpcds.test_slow": {
    "area": "copy/*",
    "blob": "2d2e628944fe17c2bb503b5e7d4f3b9bc717edd9",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "extension/tpcds/dsdgen/answers/sf0.01/01.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/02.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/03.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/04.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/05.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/06.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/07.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/08.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/10.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/11.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/12.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/13.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/14.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/15.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/16.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/17.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/18.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/19.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/20.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/21.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/22.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/23.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/24.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/25.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/26.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/27.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/28.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/29.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/30.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/31.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/32.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/33.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/34.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/35.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/36.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/37.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/38.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/39.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/40.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/41.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/42.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/43.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/44.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/45.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/46.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/47.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/48.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/49.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/50.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/51.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/52.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/53.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/54.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/55.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/56.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/57.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/58.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/59.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/60.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/61.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/62.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/63.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/65.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/66.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/67.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/68.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/69.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/70.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/71.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/72.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/73.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/74.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/75.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/76.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/77.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/78.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/79.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/80.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/81.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/82.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/83.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/84.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/86.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/87.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/88.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/89.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/90.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/91.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/92.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/93.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/94.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/95.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/96.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/97.csv",
+    "extension/tpcds/dsdgen/answers/sf0.01/98.csv"
+   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `require tpcds`: serened links tpcds, dropped"
-   ]
+    "line 9: `require tpcds`: serened links tpcds, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 19: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 30: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/parquet_s3_tpcds_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/parquet_s3_tpch.test_slow": {
    "area": "copy/*",
    "blob": "8c16b2f1b43c533a6c445e6d40bae4f7f9309495",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "extension/tpch/dbgen/answers/sf0.01/q01.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q02.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q03.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q04.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q05.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q06.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q07.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q08.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q10.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q11.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q12.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q13.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q14.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q15.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q16.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q17.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q18.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q19.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q20.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q21.csv",
+    "extension/tpch/dbgen/answers/sf0.01/q22.csv"
+   ],
    "edits": [
+    "line 43: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 54: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 64: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `require tpch`: serened links tpch, dropped"
-   ]
+    "line 9: `require tpch`: serened links tpch, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 19: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 28: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/parquet_s3_tpch_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/s3_hive_partition.test": {
    "area": "copy/*",
    "blob": "6cd9fce671553056a475c203b5229efc7fa9a524",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 26: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 30: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 42: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 46: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 14: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 16: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 18: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 20: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 23: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 90: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_hive_partition_s3.test_slow"
+    }
+   ],
+   "why": "checks query plans"
   },
   "copy/s3/s3_presigned_read.test": {
    "area": "copy/*",
    "blob": "f7c53e6e5475e922d3235bac1ddec1301cd56b93",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 23: `require-env S3_SMALL_CSV_PRESIGNED_URL`: holds as in today's CI, dropped",
+    "line 25: `require-env S3_SMALL_PARQUET_PRESIGNED_URL`: holds as in today's CI, dropped",
+    "line 28: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_presigned_read_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/s3_presigned_read.test_slow": {
    "area": "copy/*",
    "blob": "300ac12c730dc0a42fc5d0c1676cfcafb308bbb2",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `require-env S3_LARGE_PARQUET_PRESIGNED_URL`: holds as in today's CI, dropped",
+    "line 27: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_presigned_read_slow_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/s3_remove_files.test": {
    "area": "copy/*",
    "blob": "d0612ed3b36575f500454b3f93e834965577a409",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_remove_files_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/s3_version_id_param.test": {
    "area": "copy/*",
    "blob": "61cf478ad13b90fe29be63c110ec4ab64287a9d5",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 62: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 77: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/s3_version_id_param_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/starstar.test": {
    "area": "copy/*",
    "blob": "a4b18c81f58c53db2e5764dee8599a8bb0239452",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 259: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 14: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 16: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 18: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 20: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 23: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 69: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 90: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 240: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 249: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 293: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 303: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 323: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 332: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 341: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/starstar_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/upload_file_parallel.test_slow": {
    "area": "copy/*",
    "blob": "bdf30ca0205174326ffa09e34c74508fbdb57361",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 55: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 98: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 9: `require httpfs`: serened links httpfs, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 19: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_file_parallel_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/upload_large_file.test_slow": {
    "area": "copy/*",
    "blob": "08c8993389f16e3329d9824ef12309efa3d267fa",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 9: `require httpfs`: serened links httpfs, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 19: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 29: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/upload_large_file_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/upload_large_json_file.test_slow": {
    "area": "copy/*",
    "blob": "b7d77417001e471d6ba5bc3eb1e0779306fead9f",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `require json`: serened links json, dropped",
     "line 9: `require parquet`: serened links parquet, dropped",
-    "line 11: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 11: `require httpfs`: serened links httpfs, dropped",
+    "line 13: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 19: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 21: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 23: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 25: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 28: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_large_json_file_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/upload_small_file.test": {
    "area": "copy/*",
    "blob": "e7b5be388b5fe47f61ce362b9a27bbe1298ba35f",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "data": [
+    "data/csv/real/web_page.csv"
+   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 76: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_small_file_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/url_encode.test": {
    "area": "copy/*",
    "blob": "35349fdb77bc381553e577aa595ee02b6178eb16",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
+    "line 26: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 118: the expected error's kind is left out: serened's errors do not carry it",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/s3/version_id_pinning.test": {
    "area": "copy/*",
    "blob": "3ee059c009642219bbc66ee625ab52d1ab74dbc0",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 104: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 113: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 135: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 135: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 148: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 157: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 157: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/version_id_pinning_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "copy/s3/version_id_pinning_enabled.test": {
    "area": "copy/*",
    "blob": "c25688268b834e34fd83d15acbfa4ea52237b349",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 66: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 75: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 83: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 92: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 103: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 103: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 112: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 121: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/version_id_pinning_enabled_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "copy/test_remote_head_forbidden.test": {
    "area": "copy/*",
@@ -860,11 +1662,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/test_remote_head_forbidden.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/test_remote_head_forbidden.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "crypto/test_openssl_crypto.test": {
    "area": "*",
@@ -877,18 +1679,8 @@
   "curl_client/test_load_other_extensions.test": {
    "area": "*",
    "blob": "1f91a0519932b622287fecb15d12b388b8a1b856",
-   "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "line 10: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/curl_client/test_load_other_extensions.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "never ran in CI: tests/duckdb/config/httpfs.json skips it: There is no runtime extension loader: SereneDB builds with DISABLE_EXTENSION_LOAD and links its extension set statically, so `INSTALL non_existent_extension` reports that instead of the HTTP download failure the file asserts",
+   "edits": []
   },
   "curl_client/test_option_errors.test": {
    "area": "*",
@@ -909,11 +1701,19 @@
   "curl_client/test_relative_path_parsing.test": {
    "area": "*",
    "blob": "27455ab228379f697f73934954845b3893ad74be",
-   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `set ignore_error_messages`: a setting of DuckDB's runner, dropped"
-   ]
+    "line 7: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 9: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
+    "line 11: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/curl_client/test_relative_path_parsing.test"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "delete/test_issue_1834.test_slow": {
    "area": "*",
@@ -924,16 +1724,17 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/delete/test_issue_1834.test_slow"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/delete/test_issue_1834.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "dotted_bucket_url.test": {
    "area": "*",
    "blob": "547c122fd93d477f91d1ebccd6f1a42bf9e3474b",
    "edits": [
+    "line 9: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped"
    ],
@@ -945,6 +1746,42 @@
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
+  "extension/autoloading_base.test": {
+   "area": "extension/*",
+   "blob": "0c137c525df6ff07d2213a416ec1bf144dacabf3",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "extension/autoloading_current_setting.test": {
+   "area": "extension/*",
+   "blob": "60fd8205d5c5d1cbda61c2fce5e6de0515b35844",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "extension/autoloading_filesystems.test": {
+   "area": "extension/*",
+   "blob": "24e152d3e311fe7aecf24ef439245f57a4c3f0a1",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "extension/autoloading_load_only.test": {
+   "area": "extension/*",
+   "blob": "defbfe7a00d78047cd5f52b3564ca7ec7152314b",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "extension/autoloading_reset_setting.test": {
+   "area": "extension/*",
+   "blob": "b1a606f767182b869884efeccfadddd3fb355b5c",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "extension/duckdb_extension_settings.test": {
+   "area": "extension/*",
+   "blob": "9947264351e50d07c0c3d6c2acf2a9dcdd1ab068",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
   "extensions/version_is_valid_httpfs.test": {
    "area": "extensions/*",
    "blob": "4fc2319c4ed75d360720d6a118ed181ca61f21a6",
@@ -954,12 +1791,26 @@
   "full_file_download_fallback.test": {
    "area": "*",
    "blob": "670a6fd1fbd5d2c91182fa0b32f32e1deec06c3a",
-   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
    "edits": [
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `require tpch`: serened links tpch, dropped"
-   ]
+    "line 8: `require tpch`: serened links tpch, dropped",
+    "line 10: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
+    "line 12: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
+    "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 54: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 67: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 86: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 89: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/full_file_download_fallback.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "httpfs/ca_cert_file.test": {
    "area": "*",
@@ -1014,11 +1865,25 @@
   "httpfs/curl_space_encoding.test": {
    "area": "*",
    "blob": "b5020945a78754fe4649367961e02998b5cce396",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/httpfs/curl_space_encoding_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "httpfs/globbing.test": {
    "area": "*",
@@ -1092,7 +1957,7 @@
   "httpfs/hffs.test_slow": {
    "area": "*",
    "blob": "d90b799d26afdd88b86dd9b499ec0ab382da85e2",
-   "dropped": "`require-env HUGGING_FACE_TOKEN`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env HUGGING_FACE_TOKEN`, and today's CI sets no HUGGING_FACE_TOKEN",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped"
@@ -1101,10 +1966,23 @@
   "httpfs/http_extra_headers_setting.test": {
    "area": "*",
    "blob": "81ebe27e59ddf0051a34cb86e89043609e270ce1",
-   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
+    "line 9: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
+    "line 15: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 70: `reconnect` restarts serened: every session is new afterwards, and our tables stay"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/httpfs/http_extra_headers_setting.test"
+    }
+   ],
+   "why": "persistence across a restart"
   },
   "httpfs/internal_issue_2490.test": {
    "area": "*",
@@ -1115,20 +1993,34 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/httpfs/internal_issue_2490.test"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/httpfs/internal_issue_2490.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "json/table/internal_issue_6807.test_slow": {
    "area": "json/*",
    "blob": "32ffcdf0f256d35cb71ca7eab47c482449f1356d",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/json/table/internal_issue_6807_s3.test_slow"
+    }
+   ],
+   "why": "no duck run; no good split"
   },
   "json/table/read_json.test": {
    "area": "json/*",
@@ -1238,36 +2130,38 @@
   "s3/connection_caching_s3.test": {
    "area": "*",
    "blob": "c82f0754897dfc55879bb39d886661f1fbde0d8e",
-   "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "line 18: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 64: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 70: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/s3/connection_caching_s3.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "never ran in CI: tests/duckdb/config/httpfs.json skips it: Flaky by construction: the only test in this suite that reads a live third-party bucket (Overture Maps on S3) with no require-env guard, while every other network test here is guarded",
+   "edits": []
   },
   "s3/glob_user_agent.test": {
    "area": "*",
    "blob": "323777749f433260b0cac6760c549b22d86c86bc",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `require httpfs`: serened links httpfs, dropped",
+    "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 28: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/s3/glob_user_agent_s3.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "s3/incorrect_s3_region.test_slow": {
    "area": "*",
    "blob": "374bb6fa3b9d43a90b003c0044df37d70eb9c560",
    "edits": [
+    "line 10: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
     "line 15: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
@@ -1300,15 +2194,16 @@
    "area": "*",
    "blob": "9acb93dea84d9be962139c314582d95f9bff9467",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/secret/gcs_generation.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/gcs_generation.test"
     }
    ],
-   "why": "8 records fail on pg; 1 records fail on duck; no good split"
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "secret/gcs_oauth.test": {
    "area": "*",
@@ -1320,45 +2215,149 @@
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 59: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/secret/gcs_oauth.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/gcs_oauth.test"
     }
    ],
-   "why": "12 records fail on pg; 6 records fail on duck; no good split"
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "secret/secret_aws.test": {
    "area": "*",
    "blob": "f11637fe90ff7452c625b449badbec21538ba557",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 19: `require httpfs`: serened links httpfs, dropped",
+    "line 21: `require parquet`: serened links parquet, dropped",
+    "line 23: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/secret_aws_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secret/secret_refresh.test": {
    "area": "*",
    "blob": "b4c30720ba166ac53a06b438459b5b2625fe0f11",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 74: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 98: a record of several statements is one record each: the extended protocol takes one statement a message",
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 19: `require httpfs`: serened links httpfs, dropped",
+    "line 21: `require parquet`: serened links parquet, dropped",
+    "line 23: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 68: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 87: the expected error's kind is left out: serened's errors do not carry it",
+    "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 128: the expected error's kind is left out: serened's errors do not carry it",
+    "line 134: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/secret_refresh_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secret/secret_refresh_attach.test": {
    "area": "*",
    "blob": "917dd2489dd6fd6c213fb554cbee9cf17a72ada6",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `require-env S3_ATTACH_DB`: holds as in today's CI, dropped",
+    "line 19: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 21: `require httpfs`: serened links httpfs, dropped",
+    "line 23: `require parquet`: serened links parquet, dropped",
+    "line 25: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 35: 2 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 35-47, are left out",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/secret_refresh_attach_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secret/secret_refresh_persistent.test": {
    "area": "*",
    "blob": "ea3a9f825ac16cbd22661478359b47ad2e35332f",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 19: `require httpfs`: serened links httpfs, dropped",
+    "line 21: `require parquet`: serened links parquet, dropped",
+    "line 23: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 65: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 72: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 77: `restart` of an in-memory database, dropped",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/secret_refresh_persistent_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secret/secret_s3_requester_pays.test": {
    "area": "*",
    "blob": "0dd31031c74eca87705e46dcc25e8efd40e79ab7",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
-   "edits": []
+   "edits": [
+    "line 5: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 7: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 9: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 11: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 13: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 15: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 17: `require httpfs`: serened links httpfs, dropped",
+    "line 19: `require parquet`: serened links parquet, dropped",
+    "line 21: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secret/secret_s3_requester_pays_s3.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secret/test_secret_type.test": {
    "area": "*",
@@ -1373,7 +2372,7 @@
      "path": "sdb/duck/duckdb_httpfs/secret/test_secret_type.test"
     }
    ],
-   "why": "2 records fail on pg; 1 records fail on duck; no good split"
+   "why": "1 records fail on pg; 1 records fail on duck; no good split"
   },
   "secrets/create_secret.test_slow": {
    "area": "secrets/*",
@@ -1399,6 +2398,7 @@
    "area": "secrets/*",
    "blob": "493c7588dc131d465f383fe942f85dad78157d01",
    "edits": [
+    "line 106: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -1510,11 +2510,29 @@
   "secrets/create_secret_minio.test": {
    "area": "secrets/*",
    "blob": "922834a505b3fcdbca870bf06e0eb159491fd04d",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_DEFAULT_REGION`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
+    "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 23: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 25: `load`: serened keeps the test's database itself, dropped",
+    "line 28: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 64: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 81: `restart` restarts serened: each connection opens a new session on its next record",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_minio_s3.test_slow"
+    }
+   ],
+   "why": "persistence across a restart"
   },
   "secrets/create_secret_name_conflicts.test": {
    "area": "secrets/*",
@@ -1809,7 +2827,8 @@
     "line 6: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require json`: serened links json, dropped",
     "line 18: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 22: the expected error's kind is left out: serened's errors do not carry it"
+    "line 22: the expected error's kind is left out: serened's errors do not carry it",
+    "line 10: creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -1838,10 +2857,19 @@
   "secrets/secret_compatibility_httpfs.test": {
    "area": "secrets/*",
    "blob": "6ae522d904d5a4520b9d29c3cb9620140d787c19",
-   "dropped": "`require-env TEST_PERSISTENT_SECRETS_AVAILABLE`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require-env TEST_PERSISTENT_SECRETS_AVAILABLE`: holds as in today's CI, dropped",
+    "line 10: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 13: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/secret_compatibility_httpfs.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
   },
   "secrets/secret_types_function.test": {
    "area": "secrets/*",
@@ -1916,11 +2944,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on PostgreSQL 18"
   },
   "test_headers_parsed.test": {
    "area": "*",
@@ -1942,11 +2970,23 @@
   "test_read_public_bucket.test": {
    "area": "*",
    "blob": "0293e308de754e23b7ac08aa3ff48299efc71b42",
-   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
-   ]
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 11: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
+    "line 13: `require-env AWS_ACCESS_KEY_ID`: holds as in today's CI, dropped",
+    "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
+    "line 18: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 30: the expected error's kind is left out: serened's errors do not carry it",
+    "the S3 settings DuckDB's CI took from its environment are set in each session"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   }
  },
  "upstream": "24ccb6b9a37b0929d159a9841db601bf329341ad"

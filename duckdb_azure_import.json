@@ -4,77 +4,138 @@
   "azure.test": {
    "area": "*",
    "blob": "c0d94b1ef4b3e2b8cbcd3094750a77b0d62f5ab1",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 6: `require azure`: serened links azure, dropped",
-    "line 8: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 8: `require parquet`: serened links parquet, dropped",
+    "line 10: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 19: the expected error's kind is left out: serened's errors do not carry it",
+    "line 51: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/azure_azure.test_slow"
+    }
+   ],
+   "why": "checks query plans"
   },
   "azure_etag.test": {
    "area": "*",
    "blob": "d357e53f6b232f34d8a326ad8635e56ec95a0ca5",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/azure_etag_azure.test_slow"
+    }
+   ],
+   "why": "checks query plans"
   },
   "azure_glob.test": {
    "area": "*",
    "blob": "0a0ea06be122844314de87f2744d58a069f7d941",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 6: `require azure`: serened links azure, dropped",
-    "line 8: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 8: `require parquet`: serened links parquet, dropped",
+    "line 10: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/azure_glob_azure.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "azure_scope_and_full_path.test": {
    "area": "*",
    "blob": "8fa233db10e21603ac6d861edff63cc9d8f32f44",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require azure`: serened links azure, dropped"
-   ]
+    "line 5: `require azure`: serened links azure, dropped",
+    "line 7: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 9: `require-env AZ_STORAGE_ACCOUNT`: holds as in today's CI, dropped",
+    "line 12: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/azure_scope_and_full_path_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "azure_secret.test": {
    "area": "*",
    "blob": "a8ea1335418b3a0856bbe9f05a7707feedb8f69d",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 6: `require azure`: serened links azure, dropped",
-    "line 8: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 8: `require parquet`: serened links parquet, dropped",
+    "line 10: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 15: the expected error's kind is left out: serened's errors do not carry it",
+    "line 39: the expected error's kind is left out: serened's errors do not carry it",
+    "line 54: the expected error's kind is left out: serened's errors do not carry it",
+    "line 21: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/azure_secret_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "azure_vfs_ops.test": {
    "area": "*",
    "blob": "9e2f27cf6080b8a6e79d4c8453e02885431e72d4",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
-   "edits": [
-    "line 6: `require azure`: serened links azure, dropped"
-   ]
+   "dropped": "never ran in CI: tests/duckdb/config/azure.json skips it: There is no runtime extension loader: SereneDB builds with ENABLE_EXTENSION_LOAD off and links its extension set statically, so every `INSTALL 'az://...'` and `INSTALL 'abfss://...'` in this file reports that instead of the Azure error it asserts",
+   "edits": []
   },
   "azure_writes.test": {
    "area": "*",
    "blob": "535b4d3f6060a8dc7a9bb835d21f4cae9d4d332a",
-   "dropped": "`require-env AZ_TEMP_DIR`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZ_TEMP_DIR`: holds as in today's CI, dropped",
+    "line 11: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 20: a DML query's count is checked as `statement count`",
+    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/azure_writes_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "azure_writes_more.test_slow": {
    "area": "*",
    "blob": "cf76dc720fe8cc80c61000fb851c0b5b319d1964",
-   "dropped": "`require-env AZ_TEMP_DIR`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZ_TEMP_DIR`: holds as in today's CI, dropped",
+    "line 11: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/azure_writes_more_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "cloud/access_token_auth.test": {
    "area": "*",
    "blob": "c69744f139851cb86144f74951fb83578babc923",
-   "dropped": "`require-env AZURE_ACCESS_TOKEN`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZURE_ACCESS_TOKEN`, and today's CI sets no AZURE_ACCESS_TOKEN",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -83,7 +144,7 @@
   "cloud/azure_writes.test": {
    "area": "*",
    "blob": "5d1f1875d18e700056850b6c3e59f0a3e1a727ff",
-   "dropped": "`require-env ABFSS_TEMP_DIR`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ABFSS_TEMP_DIR`, and today's CI sets no ABFSS_TEMP_DIR",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -92,7 +153,7 @@
   "cloud/azure_writes_more.test_slow": {
    "area": "*",
    "blob": "9902d3eb4568f089b2b58004ecb20317f6a00eb2",
-   "dropped": "`require-env ABFSS_TEMP_DIR`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ABFSS_TEMP_DIR`, and today's CI sets no ABFSS_TEMP_DIR",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -101,16 +162,18 @@
   "cloud/basic.test": {
    "area": "*",
    "blob": "6863b43c5602a5c5cc51df93b43b958a118d83eb",
-   "dropped": "`require-env AZ_STORAGE_ACCOUNT`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ABFSS_STORAGE_ACCOUNT`, and today's CI sets no ABFSS_STORAGE_ACCOUNT",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZ_STORAGE_ACCOUNT`: holds as in today's CI, dropped",
+    "line 11: `require-env AZ_DATA_DIR`: holds as in today's CI, dropped"
    ]
   },
   "cloud/cli_auth.test": {
    "area": "*",
    "blob": "0127cf7647ebf59d28c01bd90585e772ea16c838",
-   "dropped": "`require-env AZ_CLI_LOGGED_IN`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZ_CLI_LOGGED_IN`, and today's CI sets no AZ_CLI_LOGGED_IN",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -119,7 +182,7 @@
   "cloud/env_spn_auth.test": {
    "area": "*",
    "blob": "89785f6abae7f2c59d8170b0f5cb852bf57cd976",
-   "dropped": "`require-env AZURE_CLIENT_ID`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZURE_CLIENT_ID`, and today's CI sets no AZURE_CLIENT_ID",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -128,7 +191,7 @@
   "cloud/glob.test": {
    "area": "*",
    "blob": "1a20a364b5f752f79b1055631fcad17999764269",
-   "dropped": "`require-env ABFSS_STORAGE_ACCOUNT`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ABFSS_STORAGE_ACCOUNT`, and today's CI sets no ABFSS_STORAGE_ACCOUNT",
    "edits": [
     "line 4: `require azure`: serened links azure, dropped"
    ]
@@ -136,7 +199,7 @@
   "cloud/hierarchical_namespace.test": {
    "area": "*",
    "blob": "af0eb425ea7b2963dd94af6c05b74c84c60e4f91",
-   "dropped": "`require-env AZURE_TENANT_ID`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZURE_TENANT_ID`, and today's CI sets no AZURE_TENANT_ID",
    "edits": [
     "line 6: `require azure`: serened links azure, dropped"
    ]
@@ -144,16 +207,18 @@
   "cloud/network_test.test": {
    "area": "*",
    "blob": "77215f8253407fd693ec0b90b53938456a324f0b",
-   "dropped": "`require-env AZ_STORAGE_ACCOUNT`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZURE_AUTH_ENV 1`, and today's CI sets no AZURE_AUTH_ENV",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZ_STORAGE_ACCOUNT`: holds as in today's CI, dropped",
+    "line 11: `require-env AZ_DATA_DIR`: holds as in today's CI, dropped"
    ]
   },
   "cloud/spn_auth.test": {
    "area": "*",
    "blob": "b22de39f108697ec3c2a21760d6ac1392da9b063",
-   "dropped": "`require-env AZURE_CLIENT_ID`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env AZURE_CLIENT_ID`, and today's CI sets no AZURE_CLIENT_ID",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -162,7 +227,7 @@
   "cloud/unauthenticated.test": {
    "area": "*",
    "blob": "48d7c41a5296def36d790708db01841a1348b870",
-   "dropped": "`require-env DUCKDB_AZURE_PUBLIC_CONTAINER_AVAILABLE`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env DUCKDB_AZURE_PUBLIC_CONTAINER_AVAILABLE`, and today's CI sets no DUCKDB_AZURE_PUBLIC_CONTAINER_AVAILABLE",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
     "line 7: `require parquet`: serened links parquet, dropped"
@@ -171,7 +236,7 @@
   "cloud/vfs_ops.test": {
    "area": "*",
    "blob": "332b025591b9e330deb243b7890baad29e9a6ae4",
-   "dropped": "`require-env ABFSS_STORAGE_ACCOUNT`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ABFSS_STORAGE_ACCOUNT`, and today's CI sets no ABFSS_STORAGE_ACCOUNT",
    "edits": [
     "line 6: `require azure`: serened links azure, dropped"
    ]
@@ -179,68 +244,143 @@
   "fs_logs.test": {
    "area": "*",
    "blob": "bb79235378ad558955bf24858301ab75afc6e017",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 70: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/fs_logs_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "http.test": {
    "area": "*",
    "blob": "f6e50de9428f78f71905074abe3fae3757dcef32",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require azure`: serened links azure, dropped"
-   ]
+    "line 5: `require azure`: serened links azure, dropped",
+    "line 7: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 18: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/http_azure.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "http_log_redaction.test": {
    "area": "*",
    "blob": "eb09c372f0862b751fc8f0f339e1f04672b45f5f",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
-    "line 5: `require azure`: serened links azure, dropped"
-   ]
+    "line 5: `require azure`: serened links azure, dropped",
+    "line 7: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 19: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 27: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 63: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 74: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 83: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 114: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/http_log_redaction_azure.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "proxy/azure_proxy.test": {
    "area": "*",
    "blob": "c083fc3d342f59537788eb29cda2490e3e7db1db",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 11: `require-env HTTP_PROXY_RUNNING`: holds as in today's CI, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/proxy/azure_proxy_azure.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "proxy/azure_proxy_auth.test": {
    "area": "*",
    "blob": "af251992ef164c1142692491477baca5f5a7050a",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 11: `require-env HTTP_PROXY_RUNNING`: holds as in today's CI, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_azure/proxy/azure_proxy_auth_azure.test_slow"
+    }
+   ],
+   "why": "no pg run; no duck run; no good split"
   },
   "proxy/azure_proxy_auth_secrets.test": {
    "area": "*",
    "blob": "a092ee4b6203a1e7f83feb06632e9f45b543c6ff",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 11: `require-env HTTP_PROXY_RUNNING`: holds as in today's CI, dropped",
+    "line 16: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/proxy/azure_proxy_auth_secrets_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "proxy/azure_proxy_secrets.test": {
    "area": "*",
    "blob": "b5f1b83f0a2865c2320ece80c4d96322856911ad",
-   "dropped": "`require-env AZURE_STORAGE_CONNECTION_STRING`: needs a service of DuckDB's CI",
    "edits": [
     "line 5: `require azure`: serened links azure, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
-   ]
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
+    "line 11: `require-env HTTP_PROXY_RUNNING`: holds as in today's CI, dropped",
+    "line 16: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/proxy/azure_proxy_secrets_azure.test_slow"
+    }
+   ],
+   "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "test_data_integrity.test": {
    "area": "*",
    "blob": "4d98f204feaf9e1bfdf1aa5fb650427b423b5766",
-   "dropped": "`require-env ENABLE_DATA_INTEGRITY`: needs a service of DuckDB's CI",
+   "dropped": "never ran in CI: `require-env ENABLE_DATA_INTEGRITY`, and today's CI sets no ENABLE_DATA_INTEGRITY",
    "edits": []
   }
  },
