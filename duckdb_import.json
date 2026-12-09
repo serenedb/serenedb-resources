@@ -62222,7 +62222,10 @@
   "issues/fuzz/prepared_statement_crash.test": {
    "area": "*",
    "blob": "bea5df5ec2abea96efa2ef51def4976224ed1809",
-   "edits": [],
+   "edits": [
+    "line 5: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -87597,7 +87600,11 @@
   "parallelism/interquery/parallel_dependencies_prepared_statement.test_slow": {
    "area": "parallelism/interquery/*",
    "blob": "3d09e51dcaebf451f286dbf895d4fd6c1c32700c",
-   "edits": [],
+   "edits": [
+    "line 36: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 42: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 48: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "pg",
@@ -95256,7 +95263,17 @@
   "prepared/parameter_variants.test": {
    "area": "*",
    "blob": "09ae791922412bb2eeed298feb472943446403ce",
-   "edits": [],
+   "edits": [
+    "line 6: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 9: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 14: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 18: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 21: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 26: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 30: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 38: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -95421,7 +95438,72 @@
   "prepared/prepare_name_errors.test": {
    "area": "*",
    "blob": "27fadf595efa3520c978c65dbb4bc2012a5b5079",
-   "edits": [],
+   "differences": {
+    "pg": [
+     {
+      "kind": "error",
+      "line": 8,
+      "reference": [
+       "statement error",
+       "db error: ERROR: prepared statement \"ps1\" already exists"
+      ],
+      "source": [
+       "statement error prepared statement \"s1\" already exists"
+      ],
+      "sql": "PREPARE ps1 AS SELECT 2"
+     },
+     {
+      "kind": "error",
+      "line": 31,
+      "reference": [
+       "statement error",
+       "db error: ERROR: wrong number of parameters for prepared statement \"ps2\"",
+       "DETAIL: Expected 2 parameters but got 1."
+      ],
+      "source": [
+       "statement error wrong number of parameters for prepared statement \"s2\""
+      ],
+      "sql": "EXECUTE ps2(1)"
+     },
+     {
+      "kind": "error",
+      "line": 36,
+      "reference": [
+       "statement error",
+       "db error: ERROR: wrong number of parameters for prepared statement \"ps2\"",
+       "DETAIL: Expected 2 parameters but got 3."
+      ],
+      "source": [
+       "statement error wrong number of parameters for prepared statement \"s2\""
+      ],
+      "sql": "EXECUTE ps2(1, 2, 3)"
+     },
+     {
+      "kind": "error",
+      "line": 49,
+      "reference": [
+       "statement error",
+       "db error: ERROR: prepared statement \"ps1\" does not exist"
+      ],
+      "source": [
+       "statement error prepared statement \"s1\" does not exist"
+      ],
+      "sql": "EXECUTE ps1"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 13: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 28: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 31: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 36: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 41: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 49: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 54: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 57: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "pg",
@@ -95591,6 +95673,17 @@
    "area": "*",
    "blob": "4ef01ca014c5526be4d69a1db8fae070fce596b8",
    "edits": [
+    "line 6: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 9: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 15: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 23: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 28: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 40: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 47: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 50: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 56: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 59: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
     "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
@@ -95798,7 +95891,14 @@
   "prepared/prepared_update.test": {
    "area": "*",
    "blob": "038e1bf153d222636f47883c1a34e739360155d5",
-   "edits": [],
+   "edits": [
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 14: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 22: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 25: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 36: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -95810,7 +95910,40 @@
   "prepared/test_basic_prepare.test": {
    "area": "*",
    "blob": "6f769433336c7673002148660f5703667c24bd6b",
+   "differences": {
+    "pg": [
+     {
+      "kind": "error",
+      "line": 33,
+      "reference": [
+       "statement error",
+       "db error: ERROR: prepared statement \"ps2\" does not exist"
+      ],
+      "source": [
+       "statement error prepared statement \"s2\" does not exist"
+      ],
+      "sql": "DEALLOCATE ps2"
+     }
+    ]
+   },
    "edits": [
+    "line 5: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 15: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 20: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 25: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 29: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 39: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 59: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 62: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 66: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 69: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 72: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 76: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 79: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 82: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
     "line 44: the expected error's kind is left out: serened's errors do not carry it",
     "line 49: the expected error's kind is left out: serened's errors do not carry it"
    ],
@@ -95931,7 +96064,10 @@
   "prepared/test_prepare_delete.test": {
    "area": "*",
    "blob": "22b589e15635c90f88bd05f26c3d9902df9fb3a0",
-   "edits": [],
+   "edits": [
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 23: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -95943,7 +96079,13 @@
   "prepared/test_prepare_delete_update.test": {
    "area": "*",
    "blob": "232d27e3e1bb33c0217429342f360133bf8da3db",
-   "edits": [],
+   "edits": [
+    "line 12: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 24: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 45: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 48: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 60: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -95980,6 +96122,13 @@
    "area": "*",
    "blob": "3213357d6d6d233a9f7fcf21ebe8f581511cd9a4",
    "edits": [
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 21: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 28: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 49: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 52: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
@@ -96005,7 +96154,10 @@
   "prepared/test_prepare_issue_8500.test": {
    "area": "*",
    "blob": "1f77e0649a778cc8c5df876337215400eb815da0",
-   "edits": [],
+   "edits": [
+    "line 5: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -96017,7 +96169,14 @@
   "prepared/test_prepare_null.test": {
    "area": "*",
    "blob": "1315337cf0927cbf61b70db8507a91dbb6e1ba5c",
-   "edits": [],
+   "edits": [
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 19: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 22: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 30: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 33: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -96029,7 +96188,15 @@
   "prepared/test_prepare_select.test": {
    "area": "*",
    "blob": "a8f1bd1960339608343930831de8618e25f8144c",
-   "edits": [],
+   "edits": [
+    "line 11: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 14: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 17: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 20: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 23: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 38: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 41: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -96053,7 +96220,10 @@
   "prepared/test_prepare_types.test": {
    "area": "*",
    "blob": "3efc3cdf8d1a35f8789f1c6b6f9b58be7a34a596",
-   "edits": [],
+   "edits": [
+    "line 9: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 12: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
@@ -96065,7 +96235,11 @@
   "prepared/test_prepare_unused_cte.test": {
    "area": "*",
    "blob": "c7ffe98a1c4612883c38e6cd30f419a8dfe5dfb7",
-   "edits": [],
+   "edits": [
+    "line 8: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 19: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace",
+    "line 22: a prepared statement named s<digits> is p<name>: the driver names its own statements s0, s1, ... in the same namespace"
+   ],
    "parts": [
     {
      "dest": "duck",
