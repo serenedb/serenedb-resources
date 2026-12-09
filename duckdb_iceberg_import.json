@@ -9799,6 +9799,7 @@
     "line 6: `require-env CATALOG_TEST_CONFIG_SETUP`: holds as in today's CI, dropped",
     "line 44: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "line 54: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
+    "line 59: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own",
     "line 39: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],

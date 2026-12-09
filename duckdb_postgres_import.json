@@ -2850,14 +2850,17 @@
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
     "line 10: `require-env HAS_POSTGIS`: holds as in today's CI, dropped",
+    "line 23: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 62: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 72: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 95: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 111: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 120: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 120: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
     "the file's PostgreSQL database is a copy of the postgres service's postgis, its own"
    ],
@@ -3134,6 +3137,7 @@
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
+    "line 12: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
     "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
    ],
