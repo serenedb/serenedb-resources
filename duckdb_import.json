@@ -4544,6 +4544,7 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 21: DuckDB's `memory` catalog is the file's database",
     "line 33: the expected error's kind is left out: serened's errors do not carry it",
     "line 38: the expected error's kind is left out: serened's errors do not carry it",
     "line 18: ATTACH creates our database",
@@ -8354,6 +8355,7 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
+    "line 33: DuckDB's `memory` catalog is the file's database",
     "line 9: ATTACH creates our database",
     "line 21: DETACH drops our database",
     "line 9: creates databases, which are server-wide: the file runs on a server of its own"
@@ -8373,6 +8375,10 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 10: the expected error's kind is left out: serened's errors do not carry it",
     "line 42: the expected error's kind is left out: serened's errors do not carry it",
+    "line 48: DuckDB's `memory` catalog is the file's database",
+    "line 54: DuckDB's `memory` catalog is the file's database",
+    "line 89: DuckDB's `memory` catalog is the file's database",
+    "line 92: DuckDB's `memory` catalog is the file's database",
     "line 98: the expected error's kind is left out: serened's errors do not carry it",
     "line 7: 17 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 7-104, are left out"
    ],
@@ -8827,6 +8833,7 @@
    "area": "attach/*",
    "blob": "150d4d30ae892f1ced996790e3ec971030fe4ecd",
    "edits": [
+    "line 16: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 11: DETACH drops our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
@@ -8853,6 +8860,7 @@
    "area": "attach/*",
    "blob": "72142ee42f3e4794147ee4f4c6dc65322c545911",
    "edits": [
+    "line 22: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 25: DETACH drops our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
@@ -15069,6 +15077,7 @@
    "area": "*",
    "blob": "a3cd9ae3a4a26b06f37b29fc00cb0870bd522798",
    "edits": [
+    "line 37: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
    ],
@@ -16242,6 +16251,7 @@
     "line 143: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 154: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 191: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 196: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
    ],
@@ -16322,6 +16332,7 @@
     "line 157: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 178: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 186: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 221: DuckDB's `memory` catalog is the file's database",
     "line 239: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 244: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 249: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -16374,6 +16385,7 @@
    "blob": "fa5bc11814cee40419aa2552299d73afd9424fa6",
    "edits": [
     "line 103: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 118: DuckDB's `memory` catalog is the file's database",
     "line 127: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 67: ATTACH creates our database",
     "line 121: ATTACH creates our database",
@@ -16467,6 +16479,7 @@
    "blob": "9c348ec70a808abb411546e98e27044647ff966a",
    "edits": [
     "line 93: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 129: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
    ],
@@ -17401,6 +17414,7 @@
    "area": "*",
    "blob": "fa53cfe1a8f501d3365a36fbb841c994123b2c77",
    "edits": [
+    "line 147: DuckDB's `memory` catalog is the file's database",
     "line 210: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
@@ -17496,6 +17510,7 @@
     "line 36: the expected error's kind is left out: serened's errors do not carry it",
     "line 44: the expected error's kind is left out: serened's errors do not carry it",
     "line 55: the expected error's kind is left out: serened's errors do not carry it",
+    "line 55: DuckDB's `memory` catalog is the file's database",
     "line 70: the expected error's kind is left out: serened's errors do not carry it",
     "line 76: the expected error's kind is left out: serened's errors do not carry it",
     "line 156: the expected error's kind is left out: serened's errors do not carry it",
@@ -30042,6 +30057,7 @@
     "line 4: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 6: `require tpch`: serened links tpch, dropped",
     "line 9: `require httpfs`: serened links httpfs, dropped",
+    "line 26: DuckDB's `memory` catalog is the file's database",
     "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 38: the expected rows are sorted as the runner sorts the rows it gets",
     "line 14: ATTACH creates our database",
@@ -30099,6 +30115,7 @@
     "line 4: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 6: `require tpch`: serened links tpch, dropped",
     "line 9: `require httpfs`: serened links httpfs, dropped",
+    "line 47: DuckDB's `memory` catalog is the file's database",
     "line 109: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 109: the expected rows are sorted as the runner sorts the rows it gets",
     "line 123: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -30117,6 +30134,7 @@
     "line 4: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 6: `require tpch`: serened links tpch, dropped",
     "line 9: `require httpfs`: serened links httpfs, dropped",
+    "line 26: DuckDB's `memory` catalog is the file's database",
     "line 45: the expected error's kind is left out: serened's errors do not carry it",
     "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 53: the expected rows are sorted as the runner sorts the rows it gets",
@@ -30154,7 +30172,8 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 8: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `debug_force_external`: a DuckDB test configuration, dropped"
+    "line 10: `debug_force_external`: a DuckDB test configuration, dropped",
+    "line 25: DuckDB's `memory` catalog is the file's database"
    ]
   },
   "copy/encryption/unencrypted_to_encrypted.test": {
@@ -32559,46 +32578,16 @@
     "line 485: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 499: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 504: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 27: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "line 70: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-36",
-      "47-57",
-      "75-85",
-      "96-98",
-      "105-106",
-      "117-118",
-      "125-126",
-      "137-139",
-      "146-147",
-      "158-161",
-      "168-169",
-      "180-451"
-     ],
-     "path": "any/duck/copy/parquet/parquet_expression_filter_pruning.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-28",
-      "35-49",
-      "56-77",
-      "84-185",
-      "194-215",
-      "270-283",
-      "292-304",
-      "335-352",
-      "361-379",
-      "416-430",
-      "453-510"
-     ],
-     "path": "sdb/duck/copy/parquet/parquet_expression_filter_pruning.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/parquet/parquet_expression_filter_pruning.test"
     }
    ],
-   "why": "split: duck 45 records, sdb 61 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/parquet/parquet_external_access.test": {
    "area": "copy/*",
@@ -33557,26 +33546,16 @@
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 60: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 67: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 79: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 79: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-31"
-     ],
-     "path": "any/duck/copy/parquet/parquet_prefetch_cost_model.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-26",
-      "33-84"
-     ],
-     "path": "sdb/duck/copy/parquet/parquet_prefetch_cost_model.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/parquet/parquet_prefetch_cost_model.test"
     }
    ],
-   "why": "split: duck 3 records, sdb 12 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/parquet/parquet_prefetch_cost_model_remote.test": {
    "area": "copy/*",
@@ -33664,15 +33643,16 @@
     "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 80: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 90: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 90: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/copy/parquet/parquet_prefetch_projection.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/parquet/parquet_prefetch_projection.test"
     }
    ],
-   "why": "12 records fail on pg; 5 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/parquet/parquet_prefetch_row_group_outcome.test": {
    "area": "copy/*",
@@ -33716,15 +33696,16 @@
     "line 30: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 56: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 22: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/copy/parquet/parquet_prefetch_strategy_option.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/parquet/parquet_prefetch_strategy_option.test"
     }
    ],
-   "why": "10 records fail on pg; 4 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/parquet/parquet_prefetch_tracked_memory.test": {
    "area": "copy/*",
@@ -37224,6 +37205,7 @@
    "area": "copy_database/*",
    "blob": "a9ad1a5bd5f083648c83814a99ca07125cc41b9a",
    "edits": [
+    "line 22: DuckDB's `memory` catalog is the file's database",
     "line 4: ATTACH creates our database",
     "line 7: ATTACH creates our database",
     "line 28: DETACH drops our database",
@@ -38769,37 +38751,16 @@
     "line 166: `threads`: a DuckDB test configuration, dropped",
     "line 229: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 246: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 130: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "line 81: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-58",
-      "65-68",
-      "75-79",
-      "86-123",
-      "130-131",
-      "136-139",
-      "146-147",
-      "157-227",
-      "232-235",
-      "242-243",
-      "254-309"
-     ],
-     "path": "any/duck/cte/recursive_cte_asql_ws2526.test_slow"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-88",
-      "100-155",
-      "166-252"
-     ],
-     "path": "sdb/duck/cte/recursive_cte_asql_ws2526.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_asql_ws2526.test_slow"
     }
    ],
-   "why": "split: duck 41 records, sdb 40 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "cte/recursive_cte_batch_index.test": {
    "area": "*",
@@ -38876,7 +38837,7 @@
    "area": "*",
    "blob": "59bebb9850bf888fdc76e79c708e8c31577759d8",
    "edits": [
-    "line 142: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 7: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -38961,15 +38922,16 @@
     "line 428: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 446: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 454: `threads`: a DuckDB test configuration, dropped",
+    "line 211: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "line 326: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/cte/recursive_cte_flummi.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_flummi.test_slow"
     }
    ],
-   "why": "checks query plans"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "cte/recursive_cte_invariant_build.test": {
    "area": "*",
@@ -39008,15 +38970,16 @@
     "line 228: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 250: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 258: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 268: `threads`: a DuckDB test configuration, dropped"
+    "line 268: `threads`: a DuckDB test configuration, dropped",
+    "line 12: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/cte/recursive_cte_invariant_build_logging.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_invariant_build_logging.test"
     }
    ],
-   "why": "41 records fail on pg; 16 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "cte/recursive_cte_key_aggregation.test": {
    "area": "*",
@@ -39260,15 +39223,16 @@
     "line 712: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 738: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 762: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 779: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 779: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/cte/recursive_cte_logging.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_logging.test"
     }
    ],
-   "why": "103 records fail on pg; 48 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "cte/recursive_cte_operator_state_reuse.test": {
    "area": "*",
@@ -39319,15 +39283,16 @@
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
     "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 13: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/cte/recursive_cte_parallel_output_publication.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_parallel_output_publication.test"
     }
    ],
-   "why": "6 records fail on pg; 2 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "cte/recursive_cte_parallel_union_all_sink.test": {
    "area": "*",
@@ -75303,36 +75268,23 @@
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 19: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 32: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 79: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-14",
-      "24-57",
-      "73-113"
-     ],
-     "path": "sdb/duck/logging/enable_logging_file_no_path.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-9",
-      "16-22",
-      "30-33",
-      "40-46",
-      "53-71"
-     ],
-     "path": "any/duck/logging/enable_logging_file_no_path.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/enable_logging_file_no_path.test"
     }
    ],
-   "why": "split: sdb 19 records, duck 9 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/file_system_logging_attach.test": {
    "area": "logging/*",
@@ -75387,26 +75339,16 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-17"
-     ],
-     "path": "any/duck/logging/http_log_timing.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-13",
-      "19-44"
-     ],
-     "path": "sdb/duck/logging/http_log_timing.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/http_log_timing.test"
     }
    ],
-   "why": "split: duck 3 records, sdb 4 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging.test": {
    "area": "logging/*",
@@ -75446,32 +75388,16 @@
     "line 63: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 103: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 103: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 9: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-89"
-     ],
-     "path": "sdb/duck/logging/logging_buffer_size.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-13",
-      "20-25",
-      "33-34",
-      "39-45",
-      "52-54",
-      "68-71",
-      "76-80",
-      "85-106"
-     ],
-     "path": "any/duck/logging/logging_buffer_size.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_buffer_size.test"
     }
    ],
-   "why": "split: sdb 22 records, duck 17 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging_call_functions.test": {
    "area": "logging/*",
@@ -75516,15 +75442,16 @@
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 58: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 58: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 7: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/logging/logging_context_ids.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_context_ids.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging_csv.test": {
    "area": "logging/*",
@@ -75532,34 +75459,6 @@
    "data": [
     "data/csv/big_number.csv"
    ],
-   "differences": {
-    "duck": [
-     {
-      "kind": "error",
-      "line": 147,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: Unrecognized log sink config option for sink: 'StdOutLogSink': 'bla'"
-      ],
-      "source": [
-       "statement error Unrecognized log storage config option for storage: 'StdOutLogStorage': 'bla'"
-      ],
-      "sql": "CALL enable_logging(['FileSystem'], storage='stdout', storage_config={'bla': 'bla'});"
-     },
-     {
-      "kind": "error",
-      "line": 152,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: Unrecognized log sink config option for sink: 'StdOutLogSink': 'path'"
-      ],
-      "source": [
-       "statement error Unrecognized log storage config option for storage: 'StdOutLogStorage': 'path'"
-      ],
-      "sql": "CALL enable_logging(['FileSystem'], storage='stdout', storage_config={'path': './file.csv'});"
-     }
-    ]
-   },
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 8: `require notwindows`: a DuckDB test configuration, dropped",
@@ -75588,34 +75487,16 @@
     "line 168: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 176: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 180: the expected error's kind is left out: serened's errors do not carry it",
-    "line 190: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 190: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-30",
-      "45-46",
-      "57-63",
-      "87-95",
-      "108-109",
-      "125-126",
-      "133-155"
-     ],
-     "path": "any/duck/logging/logging_csv.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-16",
-      "32-85",
-      "97-143",
-      "157-206"
-     ],
-     "path": "sdb/duck/logging/logging_csv.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_csv.test"
     }
    ],
-   "why": "split: duck 14 records, sdb 32 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging_file_bind_replace.test": {
    "area": "logging/*",
@@ -75640,15 +75521,16 @@
     "line 86: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 100: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 104: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 11: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/logging/logging_file_bind_replace.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_file_bind_replace.test"
     }
    ],
-   "why": "14 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging_file_persistence.test": {
    "area": "logging/*",
@@ -75663,7 +75545,8 @@
     "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 26: `restart` restarts serened: each connection opens a new session on its next record",
     "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -75679,21 +75562,6 @@
    "data": [
     "data/csv/big_number.csv"
    ],
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 20,
-      "reference": [
-       "9"
-      ],
-      "source": [
-       "0"
-      ],
-      "sql": "SELECT COUNT(*) FROM \"${__TEST_DIR__}/logging_truncate_rewrite.csv\";"
-     }
-    ]
-   },
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 8: `require notwindows`: a DuckDB test configuration, dropped",
@@ -75702,27 +75570,16 @@
     "line 26: the expected rows are sorted as the runner sorts the rows it gets",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 48: the expected rows are sorted as the runner sorts the rows it gets"
+    "line 48: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 10: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-17",
-      "25-63"
-     ],
-     "path": "sdb/duck/logging/logging_file_truncate_rewrite.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-14",
-      "19-23"
-     ],
-     "path": "any/duck/logging/logging_file_truncate_rewrite.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_file_truncate_rewrite.test"
     }
    ],
-   "why": "split: sdb 8 records, duck 3 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/logging_memory_after_truncate.test": {
    "area": "logging/*",
@@ -75750,15 +75607,16 @@
     "line 27: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 6: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/logging/logging_types.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/logging_types.test"
     }
    ],
-   "why": "5 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/offset_order_warning.test": {
    "area": "logging/*",
@@ -75786,15 +75644,16 @@
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 62: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 68: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 68: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 7: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/logging/physical_operator_logging.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/logging/physical_operator_logging.test_slow"
     }
    ],
-   "why": "6 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/test_logging_function.test": {
    "area": "logging/*",
@@ -80701,14 +80560,16 @@
   "optimizer/expression/list_comprehension_casts.test": {
    "area": "optimizer/*",
    "blob": "68636772ef60254a4a7b5f1ba1395c029637d71f",
-   "edits": [],
+   "edits": [
+    "line 7: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/expression/list_comprehension_casts.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/optimizer/expression/list_comprehension_casts.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "optimizer/expression/list_comprehension_rewrite.test": {
    "area": "optimizer/*",
@@ -81110,15 +80971,16 @@
     "line 374: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 382: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 390: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 360: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/optimizer/expression_rewriter/filter_reorder.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/optimizer/expression_rewriter/filter_reorder.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "optimizer/expression_rewriter/functions_that_error_are_not_reordered.test": {
    "area": "optimizer/*",
@@ -89098,6 +88960,21 @@
   "parallelism/interquery/concurrent_writes_during_constraint_index_creation.test_slow": {
    "area": "parallelism/interquery/*",
    "blob": "731c42109e2f106333d75e6206724ee70196226a",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 70,
+      "reference": [
+       "f"
+      ],
+      "source": [
+       "true"
+      ],
+      "sql": "SELECT (SELECT COUNT(*) FROM primary_keys WHERE i = 1_002_000)"
+     }
+    ]
+   },
    "edits": [
     "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 39: the expected error's kind is left out: serened's errors do not carry it",
@@ -89106,10 +88983,21 @@
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-47"
+     ],
      "path": "sdb/duck/parallelism/interquery/concurrent_writes_during_constraint_index_creation.test_slow"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "1-22",
+      "49-79"
+     ],
+     "path": "any/duck/parallelism/interquery/concurrent_writes_during_constraint_index_creation.test_slow"
     }
    ],
-   "why": "a split part fails on its reference (duck): whole file in sdb"
+   "why": "split: sdb 11 records, duck 15 records"
   },
   "parallelism/interquery/concurrent_writes_during_index_creation.test_slow": {
    "area": "parallelism/interquery/*",
@@ -94327,15 +94215,16 @@
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 9: `require no_extension_autoloading`: serened links its extensions, dropped",
-    "line 17: the expected error's kind is left out: serened's errors do not carry it"
+    "line 17: the expected error's kind is left out: serened's errors do not carry it",
+    "line 11: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/peg_parser/transformer/call_statement.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/peg_parser/transformer/call_statement.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "peg_parser/transformer/delete_statement.test": {
    "area": "peg_parser/*",
@@ -97599,15 +97488,16 @@
     "line 220: the expected error's kind is left out: serened's errors do not carry it",
     "line 278: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 286: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 294: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 294: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 270: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/progress/test_verify_progress.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/progress/test_verify_progress.test"
     }
    ],
-   "why": "query progress is serened's own: our own test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "progress_bar/test_parquet.test_slow": {
    "area": "progress_bar/*",
@@ -99810,29 +99700,31 @@
    "area": "settings/*",
    "blob": "8837f4a6f768a7f0f60a33b761997bb3f296efc4",
    "edits": [
+    "line 9: `null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 31: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/settings/setting_null_order.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/settings/setting_null_order.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "settings/setting_order.test": {
    "area": "settings/*",
    "blob": "3187561d0e982dd00a19b4fd861a074275b3019c",
    "edits": [
+    "line 7: `default_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 27: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/settings/setting_order.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/settings/setting_order.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "settings/setting_preserve_identifier_case.test": {
    "area": "settings/*",
@@ -100832,6 +100724,7 @@
    "area": "sql_export/*",
    "blob": "7a47cc1489d545bfed161b50d396e7257b58c3d9",
    "edits": [
+    "line 16: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own",
     "line 21: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 29: the expected error's kind is left out: serened's errors do not carry it",
     "line 34: the expected error's kind is left out: serened's errors do not carry it",
@@ -100841,11 +100734,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sql_export/empty_enum.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/empty_enum.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "sql_export/execution_once.test": {
    "area": "sql_export/*",
@@ -100980,9 +100873,9 @@
    "area": "sql_export/*",
    "blob": "b01cd5aa3b96e59bbfa34c94faead468856b1de7",
    "edits": [
+    "line 7: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 82: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 90: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 82: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
@@ -102006,15 +101899,16 @@
     "line 331: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 342: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 351: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 354: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 354: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 339: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/sql_export/statement_verification.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/statement_verification.test"
     }
    ],
-   "why": "a split part fails on its reference (duck): whole file in sdb"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "sql_export/structural_expressions.test": {
    "area": "sql_export/*",
@@ -114801,7 +114695,7 @@
     "line 37: `variant_minimum_shredding_size`: a DuckDB test configuration, dropped",
     "line 47: `restart` restarts serened: each connection opens a new session on its next record",
     "line 69: `variant_minimum_shredding_size`: a DuckDB test configuration, dropped",
-    "line 125: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 84: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -115992,6 +115886,7 @@
    "edits": [
     "line 10: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 13: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
+    "line 26: DuckDB's `memory` catalog is the file's database",
     "line 4: ATTACH creates our database",
     "line 29: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 32: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -116011,6 +115906,7 @@
    "edits": [
     "line 10: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 13: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
+    "line 26: DuckDB's `memory` catalog is the file's database",
     "line 4: ATTACH creates our database",
     "line 29: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 32: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -119127,29 +119023,16 @@
     "line 96: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 110: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 126: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 126: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 20: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-25",
-      "41-48",
-      "61-67",
-      "80-92"
-     ],
-     "path": "any/duck/table_function/external_resource_logging.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-87",
-      "94-130"
-     ],
-     "path": "sdb/duck/table_function/external_resource_logging.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/external_resource_logging.test"
     }
    ],
-   "why": "split: duck 13 records, sdb 24 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "table_function/external_resource_types.test": {
    "area": "table_function/*",
@@ -119905,14 +119788,29 @@
   "table_function/warn_deprecated_identifier_conversion.test": {
    "area": "table_function/*",
    "blob": "6de17974cdec0270cc0e92c9342dee2f2ec35699",
-   "edits": [],
+   "edits": [
+    "line 6: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 21: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+   ],
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-24"
+     ],
      "path": "any/duck/table_function/warn_deprecated_identifier_conversion.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "17-19",
+      "26-36"
+     ],
+     "path": "sdb/duck/table_function/warn_deprecated_identifier_conversion.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "split: duck 4 records, sdb 4 records"
   },
   "timezone/disable_timestamptz_casts.test": {
    "area": "*",
@@ -125351,14 +125249,18 @@
     "line 8: `checkpoint_threshold`: a DuckDB test configuration, dropped",
     "line 11: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 41: DuckDB's `memory` catalog is the file's database",
     "line 51: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 81: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 90: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 99: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 105: DuckDB's `memory` catalog is the file's database",
     "line 117: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 137: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 143: DuckDB's `memory` catalog is the file's database",
     "line 156: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 179: DuckDB's `memory` catalog is the file's database",
     "line 14: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 44: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 48: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -125425,8 +125327,10 @@
     "line 8: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 44: DuckDB's `memory` catalog is the file's database",
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 61: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 66: DuckDB's `memory` catalog is the file's database",
     "line 11: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 47: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 51: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -125649,7 +125553,9 @@
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 7: `checkpoint_threshold`: a DuckDB test configuration, dropped",
     "line 10: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
+    "line 35: DuckDB's `memory` catalog is the file's database",
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 62: DuckDB's `memory` catalog is the file's database",
     "line 13: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 38: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 42: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -125883,7 +125789,9 @@
    "blob": "e8f8ea94d7444570c19109bdd36b087c4c83476d",
    "edits": [
     "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
+    "line 47: DuckDB's `memory` catalog is the file's database",
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 98: DuckDB's `memory` catalog is the file's database",
     "line 9: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 50: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 53: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -128927,6 +128835,7 @@
     "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 72: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
     "line 84: the expected error's kind is left out: serened's errors do not carry it",
+    "line 102: DuckDB's `memory` catalog is the file's database",
     "line 114: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 125: the expected error's kind is left out: serened's errors do not carry it",
     "line 13: 10 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 13-119, are left out"
@@ -129341,6 +129250,8 @@
    "edits": [
     "line 5: `checkpoint_threshold`: a DuckDB test configuration, dropped",
     "line 18: `geometry_minimum_shredding_size` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 136: DuckDB's `memory` catalog is the file's database",
+    "line 178: DuckDB's `memory` catalog is the file's database",
     "line 12: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 139: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 142: ATTACH of a database DETACH closed, in a loop: our database stays, a restart per iteration would restart the server under the other loops",
@@ -129412,6 +129323,7 @@
    "blob": "d35b3335efde5d321b1757c72da0f281e50fbd6f",
    "edits": [
     "line 6: `require noforcestorage`: a DuckDB test configuration, dropped",
+    "line 39: DuckDB's `memory` catalog is the file's database",
     "line 11: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 42: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 45: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -129462,6 +129374,7 @@
    "edits": [
     "line 8: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 10: `geometry_minimum_shredding_size` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 41: DuckDB's `memory` catalog is the file's database",
     "line 13: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 44: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 47: ATTACH of a database DETACH closed: a restart, after which our database is there again",
@@ -135111,7 +135024,8 @@
    "area": "*",
    "blob": "8546d6990f25413088dfc80ba0edab3f8c52e2f7",
    "edits": [
-    "line 10: the expected error's kind is left out: serened's errors do not carry it"
+    "line 10: the expected error's kind is left out: serened's errors do not carry it",
+    "line 19: DuckDB's `memory` catalog is the file's database"
    ],
    "parts": [
     {
