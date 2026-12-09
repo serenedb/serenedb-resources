@@ -1,0 +1,1953 @@
+{
+ "duckdb": "2.0.1",
+ "files": {
+  "attach/attach_httpfs.test": {
+   "area": "attach/*",
+   "blob": "2574cd3d3645d6811bb8107208be9278d2a5c012",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "attach/attach_remote.test": {
+   "area": "attach/*",
+   "blob": "285a941d48cdbcb119c7f2bcf870ef629c549fec",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "attach/attach_remote_errors.test": {
+   "area": "attach/*",
+   "blob": "4cc1d2b6c346edb7f7323f4a76bf85e7ed64dfa3",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `set ignore_error_messages`: a setting of DuckDB's runner, dropped"
+   ]
+  },
+  "attach/attach_s3.test": {
+   "area": "attach/*",
+   "blob": "1d057da1fa3a84119ac0d511ce98aff4a73baf8a",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "attach/attach_s3_tpch.test_slow": {
+   "area": "attach/*",
+   "blob": "f1b8e4b26e07ecc7a61f9700a145d7e4264d452a",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require tpch`: serened links tpch, dropped"
+   ]
+  },
+  "connection_caching.test": {
+   "area": "*",
+   "blob": "1338709422e27aea1c607a068750fdd1a2ddcd80",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 10: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 12: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 68: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 77: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/connection_caching.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "connection_caching_default.test": {
+   "area": "*",
+   "blob": "0f5c88f9f4d6abc8ca8ff6774b10b338a400c06b",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 13: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 21: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/connection_caching_default.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "connection_caching_disable.test": {
+   "area": "*",
+   "blob": "bf36ad97f688479f4e0efcfec3bf7c40b63f2461",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 10: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 13: `httpfs_connection_caching` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 41: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/connection_caching_disable.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "copy/csv/glob/copy_csv_glob_s3.test": {
+   "area": "copy/*",
+   "blob": "ec581491e01d9c6ed92316ebc68186059acb5ae6",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/csv/glob/read_csv_glob_s3.test": {
+   "area": "copy/*",
+   "blob": "8dcb029abbb3aedff1979f5ad0935acb25119761",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/csv/parallel/csv_parallel_httpfs.test": {
+   "area": "copy/*",
+   "blob": "9f1f49010e34545671dd2d3171058e845854539e",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 21: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/parallel/csv_parallel_httpfs.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/parallel/test_parallel_csv.test": {
+   "area": "copy/*",
+   "blob": "439c621360fe48a1fdda79fc02177ab6329fbb3d",
+   "edits": [
+    "line 8: `require httpfs`: serened links httpfs, dropped",
+    "line 10: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/parallel/test_parallel_csv.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "copy/csv/recursive_query_csv.test_slow": {
+   "area": "copy/*",
+   "blob": "2d9c57d08beb3060a7511c0817c6aa4671531300",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/recursive_query_csv.test_slow"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "copy/csv/test_12314.test_slow": {
+   "area": "copy/*",
+   "blob": "e267b256038da2c23849198e685580f1a343a42e",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require notwindows`: a DuckDB test configuration, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_12314.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_csv_httpfs.test": {
+   "area": "copy/*",
+   "blob": "0faf27ba18d89082d25bf2599a07a4aa07225439",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_csv_httpfs.test_slow": {
+   "area": "copy/*",
+   "blob": "aac9836102a8a2434694483fcd4b803d0f4e13ff",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 18: a DML query's count is checked as `statement count`"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/test_csv_httpfs.test_slow"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "copy/csv/test_csv_httpfs_main.test": {
+   "area": "copy/*",
+   "blob": "5d22304d84ede5b3b70bb3b432881330670d3fba",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 100: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/copy/csv/test_csv_httpfs_main.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "copy/csv/test_csv_httpfs_prepared.test": {
+   "area": "copy/*",
+   "blob": "4948a81a7c485cc7f619e92077edd4b24e9b10cf",
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 28,
+      "reference": [
+       "statement error",
+       "Binder Error: Prepared statement \"boaz_bug\" does not exist"
+      ],
+      "source": [
+       "statement error prepared statement \"boaz_bug\" does not exist"
+      ],
+      "sql": "EXECUTE boaz_bug"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 28: the expected error's kind is left out: serened's errors do not carry it",
+    "line 41: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_prepared.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_csv_remote.test": {
+   "area": "copy/*",
+   "blob": "a8147591b76ed85ccef5994d981230ca2c617929",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_csv_remote.test_slow": {
+   "area": "copy/*",
+   "blob": "1a8e6a3503419c62478ea005f72cd6a77ca3270d",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_mixed_lines.test_slow": {
+   "area": "copy/*",
+   "blob": "991b1b9f9b7fe405ce88faa7d488222d0b3dd37e",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_mixed_lines.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_sniff_httpfs.test": {
+   "area": "copy/*",
+   "blob": "d3f5739ec32861d459e177f82a98052374fe60c1",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/csv/test_url_with_plus.test": {
+   "area": "copy/*",
+   "blob": "779ada2113bbfad69cc229ffc217c782e43e5559",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_url_with_plus.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/encryption/different_aes_engines.test": {
+   "area": "copy/*",
+   "blob": "60bd4ff1c82e48efd1b802126980252c174452a6",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 6: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 21: `restart` of an in-memory database, dropped",
+    "line 23: `require httpfs`: serened links httpfs, dropped",
+    "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 35: `restart` of an in-memory database, dropped",
+    "line 45: `require httpfs`: serened links httpfs, dropped",
+    "line 59: `restart` of an in-memory database, dropped",
+    "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 72: `restart` of an in-memory database, dropped"
+   ]
+  },
+  "copy/no_head_on_write.test": {
+   "area": "copy/*",
+   "blob": "a18b8def74f60f38ced4f346aea2a540900c64f5",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "copy/parquet/delta_byte_array_length_mismatch.test": {
+   "area": "copy/*",
+   "blob": "320c76f5ce31e67de31e9bbeb547a038dcb62d6c",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_length_mismatch.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/delta_byte_array_multiple_pages.test": {
+   "area": "copy/*",
+   "blob": "0e04ca58c09d4d652ed7c44124629e2acdf02059",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_multiple_pages.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/parquet_2102.test_slow": {
+   "area": "copy/*",
+   "blob": "5abce39bd56b7a1d6621433220306c53e85bd7d3",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_2102.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/parquet_5968.test": {
+   "area": "copy/*",
+   "blob": "ed6f625d04cbcee763fef070a0536be0e8fee855",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_5968.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/parquet_boolean_page.test_slow": {
+   "area": "copy/*",
+   "blob": "294e48b1c6727d593646c26c7c251be2e725099a",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_boolean_page.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/parquet_encryption_httpfs.test": {
+   "area": "copy/*",
+   "blob": "e679080cb546427dc2119e165f9ee5bc56fee6d8",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 46: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 52: the expected error's kind is left out: serened's errors do not carry it",
+    "line 61: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_encryption_httpfs.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/parquet_encryption_mbedtls_openssl.test": {
+   "area": "copy/*",
+   "blob": "b4057ff66281bae7b687a189fdd33e923290f318",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 28: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/parquet/parquet_encryption_mbedtls_openssl.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "copy/parquet/parquet_glob_s3.test": {
+   "area": "copy/*",
+   "blob": "90d2f348453e9419792fd540d6b21609e6e65c8b",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/parquet/parquet_http_prefetch.test": {
+   "area": "copy/*",
+   "blob": "81e4170996d9e69a64f5969db635ffe91f57a2a8",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/parquet/parquet_lazy_glob.test_slow": {
+   "area": "copy/*",
+   "blob": "8b474ccda1ba879d836727fa9aa63a74b48d6b2b",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/parquet/snowflake_lineitem.test": {
+   "area": "copy/*",
+   "blob": "b22b9ad637f38e548e369f14c073cdaf0b3d0536",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/test_parquet_force_download.test": {
+   "area": "copy/*",
+   "blob": "87bc98452296198bbdbf2b70d1177455df3a3382",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require tpch`: serened links tpch, dropped",
+    "line 15: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own"
+   ]
+  },
+  "copy/parquet/test_parquet_force_download_threshold.test": {
+   "area": "copy/*",
+   "blob": "0a16a379fb7f26dfaaffae25933960e60d3a379a",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/parquet/test_parquet_remote.test": {
+   "area": "copy/*",
+   "blob": "d1c82e00f1e1821c43c9b5862e4c214cddb30ad1",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/test_parquet_remote_foreign_files.test": {
+   "area": "copy/*",
+   "blob": "0a210b4d18b1b71a5119a648bde4510b02ed5e96",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 77: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote_foreign_files.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/parquet/test_yellow_cab.test_slow": {
+   "area": "copy/*",
+   "blob": "0a01c8f13eb40177b73dfb856744a988212abd7a",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_yellow_cab.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "copy/s3/csv_s3_file_size_bytes.test": {
+   "area": "copy/*",
+   "blob": "054c887989988ae81f22621cf1d43bd974218bd3",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/download_config.test": {
+   "area": "copy/*",
+   "blob": "f6ab6939dd2c1a2db4d75a26187e0773894a7022",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/fully_qualified_s3_url.test": {
+   "area": "copy/*",
+   "blob": "52b44f87de85d2b9838077f77283ff4acb963744",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/glob_s3_paging.test_slow": {
+   "area": "copy/*",
+   "blob": "19826a5ae65e0defc5573836b1cb0dd6b4dc2189",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/glob_s3_parallel.test_slow": {
+   "area": "copy/*",
+   "blob": "5aecfc65eb34d7c9ba5df0d3c387fd1e17537a58",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/glob_s3_recursive.test_slow": {
+   "area": "copy/*",
+   "blob": "f37c72b30e62f6f8c3ade18ff217a98106b8f99e",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 65: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 90: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 123: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 138: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/glob_s3_recursive.test_slow"
+    }
+   ],
+   "why": "23 records fail on pg; 10 records fail on duck; no good split"
+  },
+  "copy/s3/hive_partitioned_write_s3.test": {
+   "area": "copy/*",
+   "blob": "f731debccce3ce03ce7503476f39c830109424bb",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/hive_partitioned_write_s3.test_slow": {
+   "area": "copy/*",
+   "blob": "0ba7c04548605e177f78cc74e5885b1837df72a5",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require tpch`: serened links tpch, dropped"
+   ]
+  },
+  "copy/s3/http_log.test": {
+   "area": "copy/*",
+   "blob": "0130be838e2d3fd0ddb7f96fbb78b44fcd2315d5",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/http_proxy.test": {
+   "area": "copy/*",
+   "blob": "fb19adbeb7bd8ae17fd29d7d99e9496d29385f02",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/http_secret.test": {
+   "area": "copy/*",
+   "blob": "8411a9ddfd87f40b223c77f99b286c736745f64d",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/metadata_cache.test": {
+   "area": "copy/*",
+   "blob": "20f7f85c45edd990cc4132a2411ee1b930cfeea3",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/parquet_s3_tpcds.test_slow": {
+   "area": "copy/*",
+   "blob": "2d2e628944fe17c2bb503b5e7d4f3b9bc717edd9",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require tpcds`: serened links tpcds, dropped"
+   ]
+  },
+  "copy/s3/parquet_s3_tpch.test_slow": {
+   "area": "copy/*",
+   "blob": "8c16b2f1b43c533a6c445e6d40bae4f7f9309495",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require tpch`: serened links tpch, dropped"
+   ]
+  },
+  "copy/s3/s3_hive_partition.test": {
+   "area": "copy/*",
+   "blob": "6cd9fce671553056a475c203b5229efc7fa9a524",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/s3_presigned_read.test": {
+   "area": "copy/*",
+   "blob": "f7c53e6e5475e922d3235bac1ddec1301cd56b93",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/s3_presigned_read.test_slow": {
+   "area": "copy/*",
+   "blob": "300ac12c730dc0a42fc5d0c1676cfcafb308bbb2",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/s3_remove_files.test": {
+   "area": "copy/*",
+   "blob": "d0612ed3b36575f500454b3f93e834965577a409",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/s3_version_id_param.test": {
+   "area": "copy/*",
+   "blob": "61cf478ad13b90fe29be63c110ec4ab64287a9d5",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/starstar.test": {
+   "area": "copy/*",
+   "blob": "a4b18c81f58c53db2e5764dee8599a8bb0239452",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/upload_file_parallel.test_slow": {
+   "area": "copy/*",
+   "blob": "bdf30ca0205174326ffa09e34c74508fbdb57361",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require tpch`: serened links tpch, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/upload_large_file.test_slow": {
+   "area": "copy/*",
+   "blob": "08c8993389f16e3329d9824ef12309efa3d267fa",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require tpch`: serened links tpch, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/upload_large_json_file.test_slow": {
+   "area": "copy/*",
+   "blob": "b7d77417001e471d6ba5bc3eb1e0779306fead9f",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require tpch`: serened links tpch, dropped",
+    "line 7: `require json`: serened links json, dropped",
+    "line 9: `require parquet`: serened links parquet, dropped",
+    "line 11: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/upload_small_file.test": {
+   "area": "copy/*",
+   "blob": "e7b5be388b5fe47f61ce362b9a27bbe1298ba35f",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/url_encode.test": {
+   "area": "copy/*",
+   "blob": "35349fdb77bc381553e577aa595ee02b6178eb16",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/version_id_pinning.test": {
+   "area": "copy/*",
+   "blob": "3ee059c009642219bbc66ee625ab52d1ab74dbc0",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/s3/version_id_pinning_enabled.test": {
+   "area": "copy/*",
+   "blob": "c25688268b834e34fd83d15acbfa4ea52237b349",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "copy/test_remote_head_forbidden.test": {
+   "area": "copy/*",
+   "blob": "67d2e145b34487da148225e42e44997b3625d2e1",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require json`: serened links json, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/test_remote_head_forbidden.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "crypto/test_openssl_crypto.test": {
+   "area": "*",
+   "blob": "8e7fa21a771cb1001427eb36e6d872412ff0613c",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "curl_client/test_load_other_extensions.test": {
+   "area": "*",
+   "blob": "1f91a0519932b622287fecb15d12b388b8a1b856",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 10: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/curl_client/test_load_other_extensions.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "curl_client/test_option_errors.test": {
+   "area": "*",
+   "blob": "bdc3ffbcc5d78d437fc9f4ff70168c7b011df65c",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 12: `http_proxy` is a server-wide setting in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/curl_client/test_option_errors.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "curl_client/test_relative_path_parsing.test": {
+   "area": "*",
+   "blob": "27455ab228379f697f73934954845b3893ad74be",
+   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `set ignore_error_messages`: a setting of DuckDB's runner, dropped"
+   ]
+  },
+  "delete/test_issue_1834.test_slow": {
+   "area": "*",
+   "blob": "8c007ffff4c46dc144a8de5b04c4a60ce1e77f83",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require notwindows`: a DuckDB test configuration, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/delete/test_issue_1834.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "dotted_bucket_url.test": {
+   "area": "*",
+   "blob": "547c122fd93d477f91d1ebccd6f1a42bf9e3474b",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/dotted_bucket_url.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "extensions/version_is_valid_httpfs.test": {
+   "area": "extensions/*",
+   "blob": "4fc2319c4ed75d360720d6a118ed181ca61f21a6",
+   "dropped": "DuckDB's extension loading: serened links its extensions",
+   "edits": []
+  },
+  "full_file_download_fallback.test": {
+   "area": "*",
+   "blob": "670a6fd1fbd5d2c91182fa0b32f32e1deec06c3a",
+   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 4: `require parquet`: serened links parquet, dropped",
+    "line 6: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `require tpch`: serened links tpch, dropped"
+   ]
+  },
+  "httpfs/ca_cert_file.test": {
+   "area": "*",
+   "blob": "94a08d871080704ba6cbed224e67cdf178f7dee2",
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 59,
+      "reference": [
+       "statement error",
+       "IO Error: Cannot open file \"/home/mbkkt/interim/move-tests-logs/README.md\": No such file or directory"
+      ],
+      "source": [
+       "statement error",
+       "<REGEX>:.*SSL.*"
+      ],
+      "sql": "FROM read_blob('https://duckdb.org/')"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 15: the expected error's kind is left out: serened's errors do not carry it",
+    "line 25: `require notwindows`: a DuckDB test configuration, dropped",
+    "line 59: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/httpfs/ca_cert_file.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "httpfs/check_glob_error_message.test": {
+   "area": "*",
+   "blob": "82115998435122e8ec21a9064e3a5994e94755d7",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/httpfs/check_glob_error_message.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "httpfs/curl_space_encoding.test": {
+   "area": "*",
+   "blob": "b5020945a78754fe4649367961e02998b5cce396",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "httpfs/globbing.test": {
+   "area": "*",
+   "blob": "f77c5aa8053ebcd1fca89a7d72ea38bc1b4f7651",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: the expected error's kind is left out: serened's errors do not carry it",
+    "line 25: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/httpfs/globbing.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "httpfs/hffs.test": {
+   "area": "*",
+   "blob": "1c54140d8e225a6c6477ce90169991afe3a61797",
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 19,
+      "reference": [
+       "statement error",
+       "<slt:ignore>Failed to parse: 'hf://yepthisdoesntwork/file.parquet'. Currently DuckDB only supports querying datasets, spaces, or buckets, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>"
+      ],
+      "source": [
+       "statement error",
+       "<slt:ignore>Failed to parse: 'hf://yepthisdoesntwork/file.parquet'. Only Hugging Face datasets, spaces, or buckets are supported, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>"
+      ],
+      "sql": "FROM 'hf://yepthisdoesntwork/file.parquet'"
+     },
+     {
+      "kind": "error",
+      "line": 24,
+      "reference": [
+       "statement error",
+       "<slt:ignore>Failed to parse: 'hf://stil/not/file.parquet'. Currently DuckDB only supports querying datasets, spaces, or buckets, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>"
+      ],
+      "source": [
+       "statement error",
+       "<slt:ignore>Failed to parse: 'hf://stil/not/file.parquet'. Only Hugging Face datasets, spaces, or buckets are supported, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>"
+      ],
+      "sql": "FROM 'hf://stil/not/file.parquet'"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: the expected error's kind is left out: serened's errors do not carry it",
+    "line 14: the expected error's kind is left out: serened's errors do not carry it",
+    "line 19: the expected error's kind is left out: serened's errors do not carry it",
+    "line 24: the expected error's kind is left out: serened's errors do not carry it",
+    "line 29: the expected error's kind is left out: serened's errors do not carry it",
+    "line 34: the expected error's kind is left out: serened's errors do not carry it",
+    "line 39: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/httpfs/hffs.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "httpfs/hffs.test_slow": {
+   "area": "*",
+   "blob": "d90b799d26afdd88b86dd9b499ec0ab382da85e2",
+   "dropped": "`require-env HUGGING_FACE_TOKEN`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "httpfs/http_extra_headers_setting.test": {
+   "area": "*",
+   "blob": "81ebe27e59ddf0051a34cb86e89043609e270ce1",
+   "dropped": "`require-env PYTHON_HTTP_SERVER_URL`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "httpfs/internal_issue_2490.test": {
+   "area": "*",
+   "blob": "4aa11f76a92c997b62ce7b712678e94717c71914",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/httpfs/internal_issue_2490.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "json/table/internal_issue_6807.test_slow": {
+   "area": "json/*",
+   "blob": "32ffcdf0f256d35cb71ca7eab47c482449f1356d",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require json`: serened links json, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "json/table/read_json.test": {
+   "area": "json/*",
+   "blob": "d20b5ea40ffbe2fc713158ea7f111e02913ef168",
+   "edits": [
+    "line 5: `require json`: serened links json, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/json/table/read_json.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "json/table/read_json_auto.test_slow": {
+   "area": "json/*",
+   "blob": "8b607cdfdaa8548ec74c0f9874caa3490d34fdb5",
+   "edits": [
+    "line 5: `require json`: serened links json, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/json/table/read_json_auto.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "json/table/read_json_objects.test": {
+   "area": "json/*",
+   "blob": "ec49c45bdb98710791b97cb029c2dd68f094db22",
+   "edits": [
+    "line 5: `require json`: serened links json, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 10: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 19: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/json/table/read_json_objects.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "logging/file_system_logging.test": {
+   "area": "logging/*",
+   "blob": "211de17db95d3f1724ab3b93f7a1b68a562b0097",
+   "edits": [
+    "line 4: `require parquet`: serened links parquet, dropped",
+    "line 6: `require noforcestorage`: a DuckDB test configuration, dropped",
+    "line 8: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 20: `threads`: a DuckDB test configuration, dropped",
+    "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 46: `require httpfs`: serened links httpfs, dropped",
+    "line 51: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/logging/file_system_logging.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "logging/http_logging.test": {
+   "area": "logging/*",
+   "blob": "88b5cc8e7e18d9a225028f042abfaf96e2e1d285",
+   "edits": [
+    "line 4: `require parquet`: serened links parquet, dropped",
+    "line 6: `require httpfs`: serened links httpfs, dropped",
+    "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/logging/http_logging.test"
+    }
+   ],
+   "why": "2 records fail on duck; no good split"
+  },
+  "metadata_stats.test": {
+   "area": "*",
+   "blob": "dfe7a26a7b3b79ec3532384eb3e7397208a491de",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require json`: serened links json, dropped",
+    "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/metadata_stats.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "s3/connection_caching_s3.test": {
+   "area": "*",
+   "blob": "c82f0754897dfc55879bb39d886661f1fbde0d8e",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 10: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "line 18: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 64: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 70: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/s3/connection_caching_s3.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "s3/glob_user_agent.test": {
+   "area": "*",
+   "blob": "323777749f433260b0cac6760c549b22d86c86bc",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "s3/incorrect_s3_region.test_slow": {
+   "area": "*",
+   "blob": "374bb6fa3b9d43a90b003c0044df37d70eb9c560",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 15: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/s3/incorrect_s3_region.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "s3/incorrect_s3_region_force_download.test_slow": {
+   "area": "*",
+   "blob": "4656bd01470deb594db97bc35402fd835a095ebd",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/s3/incorrect_s3_region_force_download.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "secret/gcs_generation.test": {
+   "area": "*",
+   "blob": "9acb93dea84d9be962139c314582d95f9bff9467",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/secret/gcs_generation.test"
+    }
+   ],
+   "why": "8 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "secret/gcs_oauth.test": {
+   "area": "*",
+   "blob": "9ea458f4dbb882527b87c2e731dc16e74847c3b4",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 59: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 75: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/secret/gcs_oauth.test"
+    }
+   ],
+   "why": "12 records fail on pg; 6 records fail on duck; no good split"
+  },
+  "secret/secret_aws.test": {
+   "area": "*",
+   "blob": "f11637fe90ff7452c625b449badbec21538ba557",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "secret/secret_refresh.test": {
+   "area": "*",
+   "blob": "b4c30720ba166ac53a06b438459b5b2625fe0f11",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "secret/secret_refresh_attach.test": {
+   "area": "*",
+   "blob": "917dd2489dd6fd6c213fb554cbee9cf17a72ada6",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "secret/secret_refresh_persistent.test": {
+   "area": "*",
+   "blob": "ea3a9f825ac16cbd22661478359b47ad2e35332f",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "secret/secret_s3_requester_pays.test": {
+   "area": "*",
+   "blob": "0dd31031c74eca87705e46dcc25e8efd40e79ab7",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": []
+  },
+  "secret/test_secret_type.test": {
+   "area": "*",
+   "blob": "c964731339793e0c2bd559f209c23f4506c41fa3",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/secret/test_secret_type.test"
+    }
+   ],
+   "why": "2 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "secrets/create_secret.test_slow": {
+   "area": "secrets/*",
+   "blob": "34b6f410561fd6c0829611dbd3a5d9ac3fbda508",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 51: the expected error's kind is left out: serened's errors do not carry it",
+    "line 65: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 70: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_binding.test": {
+   "area": "secrets/*",
+   "blob": "493c7588dc131d465f383fe942f85dad78157d01",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 76: the expected error's kind is left out: serened's errors do not carry it",
+    "line 85: the expected error's kind is left out: serened's errors do not carry it",
+    "line 94: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 121: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 128: the expected error's kind is left out: serened's errors do not carry it",
+    "line 138: the expected error's kind is left out: serened's errors do not carry it",
+    "line 154: the expected error's kind is left out: serened's errors do not carry it",
+    "line 164: the expected error's kind is left out: serened's errors do not carry it",
+    "line 174: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_binding.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_cascading.test_slow": {
+   "area": "secrets/*",
+   "blob": "c756cbf612b165aa98351e6f281b62b74a82e7d6",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 40: the expected error's kind is left out: serened's errors do not carry it",
+    "line 46: the expected error's kind is left out: serened's errors do not carry it",
+    "line 52: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_cascading.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_defaults.test": {
+   "area": "secrets/*",
+   "blob": "b73fc000a41e4bcb8fc4d9388d3c3cb70f4b991d",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_defaults.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_gcs.test_slow": {
+   "area": "secrets/*",
+   "blob": "7d8aa93dc752b4304725f8e5fb8a3701fb46b197",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 28: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_gcs.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_hffs.test": {
+   "area": "secrets/*",
+   "blob": "a55db6291a93ac13f417647fb8e5f0bd712b50f8",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 24: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_hffs.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_invalid_map.test": {
+   "area": "secrets/*",
+   "blob": "518a477e273fb7a1893b674ff5f18479b98be128",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: the expected error's kind is left out: serened's errors do not carry it",
+    "line 16: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/secrets/create_secret_invalid_map.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "secrets/create_secret_minio.test": {
+   "area": "secrets/*",
+   "blob": "922834a505b3fcdbca870bf06e0eb159491fd04d",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "secrets/create_secret_name_conflicts.test": {
+   "area": "secrets/*",
+   "blob": "c7fd2e1f7a92becf8003e634c727c22b11793d70",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 15: the expected error's kind is left out: serened's errors do not carry it",
+    "line 28: the expected error's kind is left out: serened's errors do not carry it",
+    "line 33: the expected error's kind is left out: serened's errors do not carry it",
+    "line 42: the expected error's kind is left out: serened's errors do not carry it",
+    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 53: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 62: the expected error's kind is left out: serened's errors do not carry it",
+    "line 76: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_name_conflicts.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_non_writable_persistent_dir.test": {
+   "area": "secrets/*",
+   "blob": "09b7547dfaeacb42df0aa6dc5b3196631aa4413a",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 14: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 32: `restart` restarts serened: each connection opens a new session on its next record"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_non_writable_persistent_dir.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_overwriting.test": {
+   "area": "secrets/*",
+   "blob": "684b6cea255e1ed371c0538ef40ce24b9ba9007a",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 18: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 23: the expected error's kind is left out: serened's errors do not carry it",
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 68: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_overwriting.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_persistence.test": {
+   "area": "secrets/*",
+   "blob": "e02dcacba85ee1086186c8c4ce6bd303b0da0f42",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 54: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 60: the expected error's kind is left out: serened's errors do not carry it",
+    "line 68: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 74: the expected error's kind is left out: serened's errors do not carry it",
+    "line 82: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 95: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 101: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 126: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 132: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 145: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 150: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 156: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 168: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 178: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 183: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 189: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_persistence_error_handling.test": {
+   "area": "secrets/*",
+   "blob": "29815f8e4ef89f5df78b6321cffc22ef255c82a0",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 24: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 32: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence_error_handling.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_r2.test": {
+   "area": "secrets/*",
+   "blob": "785acaf0ff103a1af04f3b783972c1b58a166c14",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 34: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 40: the expected error's kind is left out: serened's errors do not carry it",
+    "line 51: the expected error's kind is left out: serened's errors do not carry it",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_r2.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_r2_serialization.test": {
+   "area": "secrets/*",
+   "blob": "b54d8a194c0d917b4562f0bb5e862be33d849181",
+   "edits": [
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `require parquet`: serened links parquet, dropped",
+    "line 11: `load`: serened keeps the test's database itself, dropped",
+    "line 14: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 32: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 37: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 41: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 52: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 59: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 66: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_r2_serialization.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_s3_serialization.test": {
+   "area": "secrets/*",
+   "blob": "c1ed785fea811bb1cea3a2365ac05973e1e6d1ee",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: `load`: serened keeps the test's database itself, dropped",
+    "line 12: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 65: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 72: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 76: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 87: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 94: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 101: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 108: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_s3_serialization.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_scope_matching.test": {
+   "area": "secrets/*",
+   "blob": "598b3c2c7b48f56f8c50d9fe963c5ed635da03d9",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 8: `require httpfs`: serened links httpfs, dropped",
+    "line 10: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 56: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_scope_matching.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/create_secret_settings.test": {
+   "area": "secrets/*",
+   "blob": "f420476ece2032bcc54ff4d2e3158cd36bdfb2a0",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 27: the expected error's kind is left out: serened's errors do not carry it",
+    "line 32: the expected error's kind is left out: serened's errors do not carry it",
+    "line 44: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 55: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 65: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_settings.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_storage_backends.test": {
+   "area": "secrets/*",
+   "blob": "55d6ce5972daa7adc9bc5615c77c04f1e2bb2004",
+   "edits": [
+    "line 5: `load`: serened keeps the test's database itself, dropped",
+    "line 8: `require httpfs`: serened links httpfs, dropped",
+    "line 11: `allow_persistent_secrets` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 14: the expected error's kind is left out: serened's errors do not carry it",
+    "line 19: the expected error's kind is left out: serened's errors do not carry it",
+    "line 25: the expected error's kind is left out: serened's errors do not carry it",
+    "line 30: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 63: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 81: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 101: the expected error's kind is left out: serened's errors do not carry it",
+    "line 106: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_storage_backends.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/create_secret_transactional.test": {
+   "area": "secrets/*",
+   "blob": "7ccfd91b4bc6e984494198939734715408cc261c",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 12: `threads`: a DuckDB test configuration, dropped",
+    "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 71: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 98: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 126: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 139: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_transactional.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/persistent_key_value_secret.test": {
+   "area": "secrets/*",
+   "blob": "d27aa8906edd985d50914ded8ba905e2e5679a3b",
+   "edits": [
+    "line 4: `load`: serened keeps the test's database itself, dropped",
+    "line 6: `require httpfs`: serened links httpfs, dropped",
+    "line 8: `require json`: serened links json, dropped",
+    "line 18: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 22: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/persistent_key_value_secret.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "secrets/s3_url_scheme_aliases.test": {
+   "area": "secrets/*",
+   "blob": "6c4a06bcaf758edf2c92de5c3b7c7c6d645b93cf",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 11: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 117: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/secrets/s3_url_scheme_aliases.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "secrets/secret_compatibility_httpfs.test": {
+   "area": "secrets/*",
+   "blob": "6ae522d904d5a4520b9d29c3cb9620140d787c19",
+   "dropped": "`require-env TEST_PERSISTENT_SECRETS_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "secrets/secret_types_function.test": {
+   "area": "secrets/*",
+   "blob": "220fbb79a7dea4244140e2e015223808d6e11559",
+   "dropped": "tests DuckDB's extension autoloading",
+   "edits": [
+    "line 7: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: `require httpfs`: serened links httpfs, dropped"
+   ]
+  },
+  "settings/test_disabled_file_system_httpfs.test": {
+   "area": "settings/*",
+   "blob": "e821f5873e931f16dfa91f9fa3d9dff4a3304b0d",
+   "dropped": "tests DuckDB's extension autoloading",
+   "edits": [
+    "line 5: `require skip_reload`: a DuckDB test configuration, dropped"
+   ]
+  },
+  "storage/encryption/temp_files/encrypted_out_of_core.test_slow": {
+   "area": "storage/*",
+   "blob": "a61c49231c1b442bfd5444d6450a20cee482cad7",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require tpch`: serened links tpch, dropped",
+    "line 14: `temp_file_encryption` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 28: `threads`: a DuckDB test configuration, dropped",
+    "line 9: ATTACH creates our database",
+    "line 9: creates databases, which are server-wide: the file runs on a server of its own"
+   ]
+  },
+  "storage/external_file_cache/external_file_cache_httpfs.test": {
+   "area": "storage/*",
+   "blob": "0b1e70a53f610eec5404f1610f0b34b22388b91d",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 19: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 14: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_httpfs.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "storage/external_file_cache/external_file_cache_read_blob.test_slow": {
+   "area": "storage/*",
+   "blob": "ebaf69dd09aeae84508008a60a137b72d557abfc",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 12: `external_file_cache_remote_max_block_size` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_read_blob.test_slow"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "storage/invalid_unicode_scrambled.test_slow": {
+   "area": "storage/*",
+   "blob": "2af3750177ddef8860886c758d439233625379a1",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "test_headers_parsed.test": {
+   "area": "*",
+   "blob": "927776ea292112e9a525d2afc0f16a91f8f12838",
+   "edits": [
+    "line 5: `require httpfs`: serened links httpfs, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 44: DuckDB's duckdb_* system functions are serened's sdb_*"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_httpfs/test_headers_parsed.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "test_read_public_bucket.test": {
+   "area": "*",
+   "blob": "0293e308de754e23b7ac08aa3ff48299efc71b42",
+   "dropped": "`require-env S3_TEST_SERVER_AVAILABLE 1`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped",
+    "line 7: `require httpfs`: serened links httpfs, dropped"
+   ]
+  }
+ },
+ "upstream": "24ccb6b9a37b0929d159a9841db601bf329341ad"
+}

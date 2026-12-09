@@ -1,0 +1,4109 @@
+{
+ "duckdb": "2.0.1",
+ "files": {
+  "crs/crs_propagation.test": {
+   "area": "*",
+   "blob": "0eca26c1963aacae4921698047f378898b64f9a5",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 28: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/crs/crs_propagation.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "export_import_csv.test": {
+   "area": "*",
+   "blob": "7152f5bd309011e7efc071f6ff3cc5a842811d12",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/export_import_csv.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/gdal_axis_order.test": {
+   "area": "*",
+   "blob": "086a3793d72ea095d0ef32f7e6416fbb344dd71e",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 30,
+      "reference": [
+       "010100000000000000000059400000000000000000"
+      ],
+      "source": [
+       "POINT (100 0)"
+      ],
+      "sql": "select geom from st_read('${__TEST_DIR__}/output.kml');"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-10",
+      "22-33"
+     ],
+     "path": "any/duck/duckdb_spatial/gdal/gdal_axis_order.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-20"
+     ],
+     "path": "sdb/duck/duckdb_spatial/gdal/gdal_axis_order.test"
+    }
+   ],
+   "why": "split: duck 6 records, sdb 5 records"
+  },
+  "gdal/gdal_filter_pushdown.test": {
+   "area": "*",
+   "blob": "4b8de39001d7fbd37d36e1dac69606eb69057aa4",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/gdal/gdal_filter_pushdown.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "gdal/gdal_read.test": {
+   "area": "*",
+   "blob": "a3c1fe91656b338503c740b83c2c65e2f18ed65f",
+   "data": [
+    "test/data/amsterdam_roads.fgb",
+    "test/data/amsterdam_roads_50.geojson"
+   ],
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 12: a write to DuckDB's data goes to the test's directory: the data is shared"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-9"
+     ],
+     "path": "any/duck/duckdb_spatial/gdal/gdal_read.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-1",
+      "8-31"
+     ],
+     "path": "sdb/duck/duckdb_spatial/gdal/gdal_read.test"
+    }
+   ],
+   "why": "split: duck 3 records, sdb 6 records"
+  },
+  "gdal/gdal_shapefile.test": {
+   "area": "*",
+   "blob": "372b08cf5594f4228c8f4f0b08e13c618ffb05a0",
+   "data": [
+    "test/data/nyc_export/geo_export_42c9a823-5465-4f85-80b3-b294002094f2.shp"
+   ],
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/gdal_shapefile.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/gdal_vsi.test": {
+   "area": "*",
+   "blob": "a6d6faed4bedc1c103f257de05d3791e0e22a7c6",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: `enable_external_access` is a server-wide setting in serened: the file runs on a server of its own"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/gdal/gdal_vsi.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "gdal/st_read_gdb.test": {
+   "area": "*",
+   "blob": "04f7f27f2a0e1f36b123ac2c48be4f5190c4643b",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 19,
+      "reference": [
+       "1\t10\t0101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "1\t10\tPOINT (1 2)"
+      ],
+      "sql": "FROM st_read('${__TEST_DIR__}/test.gdb');"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_read_gdb.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/st_read_gpkg_fid.test": {
+   "area": "*",
+   "blob": "f04319931feee247fba777129540919b197bd430",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_read_gpkg_fid.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/st_read_order.test": {
+   "area": "*",
+   "blob": "99e340f32e29d4858a5527fa026a2b3a4358787e",
+   "data": [
+    "test/data/amsterdam_roads.fgb"
+   ],
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "service\t010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41"
+      ],
+      "source": [
+       "service\tLINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)"
+      ],
+      "sql": "SELECT kind, geom FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
+     },
+     {
+      "kind": "values",
+      "line": 9,
+      "reference": [
+       "010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41\tservice"
+      ],
+      "source": [
+       "LINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)\tservice"
+      ],
+      "sql": "SELECT geom, kind FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
+     },
+     {
+      "kind": "values",
+      "line": 14,
+      "reference": [
+       "010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41"
+      ],
+      "source": [
+       "LINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)"
+      ],
+      "sql": "SELECT geom FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
+     },
+     {
+      "kind": "values",
+      "line": 24,
+      "reference": [
+       "service\t010200000002000000D2AD80D5B6E920418EB61D6C442A5A41B3D99801A8E9204197CC6F89472A5A41\tservice"
+      ],
+      "source": [
+       "service\tLINESTRING (554203.4169973677 6859025.689313544, 554196.0031192809 6859038.14744868)\tservice"
+      ],
+      "sql": "SELECT kind, geom, kind FROM st_read('${TEST_RESOURCES}/duckdb_spatial/test/data/amsterdam_roads.fgb') LIMIT 1;"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_read_order.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/st_read_xlsx.test": {
+   "area": "*",
+   "blob": "fd4692bc3884fde373a1f98b54e10d8038ef59a6",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_read_xlsx.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/st_write_basic.test": {
+   "area": "*",
+   "blob": "dc27f3916081ead353c68f1b8dadadac1da71d6f",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_write_basic.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "gdal/st_write_types.test": {
+   "area": "*",
+   "blob": "0fbacbb6b69a2b2de74589830e02a0ac4656c829",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 24,
+      "reference": [
+       "1\t10\t010100000000000000000000000000000000000000",
+       "2\t20\t01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+       "3\t30\t0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000",
+       "4\t40\t0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F",
+       "5\t50\t01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840",
+       "6\t60\t0106000000020000000103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000010300000001000000050000000000000000000040000000000000004000000000000008400000000000000040000000000000084000000000000008400000000000000040000000000000084000000000000000400000000000000040"
+      ],
+      "source": [
+       "1\t10.0\tPOINT (0 0)",
+       "2\t20.0\tLINESTRING (0 0, 1 1)",
+       "3\t30.0\tPOLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))",
+       "4\t40.0\tMULTIPOINT (0 0, 1 1)",
+       "5\t50.0\tMULTILINESTRING ((0 0, 1 1), (2 2, 3 3))",
+       "6\t60.0\tMULTIPOLYGON (((0 0, 1 0, 1 1, 0 1, 0 0)), ((2 2, 3 2, 3 3, 2 3, 2 2)))"
+      ],
+      "sql": "SELECT id, value, geom,  FROM st_read('${__TEST_DIR__}/st_write_geometry.geojson') ORDER BY id"
+     },
+     {
+      "kind": "values",
+      "line": 36,
+      "reference": [
+       "1\t10\t010100000000000000000000000000000000000000",
+       "2\t20\t01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+       "3\t30\t0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000",
+       "4\t40\t0104000000020000000101000000000000000000000000000000000000000101000000000000000000F03F000000000000F03F",
+       "5\t50\t01050000000200000001020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F0102000000020000000000000000000040000000000000004000000000000008400000000000000840",
+       "6\t60\t0106000000020000000103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000010300000001000000050000000000000000000040000000000000004000000000000008400000000000000040000000000000084000000000000008400000000000000040000000000000084000000000000000400000000000000040"
+      ],
+      "source": [
+       "1\t10.0\tPOINT (0 0)",
+       "2\t20.0\tLINESTRING (0 0, 1 1)",
+       "3\t30.0\tPOLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))",
+       "4\t40.0\tMULTIPOINT (0 0, 1 1)",
+       "5\t50.0\tMULTILINESTRING ((0 0, 1 1), (2 2, 3 3))",
+       "6\t60.0\tMULTIPOLYGON (((0 0, 1 0, 1 1, 0 1, 0 0)), ((2 2, 3 2, 3 3, 2 3, 2 2)))"
+      ],
+      "sql": "SELECT id, value, ST_GeomFromWKB(wkb_geometry),  FROM st_read('${__TEST_DIR__}/st_write_geometry.geojson', keep_wkb = tr"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/gdal/st_write_types.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/geometry_types.test": {
+   "area": "*",
+   "blob": "10e1ffa6931e0409985e0f755386796028e05ea8",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 88,
+      "reference": [
+       "(1,2)\t0101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "POINT (1 2)\tPOINT (1 2)"
+      ],
+      "sql": "SELECT geom::POINT_2D,"
+     },
+     {
+      "kind": "values",
+      "line": 96,
+      "reference": [
+       "(1,2,0)\t01E9030000000000000000F03F00000000000000400000000000000000\t(1,2)",
+       "(1,2,3)\t01E9030000000000000000F03F00000000000000400000000000000840\t(1,2)"
+      ],
+      "source": [
+       "POINT Z (1 2 0)\tPOINT Z (1 2 0)\tPOINT (1 2)",
+       "POINT Z (1 2 3)\tPOINT Z (1 2 3)\tPOINT (1 2)"
+      ],
+      "sql": "SELECT geom::POINT_3D,"
+     },
+     {
+      "kind": "values",
+      "line": 109,
+      "reference": [
+       "(1,2,0,0)\t01B90B0000000000000000F03F000000000000004000000000000000000000000000000000\t(1,2)",
+       "(1,2,3,4)\t01B90B0000000000000000F03F000000000000004000000000000008400000000000001040\t(1,2)"
+      ],
+      "source": [
+       "POINT ZM (1 2 0 0)",
+       "POINT ZM (1 2 0 0)",
+       "POINT (1 2)",
+       "POINT ZM (1 2 3 4)",
+       "POINT ZM (1 2 3 4)",
+       "POINT (1 2)"
+      ],
+      "sql": "SELECT geom::POINT_4D,"
+     },
+     {
+      "kind": "values",
+      "line": 126,
+      "reference": [
+       "{\"(1,1)\",\"(2,2)\"}\t010200000002000000000000000000F03F000000000000F03F00000000000000400000000000000040"
+      ],
+      "source": [
+       "LINESTRING (1 1, 2 2)\tLINESTRING (1 1, 2 2)"
+      ],
+      "sql": "SELECT geom::LINESTRING_2D,"
+     },
+     {
+      "kind": "values",
+      "line": 134,
+      "reference": [
+       "{\"(1,1,0)\",\"(2,2,0)\"}\t01EA03000002000000000000000000F03F000000000000F03F0000000000000000000000000000004000000000000000400000000000000000\t{\"(1,1)\",\"(2,2)\"}",
+       "{\"(1,1,1)\",\"(2,2,2)\"}\t01EA03000002000000000000000000F03F000000000000F03F000000000000F03F000000000000004000000000000000400000000000000040\t{\"(1,1)\",\"(2,2)\"}"
+      ],
+      "source": [
+       "LINESTRING Z (1 1 0, 2 2 0)\tLINESTRING Z (1 1 0, 2 2 0)\tLINESTRING (1 1, 2 2)",
+       "LINESTRING Z (1 1 1, 2 2 2)\tLINESTRING Z (1 1 1, 2 2 2)\tLINESTRING (1 1, 2 2)"
+      ],
+      "sql": "SELECT geom::LINESTRING_3D,"
+     },
+     {
+      "kind": "values",
+      "line": 147,
+      "reference": [
+       "{{\"(1,1)\",\"(2,2)\",\"(3,3)\",\"(1,1)\"}}\t01030000000100000004000000000000000000F03F000000000000F03F0000000000000040000000000000004000000000000008400000000000000840000000000000F03F000000000000F03F"
+      ],
+      "source": [
+       "POLYGON ((1 1, 2 2, 3 3, 1 1))\tPOLYGON ((1 1, 2 2, 3 3, 1 1))"
+      ],
+      "sql": "SELECT geom::POLYGON_2D,"
+     },
+     {
+      "kind": "values",
+      "line": 155,
+      "reference": [
+       "{{\"(1,1,0)\",\"(2,2,0)\",\"(3,3,0)\",\"(1,1,0)\"}}\t01EB0300000100000004000000000000000000F03F000000000000F03F0000000000000000000000000000004000000000000000400000000000000000000000000000084000000000000008400000000000000000000000000000F03F000000000000F03F0000000000000000\t{{\"(1,1)\",\"(2,2)\",\"(3,3)\",\"(1,1)\"}}",
+       "{{\"(1,1,1)\",\"(2,2,2)\",\"(3,3,3)\",\"(1,1,1)\"}}\t01EB0300000100000004000000000000000000F03F000000000000F03F000000000000F03F000000000000004000000000000000400000000000000040000000000000084000000000000008400000000000000840000000000000F03F000000000000F03F000000000000F03F\t{{\"(1,1)\",\"(2,2)\",\"(3,3)\",\"(1,1)\"}}"
+      ],
+      "source": [
+       "POLYGON Z ((1 1 0, 2 2 0, 3 3 0, 1 1 0))\tPOLYGON Z ((1 1 0, 2 2 0, 3 3 0, 1 1 0))\tPOLYGON ((1 1, 2 2, 3 3, 1 1))",
+       "POLYGON Z ((1 1 1, 2 2 2, 3 3 3, 1 1 1))\tPOLYGON Z ((1 1 1, 2 2 2, 3 3 3, 1 1 1))\tPOLYGON ((1 1, 2 2, 3 3, 1 1))"
+      ],
+      "sql": "SELECT geom::POLYGON_3D,"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 66: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 109: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 134: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 155: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/geometry_types.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/geometry_version.test": {
+   "area": "*",
+   "blob": "0cf2652e331b4c9bfd46b8b0827021452e2dd060",
+   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it"
+   ]
+  },
+  "geometry/op_intersect.test": {
+   "area": "*",
+   "blob": "b170fdbbf2c6e2b551c4b764fc3aaf6bb96eec71",
+   "edits": [],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geometry/op_intersect.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "geometry/st_2d_fromwkb.test": {
+   "area": "*",
+   "blob": "8484bfced471a18a65a7621e5c9304fe76b7cdc4",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 6,
+      "reference": [
+       "(1,2)"
+      ],
+      "source": [
+       "POINT (1 2)"
+      ],
+      "sql": "select ST_Point2DFromWKB(ST_AsWKB(ST_Point(1, 2)));"
+     },
+     {
+      "kind": "values",
+      "line": 11,
+      "reference": [
+       "{\"(0,0)\",\"(1,1)\",\"(2,2)\"}"
+      ],
+      "source": [
+       "LINESTRING (0 0, 1 1, 2 2)"
+      ],
+      "sql": "SELECT ST_Linestring2DFromWKB(ST_AsWKB(ST_GeomFromText('LINESTRING(0 0, 1 1, 2 2)')));"
+     },
+     {
+      "kind": "values",
+      "line": 16,
+      "reference": [
+       "{{\"(0,0)\",\"(1,0)\",\"(1,1)\",\"(0,1)\",\"(0,0)\"}}"
+      ],
+      "source": [
+       "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"
+      ],
+      "sql": "SELECT ST_Polygon2DFromWKB(ST_AsWKB(ST_GeomFromText('POLYGON((0 0, 1 0, 1 1, 0 1, 0 0))')));"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 21: the expected error's kind is left out: serened's errors do not carry it",
+    "line 26: the expected error's kind is left out: serened's errors do not carry it",
+    "line 31: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_2d_fromwkb.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_affine.test": {
+   "area": "*",
+   "blob": "a3f9a63752f8f6aad55c7d9a45a06b8a0e1156e1",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 7,
+      "reference": [
+       "010100000000000000000008400000000000001040"
+      ],
+      "source": [
+       "POINT (3 4)"
+      ],
+      "sql": "SELECT ST_Affine(ST_Point(1, 1), 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 0);"
+     },
+     {
+      "kind": "values",
+      "line": 12,
+      "reference": [
+       "010100000000000000000018400000000000001840"
+      ],
+      "source": [
+       "POINT (1 1)"
+      ],
+      "sql": "SELECT ST_Affine(ST_Point(1, 1), 1, 0, 5, 0, 1, 5, 0, 0, 1, 0, 0, 0);"
+     },
+     {
+      "kind": "values",
+      "line": 17,
+      "reference": [
+       "010100000000000000000008400000000000001040"
+      ],
+      "source": [
+       "POINT (3 4)"
+      ],
+      "sql": "SELECT ST_Translate(ST_Point(1, 1), 2, 3);"
+     },
+     {
+      "kind": "values",
+      "line": 22,
+      "reference": [
+       "01E9030000000000000000144000000000000014400000000000000840"
+      ],
+      "source": [
+       "POINT Z (2 3 4)"
+      ],
+      "sql": "SELECT ST_Translate(ST_GeomFromText('POINT Z(1 2 3)'), 1, 1, 1);"
+     },
+     {
+      "kind": "values",
+      "line": 27,
+      "reference": [
+       "01E90300000000000000001C4000000000000026400000000000000840"
+      ],
+      "source": [
+       "POINT Z (3 5 3)"
+      ],
+      "sql": "SELECT ST_Translate(ST_GeomFromText('POINT Z(1 2 3)'), 2, 3);"
+     },
+     {
+      "kind": "values",
+      "line": 32,
+      "reference": [
+       "01E9030000000000000000004000000000000010400000000000001840"
+      ],
+      "source": [
+       "POINT Z (2 4 6)"
+      ],
+      "sql": "SELECT ST_Scale(ST_GeomFromText('POINT Z(1 2 3)'), 2, 2, 2);"
+     },
+     {
+      "kind": "values",
+      "line": 37,
+      "reference": [
+       "0\t-1"
+      ],
+      "source": [
+       "0.0\t0.0"
+      ],
+      "sql": "SELECT round(ST_X(g), 9), round(ST_Y(g), 9) FROM (SELECT ST_RotateX(ST_Point(0, 1), pi() / 2) AS g);"
+     },
+     {
+      "kind": "values",
+      "line": 42,
+      "reference": [
+       "1\t0"
+      ],
+      "source": [
+       "0.0\t0.0"
+      ],
+      "sql": "SELECT round(ST_X(g), 9), round(ST_Y(g), 9) FROM (SELECT ST_RotateY(ST_Point(1, 0), pi() / 2) AS g);"
+     },
+     {
+      "kind": "values",
+      "line": 47,
+      "reference": [
+       "01D1070000000000000000224000000000000022400000000000001C40"
+      ],
+      "source": [
+       "POINT M (2 3 7)"
+      ],
+      "sql": "SELECT ST_Translate(ST_GeomFromText('POINT M(1 2 7)'), 1, 1, 1);"
+     },
+     {
+      "kind": "values",
+      "line": 52,
+      "reference": [
+       "01B90B00000000000000001440000000000000144000000000000008400000000000000000"
+      ],
+      "source": [
+       "POINT ZM (2 3 4 7)"
+      ],
+      "sql": "SELECT ST_Translate(ST_GeomFromText('POINT ZM(1 2 3 7)'), 1, 1, 1);"
+     },
+     {
+      "kind": "values",
+      "line": 57,
+      "reference": [
+       "01B90B00000000000000000040000000000000104000000000000008400000000000000000"
+      ],
+      "source": [
+       "POINT ZM (2 4 3 7)"
+      ],
+      "sql": "SELECT ST_Affine(ST_GeomFromText('POINT ZM(1 2 3 7)'), 2, 0, 0, 2, 0, 0);"
+     },
+     {
+      "kind": "values",
+      "line": 62,
+      "reference": [
+       "01D207000002000000000000000000004000000000000000400000000000002440000000000000104000000000000010400000000000002840"
+      ],
+      "source": [
+       "LINESTRING M (2 2 5, 4 4 6)"
+      ],
+      "sql": "SELECT ST_Scale(ST_GeomFromText('LINESTRING M(1 1 5, 2 2 6)'), 2, 2, 2);"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_affine.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_area.test": {
+   "area": "*",
+   "blob": "1f8766465bdd5693a9a122dc05190cce36f591a9",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 96: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 112: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 122: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_area.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_asgeojson.test": {
+   "area": "*",
+   "blob": "20ac4e234ddc297208bbac7da28e38a42ba81aac",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 47,
+      "reference": [
+       "010100000000000000000000000000000000000000",
+       "0101000000000000000000F87F000000000000F87F",
+       "010200000000000000",
+       "01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F",
+       "010300000000000000",
+       "0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000"
+      ],
+      "source": [
+       "POINT EMPTY",
+       "POINT (0 0)",
+       "LINESTRING EMPTY",
+       "LINESTRING (0 0, 1 1)",
+       "POLYGON EMPTY",
+       "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"
+      ],
+      "sql": "SELECT ST_GeomFromGeoJSON(ST_AsGeoJSON(geom)) FROM types;"
+     },
+     {
+      "kind": "values",
+      "line": 68,
+      "reference": [
+       "01E9030000000000000000F03F00000000000000400000000000000840"
+      ],
+      "source": [
+       "POINT Z (1 2 3)"
+      ],
+      "sql": "SELECT ST_GeomFromGeoJSON('{\"type\":\"Point\",\"coordinates\":[1.0,2.0,3.0]}');"
+     },
+     {
+      "kind": "values",
+      "line": 74,
+      "reference": [
+       "01EA03000002000000000000000000F03F00000000000000400000000000000840000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "LINESTRING Z (1 2 3, 4 5 6)"
+      ],
+      "sql": "SELECT ST_GeomFromGeoJSON('{\"type\":\"LineString\",\"coordinates\":[[1.0,2.0,3.0],[4.0,5.0,6.0]]}');"
+     },
+     {
+      "kind": "values",
+      "line": 80,
+      "reference": [
+       "01EB0300000100000004000000000000000000F03F000000000000004000000000000008400000000000001040000000000000144000000000000018400000000000001C4000000000000020400000000000002240000000000000F03F00000000000000400000000000000840"
+      ],
+      "source": [
+       "POLYGON Z ((1 2 3, 4 5 6, 7 8 9, 1 2 3))"
+      ],
+      "sql": "SELECT ST_GeomFromGeoJSON('{\"type\":\"Polygon\",\"coordinates\":[[[1.0,2.0,3.0],[4.0,5.0,6.0],[7.0,8.0,9.0],[1.0,2.0,3.0]]]}'"
+     },
+     {
+      "kind": "values",
+      "line": 85,
+      "reference": [
+       "01EC0300000200000001E9030000000000000000F03F0000000000000040000000000000084001E9030000000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "MULTIPOINT Z (1 2 3, 4 5 6)"
+      ],
+      "sql": "SELECT ST_GeomFromGeoJSON('{\"type\":\"MultiPoint\",\"coordinates\":[[1.0,2.0,3.0],[4.0,5.0,6.0]]}');"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 6: `require json`: serened links json, dropped",
+    "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_asgeojson.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_ashexwkb.test": {
+   "area": "*",
+   "blob": "fb58082bd8a0c76004b8702468a1f75107f29054",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "01030000000100000005000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0))"
+      ],
+      "sql": "SELECT ST_GeomFromHEXWKB(ST_AsHEXWKB(ST_GeomFromText('POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0))')));"
+     },
+     {
+      "kind": "values",
+      "line": 19,
+      "reference": [
+       "010300000001000000040000003A0D9D1BD96A2041DD7785E876C8594104540619C66A2041BB3961E381C85941D9FE2983826A2041E0BCADCA81C859413A0D9D1BD96A2041DD7785E876C85941"
+      ],
+      "source": [
+       "POLYGON ((537964.5539325841 6758875.633146253, 537955.0488764052 6758919.552809174, 537921.2561797752 6758919.166854113, 537964.5539325841 6758875.633146253))"
+      ],
+      "sql": "SELECT ST_GeomFROMHEXWKB('0103000020FB0B000001000000040000003A0D9D1BD96A2041DD7785E876C8594104540619C66A2041BB3961E381C8"
+     },
+     {
+      "kind": "values",
+      "line": 25,
+      "reference": [
+       "01EB030000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000000000000000F03F"
+      ],
+      "source": [
+       "POLYGON Z ((0 0 1, 0 1 1, 1 1 1, 1 0 1, 0 0 1))"
+      ],
+      "sql": "SELECT ST_GeomFROMHEXWKB('0103000080010000000500000000000000000000000000000000000000000000000000F03F00000000000000000000"
+     },
+     {
+      "kind": "values",
+      "line": 31,
+      "reference": [
+       "01D3070000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000000000000000F03F"
+      ],
+      "source": [
+       "POLYGON M ((0 0 1, 0 1 1, 1 1 1, 1 0 1, 0 0 1))"
+      ],
+      "sql": "SELECT ST_GeomFROMHEXWKB('0103000040010000000500000000000000000000000000000000000000000000000000F03F00000000000000000000"
+     },
+     {
+      "kind": "values",
+      "line": 37,
+      "reference": [
+       "01BB0B0000010000000500000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000040000000000000F03F000000000000F03F000000000000F03F0000000000000840000000000000F03F0000000000000000000000000000F03F000000000000104000000000000000000000000000000000000000000000F03F0000000000001440"
+      ],
+      "source": [
+       "POLYGON ZM ((0 0 1 1, 0 1 1 2, 1 1 1 3, 1 0 1 4, 0 0 1 5))"
+      ],
+      "sql": "SELECT ST_GeomFROMHEXWKB('01030000C0010000000500000000000000000000000000000000000000000000000000F03F000000000000F03F0000"
+     },
+     {
+      "kind": "values",
+      "line": 108,
+      "reference": [
+       "01010000000000000000000000000000000000F03F"
+      ],
+      "source": [
+       "POINT (0 1)"
+      ],
+      "sql": "SELECT ST_GeomFromHEXWKB('000000000100000000000000003ff0000000000000')"
+     },
+     {
+      "kind": "values",
+      "line": 113,
+      "reference": [
+       "0102000000020000000000000000000000000000000000F03F00000000000000400000000000000840"
+      ],
+      "source": [
+       "LINESTRING (0 1, 2 3)"
+      ],
+      "sql": "SELECT ST_GeomFromHEXWKB('00000000020000000200000000000000003ff000000000000040000000000000004008000000000000')"
+     },
+     {
+      "kind": "values",
+      "line": 118,
+      "reference": [
+       "0103000000010000000500000000000000000000000000000000000000000000000000F03F0000000000000000000000000000F03F000000000000F03F0000000000000000000000000000F03F00000000000000000000000000000000"
+      ],
+      "source": [
+       "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))"
+      ],
+      "sql": "SELECT ST_GeomFromHEXWKB('00000000030000000100000005000000000000000000000000000000003ff000000000000000000000000000003ff0"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 43: the expected error's kind is left out: serened's errors do not carry it",
+    "line 48: the expected error's kind is left out: serened's errors do not carry it",
+    "line 87: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_ashexwkb.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_assvg.test": {
+   "area": "*",
+   "blob": "866ccd0ce5c5923c5201faded569dc014270aac3",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_assvg.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_astext.test": {
+   "area": "*",
+   "blob": "023fb09d75eb833c9b1b615709e00b54a26c16da",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "0106000000010000000103000000020000000400000000000000000000000000000000000000000000000000F03F000000000000F03F00000000000000400000000000000040000000000000000000000000000000000400000000000000000000000000000000000000000000000000F03F000000000000F03F0000000000000040000000000000004000000000000000000000000000000000"
+      ],
+      "source": [
+       "MULTIPOLYGON (((0 0, 1 1, 2 2, 0 0), (0 0, 1 1, 2 2, 0 0)))"
+      ],
+      "sql": "SELECT ST_GeomFromText('MULTIPOLYGON (((0 0, 1 1, 2 2, 0 0), (0 0, 1 1, 2 2, 0 0)))');"
+     },
+     {
+      "kind": "values",
+      "line": 11,
+      "reference": [
+       "01EE0300000100000001EB0300000200000004000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F00000000000000400000000000000040000000000000004000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000004000000000000000400000000000000040000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "MULTIPOLYGON Z (((0 0 0, 1 1 1, 2 2 2, 0 0 0), (0 0 0, 1 1 1, 2 2 2, 0 0 0)))"
+      ],
+      "sql": "SELECT ST_GeomFromText('MULTIPOLYGON Z(((0 0 0, 1 1 1, 2 2 2, 0 0 0), (0 0 0, 1 1 1, 2 2 2, 0 0 0)))');"
+     },
+     {
+      "kind": "values",
+      "line": 17,
+      "reference": [
+       "01D60700000100000001D30700000200000004000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F00000000000000400000000000000040000000000000004000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000004000000000000000400000000000000040000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "MULTIPOLYGON M (((0 0 0, 1 1 1, 2 2 2, 0 0 0), (0 0 0, 1 1 1, 2 2 2, 0 0 0)))"
+      ],
+      "sql": "SELECT ST_GeomFromText('MULTIPOLYGON M(((0 0 0, 1 1 1, 2 2 2, 0 0 0), (0 0 0, 1 1 1, 2 2 2, 0 0 0)))');"
+     },
+     {
+      "kind": "values",
+      "line": 23,
+      "reference": [
+       "01BE0B00000100000001BB0B000002000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F00000000000000400000000000000040000000000000004000000000000000400000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F00000000000000400000000000000040000000000000004000000000000000400000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "MULTIPOLYGON ZM (((0 0 0 0, 1 1 1 1, 2 2 2 2, 0 0 0 0), (0 0 0 0, 1 1 1 1, 2 2 2 2, 0 0 0 0)))"
+      ],
+      "sql": "SELECT ST_GeomFromText('MULTIPOLYGON ZM(((0 0 0 0, 1 1 1 1, 2 2 2 2, 0 0 0 0), (0 0 0 0, 1 1 1 1, 2 2 2 2, 0 0 0 0)))');"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_astext.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_aswkb.test": {
+   "area": "*",
+   "blob": "3ba00c7f6054a40d056482b45fedd0c27e896cc1",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 103: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 142: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_aswkb.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_azimuth.test": {
+   "area": "*",
+   "blob": "36e0a6797a85a3604b01fda9377320a9ccf728ac",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 68: the expected error's kind is left out: serened's errors do not carry it",
+    "line 73: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_azimuth.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_centroid.test": {
+   "area": "*",
+   "blob": "b173512df674976f96ee2e513ab94bb2eb00a32b",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "(0,0)"
+      ],
+      "source": [
+       "POINT (0 0)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POINT(0 0)')::POINT_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 11,
+      "reference": [
+       "(1,1)"
+      ],
+      "source": [
+       "POINT (1 1)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('LINESTRING(0 0, 1 1, 2 2)')::LINESTRING_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 17,
+      "reference": [
+       "(4.333333333333333,1.6666666666666667)"
+      ],
+      "source": [
+       "POINT (4.333333333333333 1.666666666666667)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('LINESTRING(0 0, 5 0, 5 4, 8 4)')::LINESTRING_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 23,
+      "reference": [
+       "(0.5,0.5)"
+      ],
+      "source": [
+       "POINT (0.5 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid({'min_x': 0.0, 'min_y': 0.0, 'max_x': 1.0, 'max_y': 1.0}::BOX_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 28,
+      "reference": [
+       "(0,0)"
+      ],
+      "source": [
+       "POINT (0 0)"
+      ],
+      "sql": "SELECT ST_Centroid({'min_x': -10.0, 'min_y': -10.0, 'max_x': 10.0, 'max_y': 10.0}::BOX_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 33,
+      "reference": [
+       "(0,0)"
+      ],
+      "source": [
+       "POINT (0 0)"
+      ],
+      "sql": "SELECT ST_Centroid({'min_x': 10.0, 'min_y': 10.0, 'max_x': -10.0, 'max_y': -10.0}::BOX_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 40,
+      "reference": [
+       "(0.3333333333333333,0.6666666666666666)"
+      ],
+      "source": [
+       "POINT (0.333333333333333 0.666666666666667)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 0 0))')::POLYGON_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 46,
+      "reference": [
+       "(0.5,0.5)"
+      ],
+      "source": [
+       "POINT (0.5 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))')::POLYGON_2D);"
+     },
+     {
+      "kind": "values",
+      "line": 52,
+      "reference": [
+       "(0.5,0.5)"
+      ],
+      "source": [
+       "POINT (0.5 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0), (0.1 0.1, 0.1 0.9, 0.9 0.9, 0.9 0.1, 0.1 0.1))'):"
+     },
+     {
+      "kind": "values",
+      "line": 58,
+      "reference": [
+       "(0.40588235294117647,0.5)"
+      ],
+      "source": [
+       "POINT (0.405882352941176 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0), (0.5 0.1, 0.5 0.9, 0.9 0.9, 0.9 0.1, 0.5 0.1))'):"
+     },
+     {
+      "kind": "values",
+      "line": 65,
+      "reference": [
+       "0101000000000000000000E03F000000000000E03F"
+      ],
+      "source": [
+       "POINT (0.5 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'));"
+     },
+     {
+      "kind": "values",
+      "line": 70,
+      "reference": [
+       "0101000000000000000000E03F000000000000E03F"
+      ],
+      "source": [
+       "POINT (0.5 0.5)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0), (0.1 0.1, 0.1 0.9, 0.9 0.9, 0.9 0.1, 0.1 0.1))'))"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_centroid.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_collect.test": {
+   "area": "*",
+   "blob": "85a3fb9662dbcfc805ca1f513697e34c6f5b7567",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "NULL"
+      ],
+      "sql": "SElECT ST_Collect([]);"
+     },
+     {
+      "kind": "values",
+      "line": 10,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION EMPTY"
+      ],
+      "sql": "SELECT ST_Collect([ST_GeomFromText('POINT EMPTY')]);"
+     },
+     {
+      "kind": "values",
+      "line": 16,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2)]);"
+     },
+     {
+      "kind": "values",
+      "line": 22,
+      "reference": [
+       "0104000000020000000101000000000000000000F03F0000000000000040010100000000000000000008400000000000001040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2, 3 4)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_Point(3, 4)]);"
+     },
+     {
+      "kind": "values",
+      "line": 28,
+      "reference": [
+       "0107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6))"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('LINESTRING(3 4, 5 6)')]);"
+     },
+     {
+      "kind": "values",
+      "line": 34,
+      "reference": [
+       "0107000000030000000101000000000000000000F03F000000000000004001030000000100000005000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F0000000000000000000000000000000000000000000000000107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POINT (1 2), POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0)), GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6)))"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'), ST_GeomFromText('GEOMETRYCOLLE"
+     },
+     {
+      "kind": "values",
+      "line": 40,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL]);"
+     },
+     {
+      "kind": "values",
+      "line": 46,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL, ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')]);"
+     },
+     {
+      "kind": "values",
+      "line": 52,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "NULL"
+      ],
+      "sql": "SElECT ST_Collect([NULL, NULL]);"
+     },
+     {
+      "kind": "values",
+      "line": 59,
+      "reference": [
+       "01BC0B00000200000001B90B0000000000000000084000000000000010400000000000000000000000000000004001B90B00000000000000000000000000000000F03F00000000000000400000000000000000"
+      ],
+      "source": [
+       "MULTIPOINT ZM (3 4 0 2, 0 1 2 0)"
+      ],
+      "sql": "SELECT ST_Collect(['POINT M (3 4 2)'::GEOMETRY, 'POINT Z(0 1 2)'::GEOMETRY]) as merged;"
+     },
+     {
+      "kind": "values",
+      "line": 64,
+      "reference": [
+       "01BD0B00000100000001BA0B000002000000000000000000F03F0000000000000040000000000000000000000000000008400000000000001040000000000000144000000000000000000000000000001840"
+      ],
+      "source": [
+       "MULTILINESTRING ZM ((1 2 0 3, 4 5 0 6))"
+      ],
+      "sql": "SELECT ST_Collect(['LINESTRING M (1 2 3, 4 5 6)'::GEOMETRY, 'POINT Z EMPTY'::GEOMETRY]) as merged;"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_collect.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_collectionextract.test": {
+   "area": "*",
+   "blob": "c9a4aabb5068b675b4fe7709e5b36cf73cac4452",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "NULL"
+      ],
+      "sql": "SElECT ST_Collect([]);"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 80: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 93: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 106: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 118: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_collectionextract.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_contains.test": {
+   "area": "*",
+   "blob": "b8477e4f9be10d307765fa55411177eb743d7cc1",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_contains.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_dimension.test": {
+   "area": "*",
+   "blob": "f1baaf5a661c5f583958df68e1dc23a8b31b0952",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_dimension.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_disjoint.test": {
+   "area": "*",
+   "blob": "2ec7ab4ec7c46a3c18d3784da283b2ce2a9979c9",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_disjoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_distance.test": {
+   "area": "*",
+   "blob": "71b21b53b34c628d3cc415cee26aa6f8892b8bc1",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_distance.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_distance_sphere.test": {
+   "area": "*",
+   "blob": "d662c4b60e361c514b5a06530f1910925b445ed4",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_distance_sphere.test"
+    }
+   ],
+   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "geometry/st_dump.test": {
+   "area": "*",
+   "blob": "c181720ec71ca19e17c9926c53609fbd89a112f1",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "010100000000000000000000400000000000000040\t{2}",
+       "010100000000000000000008400000000000000840\t{3,1}",
+       "0101000000000000000000F03F000000000000F03F\t{1}"
+      ],
+      "source": [
+       "POINT (1 1)\t[1]",
+       "POINT (2 2)\t[2]",
+       "POINT (3 3)\t[3, 1]"
+      ],
+      "sql": "SELECT UNNEST(st_dump(ST_GeomFromText('GEOMETRYCOLLECTION (POINT (1 1), POINT (2 2), GEOMETRYCOLLECTION(POINT (3 3)))'))"
+     },
+     {
+      "kind": "values",
+      "line": 11,
+      "reference": [
+       "010100000000000000000000400000000000000040\t{3}",
+       "010100000000000000000008400000000000000840\t{2,1}",
+       "0101000000000000000000F03F000000000000F03F\t{1}"
+      ],
+      "source": [
+       "POINT (1 1)\t[1]",
+       "POINT (3 3)\t[2, 1]",
+       "POINT (2 2)\t[3]"
+      ],
+      "sql": "SELECT UNNEST(st_dump(ST_GeomFromText('GEOMETRYCOLLECTION (POINT (1 1), GEOMETRYCOLLECTION(POINT (3 3)), POINT (2 2))'))"
+     },
+     {
+      "kind": "values",
+      "line": 25,
+      "reference": [
+       "{\"(010100000000000000000000000000000000000000,{1})\"}"
+      ],
+      "source": [
+       "[{'geom': 'POINT (0 0)', 'path': [1]}]"
+      ],
+      "sql": "SElECT ST_Dump(ST_GeomFromText('GEOMETRYCOLLECTION (POINT (0 0))'));"
+     },
+     {
+      "kind": "values",
+      "line": 31,
+      "reference": [
+       "010100000000000000000000000000000000000000\t{1}",
+       "0101000000000000000000F03F000000000000F03F\t{2}"
+      ],
+      "source": [
+       "POINT (0 0)\t[1]",
+       "POINT (1 1)\t[2]"
+      ],
+      "sql": "SELECT UNNEST(ST_Dump(ST_GeomFromText('MULTIPOINT ((0 0), (1 1))')), recursive := true);"
+     },
+     {
+      "kind": "values",
+      "line": 38,
+      "reference": [
+       "01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F\t{1}",
+       "0102000000020000000000000000000040000000000000004000000000000008400000000000000840\t{2}"
+      ],
+      "source": [
+       "LINESTRING (0 0, 1 1)\t[1]",
+       "LINESTRING (2 2, 3 3)\t[2]"
+      ],
+      "sql": "SELECT UNNEST (ST_Dump(ST_GeomFromText('MULTILINESTRING ((0 0, 1 1), (2 2, 3 3))')), recursive := true);"
+     },
+     {
+      "kind": "values",
+      "line": 45,
+      "reference": [
+       "0103000000010000000400000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000000000000000000000000000000000000000\t{1}",
+       "0103000000010000000400000000000000000000400000000000000040000000000000084000000000000008400000000000000840000000000000004000000000000000400000000000000040\t{2}"
+      ],
+      "source": [
+       "POLYGON ((0 0, 1 1, 1 0, 0 0))\t[1]",
+       "POLYGON ((2 2, 3 3, 3 2, 2 2))\t[2]"
+      ],
+      "sql": "SELECT UNNEST(ST_Dump(ST_GeomFromText('MULTIPOLYGON (((0 0, 1 1, 1 0, 0 0)), ((2 2, 3 3, 3 2, 2 2)))')), recursive := tr"
+     },
+     {
+      "kind": "values",
+      "line": 52,
+      "reference": [
+       "010100000000000000000008400000000000000840\t{5,1}",
+       "0101000000000000000000F03F000000000000F03F\t{1}",
+       "01020000000200000000000000000000000000000000000000000000000000F03F000000000000F03F\t{2}",
+       "0103000000010000000400000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000000000000000000000000000000000000000\t{3}",
+       "0103000000010000000400000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000000000000000000000000000000000000000\t{4,1}",
+       "0103000000010000000400000000000000000000400000000000000040000000000000084000000000000008400000000000000840000000000000004000000000000000400000000000000040\t{4,2}"
+      ],
+      "source": [
+       "LINESTRING (0 0, 1 1)\t[2]",
+       "POINT (1 1)\t[1]",
+       "POINT (3 3)\t[5, 1]",
+       "POLYGON ((0 0, 1 1, 1 0, 0 0))\t[3]",
+       "POLYGON ((0 0, 1 1, 1 0, 0 0))\t[4, 1]",
+       "POLYGON ((2 2, 3 3, 3 2, 2 2))\t[4, 2]"
+      ],
+      "sql": "SELECT UNNEST(ST_Dump(ST_GeomFromText('GEOMETRYCOLLECTION (POINT (1 1), LINESTRING (0 0, 1 1), POLYGON ((0 0, 1 1, 1 0, "
+     },
+     {
+      "kind": "values",
+      "line": 64,
+      "reference": [
+       "NULL",
+       "{\"(0101000000000000000000F03F000000000000F03F,{1})\",\"(010100000000000000000000400000000000000040,{2})\",\"(010100000000000000000008400000000000000840,\\\\\"{3,1}\\\\\")\"}",
+       "{\"(0101000000000000000000F03F000000000000F03F,{1})\",\"(010100000000000000000008400000000000000840,\\\\\"{2,1}\\\\\")\",\"(010100000000000000000000400000000000000040,{3})\"}"
+      ],
+      "source": [
+       "[{'geom': 'POINT (1 1)', 'path': [1]}, {'geom': 'POINT (2 2)', 'path': [2]}, {'geom': 'POINT (3 3)', 'path': [3, 1]}]",
+       "NULL",
+       "[{'geom': 'POINT (1 1)', 'path': [1]}, {'geom': 'POINT (3 3)', 'path': [2, 1]}, {'geom': 'POINT (2 2)', 'path': [3]}]"
+      ],
+      "sql": "SELECT ST_Dump(geom)"
+     },
+     {
+      "kind": "values",
+      "line": 78,
+      "reference": [
+       "01B90B00000000000000000040000000000000004000000000000000400000000000000040\t{2}",
+       "01B90B00000000000000000840000000000000084000000000000008400000000000000840\t{3,1}",
+       "01B90B0000000000000000F03F000000000000F03F000000000000F03F000000000000F03F\t{1}"
+      ],
+      "source": [
+       "POINT ZM (1 1 1 1)\t[1]",
+       "POINT ZM (2 2 2 2)\t[2]",
+       "POINT ZM (3 3 3 3)\t[3, 1]"
+      ],
+      "sql": "SELECT UNNEST(ST_Dump(ST_GeomFromText('GEOMETRYCOLLECTION ZM (POINT ZM (1 1 1 1), POINT ZM (2 2 2 2), GEOMETRYCOLLECTION"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 4: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 45: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 78: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_dump.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_dwithin.test": {
+   "area": "*",
+   "blob": "358b69cebc7b4ffe07921dafb254583708b0ea78",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_dwithin.test"
+    }
+   ],
+   "why": "10 records fail on pg; 2 records fail on duck; no good split"
+  },
+  "geometry/st_endpoint.test": {
+   "area": "*",
+   "blob": "c1c9a41ed5f32b34a248bbe4211ef7095af612c6",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_endpoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_expand.test": {
+   "area": "*",
+   "blob": "209d58bc5a9bdf484299c5938b6e5985ab9856f2",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_expand.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_extent.test": {
+   "area": "*",
+   "blob": "ad626c0376ca945e77712afbedb2559c017d8258",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_extent.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_exteriorring.test": {
+   "area": "*",
+   "blob": "3b4e4c822f730ddc9c03984cebbfb2ca33939e1e",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_exteriorring.test"
+    }
+   ],
+   "why": "4 records fail on pg; 4 records fail on duck; no good split"
+  },
+  "geometry/st_flipcoordinates.test": {
+   "area": "*",
+   "blob": "3d3dfbaac02a6d0a8c5e75dcea41442b08f97d83",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 3,
+      "reference": [
+       "(2,1)"
+      ],
+      "source": [
+       "POINT (2 1)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_Point2D(1,2))"
+     },
+     {
+      "kind": "values",
+      "line": 8,
+      "reference": [
+       "0102000000020000000000000000000040000000000000F03F00000000000010400000000000000840"
+      ],
+      "source": [
+       "LINESTRING (2 1, 4 3)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('LINESTRING(1 2, 3 4)'))"
+     },
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "010300000001000000040000000000000000000040000000000000F03F00000000000010400000000000000840000000000000184000000000000014400000000000000040000000000000F03F"
+      ],
+      "source": [
+       "POLYGON ((2 1, 4 3, 6 5, 2 1))"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('POLYGON((1 2, 3 4, 5 6, 1 2))'))"
+     },
+     {
+      "kind": "values",
+      "line": 18,
+      "reference": [
+       "01040000000200000001010000000000000000000040000000000000F03F010100000000000000000010400000000000000840"
+      ],
+      "source": [
+       "MULTIPOINT (2 1, 4 3)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('MULTIPOINT(1 2, 3 4)'))"
+     },
+     {
+      "kind": "values",
+      "line": 23,
+      "reference": [
+       "0105000000020000000102000000020000000000000000000040000000000000F03F000000000000104000000000000008400102000000020000000000000000001840000000000000144000000000000020400000000000001C40"
+      ],
+      "source": [
+       "MULTILINESTRING ((2 1, 4 3), (6 5, 8 7))"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('MULTILINESTRING((1 2, 3 4), (5 6, 7 8))'))"
+     },
+     {
+      "kind": "values",
+      "line": 28,
+      "reference": [
+       "010600000002000000010300000001000000040000000000000000000040000000000000F03F00000000000010400000000000000840000000000000184000000000000014400000000000000040000000000000F03F0103000000010000000400000000000000000020400000000000001C40000000000000244000000000000022400000000000002840000000000000264000000000000020400000000000001C40"
+      ],
+      "source": [
+       "MULTIPOLYGON (((2 1, 4 3, 6 5, 2 1)), ((8 7, 10 9, 12 11, 8 7)))"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('MULTIPOLYGON(((1 2, 3 4, 5 6, 1 2)), ((7 8, 9 10, 11 12, 7 8)))'))"
+     },
+     {
+      "kind": "values",
+      "line": 33,
+      "reference": [
+       "01070000000200000001010000000000000000000040000000000000F03F0102000000020000000000000000001040000000000000084000000000000018400000000000001440"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POINT (2 1), LINESTRING (4 3, 6 5))"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('GEOMETRYCOLLECTION(POINT(1 2), LINESTRING(3 4, 5 6))'))"
+     },
+     {
+      "kind": "values",
+      "line": 38,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION EMPTY"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('GEOMETRYCOLLECTION EMPTY'))"
+     },
+     {
+      "kind": "values",
+      "line": 43,
+      "reference": [
+       "0101000000000000000000F87F000000000000F87F"
+      ],
+      "source": [
+       "POINT EMPTY"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('POINT EMPTY'))"
+     },
+     {
+      "kind": "values",
+      "line": 54,
+      "reference": [
+       "01E90300000000000000000040000000000000F03F0000000000000840"
+      ],
+      "source": [
+       "POINT Z (2 1 3)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('POINT Z(1 2 3)'))"
+     },
+     {
+      "kind": "values",
+      "line": 60,
+      "reference": [
+       "01D10700000000000000000040000000000000F03F0000000000000840"
+      ],
+      "source": [
+       "POINT M (2 1 3)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('POINT M(1 2 3)'))"
+     },
+     {
+      "kind": "values",
+      "line": 66,
+      "reference": [
+       "01B90B00000000000000000040000000000000F03F00000000000008400000000000001040"
+      ],
+      "source": [
+       "POINT ZM (2 1 3 4)"
+      ],
+      "sql": "SELECT ST_FlipCoordinates(ST_GeomFromText('POINT ZM(1 2 3 4)'))"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_flipcoordinates.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_force.test": {
+   "area": "*",
+   "blob": "27bd703035b8eaba28d35aae63fe7d63c8c4a863",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 3,
+      "reference": [
+       "01E9030000000000000000F03F00000000000000400000000000000840"
+      ],
+      "source": [
+       "POINT Z (1 2 3)"
+      ],
+      "sql": "SELECT ST_Force3DZ(ST_Point(1,2), 3)"
+     },
+     {
+      "kind": "values",
+      "line": 8,
+      "reference": [
+       "01D1070000000000000000F03F00000000000000400000000000000840"
+      ],
+      "source": [
+       "POINT M (1 2 3)"
+      ],
+      "sql": "SELECT ST_Force3DM(ST_Point(1,2), 3)"
+     },
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "01B90B0000000000000000F03F000000000000004000000000000008400000000000001040"
+      ],
+      "source": [
+       "POINT ZM (1 2 3 4)"
+      ],
+      "sql": "SELECT ST_Force4D(ST_Point(1,2), 3, 4)"
+     },
+     {
+      "kind": "values",
+      "line": 18,
+      "reference": [
+       "0101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "POINT (1 2)"
+      ],
+      "sql": "SELECT ST_Force2D(ST_Force3DZ(ST_Point(1,2),3))"
+     },
+     {
+      "kind": "values",
+      "line": 23,
+      "reference": [
+       "0101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "POINT (1 2)"
+      ],
+      "sql": "SELECT ST_Force2D(ST_Force3DM(ST_Point(1,2),3))"
+     },
+     {
+      "kind": "values",
+      "line": 28,
+      "reference": [
+       "01E9030000000000000000F03F00000000000000400000000000001040"
+      ],
+      "source": [
+       "POINT Z (1 2 4)"
+      ],
+      "sql": "SELECT ST_Force3DZ(ST_Force3DM(ST_Point(1,2),3),4)"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_force.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_geomfromtext.test": {
+   "area": "*",
+   "blob": "3524ff284e636d319a29e2aa98040b094f2a6163",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 21: the expected error's kind is left out: serened's errors do not carry it",
+    "line 27: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_geomfromtext.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_geomfromwkb.test": {
+   "area": "*",
+   "blob": "ec15cfdcb97500ff8ad8cf13f179648ae4ffa043",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 69: the expected error's kind is left out: serened's errors do not carry it",
+    "line 74: the expected error's kind is left out: serened's errors do not carry it",
+    "line 79: the expected error's kind is left out: serened's errors do not carry it",
+    "line 84: the expected error's kind is left out: serened's errors do not carry it",
+    "line 89: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_geomfromwkb.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_has.test": {
+   "area": "*",
+   "blob": "578da783a48eca37a82212fca76ff5c1372562ef",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_has.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_hilbert.test": {
+   "area": "*",
+   "blob": "582b178e9c4d98a08e825d1bf0090723dd1bc11b",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_hilbert.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_interiorringn.test": {
+   "area": "*",
+   "blob": "4256750ba6a71f73e43ab6a68559830fd3e0f6b1",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_interiorringn.test"
+    }
+   ],
+   "why": "4 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "geometry/st_intersects_extent.test": {
+   "area": "*",
+   "blob": "bd8a77a5ff60af8e7c5a966b43ce01a2a200e384",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_intersects_extent.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_isempty.test": {
+   "area": "*",
+   "blob": "c83d4b6c09f5c5aeb4a1f555561d0b29e2e475bd",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_isempty.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_length.test": {
+   "area": "*",
+   "blob": "97c29124e609c01c0074201166f55546ee6f9964",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_length.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_lineinterpolatepoint.test": {
+   "area": "*",
+   "blob": "284e86af309299fefbdaa0057f3973641f94cd4b",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 3,
+      "reference": [
+       "010100000000000000000024400000000000002440"
+      ],
+      "source": [
+       "POINT (10 10)"
+      ],
+      "sql": "SELECT ST_LineInterpolatePoint("
+     },
+     {
+      "kind": "values",
+      "line": 11,
+      "reference": [
+       "010100000000000000000034400000000000003440"
+      ],
+      "source": [
+       "POINT (20 20)"
+      ],
+      "sql": "SELECT ST_LineInterpolatePoint("
+     },
+     {
+      "kind": "values",
+      "line": 19,
+      "reference": [
+       "010100000000000000000000000000000000000000"
+      ],
+      "source": [
+       "POINT (0 0)"
+      ],
+      "sql": "SELECT ST_LineInterpolatePoint("
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_lineinterpolatepoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_makebox2d.test": {
+   "area": "*",
+   "blob": "9e5509259c1c0d7ef39fe28aa080cbf13f8f9fa5",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 7,
+      "reference": [
+       "(0,0,2,2)"
+      ],
+      "source": [
+       "BOX(0 0, 2 2)"
+      ],
+      "sql": "SELECT ST_MakeBox2D(ST_Point(0,0), ST_Point(2,2))"
+     },
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "(0,0,2,2)"
+      ],
+      "source": [
+       "BOX(0 0, 2 2)"
+      ],
+      "sql": "SELECT ST_MakeBox2D(ST_Point(2,2), ST_Point(0,0))"
+     },
+     {
+      "kind": "values",
+      "line": 19,
+      "reference": [
+       "(-1,-1,1,1)"
+      ],
+      "source": [
+       "BOX(-1 -1, 1 1)"
+      ],
+      "sql": "SELECT ST_MakeBox2D(ST_Point(-1,-1), ST_Point(1,1))"
+     },
+     {
+      "kind": "values",
+      "line": 25,
+      "reference": [
+       "(1,1,1,1)"
+      ],
+      "source": [
+       "BOX(1 1, 1 1)"
+      ],
+      "sql": "SELECT ST_MakeBox2D(ST_Point(1,1), ST_Point(1,1))"
+     },
+     {
+      "kind": "values",
+      "line": 43,
+      "reference": [
+       "(0,0,2,2)"
+      ],
+      "source": [
+       "BOX(0 0, 2 2)"
+      ],
+      "sql": "SELECT ST_MakeBox2D(ST_GeomFromText('POINT Z (0 0 10)'), ST_GeomFromText('POINT Z (2 2 20)'))"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 37: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_makebox2d.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_makeenvelope.test": {
+   "area": "*",
+   "blob": "cbd87136d29fed72c06819fba47e91eb700c74a5",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_makeenvelope.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_makeline.test": {
+   "area": "*",
+   "blob": "262b278cd36391839187b09ddbfc34383e2fcfb1",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 38: the expected error's kind is left out: serened's errors do not carry it",
+    "line 43: the expected error's kind is left out: serened's errors do not carry it",
+    "line 48: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_makeline.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_makepoint.test": {
+   "area": "*",
+   "blob": "c6034fcf63854cdd49e64a4bb810e85c38590050",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_makepoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_makepolygon.test": {
+   "area": "*",
+   "blob": "047e5d934da8225a1a2d5de15fedef664e0eeca6",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_makepolygon.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_multi.test": {
+   "area": "*",
+   "blob": "74ab430aaba0950bee6bc45982168b5a10d90e8a",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 3,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SELECT ST_Multi(ST_GeomFromText('POINT(1 2)'));"
+     },
+     {
+      "kind": "values",
+      "line": 8,
+      "reference": [
+       "010500000001000000010200000002000000000000000000F03F000000000000F03F00000000000000400000000000000040"
+      ],
+      "source": [
+       "MULTILINESTRING ((1 1, 2 2))"
+      ],
+      "sql": "SELECT ST_Multi(ST_GeomFromText('LINESTRING(1 1, 2 2)'));"
+     },
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "01060000000100000001030000000100000005000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "MULTIPOLYGON (((0 0, 0 1, 1 1, 1 0, 0 0)))"
+      ],
+      "sql": "SELECT ST_Multi(ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'));"
+     },
+     {
+      "kind": "values",
+      "line": 18,
+      "reference": [
+       "0104000000010000000101000000000000000000F87F000000000000F87F"
+      ],
+      "source": [
+       "MULTIPOINT (EMPTY)"
+      ],
+      "sql": "SELECT ST_Multi(ST_GeomFromText('POINT EMPTY'));"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_multi.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_ngeometries.test": {
+   "area": "*",
+   "blob": "8100e1f2e677f097d2556148dbee7349989b7505",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_ngeometries.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_ninteriorrings.test": {
+   "area": "*",
+   "blob": "cfebe8a99edc0648f8f885bfa8f255ba27cef92f",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_ninteriorrings.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_npoints.test": {
+   "area": "*",
+   "blob": "a5b33d2b6da240c02e444a4110d6b6f222fdb0a4",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_npoints.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_perimeter.test": {
+   "area": "*",
+   "blob": "fb66a874c38a7717bd8b5a02b5bd56ca9d1ff2f5",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_perimeter.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_pointn.test": {
+   "area": "*",
+   "blob": "47826e71432663cad9e24f742426ad4127ff831a",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_pointn.test"
+    }
+   ],
+   "why": "10 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "geometry/st_predicate_filter_pushdown.test": {
+   "area": "*",
+   "blob": "03d307496f9ff03ec61de449454f288bd330586c",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_predicate_filter_pushdown.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "geometry/st_removerepeatedlines.test": {
+   "area": "*",
+   "blob": "9c8fbdede1a25c66ca06b27a81b452c53c81728f",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_removerepeatedlines.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_startpoint.test": {
+   "area": "*",
+   "blob": "a16db91884b1b0a336564a1d3039bb867346fd25",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_startpoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/st_xy.test": {
+   "area": "*",
+   "blob": "333eb059b65e822a9a8d364efb23630563cf1eff",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 24,
+      "reference": [
+       "0\t-0",
+       "1\t-2",
+       "NULL\tNULL",
+       "NULL\tNULL"
+      ],
+      "source": [
+       "0.0\t\t-0.0",
+       "1.0\t\t-2.0",
+       "NULL\tNULL",
+       "NULL\tNULL"
+      ],
+      "sql": "SELECT st_x(geom), st_y(geom) FROM t1"
+     },
+     {
+      "kind": "values",
+      "line": 32,
+      "reference": [
+       "0\t0",
+       "1\t-2",
+       "NULL\tNULL"
+      ],
+      "source": [
+       "0.0\t\t-0.0",
+       "1.0\t\t-2.0",
+       "NULL\tNULL"
+      ],
+      "sql": "SELECT st_x(point), st_y(point) FROM t2"
+     }
+    ]
+   },
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_xy.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geometry/wkb_2d_null.test": {
+   "area": "*",
+   "blob": "86c0ed610215fbc410968bfc66583aeddecaf399",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/wkb_2d_null.test"
+    }
+   ],
+   "why": "6 records fail on pg; 3 records fail on duck; no good split"
+  },
+  "geos/centroid.test": {
+   "area": "*",
+   "blob": "c6a26ec20dbe2f30ad778f9130ead958bf18a7da",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "01010000000000000000C062400000000000C06240"
+      ],
+      "source": [
+       "POINT (150 150)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('LINESTRING(100 100, 200 200)'))"
+     },
+     {
+      "kind": "values",
+      "line": 9,
+      "reference": [
+       "010100000000000000000049400000000000004940"
+      ],
+      "source": [
+       "POINT (50 50)"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON((0 0, 100 0, 100 100, 0 100, 0 0))'))"
+     },
+     {
+      "kind": "values",
+      "line": 14,
+      "reference": [
+       "0101000000000000000000F87F000000000000F87F"
+      ],
+      "source": [
+       "POINT EMPTY"
+      ],
+      "sql": "SELECT ST_Centroid(ST_GeomFromText('POLYGON EMPTY'))"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/centroid.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/equals.test": {
+   "area": "*",
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "edits": [],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geos/equals.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "geos/geos_agg_error_handling.test": {
+   "area": "*",
+   "blob": "1d2985e02bbf0c30e06b4c346d5fcde599695a35",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 8: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_spatial/geos/geos_agg_error_handling.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "geos/normalize.test": {
+   "area": "*",
+   "blob": "357a023a6471d7801132689d89eae214741033a7",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 19: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/normalize.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/predicates.test": {
+   "area": "*",
+   "blob": "cb20dc142c01827265b4a3b2fed35d9c0ba42335",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/predicates.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_buffer.test": {
+   "area": "*",
+   "blob": "9ee364d998fedfec926acbca801712b707dc1c80",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_buffer.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_concavehull.test": {
+   "area": "*",
+   "blob": "fbef9ada1f9b7ac2523bfdcb759946cc8b33e296",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_concavehull.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_coverageclean.test": {
+   "area": "*",
+   "blob": "69ba834f84695c52586f05bb39e3100a4d7b040c",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 5,
+      "reference": [
+       "0107000000070000000103000000010000006B000000CDCCCC4C074620419A999999917DFE40EC51B81E0046204185EB51B8767DFE40333333B3F545204133333333537DFE40666666E6EB452041333333332F7DFE401F85EB51EA452041EC51B81E297DFE40CDCCCC4CE3452041666666660E7DFE4000000080E145204166666666067DFE40D7A3703DDF452041C3F5285CFB7CFE409A999919DC45204100000000EC7CFE4052B81E85D44520411F85EB51C87CFE409A999999C9452041CDCCCCCC947CFE40B81E856BC7452041B81E85EB897CFE40666666E6BF45204100000000647CFE4033333333B445204133333333277CFE40C3F5285CAA452041AE47E17AF07BFE409A9999999C45204100000000A47BFE40CDCCCC4C9B452041CDCCCCCC9C7BFE40000000809A45204133333333A37BFE40CDCCCC4C94452041CDCCCCCC7C7BFE409A99999991452041000000006C7BFE403D0AD7238A4520413D0AD7A33C7BFE4066666666884520419A999999317BFE40AE47E1FA82452041C3F5285C0F7BFE40666666E67D45204133333333EF7AFE40CDCCCCCC744520419A999999B97AFE40C3F5285C6E452041D7A3703D927AFE40CDCCCCCC6B45204166666666827AFE409A9999996345204100000000507AFE40000000005E452041666666662E7AFE40333333B358452041CDCCCCCC107AFE40333333B35145204133333333EF79FE40CDCCCCCC5045204133333333EB79FE40CDCCCC4C4A452041CDCCCCCCD079FE4066666666424520419A999999B579FE409A9999993E45204166666666AA79FE40CDCCCC4C38452041666666669A79FE409A9999192E452041333333337F79FE40666666E620452041CDCCCCCC6079FE409A9999991F45204166666666A679FE4077BE9F9A1E45204175931804BC79FE40986E12031E45204139B4C876CC79FE402FDD24C62845204162105839C879FE40E3A59BC42D452041713D0AD7C979FE4014AE47E134452041986E1283D879FE40333333333C45204133333333EB79FE40333333334045204133333333FB79FE4066666666444520419A9999990D7AFE40333333B34A452041666666662A7AFE4066666666514520419A9999994D7AFE40333333B352452041CDCCCCCC547AFE400000008053452041D7A3703D5A7AFE400000008064452041CDCCCCCCB87AFE409A9999196A45204100000000D87AFE40CDCCCCCC8E45204133333333CF7BFE409A99999996452041EC51B81EF57BFE40CDCCCC4C95452041CDCCCCCC087CFE40666666E6934520419A9999996D7CFE40000000009245204100000000F47CFE40EC51B89E9145204152B81E851B7DFE400000000091452041666666665A7DFE409A9999998F452041CDCCCCCCE07DFE40295C8F428F452041AE47E17A187EFE4052B81E058F452041E17A14AE3F7EFE40CDCCCCCC8E45204133333333637EFE403D0AD7A38E4520411F85EB517C7EFE4052B81E058E452041F6285C8FE67EFE401F85EBD18D452041EC51B81E097FFE407368912D8D452041986E1283167FFE40000000008E452041EC51B81E1D7FFE40CDCCCCCC8E45204166666666227FFE403D0AD7A38F45204133333333277FFE40A4703D8A90452041C3F5285C2B7FFE404C3789C1B245204123DBF97EA47FFE40A245B6B3E3452041B4C876BE5180FE40F4FDD4F8F2452041E92631088880FE40355EBA891046204104560E2DF080FE40A69BC46031462041FED478E96481FE40B81E85EB41462041B81E85EB9581FE40A69BC4A07C462041E7FBA9F16482FE40A4703D8A9F462041AE47E17AE082FE40CDCCCC4CA046204133333333D382FE40D7A370BDB5462041D7A3703D5681FE4000000080C0462041333333339780FE4033333333C346204114AE47E16680FE40C3F5285CC846204114AE47E10A80FE40295C8FC2C6462041A4703D0A0380FE40666666E6B146204100000000947FFE4048E17A149B46204114AE47E1467FFE40333333B38F4620419A999999217FFE40E17A142E86462041D7A3703D027FFE409A9999198346204100000000F87EFE40333333B37646204133333333077FFE40D7A3703D744620419A999999017FFE40C3F5285C61462041B81E85EBD57EFE40CDCCCCCC5F46204166666666D27EFE40666666664E4620419A999999817EFE4066666666504620419A999999557EFE4033333333434620419A999999297EFE400AD7A3703746204152B81E85077EFE40F853E3E52546204166666666CE7DFE406891EDBC244620414E621058CB7DFE405C8FC2F522462041C3F5285CEF7DFE40CDCCCCCC1846204166666666CE7DFE40713D0AD716462041C3F5285CC77DFE40666666661146204100000000B47DFE403D0AD7230C46204148E17A14A27DFE40CDCCCC4C074620419A999999917DFE400103000000010000000F000000F853E3E52546204166666666CE7DFE400AD7A3703746204152B81E85077EFE40333333F3434620415C8FC2F5007DFE40D7A370BD4D46204185EB51B8367CFE40E17A146E52462041894160E5CE7BFE4083C0CA6155462041F2D24D628E7BFE407368916D4C46204179E92631747BFE40CDCCCCCC484620419A999999697BFE40295C8F4242462041B81E85EB557BFE40333333333646204100000000587CFE40EC51B81E32462041295C8FC2B17CFE40CDCCCC4C2D462041000000001C7DFE4000000000274620419A999999A17DFE406891EDBC244620414E621058CB7DFE40F853E3E52546204166666666CE7DFE400103000000010000000B000000CDCCCC4C074620419A999999917DFE403D0AD7230C46204148E17A14A27DFE40333333331D462041CDCCCCCC347CFE409A9999192046204166666666F67BFE40F853E3E52A462041333333330F7BFE40F853E3651F4620418FC2F528EC7AFE4048E17A941C46204114AE47E1267BFE40333333331446204166666666D67BFE409A9999991246204100000000F87BFE40EC51B81E0046204185EB51B8767DFE40CDCCCC4C074620419A999999917DFE400103000000010000000B00000033333333434620419A999999297EFE40F853E36557462041CDCCCCCC907CFE40CDCCCCCC59462041333333335B7CFE40736891AD5E462041A4703D0AF37BFE40333333B36146204166666666B27BFE4083C0CA6155462041F2D24D628E7BFE40E17A146E52462041894160E5CE7BFE40D7A370BD4D46204185EB51B8367CFE40333333F3434620415C8FC2F5007DFE400AD7A3703746204152B81E85077EFE4033333333434620419A999999297EFE400103000000010000000C000000666666661146204100000000B47DFE40713D0AD716462041C3F5285CC77DFE40F853E3E5294620419A999999397CFE40F853E3652B462041333333331B7CFE40A4703D8A33462041E17A14AE6B7BFE4006819543364620416DE7FBA9317BFE40CDCCCCCC3246204133333333277BFE40F853E3E52A462041333333330F7BFE409A9999192046204166666666F67BFE40333333331D462041CDCCCCCC347CFE403D0AD7230C46204148E17A14A27DFE40666666661146204100000000B47DFE400103000000000000000103000000010000000E000000CDCCCCCC1846204166666666CE7DFE405C8FC2F522462041C3F5285CEF7DFE406891EDBC244620414E621058CB7DFE4000000000274620419A999999A17DFE40CDCCCC4C2D462041000000001C7DFE40EC51B81E32462041295C8FC2B17CFE40333333333646204100000000587CFE40295C8F4242462041B81E85EB557BFE4006819543364620416DE7FBA9317BFE40A4703D8A33462041E17A14AE6B7BFE40F853E3652B462041333333331B7CFE40F853E3E5294620419A999999397CFE40713D0AD716462041C3F5285CC77DFE40CDCCCCCC1846204166666666CE7DFE40"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POLYGON ((533251.65 124889.1, 533248.06 124887.42, 533242.85 124885.2, 533237.95 124882.95, 533237.16 124882.57, 533233.65 124880.9, 533232.75 124880.4, 533231.62 124879.71, 533230.05 124878.75, 533226.26 124876.52, 533220.8 124873.3, 533219.71 124872.62, 533215.95 124870.25, 533210.1 124866.45, 533205.18 124863.03, 533198.3 124858.25, 533197.65 124857.8, 533197.25 124858.2, 533194.15 124855.8, 533192.8 124854.75, 533189.07 124851.79, 533188.2 124851.1, 533185.49 124848.96, 533182.95 124846.95, 533178.4 124843.6, 533175.18 124841.14, 533173.9 124840.15, 533169.8 124837, 533167 124834.9, 533164.35 124833.05, 533160.85 124830.95, 533160.4 124830.7, 533157.15 124829.05, 533153.2 124827.35, 533151.3 124826.65, 533148.15 124825.65, 533143.05 124823.95, 533136.45 124822.05, 533135.8 124826.4, 533135.302 124827.751, 533135.006 124828.779, 533140.387 124828.514, 533142.884 124828.615, 533146.44 124829.532, 533150.1 124830.7, 533152.1 124831.7, 533154.2 124832.85, 533157.35 124834.65, 533160.7 124836.85, 533161.35 124837.3, 533161.75 124837.64, 533170.25 124843.55, 533173.05 124845.5, 533191.4 124860.95, 533195.3 124863.32, 533194.65 124864.55, 533193.95 124870.85, 533193 124879.25, 533192.81 124881.72, 533192.5 124885.65, 533191.8 124894.05, 533191.63 124897.53, 533191.51 124899.98, 533191.4 124902.2, 533191.32 124903.77, 533191.01 124910.41, 533190.91 124912.57, 533190.589 124913.407, 533191 124913.82, 533191.4 124914.15, 533191.82 124914.45, 533192.27 124914.71, 533209.378 124922.281, 533233.851 124933.109, 533241.486 124936.502, 533256.269 124943.011, 533272.689 124950.307, 533280.96 124953.37, 533310.314 124966.309, 533327.77 124974.03, 533328.15 124973.2, 533338.87 124949.39, 533344.25 124937.45, 533345.6 124934.43, 533348.18 124928.68, 533347.38 124928.19, 533336.95 124921.25, 533325.54 124916.43, 533319.85 124914.1, 533315.09 124912.14, 533313.55 124911.5, 533307.35 124912.45, 533306.12 124912.1, 533296.68 124909.37, 533295.9 124909.15, 533287.2 124904.1, 533288.2 124901.35, 533281.6 124898.6, 533275.72 124896.47, 533266.949 124892.9, 533266.369 124892.709, 533265.48 124894.96, 533260.4 124892.9, 533259.42 124892.46, 533256.7 124891.25, 533254.07 124890.13, 533251.65 124889.1)), POLYGON ((533266.949 124892.9, 533275.72 124896.47, 533281.975 124880.06, 533286.87 124867.42, 533289.215 124860.931, 533290.691 124856.899, 533286.214 124855.262, 533284.4 124854.6, 533281.13 124853.37, 533275.1 124869.5, 533273.06 124875.11, 533270.65 124881.75, 533267.5 124890.1, 533266.369 124892.709, 533266.949 124892.9)), POLYGON ((533251.65 124889.1, 533254.07 124890.13, 533262.6 124867.3, 533264.05 124863.4, 533269.449 124848.95, 533263.699 124846.76, 533262.29 124850.43, 533258.1 124861.4, 533257.3 124863.5, 533248.06 124887.42, 533251.65 124889.1)), POLYGON ((533281.6 124898.6, 533291.699 124873.05, 533292.9 124869.7, 533295.339 124863.19, 533296.85 124859.15, 533290.691 124856.899, 533289.215 124860.931, 533286.87 124867.42, 533281.975 124880.06, 533275.72 124896.47, 533281.6 124898.6)), POLYGON ((533256.7 124891.25, 533259.42 124892.46, 533268.949 124867.6, 533269.699 124865.7, 533273.77 124854.73, 533275.132 124851.104, 533273.4 124850.45, 533269.449 124848.95, 533264.05 124863.4, 533262.6 124867.3, 533254.07 124890.13, 533256.7 124891.25)), POLYGON EMPTY, POLYGON ((533260.4 124892.9, 533265.48 124894.96, 533266.369 124892.709, 533267.5 124890.1, 533270.65 124881.75, 533273.06 124875.11, 533275.1 124869.5, 533281.13 124853.37, 533275.132 124851.104, 533273.77 124854.73, 533269.699 124865.7, 533268.949 124867.6, 533259.42 124892.46, 533260.4 124892.9)))"
+      ],
+      "sql": "SELECT ST_CoverageClean( ["
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_coverageclean.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_isvalid.test": {
+   "area": "*",
+   "blob": "dbf6825ecca86a8e4b4883efe561399bb146d182",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_isvalid.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_maximuminscribedcircle.test": {
+   "area": "*",
+   "blob": "0a651b7760f94ce293707bdc168f7d897046ec49",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 8: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_maximuminscribedcircle.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_minimumrotatedrectangle.test": {
+   "area": "*",
+   "blob": "06c31acf5fd84c5a4128e5e6630062ced28f7fc7",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_minimumrotatedrectangle.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_polygonize.test": {
+   "area": "*",
+   "blob": "ad7a88046b4148138055622074b62701fc531089",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 3,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION EMPTY"
+      ],
+      "sql": "SELECT ST_Polygonize([]);"
+     },
+     {
+      "kind": "values",
+      "line": 8,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION EMPTY"
+      ],
+      "sql": "SELECT ST_Polygonize([st_point(0,0)]);"
+     },
+     {
+      "kind": "values",
+      "line": 13,
+      "reference": [
+       "0107000000010000000103000000010000000400000000000000000000000000000000000000000000000000F03F00000000000000400000000000000040000000000000F03F00000000000000000000000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POLYGON ((0 0, 1 2, 2 1, 0 0)))"
+      ],
+      "sql": "SELECT ST_Polygonize(['LINESTRING(0 0, 1 2, 2 1, 0 0)'::GEOMETRY]);"
+     }
+    ]
+   },
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_polygonize.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_reverse.test": {
+   "area": "*",
+   "blob": "b36e1a49457bb4d729bf1bbe0f06334d38c3e14d",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_reverse.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_symdifference.test": {
+   "area": "*",
+   "blob": "7396b60bf88ed026e7e3ad159b804baf431f6cab",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 8,
+      "reference": [
+       "MULTIPOLYGON (((0 0, 0 2, 1 2, 1 1, 2 1, 2 0, 0 0)), ((1 3, 3 3, 3 1, 2 1, 2 2, 1 2, 1 3)))"
+      ],
+      "source": [
+       "MULTIPOLYGON (((2 1, 2 0, 0 0, 0 2, 1 2, 1 1, 2 1)), ((2 1, 2 2, 1 2, 1 3, 3 3, 3 1, 2 1)))"
+      ],
+      "sql": "SELECT ST_AsText(ST_SymDifference("
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_symdifference.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "geos/st_voronoidiagram.test": {
+   "area": "*",
+   "blob": "027a8c9a6fa6557e393482754637bada69ccd38d",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_voronoidiagram.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_basic.test": {
+   "area": "index/*",
+   "blob": "dbadb87e8b755be45019247747ac72df0ad4ec94",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_basic.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_basic_data.test_slow": {
+   "area": "index/*",
+   "blob": "b0574aef6619c0ecf5e88c1dcbb415043d0370f4",
+   "data": [
+    "test/data/nyc_taxi/yellow_tripdata_2010-01-limit1mil.parquet"
+   ],
+   "edits": [
+    "line 4: `require parquet`: serened links parquet, dropped",
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 28: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-21"
+     ],
+     "path": "any/duck/duckdb_spatial/index/rtree_basic_data.test_slow"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-13",
+      "20-36"
+     ],
+     "path": "sdb/duck/duckdb_spatial/index/rtree_basic_data.test_slow"
+    }
+   ],
+   "why": "split: duck 5 records, sdb 8 records"
+  },
+  "index/rtree_basic_points.test": {
+   "area": "index/*",
+   "blob": "8fd18aa49d42cea4ac441f84117322c86b6c5174",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 21: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-16"
+     ],
+     "path": "any/duck/duckdb_spatial/index/rtree_basic_points.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-11",
+      "18-29"
+     ],
+     "path": "sdb/duck/duckdb_spatial/index/rtree_basic_points.test"
+    }
+   ],
+   "why": "split: duck 4 records, sdb 7 records"
+  },
+  "index/rtree_block_reclaim.test_slow": {
+   "area": "index/*",
+   "blob": "d1bf8512ef98371f71d3b0c7fbf2f5a6c28133b5",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 24,
+      "reference": [
+       "50000\t01010000000050A1F4677CB24000002813C20B6040"
+      ],
+      "source": [
+       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
+      ],
+      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;;"
+     },
+     {
+      "kind": "values",
+      "line": 54,
+      "reference": [
+       "50000\t01010000000050A1F4677CB24000002813C20B6040"
+      ],
+      "source": [
+       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
+      ],
+      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;"
+     },
+     {
+      "kind": "values",
+      "line": 90,
+      "reference": [
+       "50000\t01010000000050A1F4677CB24000002813C20B6040"
+      ],
+      "source": [
+       "50000\tPOINT (4732.4060765095055 128.3674407750368)"
+      ],
+      "sql": "SELECT i, geom FROM tbl WHERE i = 50000;"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 6: `load`: serened keeps the test's database itself, dropped",
+    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 16: inspects DuckDB's storage, left out",
+    "line 33: inspects DuckDB's storage, left out",
+    "line 45: inspects DuckDB's storage, left out",
+    "line 71: inspects DuckDB's storage, left out",
+    "line 84: inspects DuckDB's storage, left out"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_block_reclaim.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_conflict.test": {
+   "area": "index/*",
+   "blob": "232c2d2d33bd9e4caa96043d7fc879cdfc203cb3",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 6: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 12: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_conflict.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_crs.test": {
+   "area": "index/*",
+   "blob": "b2781fb4013f6b8ca6641cf34542410f5227f2f7",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 40: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
+    "line 42: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/index/rtree_crs.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "index/rtree_crud.test": {
+   "area": "index/*",
+   "blob": "47f22bbef631da95f410547a63b0f74d39558e2c",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 10: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 13: a DML query's count is checked as `statement count`"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_crud.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_crud_noreinsert.test": {
+   "area": "index/*",
+   "blob": "348f9a293d4308a0c9172a53461fcf7473d87c9c",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_crud_noreinsert.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_delete_verification.test": {
+   "area": "index/*",
+   "blob": "348b87ae4f5383cfd02e4e58e03bd34dff1c9c93",
+   "edits": [
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 16: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_delete_verification.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_dump.test": {
+   "area": "index/*",
+   "blob": "09ce42c671a6cc97438019452e32fcd6a6d30085",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_dump.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_empty.test": {
+   "area": "index/*",
+   "blob": "cd352ca7697c4d036884b17d2cd5676a58cc7646",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 9: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_empty.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_filter_prune.test": {
+   "area": "index/*",
+   "blob": "3689bf16f506821cb3568ff8035de0038993d841",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_filter_prune.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_filter_pullup.test": {
+   "area": "index/*",
+   "blob": "105321a8507eb21c88c59fa4c838437bd1fab67a",
+   "data": [
+    "test/data/segments.parquet"
+   ],
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 6: `require parquet`: serened links parquet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_filter_pullup_2.test": {
+   "area": "index/*",
+   "blob": "46cacf16cb06ac744f930ac69e2587cb3dbaab16",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup_2.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_filter_pullup_optional.test": {
+   "area": "index/*",
+   "blob": "6348d04144e3f172b8be295a954de2695d2f8bc4",
+   "edits": [
+    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: `threads`: a DuckDB test configuration, dropped",
+    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-21",
+      "35-65"
+     ],
+     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup_optional.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-33"
+     ],
+     "path": "sdb/duck/duckdb_spatial/index/rtree_filter_pullup_optional.test"
+    }
+   ],
+   "why": "split: duck 12 records, sdb 7 records"
+  },
+  "index/rtree_generated_columns.test": {
+   "area": "index/*",
+   "blob": "dbcded37c6de0ad85f29c46d730dc824087463b5",
+   "edits": [
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 10: `threads`: a DuckDB test configuration, dropped",
+    "line 24: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 40: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_generated_columns.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_insert.test_slow": {
+   "area": "index/*",
+   "blob": "d99f9613c383bc0901668edce9fc61b4da94549f",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 31: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_insert.test_slow"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_insert_empty.test": {
+   "area": "index/*",
+   "blob": "deda38dd03f2aeb1aa9d70de4373871f4912cef7",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 6: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_insert_empty.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_join_deferred.test": {
+   "area": "index/*",
+   "blob": "c1bfa1e58c9f4a8e372f3779101e434702d5eea0",
+   "edits": [
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 10: `threads`: a DuckDB test configuration, dropped",
+    "line 20: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 32: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-29",
+      "42-117"
+     ],
+     "path": "any/duck/duckdb_spatial/index/rtree_join_deferred.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-40"
+     ],
+     "path": "sdb/duck/duckdb_spatial/index/rtree_join_deferred.test"
+    }
+   ],
+   "why": "split: duck 22 records, sdb 9 records"
+  },
+  "index/rtree_join_deferred_projection.test": {
+   "area": "index/*",
+   "blob": "7facb54e897b3338775d6121be4bba56e8061667",
+   "edits": [
+    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: `threads`: a DuckDB test configuration, dropped",
+    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_join_deferred_projection.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_limits.test": {
+   "area": "index/*",
+   "blob": "8bdab468a72069fdaa3eb1986a2e617b1618b21c",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_limits.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_multi.test": {
+   "area": "index/*",
+   "blob": "f7c815aa7236bdcc0e030da87d8a61fa2c82f55a",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_multi.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_multiple_index.test": {
+   "area": "index/*",
+   "blob": "8941bbbd9ab9e5dfc4b577bdb258cec4a30296ac",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 22: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 26: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_multiple_index.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_parallel_scan.test": {
+   "area": "index/*",
+   "blob": "50ee38c563ed099df28005b4d3407b2656f3ff30",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `threads`: a DuckDB test configuration, dropped",
+    "line 22: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 26: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_parallel_scan.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_persistence.test_slow": {
+   "area": "index/*",
+   "blob": "cc414eef2b665749759e1bf460c5dc0bea64e6fd",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 29: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
+    "line 35: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/index/rtree_persistence.test_slow"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "index/rtree_persistence_load.test": {
+   "area": "index/*",
+   "blob": "9934e60ea1ef5a577c44366e0b85f77772d225b7",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 29: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 35: the expected error's kind is left out: serened's errors do not carry it",
+    "line 40: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
+    "line 46: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/index/rtree_persistence_load.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "index/rtree_persistence_wal.test": {
+   "area": "index/*",
+   "blob": "ac1079fbcd20f45d7869853926dca36a6edce2da",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 7: `load`: serened keeps the test's database itself, dropped",
+    "line 12: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
+    "line 24: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 32: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 27: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
+    "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/index/rtree_persistence_wal.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "index/rtree_persistence_wal_append.test": {
+   "area": "index/*",
+   "blob": "8b9c09cb217ad2df1714d45f744dbd7a5f7812d5",
+   "edits": [
+    "line 12: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 14: `load`: serened keeps the test's database itself, dropped",
+    "line 16: `checkpoint_threshold`: a DuckDB test configuration, dropped",
+    "line 19: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
+    "line 25: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 37: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 39: `checkpoint_threshold`: a DuckDB test configuration, dropped",
+    "line 71: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
+    "line 77: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 79: `checkpoint_threshold`: a DuckDB test configuration, dropped",
+    "line 43: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_spatial/index/rtree_persistence_wal_append.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "index/rtree_projection.test": {
+   "area": "index/*",
+   "blob": "93be63075f02af9dd157fb0d6d8c390ea7ea3102",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 18,
+      "reference": [
+       "351\t0101000000000061CD017D76400000A71FA66A7940",
+       "472\t01010000000000C4CE9323654000007892CC276040",
+       "775\t0101000000000072B1B3B365400000592B78787C40"
+      ],
+      "source": [
+       "351\tPOINT (359.812940005213 406.6655575297773)",
+       "472\tPOINT (169.11179292947054 129.24372218549252)",
+       "775\tPOINT (173.61568519845605 455.52933821454644)"
+      ],
+      "sql": "SELECT * FROM points WHERE ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500));"
+     },
+     {
+      "kind": "values",
+      "line": 25,
+      "reference": [
+       "0101000000000061CD017D76400000A71FA66A7940\t351",
+       "0101000000000072B1B3B365400000592B78787C40\t775",
+       "01010000000000C4CE9323654000007892CC276040\t472"
+      ],
+      "source": [
+       "POINT (169.11179292947054 129.24372218549252)\t472",
+       "POINT (173.61568519845605 455.52933821454644)\t775",
+       "POINT (359.812940005213 406.6655575297773)\t351"
+      ],
+      "sql": "SELECT geom, id FROM points WHERE ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500));"
+     },
+     {
+      "kind": "values",
+      "line": 39,
+      "reference": [
+       "351\t0101000000000061CD017D76400000A71FA66A7940\tt",
+       "472\t01010000000000C4CE9323654000007892CC276040\tt",
+       "775\t0101000000000072B1B3B365400000592B78787C40\tt"
+      ],
+      "source": [
+       "351\tPOINT (359.812940005213 406.6655575297773)\ttrue",
+       "472\tPOINT (169.11179292947054 129.24372218549252)\ttrue",
+       "775\tPOINT (173.61568519845605 455.52933821454644)\ttrue"
+      ],
+      "sql": "SELECT id, geom, ST_Intersects(geom, ST_MakeEnvelope(0, 0, 500, 500)) as contained FROM points WHERE ST_Intersects(geom,"
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_projection.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_pushdown.test": {
+   "area": "index/*",
+   "blob": "74872bb65941528027f4fd6cccab9c8022f5a791",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_pushdown.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_scan_cost.test": {
+   "area": "index/*",
+   "blob": "43248e08152edd6ef243ecb1029e15e8dbb66e7b",
+   "edits": [
+    "line 7: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 14: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/index/rtree_scan_cost.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "index/rtree_single.test": {
+   "area": "index/*",
+   "blob": "27ddf39f41ae1efbfacec333afa99599ac66486c",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_single.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "index/rtree_struct_column.test": {
+   "area": "index/*",
+   "blob": "85092acc3a985559744099994e1a2520f4ca2cad",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-18"
+     ],
+     "path": "sdb/duck/duckdb_spatial/index/rtree_struct_column.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "1-13",
+      "20-85"
+     ],
+     "path": "any/duck/duckdb_spatial/index/rtree_struct_column.test"
+    }
+   ],
+   "why": "split: sdb 5 records, duck 12 records"
+  },
+  "index/rtree_transaction.test": {
+   "area": "index/*",
+   "blob": "533cfa614d417bf76c11a8639b5909931206abb6",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_transaction.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_crs_pushdown.test": {
+   "area": "*",
+   "blob": "fa3c593d2033c2179c95199c9c7c4de507a98d4c",
+   "edits": [
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 10: `threads`: a DuckDB test configuration, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_crs_pushdown.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_cte.test": {
+   "area": "*",
+   "blob": "6f47936e8fd55c1a7621ce3ff87fb87ed08002b4",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 6,
+      "reference": [
+       "1\t010300000001000000050000000000000000000040000000000000004000000000000000400000000000002040000000000000204000000000000020400000000000002040000000000000004000000000000000400000000000000040\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000",
+       "2\t010300000001000000050000000000000000000840000000000000084000000000000008400000000000001440000000000000144000000000000014400000000000001440000000000000084000000000000008400000000000000840\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "1\tPOLYGON ((2 2, 2 8, 8 8, 8 2, 2 2))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))",
+       "2\tPOLYGON ((3 3, 3 5, 5 5, 5 3, 3 3))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))"
+      ],
+      "sql": "with bigger as ("
+     }
+    ]
+   },
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_cte.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_empty.test": {
+   "area": "*",
+   "blob": "bcc5f0ceb1d9f547a8d033544450192f69b7c026",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_empty.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_empty_build.test": {
+   "area": "*",
+   "blob": "8e2f9a2d055fdea585f9d8e6b76fd00e6718b162",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_empty_build.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_expr.test": {
+   "area": "*",
+   "blob": "54d6229dda833ce0179e6fca9f48174cfdcbdf27",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_expr.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_extra_pred.test": {
+   "area": "*",
+   "blob": "b9ac2cc7b67c55d63d3f840f1e18c2d1f4a17ee5",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_extra_pred.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_filter_pushdown.test": {
+   "area": "*",
+   "blob": "2e77383e17a1cafc50c00990d442e40f5efdab48",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_filter_pushdown.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_filter_pushdown_cte.test": {
+   "area": "*",
+   "blob": "01999a62dd73152852410337602974006189c93e",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_filter_pushdown_cte.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_nan_build.test": {
+   "area": "*",
+   "blob": "0eb55e6db64bedb693475250d92b85a2ca3eaeff",
+   "edits": [
+    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 11: `threads`: a DuckDB test configuration, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_nan_build.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_non_geometry_list.test": {
+   "area": "*",
+   "blob": "ad2c26f90d19381b45eb914c75a216b434df1af0",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 52: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-18",
+      "26-36"
+     ],
+     "path": "any/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
+    },
+    {
+     "dest": "pg",
+     "lines": [
+      "1-6",
+      "20-24"
+     ],
+     "path": "any/pg/duckdb_spatial/join/spatial_join_non_geometry_list.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-12",
+      "26-31",
+      "38-55"
+     ],
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
+    }
+   ],
+   "why": "split: duck 7 records, pg 2 records, sdb 10 records"
+  },
+  "join/spatial_join_null_build.test": {
+   "area": "*",
+   "blob": "f965d1746b6c6b23a5d60da21a7936e7b04003b9",
+   "edits": [
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 10: `threads`: a DuckDB test configuration, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_null_build.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_nulls.test": {
+   "area": "*",
+   "blob": "aec7b0aa7c23e81bf04a2e26aa1c4bf254f059e6",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_nulls.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "join/spatial_join_outer.test_slow": {
+   "area": "*",
+   "blob": "bfa4507e91cbab1381418e201a778faf7f4c751f",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_outer.test_slow"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_outer_split_batch.test": {
+   "area": "*",
+   "blob": "d1150752768bbf2a4db24d84430692d4ffb64d9a",
+   "edits": [
+    "line 13: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 15: `threads`: a DuckDB test configuration, dropped",
+    "line 50: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_outer_split_batch.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_predicates.test": {
+   "area": "*",
+   "blob": "ef0a1e4b2ce30515219cd82b65abdf1e2454fdb0",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 40: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_predicates.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_test.test_slow": {
+   "area": "*",
+   "blob": "755d53f77eb71a43ec3f7a7050049d5cb358a4c1",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 28: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_test.test_slow"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_test_2.test_slow": {
+   "area": "*",
+   "blob": "0cd28acb6c530bed7d7b8c3bfbeec77421f95f34",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 45: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_test_2.test_slow"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "join/spatial_join_test_3.test_slow": {
+   "area": "*",
+   "blob": "0cd6e95350d4f6d851df167d85b2f32035ddd474",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 47: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/join/spatial_join_test_3.test_slow"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "mvt/st_asmvt.test": {
+   "area": "*",
+   "blob": "a12ad38c536d1723fdc325991fcb9698a317b37e",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 91: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 100: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_asmvt.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "mvt/st_asmvt_encoding.test": {
+   "area": "*",
+   "blob": "5b23a8b1ead9cd301be95009fa8cb7c181356a06",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_asmvt_encoding.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "mvt/st_asmvt_linestring.test": {
+   "area": "*",
+   "blob": "9d3adee30b7517f4a2d23bebd4cda09e840eb209",
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_asmvt_linestring.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "mvt/st_asmvtgeom.test": {
+   "area": "*",
+   "blob": "5de96c0e0c153717604032faf627ee71b70c9be8",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_asmvtgeom.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "mvt/st_tileenvelope.test": {
+   "area": "*",
+   "blob": "2d4e1af079fee9a029a8f9e4ffd7c0649f77f698",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it",
+    "line 28: the expected error's kind is left out: serened's errors do not carry it",
+    "line 34: the expected error's kind is left out: serened's errors do not carry it",
+    "line 39: the expected error's kind is left out: serened's errors do not carry it",
+    "line 44: the expected error's kind is left out: serened's errors do not carry it",
+    "line 50: the expected error's kind is left out: serened's errors do not carry it",
+    "line 56: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_tileenvelope.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "osm/st_readosm.test": {
+   "area": "*",
+   "blob": "847e7ab8e0eeed1a7a13b36daa70b02265b1a4bb",
+   "data": [
+    "test/data/osm/small.osm.pbf",
+    "test/data/osm/wrong_raw_size.osm.pbf"
+   ],
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 7,
+      "reference": [
+       "node\t1\t{\"(amenity,cafe)\"}\tNULL\t52\t4\tNULL\tNULL",
+       "node\t2\tNULL\tNULL\t52.001000000000005\t4.001\tNULL\tNULL",
+       "node\t3\tNULL\tNULL\t52.002\t4.002000000000001\tNULL\tNULL",
+       "node\t20\t{\"(name,Main)\"}\tNULL\t52.003\t4.003\tNULL\tNULL",
+       "way\t100\t{\"(highway,residential)\",\"(name,Main)\"}\t{1,2,3}\tNULL\tNULL\tNULL\tNULL",
+       "relation\t200\t{\"(type,multipolygon)\"}\t{100,10}\tNULL\tNULL\t{inner,NULL}\t{way,node}"
+      ],
+      "source": [
+       "node\t1\t{amenity=cafe}\tNULL\t52\t4\tNULL\tNULL",
+       "node\t2\tNULL\tNULL\t52.001000000000005\t4.001\tNULL\tNULL",
+       "node\t3\tNULL\tNULL\t52.002\t4.002000000000001\tNULL\tNULL",
+       "node\t10\t{name=Main}\tNULL\t52.003\t4.003\tNULL\tNULL",
+       "way\t100\t{highway=residential, name=Main}\t[1, 2, 3]\tNULL\tNULL\tNULL\tNULL",
+       "relation\t200\t{type=multipolygon}\t[100, 10]\tNULL\tNULL\t[inner, NULL]\t[way, node]"
+      ],
+      "sql": "SELECT kind, id, tags, refs, lat, lon, ref_roles, ref_types FROM ST_ReadOSM('${TEST_RESOURCES}/duckdb_spatial/test/data/"
+     },
+     {
+      "kind": "error",
+      "line": 18,
+      "reference": [
+       "statement error",
+       "Invalid Error: invalid tag exception"
+      ],
+      "source": [
+       "statement error Failed to inflate zlib: the data decompresses to"
+      ],
+      "sql": "SELECT count(*) FROM ST_ReadOSM('${TEST_RESOURCES}/duckdb_spatial/test/data/osm/wrong_raw_size.osm.pbf');"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/osm/st_readosm.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/distance_operator.test": {
+   "area": "*",
+   "blob": "0ddd820506bb26e9a0bb6ff14904090cc2aaa9ea",
+   "edits": [
+    "line 5: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/postgis/distance_operator.test"
+    }
+   ],
+   "why": "5 records fail on pg; 6 records fail on duck; no good split"
+  },
+  "postgis/st_boundary.test": {
+   "area": "*",
+   "blob": "e43e7ebba1e18cf4a198f00b85d688e3dc053564",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_boundary.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_closestpoint.test": {
+   "area": "*",
+   "blob": "ac686377c999d1c5e45837b3bd0ff05bf82cf2e2",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_closestpoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_coverageunion.test": {
+   "area": "*",
+   "blob": "5f38edef54304de72e4e4109fcdba280f2f7dab5",
+   "edits": [
+    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_coverageunion.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_interpolatepoint.test": {
+   "area": "*",
+   "blob": "19d24be2a27aea49bc7a50bd2160cc6c79995866",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_interpolatepoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_linelocatepoint.test": {
+   "area": "*",
+   "blob": "f29c654a9756e5bb23842f02c00c20d4e75b2d47",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_linelocatepoint.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_linemerge.test": {
+   "area": "*",
+   "blob": "935c2e39bd85fa4f47c2021195bdc44684e056c8",
+   "edits": [
+    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_linemerge.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_locatealong.test": {
+   "area": "*",
+   "blob": "15ea72d02377ef309f97684b5525bb407c4fe6c5",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_locatealong.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_locatebetween.test": {
+   "area": "*",
+   "blob": "761f90cfa1abb99f05df496032c66dc7f656117c",
+   "edits": [
+    "line 6: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_locatebetween.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_pointonsurface.test": {
+   "area": "*",
+   "blob": "d1632f49c5ea3a50a87549399f09e5122f090bf7",
+   "edits": [
+    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_pointonsurface.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "postgis/st_reduceprecision.test": {
+   "area": "*",
+   "blob": "cf7b54bdbc8cf9b252e6792e5f06975204e4ca98",
+   "edits": [
+    "line 3: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/postgis/st_reduceprecision.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "proj.test": {
+   "area": "*",
+   "blob": "eed7edb7f17d1b1591560ec862dd06317b44578c",
+   "edits": [
+    "line 2: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/proj.test"
+    }
+   ],
+   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "shapefile/test_shapefile_read.test": {
+   "area": "*",
+   "blob": "23b101c331f3831f85155b95eee48c57883a88ac",
+   "data": [
+    "test/data/world-administrative-boundaries.geojson"
+   ],
+   "edits": [
+    "line 4: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/shapefile/test_shapefile_read.test"
+    }
+   ],
+   "why": "3 records fail on pg; 3 records fail on duck; no good split"
+  },
+  "st_area_spheroid.test": {
+   "area": "*",
+   "blob": "23fa0792a672339a4812ddf2a2e0ff0b2b65b925",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/st_area_spheroid.test"
+    }
+   ],
+   "why": "3 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "st_spheroid.test": {
+   "area": "*",
+   "blob": "bfba4e9b038b531df3623064b46821b342e5c41e",
+   "edits": [
+    "line 1: `require spatial`: serened links spatial, DuckDB loads it"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-63"
+     ],
+     "path": "sdb/duck/duckdb_spatial/st_spheroid.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "1-1",
+      "65-104"
+     ],
+     "path": "any/duck/duckdb_spatial/st_spheroid.test"
+    }
+   ],
+   "why": "split: sdb 7 records, duck 8 records"
+  }
+ },
+ "upstream": "e53e7fa6906e548d04cea433c5e2a1d795984df9"
+}

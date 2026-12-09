@@ -1,0 +1,1707 @@
+{
+ "duckdb": "2.0.1",
+ "files": {
+  "concurrent/concurrent_attach.test": {
+   "area": "*",
+   "blob": "93ebabea3f0658a79f86a2899c00b36092b5a8f3",
+   "dropped": "`require mysql_scanner`: serened does not link mysql_scanner",
+   "edits": []
+  },
+  "concurrent/concurrent_clear_cache.test": {
+   "area": "*",
+   "blob": "8420d70a0c12deaeac6772fcf75386ea616b56cf",
+   "dropped": "`require mysql_scanner`: serened does not link mysql_scanner",
+   "edits": []
+  },
+  "concurrent/concurrent_queries.test": {
+   "area": "*",
+   "blob": "890fad701e75dd42c788ea00f52f7a88f4b5b5d7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "concurrent/concurrent_results.test": {
+   "area": "*",
+   "blob": "1c881a5da75773ec6809e5017de325f8f2b48d8d",
+   "dropped": "`require mysql_scanner`: serened does not link mysql_scanner",
+   "edits": []
+  },
+  "connection_pool/connection_pool.test_slow": {
+   "area": "*",
+   "blob": "99f680322640dd516b97d3fd8a43c4c1fdbc15c2",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "connection_pool/connection_pool_configure.test": {
+   "area": "*",
+   "blob": "aebe2157b0e69396f6c7485a4dc276243af4ede8",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "connection_pool/connection_pool_options.test": {
+   "area": "*",
+   "blob": "988789ba0ea65f69e965cd72404847e23d34308e",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "misc/autoload.test": {
+   "area": "*",
+   "blob": "6a22bd0b0814037ec83866c0df9cf6486f22341b",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/autoload.test"
+    }
+   ],
+   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+  },
+  "misc/postgres_binary.test": {
+   "area": "*",
+   "blob": "f746539f13cefda2ddf3a1e3cc3629ecd86dfbd9",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "misc/postgres_binary_read_basic.test": {
+   "area": "*",
+   "blob": "9bceef1b95b2107ee31a0ae21cbeff53fee4c718",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_basic.test"
+    }
+   ],
+   "why": "26 records fail on pg; 26 records fail on duck; no good split"
+  },
+  "misc/postgres_binary_read_buffer.test": {
+   "area": "*",
+   "blob": "100d3bb75e7dbe3e9ed15f077c3bc00127902303",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_buffer.test"
+    }
+   ],
+   "why": "15 records fail on pg; 14 records fail on duck; no good split"
+  },
+  "misc/postgres_binary_read_complex.test": {
+   "area": "*",
+   "blob": "b98121556fc873692aafa429120ac52432f4b0c8",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_complex.test"
+    }
+   ],
+   "why": "10 records fail on pg; 10 records fail on duck; no good split"
+  },
+  "misc/postgres_binary_read_copy_from.test": {
+   "area": "*",
+   "blob": "a230eb70e64337da7c727102241b967308046627",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_copy_from.test"
+    }
+   ],
+   "why": "11 records fail on pg; 11 records fail on duck; no good split"
+  },
+  "misc/postgres_binary_read_errors.test": {
+   "area": "*",
+   "blob": "464c977a5fad5e483b9be706d3cc8930ea2dc7b6",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 14: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_errors.test"
+    }
+   ],
+   "why": "4 records fail on pg; 2 records fail on duck; no good split"
+  },
+  "misc/postgres_binary_read_temporal.test": {
+   "area": "*",
+   "blob": "c6a5e7293fb98c84733ca9fb897b84e9c3e50c7e",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_binary_read_temporal.test"
+    }
+   ],
+   "why": "14 records fail on pg; 14 records fail on duck; no good split"
+  },
+  "misc/postgres_hstore.test": {
+   "area": "*",
+   "blob": "441615cbc5bb0b05a6e51e057e8381eea0191a51",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 141: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 146: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 151: the expected error names only its kind, which serened's errors do not carry: any error"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-137",
+      "156-210"
+     ],
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_hstore.test"
+    },
+    {
+     "dest": "pg",
+     "lines": [
+      "139-154"
+     ],
+     "path": "any/pg/duckdb_postgres/misc/postgres_hstore.test"
+    }
+   ],
+   "why": "split: sdb 30 records, pg 3 records"
+  },
+  "scanner/arrays.test": {
+   "area": "*",
+   "blob": "657a481c491893e4fb9f2cb96ce23266701594fc",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug63.test": {
+   "area": "*",
+   "blob": "28d275e4ef245bbb6f8456b58132daeca4792b18",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug69.test": {
+   "area": "*",
+   "blob": "40104ba7402900c9925eb18c652ed96891f5eec3",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug71.test": {
+   "area": "*",
+   "blob": "a2d61291594b814a5427be1a8dd014c8cee62b90",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug74.test": {
+   "area": "*",
+   "blob": "26385162f08b14326f6df345f7538deb491b6f1b",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug76.test": {
+   "area": "*",
+   "blob": "3f053d62122b74075f53ca61ccbe508fcbb413e7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/bug77.test": {
+   "area": "*",
+   "blob": "146765f6127eccc1d00d9fc8faba02bd23df82bf",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/count_star.test": {
+   "area": "*",
+   "blob": "91f93f6882ff470a8269165224703ca89227deec",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/daterange_array.test": {
+   "area": "*",
+   "blob": "c0620bc273ca9db88f693b947207a0f7b66aab7c",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/decimals.test_slow": {
+   "area": "*",
+   "blob": "cab4358451262cf614d98c0900cee0d511d6925d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/interval.test": {
+   "area": "*",
+   "blob": "866d0b28878dacefbc84ce59ca28b7f55ce91f80",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/missing_table.test": {
+   "area": "*",
+   "blob": "7c044864a7a8a74ad389a976c48ed57ad580f5b7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/nulls.test": {
+   "area": "*",
+   "blob": "c951df86e9ac5d2407210f9f323331358ccd9d29",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/numerics_nan_inf.test": {
+   "area": "*",
+   "blob": "a06c97cd2f6f1e55856db2d438b7caffbcae3303",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/partitioned_table.test": {
+   "area": "*",
+   "blob": "f25b568607b3f7801300abf116e4bdc98bb9bd94",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/postgres_query.test": {
+   "area": "*",
+   "blob": "e2aca80410bdfcf105257f60e84a79a4ebd5774f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/postgres_query_error.test": {
+   "area": "*",
+   "blob": "e752fe38451ac2b911092d245fe5623cdfe99c4d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/postgres_query_params.test": {
+   "area": "*",
+   "blob": "865293cce0f7862694bd44a6f1092274ed564fc2",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/remote_connect.test": {
+   "area": "*",
+   "blob": "3aa2fe156d71ac6126602996ed48031a9037c8f7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/ssl.test": {
+   "area": "*",
+   "blob": "c0b4569aa0c97c9c7efd59c31bedf0fe38e32b77",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/timestamp_range.test": {
+   "area": "*",
+   "blob": "4e05f0170dda5e70570aa3448de3d18f5ff54b25",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `require parquet`: serened links parquet, dropped"
+   ]
+  },
+  "scanner/tpcds.test": {
+   "area": "*",
+   "blob": "5605b150db10bdd1b1f9281441efe6eb940b4e38",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require tpcds`: serened links tpcds, dropped",
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/tpch.test_slow": {
+   "area": "*",
+   "blob": "b1a3ef982bb0cd96620eba8b6b634e9b1bf2974f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require tpch`: serened links tpch, dropped",
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "scanner/types.test": {
+   "area": "*",
+   "blob": "df8aac10d0ce582de44b59c22f394ee1398ba199",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/alter_add_column_default.test": {
+   "area": "storage/*",
+   "blob": "544461c534e06aedde0e8b0016a8c5d32ee4635b",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_alter.test": {
+   "area": "storage/*",
+   "blob": "5a5043055e59c40a81c26d14fde1f80660ff4e73",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_alter_rollback.test": {
+   "area": "storage/*",
+   "blob": "860ec7d908cc91439531a9acbd5e519028f63072",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_array_binary_copy.test": {
+   "area": "storage/*",
+   "blob": "12cede241b8c40b16e478f92c6df088a64a3eae6",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_backslash.test": {
+   "area": "storage/*",
+   "blob": "b44ba7abe7825130768f2f3f547b903d788995df",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_case_sensitive_columns.test": {
+   "area": "storage/*",
+   "blob": "33e2b65b4b59c3fe758c70173112b14570e2cea3",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_case_sensitive_tables.test": {
+   "area": "storage/*",
+   "blob": "d799c9751802eefc4e64612c41b9633408fa5bc8",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_case_variants.test": {
+   "area": "storage/*",
+   "blob": "7fe88888b9d81027c4acf689fb67c657a4d920f0",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_checkpoint.test": {
+   "area": "storage/*",
+   "blob": "e885cb18bc318dab31d4d428982306ea747b49de",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_clear_then_scan.test": {
+   "area": "storage/*",
+   "blob": "bf5dc1e4cb9e59a300a053071ebd4f9cf4e55ef2",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 9: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_comments.test": {
+   "area": "storage/*",
+   "blob": "8f472376611a0b3003bb93e069991a6de8f63dd4",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_composite_recursion.test": {
+   "area": "storage/*",
+   "blob": "a97e3b62403d20143439424b52e88ddf7dcd2494",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 11: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_connect_display.test": {
+   "area": "storage/*",
+   "blob": "2065259ae49bf60cf19590348ca10dff7140da1c",
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 18,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://x' || chr(27) || '[31m')"
+     },
+     {
+      "kind": "error",
+      "line": 24,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'line1' || chr(10) || 'line2')"
+     },
+     {
+      "kind": "error",
+      "line": 29,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(13))"
+     },
+     {
+      "kind": "error",
+      "line": 34,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(9) || 'b')"
+     },
+     {
+      "kind": "error",
+      "line": 39,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(127))"
+     },
+     {
+      "kind": "error",
+      "line": 46,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY chr(194) || chr(155))"
+     },
+     {
+      "kind": "error",
+      "line": 51,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must not contain control characters"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY chr(194) || chr(128))"
+     },
+     {
+      "kind": "error",
+      "line": 56,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must be at most 1024 columns wide, was 1025"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('x', 1025))"
+     },
+     {
+      "kind": "error",
+      "line": 62,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error must be at most 1024 columns wide, was 1026"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('\u65e5', 513))"
+     },
+     {
+      "kind": "error",
+      "line": 68,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unrecognized option for Postgres attach: connect_display_name"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY_NAME 'rds://my-instance')"
+     },
+     {
+      "kind": "error",
+      "line": 76,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'redshift://my-cluster.abc123xyz789.eu-west-1.redshift.amazona"
+     },
+     {
+      "kind": "error",
+      "line": 82,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('x', 1024))"
+     },
+     {
+      "kind": "error",
+      "line": 87,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('\u65e5', 512))"
+     },
+     {
+      "kind": "error",
+      "line": 93,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://caf\u00e9-\u65e5\u672c-\ud83d\ude80')"
+     },
+     {
+      "kind": "error",
+      "line": 99,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY '')"
+     },
+     {
+      "kind": "error",
+      "line": 105,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, connect_display 'rds://x')"
+     },
+     {
+      "kind": "error",
+      "line": 110,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CoNnEcT_DiSpLaY 'rds://x')"
+     },
+     {
+      "kind": "error",
+      "line": 116,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY '   ')"
+     },
+     {
+      "kind": "error",
+      "line": 121,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(8203) || 'b')"
+     },
+     {
+      "kind": "error",
+      "line": 129,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY CAST('\\xC3\\x28'::BLOB AS VARCHAR))"
+     },
+     {
+      "kind": "error",
+      "line": 135,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 42)"
+     },
+     {
+      "kind": "error",
+      "line": 140,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY ['a','b'])"
+     },
+     {
+      "kind": "error",
+      "line": 148,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES)"
+     },
+     {
+      "kind": "error",
+      "line": 153,
+      "reference": [
+       "statement error",
+       "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.",
+       "Extension \"postgres_scanner\" is an existing extension.",
+       ""
+      ],
+      "source": [
+       "statement error Unable to connect to Postgres at"
+      ],
+      "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://x', SCHEMA 'public', READ_ONLY)"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_postgres/storage/attach_connect_display.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "storage/attach_connection_init.test": {
+   "area": "storage/*",
+   "blob": "ac79959f3bca0c0ee0c8811df5fbbb308145047d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_constraints.test": {
+   "area": "storage/*",
+   "blob": "a6fd087757f27c4df704a9ffe02b575d0fdbf90a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_copy_from_database.test": {
+   "area": "storage/*",
+   "blob": "823e48c09323b14d0339d4016d6d22c73997e0ef",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_create_if_exists.test": {
+   "area": "storage/*",
+   "blob": "6395936255c4bab48b1fc1627133c301b4bea216",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_create_index.test": {
+   "area": "storage/*",
+   "blob": "d28065ff60da0e66dee7331405bd83ffab38d937",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_create_uppercase_names.test": {
+   "area": "storage/*",
+   "blob": "907ed26338b432e96a180a3f8212d5c9fbb4223c",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_database_list.test": {
+   "area": "storage/*",
+   "blob": "15a2842e09c71dfa21ad6e40b3db59a0ad12010d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_database_size.test": {
+   "area": "storage/*",
+   "blob": "5b316c3d38c211fd58464b5dcbd5fa3f12e13b5a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_defaults.test": {
+   "area": "storage/*",
+   "blob": "ff0cc245133644b091e7cce467505fcef4ff3c02",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_delete.test": {
+   "area": "storage/*",
+   "blob": "ea2607157338890d26d91171087d6ee5f17fd371",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_describe.test": {
+   "area": "storage/*",
+   "blob": "2c478b0f4bdef7d4f4edb6c9ea6392c8f5119d3b",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_detach.test": {
+   "area": "storage/*",
+   "blob": "9a90bcb740d6d1a1615f5d513d68bce201e2d86f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_drop.test": {
+   "area": "storage/*",
+   "blob": "e9e0addada2e7294fc25dc968bf16ff41752c59f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_duckdb_indexes_constraint_type.test": {
+   "area": "storage/*",
+   "blob": "43ed05244514ebaca9cae07d2a65bfa37bf651e9",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_early_connection_release.test": {
+   "area": "storage/*",
+   "blob": "ded364c02af0652eefeab28d437d75582bac01e7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_existing_constraints.test": {
+   "area": "storage/*",
+   "blob": "a2139fbc6d41f86468054f9605b50e427e6b6392",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_existing_enum.test": {
+   "area": "storage/*",
+   "blob": "267c53561dbe85a30aaaad1d3943310e690b24cc",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_existing_multidimensional_array.test": {
+   "area": "storage/*",
+   "blob": "9918fdc7fbfb5775c8e30e52e723ddca1d03dcf8",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_explicit_schema.test": {
+   "area": "storage/*",
+   "blob": "c19b15e5dd7542bfb2a7bdda69647c7a671d0fe5",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_external_access.test": {
+   "area": "storage/*",
+   "blob": "c6bb8c3607ca5c09346ad9278098226bb776a0ee",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_filter_pushdown.test": {
+   "area": "storage/*",
+   "blob": "8a8fae2c02a15f0c2d51c4f1f642b6519906e847",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_filter_pushdown_nonfinite.test": {
+   "area": "storage/*",
+   "blob": "9187779abe81e76ade0418e74a17c29861d842ab",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_geometry.test": {
+   "area": "storage/*",
+   "blob": "c7bde9408eb23ac7af3d418e222fef875de49ed4",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_giant_numeric.test": {
+   "area": "storage/*",
+   "blob": "6544736d9d31e8c5afcabfbf66710589cf3f48f1",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_if_not_exists.test": {
+   "area": "storage/*",
+   "blob": "1626080d738896a08e230313db483be1f8589151",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_insert_from_scan_large.test": {
+   "area": "storage/*",
+   "blob": "dd2adc0c8a06817fa46ff045b4f90a09d6ae6674",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_isolation_level.test": {
+   "area": "storage/*",
+   "blob": "b660fbde1a95c8e25a75feba5069ab5f25c28f7e",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_issue_146.test": {
+   "area": "storage/*",
+   "blob": "1e1839890124f7f3665b983afdaacfe2618d6a38",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_json.test": {
+   "area": "storage/*",
+   "blob": "ddacbb638af007e5beb28382ed08dc55810c2990",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require json`: serened links json, dropped",
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_keywords.test": {
+   "area": "storage/*",
+   "blob": "f8f7813fe40e1e6013fd2bf471d84f18feca453b",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_large_delete.test_slow": {
+   "area": "storage/*",
+   "blob": "0e12d74444051af09faeb793721effb7e71c10ea",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_like.test": {
+   "area": "storage/*",
+   "blob": "4363ea72460d39c9391f8c4a82d7f53bd2d606dc",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_list_tables.test": {
+   "area": "storage/*",
+   "blob": "3faa5cc441960d1c76e3837564be3d26b5abcb3a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_main_schema.test": {
+   "area": "storage/*",
+   "blob": "5d9120d6a2c9cb81cd054a3cd24c586ac2d52439",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_merge.test": {
+   "area": "storage/*",
+   "blob": "9d8d19cc684af59a243337ca82ffc8d1b720943f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_multi_join.test": {
+   "area": "storage/*",
+   "blob": "6123976d5a1302f39f2848c7ddcde6f6dea15a96",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_multi_join_large.test_slow": {
+   "area": "storage/*",
+   "blob": "8b0525c85844443e8fef7836cba25fcb7de18847",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_non_existent.test": {
+   "area": "storage/*",
+   "blob": "ca95fa5c55628276f17293e5812a8b9ac677a59d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_null_byte.test": {
+   "area": "storage/*",
+   "blob": "bee36f8194215eb039c9afc8d8549c658ed9fbac",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_numeric_as_varchar.test": {
+   "area": "storage/*",
+   "blob": "b04f4ff5a5e4d9057ed89148d4eb99fe2acd6077",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_oauth_token.test": {
+   "area": "storage/*",
+   "blob": "3d6e198b50726ea854872c5b0b34736f11be5d52",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_on_conflict.test": {
+   "area": "storage/*",
+   "blob": "3df4c5f566e4782f3f93cdba54aa2c8a0549606e",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 4: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_on_conflict_dropped_column.test": {
+   "area": "storage/*",
+   "blob": "d97b99fd8b8b17230f0024c8d6bd20ddc0ea73b3",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_order_pushdown.test": {
+   "area": "storage/*",
+   "blob": "164428226c926b9e7bdaba7069a4fabb295b1289",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_pages_per_task.test_slow": {
+   "area": "storage/*",
+   "blob": "35175203183a0375ced3f466138c3592ff3650f1",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_parallel_isolation_level.test": {
+   "area": "storage/*",
+   "blob": "0b6e6a40f94483790516d3cff1f116f4d3518034",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_postgis.test": {
+   "area": "storage/*",
+   "blob": "f2c54ad17a4d89aafdabf11da8393fe3e447f288",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_postgres_execute.test": {
+   "area": "storage/*",
+   "blob": "c38a29b876d79714a9c69e50e09e05734414443d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_prefix.test": {
+   "area": "storage/*",
+   "blob": "2ec220652bad583d840ca8b4db21551a47c5ee13",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_rds_iam.test": {
+   "area": "storage/*",
+   "blob": "e969ee98cf06f352427fecc0630b9d8863c69566",
+   "dropped": "`require-env AWS_RDS_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_read_only.test": {
+   "area": "storage/*",
+   "blob": "fe3abc6f9bb5875a05f1e9902f6f40367217bea9",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_rollback_throws.test": {
+   "area": "storage/*",
+   "blob": "d81d6ae3897dbdbf9dc031777d7d91551b2a7b28",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 7: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_schema_param.test": {
+   "area": "storage/*",
+   "blob": "9a333a4325942c0ca7f3520a8284656d192dc0cb",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_schema_param_list.test": {
+   "area": "storage/*",
+   "blob": "85815302cf1595146d7d9450962f243d98c2594f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_schemas.test": {
+   "area": "storage/*",
+   "blob": "94d9bbfdd30402c896c1e56ab3015d4a01618fdb",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_secret.test": {
+   "area": "storage/*",
+   "blob": "0d479a9821327aa09786e1f329150e2c585acb5e",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_secret_storage.test": {
+   "area": "storage/*",
+   "blob": "23175b5bf04bd690313783e3accbb3c36f97b521",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_show_all_tables.test": {
+   "area": "storage/*",
+   "blob": "1627b34b0d7d7472eb06d31c9799c10236a88b7a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_simple.test": {
+   "area": "storage/*",
+   "blob": "2ff5b4a0b7c4651101b1334e577d3129e98429c5",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_temporary_table.test": {
+   "area": "storage/*",
+   "blob": "898e02f2cce0aec0dd4b78f855f0a05c7d0e57af",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_text_array.test": {
+   "area": "storage/*",
+   "blob": "b95155702b6f44dd5ebc75468d6168ca2991476d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_text_protocol.test": {
+   "area": "storage/*",
+   "blob": "ab0a573a9e47515c932a549c6307d2045732b6ee",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_timeout_error.test": {
+   "area": "storage/*",
+   "blob": "167ab9477d6796b170e9a897de6b54a3b723daab",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_top_n.test": {
+   "area": "storage/*",
+   "blob": "7c69eb9b7a5fe73ca1509dc61633af3fb242b437",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_transactions.test": {
+   "area": "storage/*",
+   "blob": "495028643bdc32e1415cfa3eaa156e9a04685eb1",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types.test": {
+   "area": "storage/*",
+   "blob": "e3007433d4266b37daa4c4b50695593f5d4ddcb3",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_blob.test": {
+   "area": "storage/*",
+   "blob": "3a602bb6343cf661f66f1b62c434c6e07131b44a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_char.test": {
+   "area": "storage/*",
+   "blob": "e198532b9c6f281230d6b4728076dd372fc7f5a2",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_complex_composite.test": {
+   "area": "storage/*",
+   "blob": "fe68cb75473a4921ba6cf9b83476a5bb641226c4",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_date.test": {
+   "area": "storage/*",
+   "blob": "99464f12e39190294f1fb7454040478d50efa3fe",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_decimal.test": {
+   "area": "storage/*",
+   "blob": "0b20f90f3938af9f0c8a020a903e2c5bdcaff91e",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_enum.test": {
+   "area": "storage/*",
+   "blob": "d35eaeb5d1ffd03bc8070a5411528953f8af714f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_interval.test": {
+   "area": "storage/*",
+   "blob": "afe4640b5e9ba48de07bfc633d381b538e42a6d2",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_json.test": {
+   "area": "storage/*",
+   "blob": "384cd9400bd1f694dc7abbe55ce566667209bbf8",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_lists.test": {
+   "area": "storage/*",
+   "blob": "15eb193aaddf0d162f8b7393ad021106ed4a6952",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_macaddr.test": {
+   "area": "storage/*",
+   "blob": "37e20ae4c0172df27960b8b4ae1e02a7094e04f5",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_multidimensional_array.test": {
+   "area": "storage/*",
+   "blob": "79c4f0c6adab52fdca0add430e35ec69786ed1d9",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_numerics.test": {
+   "area": "storage/*",
+   "blob": "848cf19d99db62bad4f8f969c08f77ef0ac8308f",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_struct.test": {
+   "area": "storage/*",
+   "blob": "3dc50f79650ad5e26ffbf17b5309cc3fd85c8048",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_table_row.test": {
+   "area": "storage/*",
+   "blob": "0a5cf8766e650b7f3947d526fa0cb656fd414b12",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_time.test": {
+   "area": "storage/*",
+   "blob": "11670954b8eb7265481779942528ecc8ed90ae60",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_timestamp.test": {
+   "area": "storage/*",
+   "blob": "01c46daf615d73a148c15fc4a1d4502c967d8bd6",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_uuid.test": {
+   "area": "storage/*",
+   "blob": "a53e887be77ac2c73a12eed46cddfa33d30b55a0",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_varchar.test": {
+   "area": "storage/*",
+   "blob": "d568b88a61945e19ce291ad9e3113c2553125e1a",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_types_varchar_fallback.test": {
+   "area": "storage/*",
+   "blob": "67329bee10ae70c77bb9b5ebd56b5f9e258ad507",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_ubigint.test": {
+   "area": "storage/*",
+   "blob": "d65d1043356cf250acf5cc7705047ce6418a01fe",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_update.test": {
+   "area": "storage/*",
+   "blob": "120168067ff13126a537e4b3f3666ecc2eaf21c8",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_upper_case.test": {
+   "area": "storage/*",
+   "blob": "e019782593fcf1f362562daf34e7fdccf3bd9a54",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_use_binary_copy.test": {
+   "area": "storage/*",
+   "blob": "b689c2b3f1744f5e702a9c82ebac61a82c6c7d82",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_varchar_list_nulls.test": {
+   "area": "storage/*",
+   "blob": "7ce76858d86fc2b54470477ef5c2533d22c1ca76",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_verify_big_table.test_slow": {
+   "area": "storage/*",
+   "blob": "0b4620380d14d813847326d2d81527758bf89244",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/attach_views.test": {
+   "area": "storage/*",
+   "blob": "35e68d554a082b7c34b5ff511f626a67ae3b5c31",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/bug136.test": {
+   "area": "storage/*",
+   "blob": "b48b8ffe407f1e99647831be11d31e44ff73676c",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_cache_external_ddl_visibility.test": {
+   "area": "storage/*",
+   "blob": "eee8c9385fbe9a341c6c1cf0772e73935e65c6a7",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_cache_identity_swap_detected.test": {
+   "area": "storage/*",
+   "blob": "6ad856c8440d59699745e4f53a6df0981af308bc",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_cache_staged_signature_cross_connection.test": {
+   "area": "storage/*",
+   "blob": "374ecc856e7e2b01e0d01849cdae026e00104290",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_cache_staleness_wire_compat_gating.test": {
+   "area": "storage/*",
+   "blob": "5f90778416c4b8c893dce331e0caa6fec9ca7ba6",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_scan_concurrent_clear_stress.test_slow": {
+   "area": "storage/*",
+   "blob": "d1fa28b130c502df329d0c9ff358c7656e1579dc",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/catalog_scan_entry_survives_clear.test": {
+   "area": "storage/*",
+   "blob": "d177137d07681e2047ba72529e213362ad885433",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/detach_prepared.test": {
+   "area": "storage/*",
+   "blob": "ca487b64a3220003c0954e991a5b6a6a59febf4b",
+   "dropped": "`require mysql_scanner`: serened does not link mysql_scanner",
+   "edits": []
+  },
+  "storage/filter_pushdown_blob_in.test": {
+   "area": "storage/*",
+   "blob": "15308c70336b22d67182391022d1b71b9c765a87",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/information_schema_introspection.test": {
+   "area": "storage/*",
+   "blob": "2f888d9bbc834d5ff0a12a0393f92a3498fcadd3",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/limit.test": {
+   "area": "storage/*",
+   "blob": "d554b9c4f537ceb3450df46d70559460424dd0bd",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/limit_parallel_bug.test": {
+   "area": "storage/*",
+   "blob": "dc325a9e777850964425aa310a65e95f612e54a0",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/limit_pushdown.test": {
+   "area": "storage/*",
+   "blob": "5d2b95589eac86aaab8066aee56313bad713abf9",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/multi_scan_aggregate.test": {
+   "area": "storage/*",
+   "blob": "9ae996a94273c012b5786668da7fedd46937a72d",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/postgres_execute_transaction.test": {
+   "area": "storage/*",
+   "blob": "a0bb24c81cfb0b4346ed0685a5abb7c85fbc3b24",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/postgres_execute_use_transaction.test": {
+   "area": "storage/*",
+   "blob": "2c083720b364955fe115cbda068bc9b7faa51407",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  },
+  "storage/postgres_query_use_transaction.test": {
+   "area": "storage/*",
+   "blob": "108e00c70ab48a22f6f4f781950514e21311f72c",
+   "dropped": "`require-env POSTGRES_TEST_DATABASE_AVAILABLE`: needs a service of DuckDB's CI",
+   "edits": [
+    "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped"
+   ]
+  }
+ },
+ "upstream": "8b364323076ef6b2b93bf8f3b1b7d673c6db6f53"
+}

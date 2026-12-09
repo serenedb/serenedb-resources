@@ -1,0 +1,415 @@
+{
+ "duckdb": "2.0.1",
+ "files": {
+  "inet/test_cidr.test": {
+   "area": "*",
+   "blob": "f27c99cf9b037ff93afb8834c0297b9dbc37af56",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 7: `require json`: serened links json, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_cidr.test"
+    }
+   ],
+   "why": "6 records fail on pg; 14 records fail on duck; no good split"
+  },
+  "inet/test_inet_cast_validation.test": {
+   "area": "*",
+   "blob": "8fbd5c70b4ee96048098949c7665e5c322bb25d8",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 7: `require json`: serened links json, dropped",
+    "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_cast_validation.test"
+    }
+   ],
+   "why": "9 records fail on pg; 6 records fail on duck; no good split"
+  },
+  "inet/test_inet_equality.test": {
+   "area": "*",
+   "blob": "d886bd9307ecb6e94d4945c7a3c8dcb1bd47a7d7",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 13: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_equality.test"
+    }
+   ],
+   "why": "checks query plans"
+  },
+  "inet/test_inet_escape.test": {
+   "area": "*",
+   "blob": "1e8d782571fb3a9ab504b8117b806d53b53ad734",
+   "data": [
+    "data/csv/html_unescape_codes.csv"
+   ],
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 69: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 108: the expected error's kind is left out: serened's errors do not carry it",
+    "line 113: the expected error's kind is left out: serened's errors do not carry it",
+    "line 255: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 326: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 336: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 349: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 383: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 396: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 415: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 424: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 430: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 443: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 487: the expected error's kind is left out: serened's errors do not carry it",
+    "line 492: the expected error's kind is left out: serened's errors do not carry it"
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/duckdb_inet/inet/test_inet_escape.test"
+    }
+   ],
+   "why": "the whole file runs on DuckDB 2.0.1"
+  },
+  "inet/test_inet_functions.test": {
+   "area": "*",
+   "blob": "7d3abdbd2a9af682207669e46e8b9922909d486b",
+   "differences": {
+    "pg": [
+     {
+      "kind": "error",
+      "line": 117,
+      "reference": [
+       "statement error",
+       "db error: ERROR: result is out of range"
+      ],
+      "source": [
+       "statement error Underflow in HUGEINT subtraction"
+      ],
+      "sql": "SELECT INET '0.0.0.0' - 32;"
+     },
+     {
+      "kind": "error",
+      "line": 132,
+      "reference": [
+       "statement error",
+       "db error: ERROR: result is out of range"
+      ],
+      "source": [
+       "statement error Cannot add to IPv4 Address: result out of range"
+      ],
+      "sql": "select INET '255.255.255.255' + 1"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 117: the expected error's kind is left out: serened's errors do not carry it",
+    "line 132: the expected error's kind is left out: serened's errors do not carry it",
+    "line 137: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_inet/inet/test_inet_functions.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "inet/test_inet_json.test": {
+   "area": "*",
+   "blob": "530281a5839b6aecbe55a7adb67e6dafa78cf540",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 7: `require json`: serened links json, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_json.test"
+    }
+   ],
+   "why": "7 records fail on pg; 9 records fail on duck; no good split"
+  },
+  "inet/test_inet_nested.test": {
+   "area": "*",
+   "blob": "787ebcfd794087aaad809c275ddcc84d7db80aba",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-25"
+     ],
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_nested.test"
+    },
+    {
+     "dest": "pg",
+     "lines": [
+      "27-30"
+     ],
+     "path": "any/pg/duckdb_inet/inet/test_inet_nested.test"
+    }
+   ],
+   "why": "split: sdb 4 records, pg 1 records"
+  },
+  "inet/test_inet_operations.test": {
+   "area": "*",
+   "blob": "f2e9e5558df4748d9df358ee91d6452e071feead",
+   "edits": [
+    "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 8: `require inet`: serened links inet, dropped",
+    "line 83: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_inet/inet/test_inet_operations.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "inet/test_inet_pg_functions.test": {
+   "area": "*",
+   "blob": "b6f2630e6de7379352d59402ca4ac8b417825368",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_pg_functions.test"
+    }
+   ],
+   "why": "3 records fail on pg; 17 records fail on duck; no good split"
+  },
+  "inet/test_inet_pg_operators.test": {
+   "area": "*",
+   "blob": "0ef26df1591f07662171385c14574546a85b5bb8",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_inet/inet/test_inet_pg_operators.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "inet/test_inet_pg_ordering.test": {
+   "area": "*",
+   "blob": "fb2a71e25e8cf707f9cd8293d93563a0b1c7e782",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 123: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_pg_ordering.test"
+    }
+   ],
+   "why": "25 records fail on pg; 16 records fail on duck; no good split"
+  },
+  "inet/test_inet_storage.test": {
+   "area": "*",
+   "blob": "9b5a3874856c9958462d0edd4d1780a701cf4f9e",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 8: `require no_extension_autoloading`: serened links its extensions, dropped",
+    "line 11: `load`: serened keeps the test's database itself, dropped",
+    "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 25: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 36: `restart` restarts serened: each connection opens a new session on its next record"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_inet/inet/test_inet_storage.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "inet/test_inet_table.test": {
+   "area": "*",
+   "blob": "27ed1684efa3e9a1695c917a16f3fc6689c33c84",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_inet/inet/test_inet_table.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "inet/test_inet_type.test": {
+   "area": "*",
+   "blob": "8eec0c67f74ec0c330f5c0c8e364051f79c4d1bb",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 98: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_type.test"
+    }
+   ],
+   "why": "2 records fail on pg; 4 records fail on duck; no good split"
+  },
+  "inet/test_ipv6_inet_functions.test": {
+   "area": "*",
+   "blob": "5aa3308d003e17eb9afc4267044643e4e023b210",
+   "differences": {
+    "pg": [
+     {
+      "kind": "error",
+      "line": 117,
+      "reference": [
+       "statement error",
+       "db error: ERROR: result is out of range"
+      ],
+      "source": [
+       "statement error Underflow in HUGEINT subtraction"
+      ],
+      "sql": "SELECT INET '::' - 32;"
+     },
+     {
+      "kind": "error",
+      "line": 123,
+      "reference": [
+       "statement error",
+       "db error: ERROR: result is out of range"
+      ],
+      "source": [
+       "statement error Overflow in UHUGEINT addition"
+      ],
+      "sql": "SELECT INET 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff' - -32;"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 117: the expected error's kind is left out: serened's errors do not carry it",
+    "line 123: the expected error's kind is left out: serened's errors do not carry it",
+    "line 128: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_inet/inet/test_ipv6_inet_functions.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  },
+  "inet/test_ipv6_inet_nested.test": {
+   "area": "*",
+   "blob": "93ddf35b0673e0b32ce89d9af83322ba3e5a6a1e",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-25"
+     ],
+     "path": "sdb/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "27-31"
+     ],
+     "path": "any/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
+    }
+   ],
+   "why": "split: sdb 4 records, duck 1 records"
+  },
+  "inet/test_ipv6_inet_operations.test": {
+   "area": "*",
+   "blob": "4f33207947fb59c26baaa7433a872d0c55e4c8fe",
+   "edits": [
+    "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 8: `require inet`: serened links inet, dropped",
+    "line 83: rows without ORDER BY compare sorted: serened keeps no insertion order"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_inet/inet/test_ipv6_inet_operations.test"
+    }
+   ],
+   "why": "changes a server-wide setting: a server of its own"
+  },
+  "inet/test_ipv6_inet_storage.test": {
+   "area": "*",
+   "blob": "7981663a382040e1c392d4064ca76211a422f583",
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped",
+    "line 9: `require notwindows`: a DuckDB test configuration, dropped",
+    "line 12: `load`: serened keeps the test's database itself, dropped",
+    "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 26: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 29: `require no_extension_autoloading`: serened links its extensions, dropped",
+    "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 40: `restart` restarts serened: each connection opens a new session on its next record"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_inet/inet/test_ipv6_inet_storage.test"
+    }
+   ],
+   "why": "persistence across a restart"
+  },
+  "inet/test_ipv6_inet_type.test": {
+   "area": "*",
+   "blob": "79f80a95db481bcfa5acf2d6813937b93e292eca",
+   "differences": {
+    "pg": [
+     {
+      "kind": "values",
+      "line": 101,
+      "reference": [
+       "::ffff:0:c000:280/96\t::ffff:0:c000:280/96"
+      ],
+      "source": [
+       "::ffff:0:192.0.2.128/96",
+       "::ffff:0:192.0.2.128/96"
+      ],
+      "sql": "SELECT '::ffff:0:192.0.2.128/96'::INET, '::ffff:0:c000:280/96'::INET;"
+     }
+    ]
+   },
+   "edits": [
+    "line 5: `require inet`: serened links inet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "pg",
+     "path": "any/pg/duckdb_inet/inet/test_ipv6_inet_type.test"
+    }
+   ],
+   "why": "the whole file runs on PostgreSQL 18"
+  }
+ },
+ "upstream": "a8d4627cbcc36ae5e6b35760483a0ef79426244d"
+}
