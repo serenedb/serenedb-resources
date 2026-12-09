@@ -260,7 +260,7 @@
     "line 9: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 70: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 15: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "line 11: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -268,7 +268,7 @@
      "path": "recovery/duckdb_azure/fs_logs_azure.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "http.test": {
    "area": "*",
@@ -280,15 +280,16 @@
     "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_azure/http_azure.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/http_azure.test_slow"
     }
    ],
-   "why": "needs azurite, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "http_log_redaction.test": {
    "area": "*",
@@ -307,15 +308,16 @@
     "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 114: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 12: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_azure/http_log_redaction_azure.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/http_log_redaction_azure.test_slow"
     }
    ],
-   "why": "needs azurite, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "proxy/azure_proxy.test": {
    "area": "*",

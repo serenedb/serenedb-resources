@@ -266,15 +266,16 @@
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 29: the expected rows are sorted as the runner sorts the rows it gets",
     "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 44: the expected rows are sorted as the runner sorts the rows it gets"
+    "line 44: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 10: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/csv/test_csv_httpfs.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/csv/test_csv_httpfs.test_slow": {
    "area": "copy/*",
@@ -612,15 +613,16 @@
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/parquet/parquet_http_prefetch_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/parquet/parquet_http_prefetch_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/parquet/parquet_lazy_glob.test_slow": {
    "area": "copy/*",
@@ -916,15 +918,16 @@
     "line 146: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 151: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 161: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 48: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/glob_s3_parallel_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/glob_s3_parallel_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/s3/glob_s3_recursive.test_slow": {
    "area": "copy/*",
@@ -1258,15 +1261,16 @@
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 24: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/s3_remove_files_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/s3_remove_files_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/s3/s3_version_id_param.test": {
    "area": "copy/*",
@@ -1428,15 +1432,16 @@
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 76: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 76: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 26: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/upload_small_file_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/upload_small_file_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/s3/url_encode.test": {
    "area": "copy/*",
@@ -1533,15 +1538,16 @@
     "line 112: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 121: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 43: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/version_id_pinning_enabled_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/version_id_pinning_enabled_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "copy/test_remote_head_forbidden.test": {
    "area": "copy/*",
@@ -1902,15 +1908,16 @@
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 31: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/json/table/internal_issue_6807_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/json/table/internal_issue_6807_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "json/table/read_json.test": {
    "area": "json/*",
@@ -1991,15 +1998,16 @@
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 14: the expected rows are sorted as the runner sorts the rows it gets",
     "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/logging/http_logging.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/logging/http_logging.test"
     }
    ],
-   "why": "2 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "metadata_stats.test": {
    "area": "*",

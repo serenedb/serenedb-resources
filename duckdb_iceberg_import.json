@@ -557,7 +557,7 @@
     "line 165: the expected error's kind is left out: serened's errors do not carry it",
     "line 175: the expected error's kind is left out: serened's errors do not carry it",
     "line 123: 5 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 123-144, are left out",
-    "line 16: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "line 13: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -565,7 +565,7 @@
      "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/catalog_uri_options_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "local/catalog_custom_setup/fixture/conflict_invalidates_cache.test": {
    "area": "*",
@@ -14372,15 +14372,16 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require json`: serened links json, dropped",
     "line 225: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 249: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 249: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_iceberg/local/iceberg_scans/missing_nan_partition_summary.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_iceberg/local/iceberg_scans/missing_nan_partition_summary.test"
     }
    ],
-   "why": "6 records fail on pg; 2 records fail on duck; no good split"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "local/iceberg_scans/row_lineage_requires_v3.test": {
    "area": "*",
@@ -14431,32 +14432,16 @@
     "line 109: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 163: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 170: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 170: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 50: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-74",
-      "82-129",
-      "136-175"
-     ],
-     "path": "sdb/duck/duckdb_iceberg/local/iceberg_scans/scan_order_limit_pruning.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-10",
-      "18-19",
-      "49-51",
-      "67-89",
-      "112-113",
-      "123-137"
-     ],
-     "path": "any/duck/duckdb_iceberg/local/iceberg_scans/scan_order_limit_pruning.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_iceberg/local/iceberg_scans/scan_order_limit_pruning.test"
     }
    ],
-   "why": "split: sdb 29 records, duck 12 records"
+   "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "local/iceberg_scans/scan_plan_path.test": {
    "area": "*",
