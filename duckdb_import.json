@@ -8373,47 +8373,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "attach/attach_checkpoint_on_detach.test": {
-   "area": "attach/*",
+   "area": "attach/attach_checkpoint_on_detach.test",
    "blob": "429bf72996a2468b4c6df5a4191c9bd6fe07afa3",
-   "edits": [
-    "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 7: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 9: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 28: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 46: `enable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 67: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 85: `enable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 106: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 13: ATTACH creates our database",
-    "line 19: DETACH drops our database",
-    "line 31: ATTACH creates our database",
-    "line 37: DETACH drops our database",
-    "line 52: ATTACH creates our database",
-    "line 58: DETACH drops our database",
-    "line 70: ATTACH creates our database",
-    "line 76: DETACH drops our database",
-    "line 91: ATTACH creates our database",
-    "line 97: DETACH drops our database",
-    "line 109: ATTACH creates our database",
-    "line 115: DETACH drops our database",
-    "line 127: ATTACH creates our database",
-    "line 133: DETACH drops our database",
-    "line 13: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 22: inspects DuckDB's storage, left out",
-    "line 40: inspects DuckDB's storage, left out",
-    "line 61: inspects DuckDB's storage, left out",
-    "line 79: inspects DuckDB's storage, left out",
-    "line 100: inspects DuckDB's storage, left out",
-    "line 118: inspects DuckDB's storage, left out",
-    "line 136: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/attach_checkpoint_on_detach.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "attach/attach_checkpoint_vacuum.test": {
    "area": "attach/*",
@@ -8738,23 +8701,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "attach/attach_duckdb_type.test": {
-   "area": "attach/*",
+   "area": "attach/attach_duckdb_type.test",
    "blob": "9cd6c2faa44472a219349fa9ac0c56135b0f61ff",
-   "edits": [
-    "line 8: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 15: the expected error's kind is left out: serened's errors do not carry it",
-    "line 20: the expected error's kind is left out: serened's errors do not carry it",
-    "line 5: ATTACH creates our database",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 15: 2 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 15-20, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/attach_duckdb_type.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "attach/attach_enable_external_access.test": {
    "area": "attach/*",
@@ -9292,30 +9242,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "attach/attach_or_replace.test": {
-   "area": "attach/*",
+   "area": "attach/attach_or_replace.test",
    "blob": "653167c0ee809d6935794ab78267d0e7ec6a49c7",
-   "edits": [
-    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 11: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 17: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 21: ATTACH creates our database",
-    "line 28: ATTACH creates our database",
-    "line 37: ATTACH creates our database",
-    "line 51: ATTACH creates our database",
-    "line 57: ATTACH creates our database",
-    "line 66: ATTACH creates our database",
-    "line 85: ATTACH creates our database",
-    "line 96: ATTACH creates our database",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/attach_or_replace.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "attach/attach_persistent.test": {
    "area": "attach/*",
@@ -9837,34 +9767,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "attach/external_resource_attach_failure.test": {
-   "area": "attach/*",
+   "area": "attach/external_resource_attach_failure.test",
    "blob": "f51a0720a84e4c13427b53f0499119e251ed1c00",
-   "edits": [
-    "line 39: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 54: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 97: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 106: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 113: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 131: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 139: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 162: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 176: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 181: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 11: ATTACH creates our database",
-    "line 17: DETACH drops our database",
-    "line 128: ATTACH creates our database",
-    "line 159: ATTACH creates our database",
-    "line 11: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 36: 35 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 36-197, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/external_resource_attach_failure.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "attach/external_resource_discovery.test": {
    "area": "attach/*",
@@ -9897,27 +9803,10 @@
    "edits": []
   },
   "attach/external_resource_option_collision.test": {
-   "area": "attach/*",
+   "area": "attach/external_resource_option_collision.test",
    "blob": "415cafe2941c46ee41a2d96315ffc58fef8c1bcf",
-   "edits": [
-    "line 74: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 84: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 150: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 159: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 11: ATTACH creates our database",
-    "line 17: DETACH drops our database",
-    "line 11: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 39: 24 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 39-159, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/external_resource_option_collision.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "attach/external_resource_statements.test": {
    "area": "attach/*",
@@ -77346,26 +77235,10 @@
    "why": "changes the logging, which is server-wide in serened: a server of its own"
   },
   "logging/file_system_logging_attach.test": {
-   "area": "logging/*",
+   "area": "logging/file_system_logging_attach.test",
    "blob": "8c37db24b1ccb828816400da27824d3e03abad41",
-   "edits": [
-    "line 6: `require block_size 262144`: DuckDB's default, dropped",
-    "line 8: `require parquet`: serened links parquet, dropped",
-    "line 10: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 12: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 14: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 30: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 20: ATTACH creates our database",
-    "line 26: DETACH drops our database",
-    "line 20: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/logging/file_system_logging_attach.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "logging/file_system_logging_attach_deadlock.test": {
    "area": "logging/*",
@@ -97771,27 +97644,10 @@
    "why": "profiler output is serened's own: our own test"
   },
   "pragma/profiling/test_attach_and_checkpoint_latency.test": {
-   "area": "pragma/profiling/*",
+   "area": "pragma/profiling/test_attach_and_checkpoint_latency.test",
    "blob": "52de2e1b1e3d2551484aab0fd665e7a2dfdb3aa7",
-   "edits": [
-    "line 5: `require notwindows`: a DuckDB test configuration, dropped",
-    "line 7: `require json`: serened links json, dropped",
-    "line 9: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 11: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 18: `wal_autocheckpoint` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 28: ATTACH creates our database",
-    "line 68: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 74: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 28: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 18: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/pragma/profiling/test_attach_and_checkpoint_latency.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "pragma/profiling/test_autocheckpoint_latency.test": {
    "area": "pragma/profiling/*",
@@ -97837,26 +97693,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "pragma/profiling/test_commit_write_wal_latency_and_count.test": {
-   "area": "pragma/profiling/*",
+   "area": "pragma/profiling/test_commit_write_wal_latency_and_count.test",
    "blob": "9a71e7e2f82ba2cd2fbc3cc1ce18193058c9bd5b",
-   "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 9: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 14: `wal_autocheckpoint` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 20: ATTACH creates our database",
-    "line 64: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 79: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 20: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 14: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/pragma/profiling/test_commit_write_wal_latency_and_count.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "pragma/profiling/test_cumulative_vacuum_time.test_slow": {
    "area": "pragma/profiling/*",
@@ -111325,21 +111165,10 @@
    ]
   },
   "storage/encryption/temp_files/encrypted_tmp_file_setting.test": {
-   "area": "storage/*",
+   "area": "storage/encryption/temp_files/encrypted_tmp_file_setting.test",
    "blob": "7a5d62b0feeccd71c0b1762e73ca526b8b660827",
-   "edits": [
-    "line 4: `require block_size 262144`: DuckDB's default, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 40: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/encryption/temp_files/encrypted_tmp_file_setting.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/encryption/temp_files/encrypted_tpch_join.test_slow": {
    "area": "storage/*",
@@ -114265,20 +114094,10 @@
    ]
   },
   "storage/read_duckdb/read_duckdb_top_n.test": {
-   "area": "storage/*",
+   "area": "storage/read_duckdb/read_duckdb_top_n.test",
    "blob": "774d04c4c757388e76e7deea95b8a26ea47f925b",
-   "edits": [
-    "line 7: ATTACH creates our database",
-    "line 13: DETACH drops our database",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/read_duckdb/read_duckdb_top_n.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/read_duckdb/read_duckdb_tpch.test_slow": {
    "area": "storage/*",
@@ -115193,23 +115012,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "storage/storage_versions.test": {
-   "area": "storage/*",
+   "area": "storage/storage_versions.test",
    "blob": "1286f551dcdd198b355cf1bb9a15a18ed5be123c",
-   "edits": [
-    "line 6: `require vector_size 2048`: holds for 2048, dropped",
-    "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 31: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 31: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 10: 3 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 10-16, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/storage_versions.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/store_group_order_all.test": {
    "area": "storage/*",
@@ -117849,34 +117655,10 @@
    ]
   },
   "storage/wal/wal_autocheckpoint_entries.test": {
-   "area": "storage/*",
+   "area": "storage/wal/wal_autocheckpoint_entries.test",
    "blob": "19973949b01b1c1b691ccfe32a32cb992184e177",
-   "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 9: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 15: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 18: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 41: `wal_autocheckpoint_entries` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 21: ATTACH creates our database",
-    "line 85: DETACH drops our database",
-    "line 95: ATTACH creates our database",
-    "line 128: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 144: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 158: DETACH drops our database",
-    "line 21: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 36: inspects DuckDB's storage, left out",
-    "line 58: inspects DuckDB's storage, left out",
-    "line 65: inspects DuckDB's storage, left out",
-    "line 75: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/wal/wal_autocheckpoint_entries.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/wal/wal_blob_storage.test": {
    "area": "storage/*",
@@ -118538,29 +118320,10 @@
    "why": "persistence across a restart"
   },
   "storage/wal/wal_replay_unbound_index_shutdown_checkpoint.test": {
-   "area": "storage/*",
+   "area": "storage/wal/wal_replay_unbound_index_shutdown_checkpoint.test",
    "blob": "9c5d9baf1868b6088ccb4fd7d224468922eca278",
-   "edits": [
-    "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 10: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 19: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 36: `enable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 50: `index_scan_max_count` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 13: ATTACH creates our database",
-    "line 32: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 40: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 43: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 47: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 13: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/wal/wal_replay_unbound_index_shutdown_checkpoint.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/wal/wal_replay_with_function.test": {
    "area": "storage/*",
@@ -119109,45 +118872,10 @@
    "why": "persistence across a restart"
   },
   "storage/wal/wal_torn_uncommitted_row_group.test": {
-   "area": "storage/*",
+   "area": "storage/wal/wal_torn_uncommitted_row_group.test",
    "blob": "aa6fcf1ab6f12d1ed2415facf816a9f1292c5c2e",
-   "edits": [
-    "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 10: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 13: `debug_abort_on_wal_failure` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 25: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 37: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 39: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 68: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 77: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 79: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 89: `load`: serened keeps the test's database itself, dropped",
-    "line 91: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 94: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 100: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 109: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 111: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 115: the expected error's kind is left out: serened's errors do not carry it",
-    "line 121: `load`: serened keeps the test's database itself, dropped",
-    "line 123: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 126: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 129: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 141: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 150: `load`: serened keeps the test's database itself, dropped",
-    "line 152: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 159: ATTACH creates our database",
-    "line 168: ATTACH creates our database",
-    "line 176: DETACH drops our database",
-    "line 159: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/wal/wal_torn_uncommitted_row_group.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/wal/wal_uhugeint_storage.test": {
    "area": "storage/*",
