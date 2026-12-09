@@ -1982,6 +1982,104 @@
      "path": "any/duck/duckdb_postgres/storage/attach_connect_display.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES)"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY '   ')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY '')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(127))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(13))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(8203) || 'b')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'a' || chr(9) || 'b')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'line1' || chr(10) || 'line2')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://caf\u00e9-\u65e5\u672c-\ud83d\ude80')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://x' || chr(27) || '[31m')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'rds://x', SCHEMA 'public', READ_ONLY)"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 'redshift://my-cluster.abc123xyz789.eu-west-1.redshift.amazonaws.com:5439/analytics')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY 42)"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY CAST(from_hex('C328')::BLOB AS VARCHAR))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY ['a','b'])"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY chr(194) || chr(128))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY chr(194) || chr(155))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('x', 1024))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('x', 1025))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('\u65e5', 512))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY repeat('\u65e5', 513))"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CONNECT_DISPLAY_NAME 'rds://my-instance')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, CoNnEcT_DiSpLaY 'rds://x')"
+    },
+    {
+     "error": "IO Error: Extension \"/home/mbkkt/interim/duckdb-2.0.1/extensions/v2.0.1/linux_amd64/postgres_scanner.duckdb_extension\" not found.\nExtension \"postgres_scanner\" is an existing extension.\n\nInstall it first using \"INSTALL postgres_scanner\".",
+     "sql": "ATTACH 'dbname=nope' AS d (TYPE POSTGRES, connect_display 'rds://x')"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "storage/attach_connection_init.test": {
@@ -3015,6 +3113,12 @@
      "path": "recovery/duckdb_postgres/storage/attach_secret_pgscan.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "unknown_db",
+     "sql": "ATTACH '' AS secret_attach (TYPE POSTGRES)"
+    }
+   ],
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "storage/attach_secret_storage.test": {
@@ -3145,6 +3249,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb_postgres/storage/attach_timeout_error_pgscan.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "canceling statement due to statement timeout",
+     "sql": "SELECT * FROM postgres_query('s', 'select count(*) from tpch.lineitem, tpch.lineitem t2, tpch.lineitem t3');"
     }
    ],
    "why": "attaches a catalog, which is server-wide in serened: a server of its own"

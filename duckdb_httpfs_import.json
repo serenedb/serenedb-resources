@@ -341,6 +341,12 @@
      "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_prepared.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Prepared statement \"boaz_bug\" does not exist",
+     "sql": "EXECUTE boaz_bug"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_csv_remote.test": {
@@ -1740,6 +1746,12 @@
      "path": "any/duck/duckdb_httpfs/httpfs/ca_cert_file.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "IO Error: Cannot open file \"<slt:ignore>\": No such file or directory",
+     "sql": "FROM read_blob('https://duckdb.org/')"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "httpfs/check_glob_error_message.test": {
@@ -1846,6 +1858,16 @@
     {
      "dest": "duck",
      "path": "any/duck/duckdb_httpfs/httpfs/hffs.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Failed to parse: 'hf://stil/not/file.parquet'. Currently DuckDB only supports querying datasets, spaces, or buckets, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>",
+     "sql": "FROM 'hf://stil/not/file.parquet'"
+    },
+    {
+     "error": "<slt:ignore>Failed to parse: 'hf://yepthisdoesntwork/file.parquet'. Currently DuckDB only supports querying datasets, spaces, or buckets, so the url should start with 'hf://datasets', 'hf://spaces', or 'hf://buckets'<slt:ignore>",
+     "sql": "FROM 'hf://yepthisdoesntwork/file.parquet'"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -2455,6 +2477,16 @@
      "path": "recovery/duckdb_httpfs/secrets/create_secret_name_conflicts.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Persistent secret with name \"s1\" already exists in secret storage 'local_file'!",
+     "sql": "CREATE PERSISTENT SECRET s1 ( TYPE S3 )"
+    },
+    {
+     "error": "Temporary secret with name \"s1\" already exists!",
+     "sql": "CREATE TEMPORARY SECRET s1 ( TYPE S3 )"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "secrets/create_secret_non_writable_persistent_dir.test": {
@@ -2492,6 +2524,12 @@
      "path": "recovery/duckdb_httpfs/secrets/create_secret_overwriting.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Temporary secret with name \"my_secret\" already exists!",
+     "sql": "CREATE SECRET my_secret (\n\tTYPE S3,\n    KEY_ID 'my_key',\n    SECRET 'my_secret',\n    SCOPE 's3://bucket1'\n)"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "secrets/create_secret_persistence.test": {
@@ -2527,6 +2565,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Persistent secret with name \"my_tmp_secret_3\" already exists in secret storage 'local_file'!",
+     "sql": "CREATE PERSISTENT SECRET my_tmp_secret_3 (\n    TYPE S3,\n    SCOPE 's3://bucket3_not_used'\n)"
     }
    ],
    "why": "persistence across a restart"

@@ -3638,6 +3638,12 @@
      "path": "recovery/duckdb/aggregate/grouping_sets/rollup.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near.*|.*Parser Error.*CUBE or ROLLUP column list cannot be empty.*)",
+     "sql": "select course, count(*) from students group by rollup () order by 1, 2;"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "aggregate/having/having_alias.test": {
@@ -3771,6 +3777,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/aggregate/qualify/test_qualify_view.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>view \"v\" depends on table \"t\".<slt:ignore>",
+     "sql": "DROP TABLE test.t"
     }
    ],
    "why": "persistence across a restart"
@@ -4141,6 +4153,12 @@
       "24-46"
      ],
      "path": "sdb/duck/alter/add_col/test_add_col_primary_key.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO both_constraints VALUES (2, 42);"
     }
    ],
    "why": "split: pg 5 records, sdb 9 records"
@@ -4578,6 +4596,16 @@
      "path": "any/duck/alter/add_pk/test_add_pk_catalog_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key \"i: 1\" violates unique constraint.*",
+     "sql": "INSERT INTO uniq VALUES (1, 100)"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key \"i: 1\" violates.*constraint.*",
+     "sql": "INSERT INTO uniq VALUES (1, 101)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/add_pk/test_add_pk_commit.test": {
@@ -4827,6 +4855,12 @@
      "path": "recovery/duckdb/alter/add_pk/test_add_pk_storage.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key \"j: 1\" violates primary key constraint.*",
+     "sql": "INSERT INTO test VALUES (2, 1)"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "alter/add_pk/test_add_pk_wal.test": {
@@ -4844,6 +4878,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/alter/add_pk/test_add_pk_wal.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key \"j: 2\" violates primary key constraint.*",
+     "sql": "INSERT INTO test VALUES (2, 2)"
     }
    ],
    "why": "persistence across a restart"
@@ -4866,6 +4906,20 @@
      "path": "recovery/duckdb/alter/add_pk/test_add_pk_wal_generated.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key \"a: 1\" violates primary key constraint.*",
+     "sql": "INSERT INTO t_lead(a) VALUES (1);"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key \"c: 10\" violates primary key constraint.*",
+     "sql": "INSERT INTO t_mid(a, c) VALUES (4, 10);"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key \"a: 1\" violates unique constraint.*",
+     "sql": "INSERT INTO t_uq(a) VALUES (1);"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "alter/add_pk/test_add_pk_with_generated_column.test": {
@@ -4882,6 +4936,12 @@
      "path": "any/duck/alter/add_pk/test_add_pk_with_generated_column.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO test VALUES (1, 4);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/add_pk/test_add_same_pk_simultaneously.test": {
@@ -4895,6 +4955,16 @@
     {
      "dest": "duck",
      "path": "any/duck/alter/add_pk/test_add_same_pk_simultaneously.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*cannot add an index to a table that has been altered.*",
+     "sql": "ALTER TABLE test ADD PRIMARY KEY (j)"
+    },
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO test VALUES (1, 1), (1, 1)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -5067,6 +5137,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/alter/add_unique/test_add_unique_wal.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO renamed_t VALUES (2, 10, 200);"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO renamed_t VALUES (3, 10, 300);"
     }
    ],
    "why": "persistence across a restart"
@@ -5286,6 +5366,20 @@
      "path": "sdb/duck/alter/alter_col/test_set_not_null_after_update.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "CHECK constraint failed",
+     "sql": "ALTER TABLE u ADD CHECK (j >= 0)"
+    },
+    {
+     "error": "CHECK constraint failed",
+     "sql": "ALTER TABLE u ADD CHECK (length(s) = 30)"
+    },
+    {
+     "error": "NOT NULL constraint failed",
+     "sql": "ALTER TABLE u ALTER COLUMN j SET NOT NULL"
+    }
+   ],
    "why": "9 records fail on pg; 8 records fail on duck; no good split"
   },
   "alter/alter_schema_set_schema_options.test": {
@@ -5318,6 +5412,48 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/alter/alter_schema_set_schema_options.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA IF EXISTS s1 SET (foo='baz');"
+    },
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA other_db.s3 RESET (foo);"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA other_db.s3 SET (foo='baz');"
+    },
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA other_db.s3.child.grandchild RESET (foo);"
+    },
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1 RESET ('foo', 'buzz');"
+    },
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1 RESET (foo, buzz);"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1 SET ('foo'='baz', 'buzz'='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1 SET (foo='baz', buzz='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1 SET (foo=getvariable('location'));"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB schemas.*",
+     "sql": "ALTER SCHEMA s1.child SET (foo='baz');"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -5376,6 +5512,36 @@
     {
      "dest": "duck",
      "path": "any/duck/alter/alter_table_set_table_options.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB tables.*",
+     "sql": "ALTER TABLE tbl1 RESET ('foo', 'buzz');"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*\"'baz'\".*|.*Parser Error.* Reset option.*cannot set any value.*)",
+     "sql": "ALTER TABLE tbl1 RESET ('foo'='baz', 'buzz'='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*RESET .*options.* is not supported for DuckDB tables.*",
+     "sql": "ALTER TABLE tbl1 RESET (foo, buzz);"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*\"'baz'\".*|.*Parser Error.* Reset option.*cannot set any value.*)",
+     "sql": "ALTER TABLE tbl1 RESET (foo='baz', buzz='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB tables.*",
+     "sql": "ALTER TABLE tbl1 SET ('foo'='baz', 'buzz'='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB tables.*",
+     "sql": "ALTER TABLE tbl1 SET (foo='baz', buzz='wizz');"
+    },
+    {
+     "error": "<REGEX>:.*SET .*options.* is not supported for DuckDB tables.*",
+     "sql": "ALTER TABLE tbl1 SET (foo=getvariable('location'));"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -5552,6 +5718,12 @@
      "path": "any/duck/alter/alter_type/test_alter_type_incorrect.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Table does not contain column \"othertable\" referenced in alter statement!",
+     "sql": "ALTER TABLE test ALTER i SET TYPE VARCHAR USING othertable.j"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/alter_type/test_alter_type_index.test": {
@@ -5647,6 +5819,16 @@
     {
      "dest": "duck",
      "path": "any/duck/alter/alter_type/test_alter_type_transactions.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Catalog write-write conflict on alter with \"test\"",
+     "sql": "ALTER TABLE test ALTER i TYPE VARCHAR"
+    },
+    {
+     "error": "<REGEX>:.*Transaction conflict.*altered by a different transaction.*",
+     "sql": "INSERT INTO test (i, j) VALUES (3, 3)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -5831,6 +6013,20 @@
      "path": "recovery/duckdb/alter/drop_col/test_drop_col_dotted_name.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Cannot drop field from column \"drop_col_dotted_name\"",
+     "sql": "ALTER TABLE t DROP COLUMN drop_col_dotted_name.main.t.a"
+    },
+    {
+     "error": "Cannot drop field from column \"main\"",
+     "sql": "ALTER TABLE t DROP COLUMN main.t.a"
+    },
+    {
+     "error": "Cannot drop field from column \"t\"",
+     "sql": "ALTER TABLE t DROP COLUMN t.a"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "alter/drop_col/test_drop_col_failure.test": {
@@ -5959,6 +6155,16 @@
     {
      "dest": "duck",
      "path": "any/duck/alter/drop_col/test_drop_col_transactions.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Catalog write-write conflict",
+     "sql": "ALTER TABLE test ADD COLUMN k INTEGER"
+    },
+    {
+     "error": "<REGEX>:.*Transaction conflict.*altered by a different transaction.*",
+     "sql": "INSERT INTO test (i, j) VALUES (3, 3)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -6496,6 +6702,12 @@
      "path": "recovery/duckdb/alter/rename_table/test_rename_table_conflict_storage_name.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*write-write conflict.*",
+     "sql": "ALTER TABLE t RENAME TO tb"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "alter/rename_table/test_rename_table_constraints.test": {
@@ -6861,6 +7073,12 @@
      "path": "any/duck/alter/struct/drop_col_struct.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "does not exist",
+     "sql": "ALTER TABLE test DROP COLUMN z.j"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/struct/rename_col_nested_struct.test": {
@@ -6894,6 +7112,12 @@
     {
      "dest": "duck",
      "path": "any/duck/alter/struct/rename_col_struct.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "does not exist",
+     "sql": "ALTER TABLE test RENAME x.i TO v2"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -7729,6 +7953,12 @@
      "path": "any/duck/arrow/size_metadata.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: SIZE_METADATA accepts at most one argument",
+     "sql": "COPY (SELECT 1 AS i) TO '${__TEST_DIR__}/sizes.arrow' (SIZE_METADATA (true, false));"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "arrow/size_metadata_output.test": {
@@ -7773,6 +8003,12 @@
     {
      "dest": "duck",
      "path": "any/duck/arrow/string_offset_overflow.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Arrow Appender: The maximum total string size for regular string buffers is 2147483647 but the offset of 2200000000 exceeds this.\n* SET arrow_large_buffer_size=true to use large string buffers",
+     "sql": "COPY (SELECT repeat('x', 100000000) AS s FROM range(30)) TO '${__TEST_DIR__}/string_offset_overflow.arrow' (FORMAT arrow)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -7838,6 +8074,16 @@
     {
      "dest": "duck",
      "path": "any/duck/arrow/to_arrow_ipc.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Unsupported compression type \"snappy\" for Arrow IPC, expected one of 'uncompressed', 'zstd' or 'lz4'\n\nLINE 1: FROM to_arrow_ipc((FROM compressible), compression := 'snappy');\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM to_arrow_ipc((FROM compressible), compression := 'snappy');"
+    },
+    {
+     "error": "Binder Error: COMPRESSION_LEVEL requires COMPRESSION to be set to 'zstd' or 'lz4'\n\nLINE 1: FROM to_arrow_ipc((FROM compressible), compression_level := 3);\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM to_arrow_ipc((FROM compressible), compression_level := 3);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -8309,6 +8555,16 @@
      "path": "recovery/duckdb/attach/attach_custom_block_size.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "the block size must be lesser or equal than the maximum block size",
+     "sql": "CREATE DATABASE exceeds_maximum WITH (BLOCK_SIZE = 2147483648);"
+    },
+    {
+     "error": "must be greater or equal than the minimum",
+     "sql": "CREATE DATABASE too_small WITH (BLOCK_SIZE = 128);"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "attach/attach_database_options.test": {
@@ -8446,6 +8702,20 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/attach/attach_did_you_mean.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Did you mean \"db1.myschema.blablabla\"<slt:ignore>",
+     "sql": "SELECT * FROM blablabla;"
+    },
+    {
+     "error": "<slt:ignore>Did you mean \"memory.hello\"<slt:ignore>",
+     "sql": "SELECT * FROM hello;"
+    },
+    {
+     "error": "<slt:ignore>Did you mean \"db1.test\"<slt:ignore>",
+     "sql": "SELECT * FROM test;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -8589,7 +8859,8 @@
    "area": "attach/*",
    "blob": "15fc04422fe1e1de861a5ded26ec81ca7a30824a",
    "edits": [
-    "line 8: attaches a catalog, which is server-wide in serened: the file runs on a server of its own"
+    "line 8: ATTACH creates our database",
+    "line 8: creates databases, which are server-wide: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -8597,7 +8868,7 @@
      "path": "recovery/duckdb/attach/attach_expr.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "attach/attach_external_access.test": {
    "area": "attach/*",
@@ -8850,6 +9121,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/attach/attach_issue7711.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Cannot detach database \"test\" because it is the default database",
+     "sql": "DROP DATABASE test;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -9776,6 +10053,32 @@
      "path": "any/duck/attach/system_catalog.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "system catalog",
+     "sql": "CREATE MACRO system.main.my_macro(a,b) AS a+b"
+    },
+    {
+     "error": "system catalog",
+     "sql": "CREATE SCHEMA system.eek"
+    },
+    {
+     "error": "system catalog",
+     "sql": "CREATE SEQUENCE system.main.seq"
+    },
+    {
+     "error": "system catalog",
+     "sql": "CREATE TABLE system.main.integers(i INTEGER)"
+    },
+    {
+     "error": "system catalog",
+     "sql": "CREATE TYPE system.main.rainbow AS ENUM ('red', 'orange', 'yellow', 'green', 'blue', 'purple');"
+    },
+    {
+     "error": "system catalog",
+     "sql": "CREATE VIEW system.main.integers AS SELECT 42"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/avro.test": {
@@ -9976,6 +10279,12 @@
      "path": "any/duck/avro/copy/all_types.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Can't convert logical type 'ENUM('a', 'abc', 'decently long enum value')' to Avro type<slt:ignore>",
+     "sql": "COPY (\n\tselect 'decently long enum value'::my_enum a\n) TO '${__TEST_DIR__}/enum_type.avro';"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/copy/codec.test": {
@@ -10095,6 +10404,16 @@
      "path": "any/duck/avro/copy/copy_from.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Not implemented Error: COPY FROM is not supported for FORMAT \"avro\"",
+     "sql": "COPY narrow FROM '${__TEST_DIR__}/copy_from.avro' (FORMAT avro);"
+    },
+    {
+     "error": "Not implemented Error: COPY FROM is not supported for FORMAT \"avro\"",
+     "sql": "COPY target FROM '${__TEST_DIR__}/copy_from.avro' (FORMAT avro, ROOT_NAME 'r');"
+    }
+   ],
    "why": "split: sdb 11 records, duck 7 records"
   },
   "avro/copy/copy_options.test": {
@@ -10208,6 +10527,12 @@
      "path": "any/duck/avro/copy/invalid_name.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Invalid Avro identifier",
+     "sql": "COPY (SELECT 1 AS a) TO '${__TEST_DIR__}/tmp.avro' (ROOT_NAME '');"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/copy/invalid_option.test": {
@@ -10262,6 +10587,16 @@
       "26-49"
      ],
      "path": "sdb/duck/avro/copy/invalid_option.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Configuration Error: The following option(s) are not recognized: key: \"not_recognized\"",
+     "sql": "COPY (\n\tselect 42 a\n) TO '${__TEST_DIR__}/test2.avro' (\n\tNOT_RECOGNIZED,\n\tROOT_NAME 'test'\n);"
+    },
+    {
+     "error": "Invalid Configuration Error: The following option(s) are not recognized: key: \"not_recognized\" with value: 'with_value'",
+     "sql": "COPY (\n\tselect 42 a\n) TO '${__TEST_DIR__}/test3.avro' (\n\tNOT_RECOGNIZED 'with_value',\n\tROOT_NAME 'test'\n);"
     }
    ],
    "why": "split: duck 2 records, sdb 6 records"
@@ -10850,6 +11185,40 @@
      "path": "any/duck/avro/reader/corrupt.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Enum value out of range",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_enum.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Enum value out of range",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_enum_negative.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Incorrect sync bytes\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_sync_marker.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Avro file block exceeds memory buffer\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_truncated.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Invalid union discriminant value: (3)",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_union.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Invalid union discriminant value: (-1)",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_union_negative.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Invalid union discriminant value: (2)",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_union_nullable.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Avro file contains invalid unicode string",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_utf8.avro')"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/reader/corrupt_blocks.test": {
@@ -11039,6 +11408,56 @@
      "path": "sdb/duck/avro/reader/corrupt_blocks.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Avro file block: Error decompressing block with deflate<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_deflate.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error decompressing block with deflate, possible data error\n\nLINE 1: FROM read_avro('<slt:ignore>\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_deflate_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: CRC32 ch<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_checksum.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with Snappy\n\nLINE 1: FROM read_a<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_data.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_declared_length.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Uncompressed length<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_length.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Cannot allocate memory for snappy\n\nLINE 1: FROM read_avro('<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_snappy_short.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with zstandard: Unknown frame descriptor<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_zstandard.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Error uncompressing block with zstandard: Data corruption detected<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_zstandard_content_size.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: Cannot decode file block: Truncated zstandard block\n\nLINE 1: FROM read_avro('<slt:ignore>\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "sql": "FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/corrupt_zstandard_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/block_trailing_bytes.avro\" is corrupt at the block at offset 195: the records of a block do not fill its data<slt:ignore>",
+     "sql": "SELECT id FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/block_trailing_bytes.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/block_many_records.avro\" has a block at offset 142 that file_row_number cannot address: blocks must start below 549755813888 and hold at most 16777216 records<slt:ignore>",
+     "sql": "SELECT max(file_row_number) FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/block_many_records.avro')"
+    }
+   ],
    "why": "split: duck 11 records, sdb 12 records"
   },
   "avro/reader/corrupt_header.test": {
@@ -11188,6 +11607,28 @@
      "path": "any/duck/avro/reader/corrupt_header.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long\n\nLINE 1: FROM read_avro('<slt:ignore>/header_long_number.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_long_number.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: Varint too long\n\nLINE 1: FROM read_avro('<slt:ignore>/header_min_count.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_min_count.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Cannot read file header: Cannot read map key: Cannot allocate buffer for string value\n\nLINE 1: FROM read_avro('<slt:ignore>/header_negative_length.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_negative_length.avro')"
+    },
+    {
+     "error": "<slt:ignore>Invalid Input Error: File header doesn't contain a schema\n\nLINE 1: FROM read_avro('<slt:ignore>/header_no_schema.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_no_schema.avro')"
+    },
+    {
+     "error": "Invalid Input Error: Cannot read 4 bytes from memory buffer\n\nLINE 1: FROM read_avro('<slt:ignore>/header_three_bytes.avro')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_three_bytes.avro')"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/reader/empty_record.test": {
@@ -11290,6 +11731,32 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/avro/reader/logical_decimal.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT b38 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 3"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT b38 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 4"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT b4 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 1"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT b4 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 2"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT f18 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 5"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/decimal_width.avro\" is corrupt at the block at offset 1281: a decimal value does not fit its precision<slt:ignore>",
+     "sql": "SELECT f4 FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/decimal_width.avro') WHERE id = 6"
     }
    ],
    "why": "6 records fail on duck; no good split"
@@ -11453,6 +11920,68 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/avro/reader/malformed_records.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: an int is out of range<slt:ignore>",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/array_count_empty_items.avro\" is corrupt at the block at offset 208: an array or map block count exceeds its data<slt:ignore>",
+     "sql": "SELECT a FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/array_count_empty_items.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/array_count_min.avro\" is corrupt at the block at offset 200: an array or map block count is out of range<slt:ignore>",
+     "sql": "SELECT a FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/array_count_min.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/array_count_past_end.avro\" is corrupt at the block at offset 205: an array or map block count exceeds its data<slt:ignore>",
+     "sql": "SELECT a FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/array_count_past_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: a duration is out of range<slt:ignore>",
+     "sql": "SELECT dur FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro') WHERE id = 4"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/boolean_past_end.avro\" is corrupt at the block at offset 179: a value runs past the end of its block<slt:ignore>",
+     "sql": "SELECT flag FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/boolean_past_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: an int is out of range<slt:ignore>",
+     "sql": "SELECT i FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro') WHERE id = 1"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: an int is out of range<slt:ignore>",
+     "sql": "SELECT i FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro') WHERE id = 2"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/long_past_end.avro\" is corrupt at the block at offset 170: a value runs past the end of its bytes<slt:ignore>",
+     "sql": "SELECT id FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/long_past_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/long_past_end.avro\" is corrupt at the block at offset 170: a value runs past the end of its bytes<slt:ignore>",
+     "sql": "SELECT n FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/long_past_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/malformed_long.avro\" is corrupt at the block at offset 171: a varint is longer than ten bytes<slt:ignore>",
+     "sql": "SELECT n FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/malformed_long.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: a timestamp-millis value is out of range<slt:ignore>",
+     "sql": "SELECT nested FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro') WHERE id = 5"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/length_past_end.avro\" is corrupt at the block at offset 174: a length is negative or runs past the end of its block<slt:ignore>",
+     "sql": "SELECT s FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/length_past_end.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/negative_length.avro\" is corrupt at the block at offset 174: a length is negative or runs past the end of its block<slt:ignore>",
+     "sql": "SELECT s FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/negative_length.avro')"
+    },
+    {
+     "error": "<slt:ignore>Avro file \"data/avro/reader/invalid_values.avro\" is corrupt at the block at offset 1274: a uuid string is not a valid UUID<slt:ignore>",
+     "sql": "SELECT u FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/invalid_values.avro') WHERE id = 3"
     }
    ],
    "why": "3 records fail on duck; no good split"
@@ -11657,6 +12186,28 @@
       "32-47"
      ],
      "path": "sdb/duck/avro/reader/out_of_range.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_duration.avro')"
+    },
+    {
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_micros.avro')"
+    },
+    {
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_millis.avro')"
+    },
+    {
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_time_negative.avro')"
+    },
+    {
+     "error": "Not implemented Error: Unknown Avro logical type duration\n\nLINE 1: SELECT * FROM read_avro('<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_avro('${TEST_RESOURCES}/duckdb/data/avro/reader/out_of_range_timestamp_millis.avro')"
     }
    ],
    "why": "split: duck 5 records, sdb 3 records"
@@ -12315,6 +12866,12 @@
      "path": "any/duck/binder/not_similar_to.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: No matching columns found that match regex \"^(?:a)$\"\n\nDid you mean: \"b\"",
+     "sql": "SELECT * similar to 'a' FROM (select * not similar to '(a|c)' from foo);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "binder/old_implicit_cast.test": {
@@ -12392,6 +12949,16 @@
      "path": "any/duck/binder/separate_schema_tables.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>s1.tbl or s2.TBL<slt:ignore>",
+     "sql": "SELECT tbl.col FROM s1.tbl, s2.tbl"
+    },
+    {
+     "error": "<slt:ignore>s1.tbl, s2.TBL or s3.Tbl<slt:ignore>",
+     "sql": "SELECT tbl.col FROM s1.tbl, s2.tbl, s3.tbl"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "binder/similar_to.test": {
@@ -12402,6 +12969,12 @@
     {
      "dest": "duck",
      "path": "any/duck/binder/similar_to.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>s1.orders<slt:ignore>",
+     "sql": "select * from ord"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -12786,6 +13359,68 @@
      "path": "any/duck/cast/cast_error_location.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT 'hello'::int"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT 1000.0::decimal(5,1)::decimal(2,1)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT 1000::decimal(2,1)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT 1000::utinyint"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT 1::STRUCT(i INTEGER)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT [1,2,3]::INT[2]"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT [1000]::utinyint[]"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT bitstring('1', 9)::BOOL;"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT {'x': 1000}::row(x tinyint)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select '1900'::date"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select 1000000000000000000000000000000::hugeint::int"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select 1e308::float"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select 1e308::hugeint"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select 42::utinyint + 'hello'"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "select nth_value(42, 'hello') over ()"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/cast_error_logical_types.test": {
@@ -12796,6 +13431,20 @@
     {
      "dest": "duck",
      "path": "any/duck/cast/cast_error_logical_types.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Could not convert string '' to ENUM()<slt:ignore>",
+     "sql": "SELECT ''::empty_enum;"
+    },
+    {
+     "error": "<slt:ignore>Could not convert string 'nope' to ENUM('sad', 'ok', 'happy')<slt:ignore>",
+     "sql": "SELECT 'nope'::mood;"
+    },
+    {
+     "error": "<slt:ignore>Type ENUM('sad', 'ok', 'happy') with value sad can't be cast to the destination type ENUM('a', 'b')<slt:ignore>",
+     "sql": "SELECT 'sad'::mood::ab;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -14063,6 +14712,20 @@
      "path": "any/duck/cast/timestamp_casts.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Could not convert Timestamp to higher precision.<slt:ignore>",
+     "sql": "SELECT CAST(TIMESTAMP '2262-04-11 23:47:16.854776' AS TIMESTAMPTZ_NS);"
+    },
+    {
+     "error": "<slt:ignore>Could not convert Timestamp to higher precision.<slt:ignore>",
+     "sql": "SELECT CAST(TIMESTAMP_MS '2262-04-11 23:47:16.855' AS TIMESTAMPTZ_NS);"
+    },
+    {
+     "error": "<slt:ignore>Could not convert Timestamp to higher precision.<slt:ignore>",
+     "sql": "SELECT CAST(TIMESTAMP_S '2262-04-12 00:00:00' AS TIMESTAMPTZ_NS);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/timestamp_casts_icu.test": {
@@ -14359,6 +15022,12 @@
      "path": "recovery/duckdb/catalog/comment_on_extended.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*Invalid column reference.*'galaxy.db.\"schema\".\"table\".col1', too many dots.*|Parser Error.*Too many qualifications found.*)",
+     "sql": "COMMENT ON COLUMN galaxy.db.schema.table.col1 IS 'no bueno'"
+    }
+   ],
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "catalog/comment_on_pg_description.test": {
@@ -14513,6 +15182,12 @@
      "path": "recovery/duckdb/catalog/dependencies/alter_table_keeps_schema_dependency.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Cannot drop entry \"s\" because there are entries that depend on it",
+     "sql": "DROP SCHEMA s"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "catalog/dependencies/change_type_of_table_column_referenced_by_index.test": {
@@ -14526,6 +15201,12 @@
     {
      "dest": "duck",
      "path": "any/duck/catalog/dependencies/change_type_of_table_column_referenced_by_index.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Cannot change the type of this column: an index depends on it!",
+     "sql": "alter table tbl alter a set type integer;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -14792,15 +15473,19 @@
    "blob": "7fce7b463103d66d875d6a8a4860c94821a9b111",
    "edits": [
     "line 7: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 19: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
+    "line 19: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
+    "line 9: ATTACH creates our database",
+    "line 30: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
+    "line 33: ATTACH of a database DETACH closed: a restart, after which our database is there again",
+    "line 9: creates databases, which are server-wide: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/catalog/dependencies/test_concurrent_index_creation.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/catalog/dependencies/test_concurrent_index_creation.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "persistence across a restart"
   },
   "catalog/dependencies/test_concurrent_rename.test_slow": {
    "area": "*",
@@ -14984,6 +15669,12 @@
      "path": "any/duck/catalog/dependencies/test_schema_dependency.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>table \"integers\" depends on schema \"s1\".<slt:ignore>",
+     "sql": "DROP SCHEMA s1"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/dependencies/test_set_default_sequence_dependency.test": {
@@ -15125,6 +15816,12 @@
      "path": "any/duck/catalog/function/information_schema_macro.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Cannot create entry.*",
+     "sql": "create macro information_schema.foo(a) as a;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/function/macro_query_table.test": {
@@ -15250,6 +15947,16 @@
     {
      "dest": "duck",
      "path": "any/duck/catalog/function/query_function.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>syntax error at or near \"FROM\"<slt:ignore>",
+     "sql": "SELECT * FROM query('FROM query(FROM)');"
+    },
+    {
+     "error": "Parser Error: syntax error at or near \"SELECT\"\n\nLINE 1: SELECT query(SELECT 1);\n                     ^^^^^^",
+     "sql": "SELECT query(SELECT 1);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -15455,6 +16162,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/catalog/function/test_macro_default_arg_with_dependencies.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>macro function \"my_macro2\" depends on table \"integers\".<slt:ignore>",
+     "sql": "drop table integers;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -16185,6 +16898,16 @@
      "path": "any/duck/catalog/information_schema_read_only.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Cannot create entry in system catalog",
+     "sql": "CREATE TABLE pg_catalog.tbl(i INT)"
+    },
+    {
+     "error": "Cannot create entry in system catalog",
+     "sql": "CREATE TABLE system.information_schema.tbl(i INT)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/issue_9459.test": {
@@ -16279,6 +17002,12 @@
      "path": "recovery/duckdb/catalog/nested_schema/drop_nested_schema_persist.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Cannot drop entry \"child\" because there are entries that depend on it.*",
+     "sql": "DROP SCHEMA parent.child;"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "catalog/nested_schema/nested_alter.test": {
@@ -16299,6 +17028,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/catalog/nested_schema/nested_alter.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*primary key.*",
+     "sql": "INSERT INTO s1.s2.t VALUES (1, 99);"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -16355,6 +17090,12 @@
       "90-98"
      ],
      "path": "recovery/duckdb/catalog/nested_schema/nested_constraints.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*primary key.*",
+     "sql": "INSERT INTO s1.s2.pk VALUES (1, 'c');"
     }
    ],
    "why": "split: duck 19 records, pg 2 records, recovery 14 records"
@@ -16633,6 +17374,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/catalog/nested_schema/nested_wal_replay.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*primary key.*",
+     "sql": "INSERT INTO parent.child.pk VALUES (1);"
     }
    ],
    "why": "persistence across a restart"
@@ -17016,6 +17763,12 @@
      "path": "any/duck/catalog/table/create_table_parameters.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: DEFAULT values cannot contain parameters",
+     "sql": "CREATE TABLE t0 ( c1 INT DEFAULT ? );"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/table/long_identifier.test": {
@@ -17321,6 +18074,12 @@
      "path": "any/duck/catalog/test_if_not_exists.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*trying to drop type View.*",
+     "sql": "DROP VIEW IF EXISTS integers"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/test_incorrect_table_creation.test": {
@@ -17439,6 +18198,12 @@
      "path": "recovery/duckdb/catalog/test_schema.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>table \"hello\" depends on schema \"test\".<slt:ignore>",
+     "sql": "CREATE OR REPLACE SCHEMA test;"
+    }
+   ],
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "catalog/test_schema_conflict.test": {
@@ -17505,6 +18270,16 @@
     {
      "dest": "duck",
      "path": "any/duck/catalog/test_standard_schema.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Cannot drop entry.*",
+     "sql": "DROP SCHEMA main CASCADE;"
+    },
+    {
+     "error": "<REGEX>:.*Cannot drop entry.*",
+     "sql": "DROP SCHEMA test;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -17889,6 +18664,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/catalog/view/test_view_schema_change_with_dependencies.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>view \"v1\" depends on table \"t1\".<slt:ignore>",
+     "sql": "DROP TABLE t1"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -18903,6 +19684,12 @@
      "path": "sdb/duck/constraints/deferred/test_deferred_alter.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    }
+   ],
    "why": "split: pg 3 records, sdb 80 records"
   },
   "constraints/deferred/test_deferred_checkpoint.test_slow": {
@@ -18944,6 +19731,16 @@
      "path": "sdb/duck/constraints/deferred/test_deferred_delete_reinsert.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "UPDATE t SET i = 1;"
+    }
+   ],
    "why": "22 records fail on pg; 22 records fail on duck; no good split"
   },
   "constraints/deferred/test_deferred_large.test_slow": {
@@ -18956,6 +19753,24 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/constraints/deferred/test_deferred_large.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO parallel SELECT range % 1000000 FROM range(1000001);"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO parallel SELECT range FROM range(999999, 1000500);"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO t SELECT range, range FROM range(5000) UNION ALL SELECT 4999, 0;"
     }
    ],
    "why": "21 records fail on pg; 21 records fail on duck; no good split"
@@ -18995,6 +19810,12 @@
      "path": "recovery/duckdb/constraints/deferred/test_deferred_persistence.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "constraints/deferred/test_deferred_statements.test": {
@@ -19008,6 +19829,40 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/constraints/deferred/test_deferred_statements.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    },
+    {
+     "error": "still referenced by a foreign key",
+     "sql": "DELETE FROM both_timings WHERE i = 1;"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "EXECUTE insert_t(2, 30);"
+    },
+    {
+     "error": "does not exist in the referenced table",
+     "sql": "INSERT INTO both_child VALUES (2);"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO composite VALUES (1, 'a long string that is not inlined');"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO nulls VALUES (NULL), (1);"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO temp_t VALUES (1);"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "MERGE INTO t USING (VALUES (5, 50)) s(i, j) ON t.i = s.i\nWHEN NOT MATCHED THEN INSERT VALUES (3, s.j);"
     }
    ],
    "why": "38 records fail on pg; 39 records fail on duck; no good split"
@@ -19042,6 +19897,12 @@
      "path": "sdb/duck/constraints/deferred/test_deferred_trigger.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO target VALUES (3), (3);"
+    }
+   ],
    "why": "6 records fail on pg; 6 records fail on duck; no good split"
   },
   "constraints/deferred/test_deferred_unique_pk.test": {
@@ -19054,6 +19915,16 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/constraints/deferred/test_deferred_unique_pk.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "COMMIT;"
+    },
+    {
+     "error": "Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO t VALUES (3, 30), (3, 40);"
     }
    ],
    "why": "18 records fail on pg; 19 records fail on duck; no good split"
@@ -19072,6 +19943,28 @@
     {
      "dest": "duck",
      "path": "any/duck/constraints/foreignkey/fk_19469.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Violates foreign key constraint because key \"b1: 4, b2: 5\" does not exist in the referenced table",
+     "sql": "INSERT INTO A (a1, a2, a3, a4, a5, a6) VALUES\n('x', 'y', 'z', 'u', 1, 2),\n('y', 'z', 'x', 'v', 1, 2),\n('x', 'x', 'y', 'y', 2, 3),\n('z', 'z', 'v', 'x', 4, 5);"
+    },
+    {
+     "error": "Violates foreign key constraint because key \"c3: x, c4: y\" does not exist in the referenced table",
+     "sql": "INSERT INTO D VALUES\n(0, 1, 'x', 'y', 50);"
+    },
+    {
+     "error": "Violates foreign key constraint because key \"c1: 9, c2: 9\" does not exist in the referenced table",
+     "sql": "INSERT INTO D VALUES\n(9, 9, 'a', 'b', 40);"
+    },
+    {
+     "error": "Violates foreign key constraint because key \"reference_id: 3\" does not exist in the referenced table",
+     "sql": "INSERT INTO fk_19990_data BY NAME\n    SELECT *\n    FROM fk_19990_temp_data;"
+    },
+    {
+     "error": "Violates foreign key constraint because key \"id: 30\" does not exist in the referenced table",
+     "sql": "INSERT INTO fk_local_c VALUES (10), (30), (20);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -19324,6 +20217,12 @@
      "path": "any/duck/constraints/foreignkey/test_fk_alter.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Could not drop the table because this table is main key table of the table \"employees\"",
+     "sql": "drop table departments"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/foreignkey/test_fk_chain.test": {
@@ -19414,6 +20313,16 @@
     {
      "dest": "duck",
      "path": "any/duck/constraints/foreignkey/test_fk_create_or_replace.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*table is main key table of the table.*",
+     "sql": "CREATE OR REPLACE TABLE parent (id INTEGER PRIMARY KEY)"
+    },
+    {
+     "error": "<REGEX>:.*table is main key table of the table.*",
+     "sql": "DROP TABLE parent"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -19808,6 +20717,24 @@
     {
      "dest": "duck",
      "path": "any/duck/constraints/foreignkey/test_fk_temporary.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "DELETE FROM album WHERE albumname = 'C';"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "INSERT INTO song VALUES (11, 1, 'A', 'A_song'), (12, 2, 'E', 'B_song'), (13, 3, 'C', 'C_song');"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "INSERT INTO song VALUES (11, 1, 'A', 'A_song'), (12, 5, 'D', 'B_song'), (13, 3, 'C', 'C_song');"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "UPDATE song SET songartist = 5, songalbum = 'A' WHERE songname = 'B_song';"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -20381,6 +21308,20 @@
      "path": "any/duck/constraints/primarykey/test_pk_updel_multi_column.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO test VALUES (12, 'pandas');"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "UPDATE test SET a = 15 WHERE a = 14;"
+    },
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "UPDATE test SET a = 4;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/primarykey/test_primary_key.test": {
@@ -20401,6 +21342,20 @@
     {
      "dest": "duck",
      "path": "any/duck/constraints/primarykey/test_primary_key.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*constraint violation.*",
+     "sql": "COMMIT"
+    },
+    {
+     "error": "<REGEX>:.*constraint violation.*",
+     "sql": "INSERT INTO integers VALUES (3, 4), (3, 5)"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO integers VALUES (6, 6), (3, 4);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -21525,6 +22480,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/auto/test_auto_column_type_opt.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Type with name BLA does not exist!",
+     "sql": "select * from read_csv_auto('${TEST_RESOURCES}/duckdb/data/csv/test/multi_column_string.csv',  COLUMN_TYPES=STRUCT_PACK(a := 'BLA'))"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -22882,6 +23843,12 @@
       "46-68"
      ],
      "path": "sdb/duck/copy/csv/csv_invalid_state_ignore_errors.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>The parallel scanner does not support null_padding in conjunction with quoted new lines. Please disable the parallel csv reader with parallel=false\n  file = <slt:ignore>data/csv/block_scan_cr_lf.<slt:ignore>",
+     "sql": "SELECT a, d FROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/block_scan_cr_lf.csv', delim=',', quote='\"', escape='\"', header=false, new_line='\\r', auto_detect=false, columns={'a':'INTEGER','b':'VARCHAR','c':'VARCHAR','d':'INTEGER'}, null_padding=true, ignore_errors=true) ORDER BY ALL"
     }
    ],
    "why": "split: duck 8 records, sdb 3 records"
@@ -24710,6 +25677,12 @@
      "path": "any/duck/copy/csv/read_csv_subquery.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Table function cannot contain aggregates",
+     "sql": "SELECT *\nFROM read_csv_auto(sum(a))"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/read_csv_variable.test": {
@@ -24793,6 +25766,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/read_single_csv_file.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: \"read_single_csv_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_csv_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_single_csv_file(['${TEST_RESOURCES}/duckdb/data/csv/glob/a1/a1.csv'])"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -26220,6 +27199,12 @@
      "path": "any/duck/copy/csv/test_big_line.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Possible Solution: Change the maximum length size, e.g., max_line_size=31999996<slt:ignore>",
+     "sql": "create table t as FROM '${__TEST_DIR__}/bigval.csv'"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_blob.test": {
@@ -26284,6 +27269,16 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_cast_error.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Error when converting column \"i\".<slt:ignore>",
+     "sql": "select count(i), count(*) from '${__TEST_DIR__}/bigcsv.csv';"
+    },
+    {
+     "error": "<slt:ignore>Error when converting column \"i\".<slt:ignore>",
+     "sql": "select name, i, count(*) from read_csv('${__TEST_DIR__}/bigcsv.csv') group by all;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -26446,6 +27441,20 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_copy.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*\"(HEADER|header)\" expected an argument of type BOOLEAN.*",
+     "sql": "COPY test4 (a,c) FROM '${__TEST_DIR__}/test4.csv' (SEP ',', HEADER 0.2);"
+    },
+    {
+     "error": "<REGEX>:.*(SEP|\"sep\") expected an argument of type VARCHAR.*",
+     "sql": "COPY test4 (a,c) FROM '${__TEST_DIR__}/test4.csv' (SEP 1);"
+    },
+    {
+     "error": "<REGEX>:.*(SEP|\"sep\") requires an argument of type VARCHAR.*",
+     "sql": "COPY test4 (a,c) FROM '${__TEST_DIR__}/test4.csv' (SEP);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -26660,6 +27669,12 @@
      "path": "any/duck/copy/csv/test_csv_error_message_type.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Could not convert string \"\\N\" to 'INTEGER'\n\nColumn venueseats is being converted as type INTEGER<slt:ignore>",
+     "sql": "INSERT INTO venue SELECT * FROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/venue_pipe.csv');"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_csv_evicted_decoded_buffers.test": {
@@ -26749,6 +27764,12 @@
      "path": "any/duck/copy/csv/test_csv_json.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Error when converting column \"a\". Could not convert string \"[not a json]\" to 'JSON'\n\nColumn a is being converted as type VARCHAR\nThis type was either manually set or derived from an existing table. Select a different type to correctly parse this column.\n* Check whether the null string value is set correctly (e.g., nullstr = 'N/A')\n\n  file = <slt:ignore>data/csv/error/json.csv\n  delimiter = | (Auto-Detected)\n  quote = (empty) (Auto-Detected)\n  escape = (empty) (Auto-Detected)\n  new_line = \\n (Auto-Detected)\n  header = false (Auto-Detected)\n  skip_rows = 0 (Auto-Detected)\n  comment = (empty) (Auto-Detected)\n  strict_mode = true (Auto-Detected)\n  date_format =  (Auto-Detected)\n  timestamp_format =  (Auto-Detected)\n  null_padding = 0\n  sample_size = 20480\n  ignore_errors = false\n  all_varchar = 0\nThe Column types set by the user do not match the ones found by the sniffer. \nColumn at position: 0 Set type: JSON<slt:ignore>",
+     "sql": "FROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/error/json.csv', columns={'a':'JSON'})"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_csv_mixed_casts.test": {
@@ -26822,6 +27843,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_csv_plain_blocks.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Not implemented Error: The Parallel CSV Reader currently does not support a full read on this file.\nTo correctly parse this file, please run with the single threaded error (i.e.<slt:ignore>",
+     "sql": "SELECT count(*) FROM read_csv('${__TEST_DIR__}/one_long_row.csv', columns={'a': 'VARCHAR', 'b': 'INTEGER'}, comment=';',\n                              buffer_size=1024, auto_detect=false, header=false);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -26948,6 +27975,12 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/copy/csv/test_csv_rendering.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "The postgres rendering needs PostgreSQL's input functions, which this database does not provide",
+     "sql": "SELECT * FROM read_csv('${__TEST_DIR__}/rendering.csv', columns = {'l': 'INTEGER[]', 'b': 'BOOLEAN', 'd': 'DATE'}, rendering = 'postgres')"
     }
    ],
    "why": "10 records fail on pg; 4 records fail on duck; no good split"
@@ -27357,6 +28390,12 @@
      "path": "any/duck/copy/csv/test_dialect_newline_characters.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>The search space used was:\nDelimiter Candidates: '\n'\nQuote/Escape Candidates: ['(no quote)','(no escape)'],['\"','(no escape)'],['\"','\"'],['\"','''],['\"','\\'],[''','(no escape)'],[''','''],[''','\"'],[''','\\']\nComment Candidates: '\\0', '#'\nEncoding: utf-8\nPossible fixes:\n* Disable the parser's strict mode (strict_mode=false) to allow reading rows that do not comply with the CSV standard.\n* Columns are set as: \"columns = { 'a' : 'INTEGER', 'b' : 'INTEGER'}\", and they contain: 2 columns. It does not match the number of columns found by the sniffer: 1. Verify the columns parameter is correctly set.\n* Make sure you are using the correct file encoding. If not, set it (e.g., encoding = 'utf-16').\n* Delimiter is set to '\n'. Consider unsetting it.\n* Set quote (e.g., quote='\"')\n* Set escape (e.g., escape='\"')\n* Set comment (e.g., comment='#')\n* Set skip (skip=${n}) to skip ${n} lines at the top of the file\n* Enable ignore errors (ignore_errors=true) to ignore potential errors\n* Enable null padding (null_padding=true) to pad missing columns with NULL values\n* Check you are using the correct file compression, otherwise set it (e.g., compression = 'zstd')\n* Be sure that the maximum line size is set to an appropriate value, otherwise set it (e.g.<slt:ignore>",
+     "sql": "COPY dialect_newline FROM '${__TEST_DIR__}/dialect_newline.csv' (DELIMITER E'\\n');"
+    }
+   ],
    "why": "split: sdb 6 records, duck 5 records"
   },
   "copy/csv/test_double_sniffer.test": {
@@ -27603,6 +28642,12 @@
      "path": "any/duck/copy/csv/test_export_not_null.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "\"force_not_null\" is not supported for writing - only for reading",
+     "sql": "EXPORT DATABASE '${__TEST_DIR__}/broken_empty_string_2' (FORCE_NOT_NULL ['A']);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_extra_delimiters_rfc.test": {
@@ -27665,6 +28710,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_force_not_null.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Option (FORCE_NOT_NULL|\"force_not_null\") is not supported for writing.*",
+     "sql": "COPY test TO '${__TEST_DIR__}/force_not_null.csv' (FORCE_NOT_NULL (col_b), NULL 'test', HEADER 0);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -27752,6 +28803,24 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_force_quote.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "\"force_quote\" expected to find col_c, but it was not found in the table",
+     "sql": "COPY test (col_b, col_a) TO '${__TEST_DIR__}/test_reorder.csv' (FORCE_QUOTE (col_c, col_b));"
+    },
+    {
+     "error": "<REGEX>:.*Option \"(FORCE_QUOTE|force_quote)\" is not supported for reading.*",
+     "sql": "COPY test FROM '${__TEST_DIR__}/test_reorder.csv' (FORCE_QUOTE (col_c, col_d));"
+    },
+    {
+     "error": "\"force_quote\" expected to find col_d, but it was not found in the table",
+     "sql": "COPY test TO '${__TEST_DIR__}/test_reorder.csv' (FORCE_QUOTE (col_c, col_d));"
+    },
+    {
+     "error": "\"force_quote\" expected to find 42, but it was not found in the table",
+     "sql": "COPY test TO '${__TEST_DIR__}/test_reorder.csv' (FORCE_QUOTE 42);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -28078,6 +29147,20 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_insert_into_types.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Error when converting column \"id\". Could not convert string \"3r\" to 'INTEGER'\n\nColumn id is being converted as type INTEGER<slt:ignore>",
+     "sql": "INSERT INTO proj\nSELECT id\nFROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/file_error.csv');"
+    },
+    {
+     "error": "Conversion Error: CSV Error on Line: 4\nOriginal Line: 3r,bob,\nError when converting column \"id\". Could not convert string \"3r\" to 'INTEGER'\n\nColumn id is being converted as type INTEGER\nThis type was auto-detected from the CSV file.\nPossible solutions:\n* Override the type for this column manually by setting the type explicitly, e.g., types={'id': 'VARCHAR'}\n* Set the sample size to a larger value to enable the auto-detection to scan more values, e.g., sample_size=-1\n* Use a COPY statement to automatically derive types from an existing table.\n* Check whether the null string value is set correctly (e.g., nullstr = 'N/A')\n\n  file = <slt:ignore>data/csv/file_error.csv\n  delimiter = , (Auto-Detected)\n  quote = (empty) (Auto-Detected)\n  escape = (empty) (Auto-Detected)\n  new_line = \\n (Auto-Detected)\n  header = true (Auto-Detected)\n  skip_rows = 0 (Auto-Detected)\n  comment = (empty) (Auto-Detected)\n  strict_mode = true (Auto-Detected)\n  date_format =  (Auto-Detected)\n  timestamp_format =  (Auto-Detected)\n  null_padding = 0\n  sample_size = 20480\n  ignore_errors = false\n  all_varchar = 0",
+     "sql": "INSERT INTO proj\nSELECT name, id\nFROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/file_error.csv');"
+    },
+    {
+     "error": "Conversion Error: CSV Error on Line: 4\nOriginal Line: 3r,bob,\nError when converting column \"id\". Could not convert string \"3r\" to 'INTEGER'\n\nColumn id is being converted as type INTEGER\nThis type was auto-detected from the CSV file.\nPossible solutions:\n* Override the type for this column manually by setting the type explicitly, e.g., types={'id': 'VARCHAR'}\n* Set the sample size to a larger value to enable the auto-detection to scan more values, e.g., sample_size=-1\n* Use a COPY statement to automatically derive types from an existing table.\n* Check whether the null string value is set correctly (e.g., nullstr = 'N/A')\n\n  file = <slt:ignore>data/csv/file_error.csv\n  delimiter = , (Auto-Detected)\n  quote = (empty) (Auto-Detected)\n  escape = (empty) (Auto-Detected)\n  new_line = \\n (Auto-Detected)\n  header = true (Auto-Detected)\n  skip_rows = 0 (Auto-Detected)\n  comment = (empty) (Auto-Detected)\n  strict_mode = true (Auto-Detected)\n  date_format =  (Auto-Detected)\n  timestamp_format =  (Auto-Detected)\n  null_padding = 0\n  sample_size = 20480\n  ignore_errors = false\n  all_varchar = 0",
+     "sql": "INSERT INTO proj\nSELECT name, id::INTEGER\nFROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/file_error.csv');"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -29611,6 +30694,12 @@
      "path": "sdb/duck/copy/csv/test_timestamptz_12926.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Could not convert string '1/1/2020' to TIMESTAMP WITH TIME ZONE",
+     "sql": "FROM read_csv('${TEST_RESOURCES}/duckdb/data/csv/timestamp_tz.csv', dtypes = [TIMESTAMPTZ]);"
+    }
+   ],
    "why": "5 records fail on pg; 2 records fail on duck; no good split"
   },
   "copy/csv/test_union_by_name.test": {
@@ -29732,6 +30821,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/csv/test_windows_newline.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>The quote option cannot exceed a size of 1 byte.<slt:ignore>",
+     "sql": "COPY test FROM '${TEST_RESOURCES}/duckdb/data/csv/test/windows_newline.csv' (QUOTE 'BLABLABLA', AUTO_DETECT FALSE);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -30330,6 +31425,12 @@
       "30-69"
      ],
      "path": "any/duck/copy/file_size_bytes_below_header.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: BATCHES_PER_FILE/ROW_GROUPS_PER_FILE must be a positive number",
+     "sql": "COPY (SELECT i AS a FROM range(10000) t(i)) TO '${__TEST_DIR__}/zero_row_groups_per_file' (FORMAT PARQUET, ROW_GROUP_SIZE 2048, ROW_GROUPS_PER_FILE 0)"
     }
    ],
    "why": "split: sdb 5 records, duck 10 records"
@@ -31094,6 +32195,12 @@
      "path": "any/duck/copy/parquet/corrupt_stats.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Data Corruption Error: Perfect hash aggregate: aggregate group 28800000001 exceeded total groups 4.",
+     "sql": "SELECT a FROM '${TEST_RESOURCES}/duckdb/data/parquet-testing/corrupt_stats.parquet' GROUP BY a;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/cte_batch_exchange.test": {
@@ -31692,6 +32799,12 @@
     {
      "dest": "duck",
      "path": "any/duck/copy/parquet/multi_file_conversion_error.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>failed to cast column \"a\" from type BLOB to INTEGER: : Unimplemented type for cast (BLOB -> INTEGER)<slt:ignore>",
+     "sql": "SELECT * FROM read_parquet(['${__TEST_DIR__}/conversion_error1.parquet', '${__TEST_DIR__}/conversion_error2.parquet'])"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -33779,6 +34892,12 @@
      "path": "recovery/duckdb/copy/parquet/parquet_prefetch_tracked_memory.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Out of Memory",
+     "sql": "select count(*), sum(i) from '${__TEST_DIR__}/prefetch_tracked_big.parquet';"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/parquet_read_options.test": {
@@ -34541,6 +35660,12 @@
       "26-189"
      ],
      "path": "sdb/duck/copy/parquet/read_single_parquet_file.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: \"read_single_parquet_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_parquet_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_single_parquet_file(['${TEST_RESOURCES}/duckdb/data/parquet-testing/lineitem-top10000.gzip.parquet'])"
     }
    ],
    "why": "split: duck 3 records, sdb 32 records"
@@ -37315,14 +38440,17 @@
   "copy_database/copy_database_fk.test": {
    "area": "copy_database/*",
    "blob": "43a6d28b9b6a14d70eecf05367611c71cffea801",
-   "edits": [],
+   "edits": [
+    "line 21: ATTACH creates our database",
+    "line 21: creates databases, which are server-wide: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy_database/copy_database_fk.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy_database/copy_database_fk.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "copy_database/copy_database_gen_col.test": {
    "area": "copy_database/*",
@@ -37375,6 +38503,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/copy_database/copy_database_multiple.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Table with name \"tbl1\" already exists!",
+     "sql": "COPY FROM DATABASE db1 TO db2;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -37665,6 +38799,12 @@
      "path": "any/duck/create/create_or_replace.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error: syntax error.*|.*Parser Error: Cannot specify both OR REPLACE and IF NOT EXISTS within single create statement.*)",
+     "sql": "CREATE OR REPLACE TABLE IF NOT EXISTS integers(i INTEGER)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "create/create_schema_options.test": {
@@ -37682,6 +38822,44 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/create/create_schema_options.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE OR REPLACE SCHEMA s1 WITH (location='s3://bucket/folder');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA IF NOT EXISTS s1 WITH (location='s3://bucket/folder');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA other_db.s1 WITH (location='s3://bucket/folder');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA parent_schema.child WITH (location='s3://bucket/folder');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA s1 WITH ('location'='s3://bucket/folder', 'format'='parquet');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA s1 WITH (location, format);"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA s1 WITH (location='s3://bucket/folder', format='parquet');"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA s1 WITH (location=getvariable('location_var'));"
+    },
+    {
+     "error": "<REGEX>:.*WITH clause is not supported for schemas in a duckdb catalog.*",
+     "sql": "CREATE SCHEMA s2 WITH ('a''b'=1);"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -37869,6 +39047,16 @@
     {
      "dest": "duck",
      "path": "any/duck/cte/cte_describe.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error: exprLocation NOT IMPLEMENTED.*|.*Parser Error.*DESCRIBE with ORDER BY not allowed - wrap the statement in a subquery instead.*)",
+     "sql": "(DESCRIBE TABLE cte) ORDER BY 1"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error: exprLocation NOT IMPLEMENTED.*|.*Parser Error.*DESCRIBE with CTE not allowed - wrap the statement in a subquery instead.*)",
+     "sql": "with cte as (select 42 AS a) (DESCRIBE TABLE cte)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -40223,6 +41411,28 @@
      "path": "any/duck/error/error_location_multicaret.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>^^^^^^<slt:ignore>",
+     "sql": "SELECT 1 WHERE zzz LAUNCH"
+    },
+    {
+     "error": "<slt:ignore>^^^^^^^^^^<slt:ignore>",
+     "sql": "SELECT 12345::utinyint"
+    },
+    {
+     "error": "<slt:ignore>^^^^^^^^^^^<slt:ignore>",
+     "sql": "SELECT foo_bar_col FROM (SELECT 1 AS a)"
+    },
+    {
+     "error": "<slt:ignore>LINE 1: SELECT q FROM (SELECT 1 AS a)\n               ^<slt:ignore>",
+     "sql": "SELECT q FROM (SELECT 1 AS a)"
+    },
+    {
+     "error": "<slt:ignore>^^^^^^^<slt:ignore>",
+     "sql": "SELECT xyz.abc FROM range(3) t(a)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "error/error_location_not_duplicated.test": {
@@ -40247,6 +41457,12 @@
      "path": "any/duck/error/error_position.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*\"position\".*:.*\"5\".*",
+     "sql": "create macro checksum(x) as table SELECT bit_xor(md5_number(CAST(COLUMNS(*) AS VARCHAR))) FROM query_table(table_name);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "error/error_position_json_execute.test": {
@@ -40259,6 +41475,16 @@
     {
      "dest": "duck",
      "path": "any/duck/error/error_position_json_execute.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*\"position\".*:.*\"14\".*",
+     "sql": "SELECT 1, 2 FROM json_execute_serialized_sql(json_serialize_sql('SELECT * FROM no_such_tbl'));"
+    },
+    {
+     "error": "<REGEX>:.*\"position\".*:.*\"30\".*",
+     "sql": "SELECT 1, 2 FROM json_execute_serialized_sql(json_serialize_sql('SELECT 1,2,3,4,5,6,7,8,* FROM no_such_tbl'));"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -40307,6 +41533,20 @@
      "path": "any/duck/error/lineitem_errors.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*LINE 15:[^\\n]+timestamp.*",
+     "sql": "SELECT\n      l_returnflag,\n      l_linestatus,\n      sum(l_quantity) AS sum_qty,\n      sum(l_extendedprice) AS sum_base_price,\n      sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n      sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n      avg(l_quantity) AS avg_qty,\n      avg(l_extendedprice) AS avg_price,\n      avg(l_discount) AS avg_disc,\n      count(*) AS count_order\n  FROM\n      lineitem\n  WHERE\n      l_shipdate <= CAST('1998-09-02' AS date) + timestamp '2020-01-01'\n  GROUP BY\n      l_returnflag,\n      l_linestatus\n  ORDER BY\n      l_returnflag,\n      l_linestatus;"
+    },
+    {
+     "error": "<REGEX>:.*LINE 15:[^\\n]+timestamp.*",
+     "sql": "SELECT\n      l_returnflag,\n      l_linestatus,\n      sum(l_quantity) AS sum_qty,\n      sum(l_extendedprice) AS sum_base_price,\n      sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n      sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n      avg(l_quantity) AS avg_qty,\n      avg(l_extendedprice) AS avg_price,\n      avg(l_discount) AS avg_disc,\n      count(*) AS count_order\n  FROM\n      lineitem\n  WHERE\n      l_shipdate <= CAST('1998-09-02' AS date) + timestamp '2020-01-01' -- this has a really long comment that ends up requiring truncation in the error message\n  GROUP BY\n      l_returnflag,\n      l_linestatus\n  ORDER BY\n      l_returnflag,\n      l_linestatus;"
+    },
+    {
+     "error": "<REGEX>:.*LINE 1:[^\\n]+timestamp.*l_linestatus.*",
+     "sql": "SELECT l_returnflag, l_linestatus, sum(l_quantity) AS sum_qty, sum(l_extendedprice) AS sum_base_price, sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price, sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge, avg(l_quantity) AS avg_qty, avg(l_extendedprice) AS avg_price, avg(l_discount) AS avg_disc, count(*) AS count_order FROM lineitem WHERE l_shipdate <= CAST('1998-09-02' AS date) + timestamp '2020-01-01' GROUP BY l_returnflag, l_linestatus ORDER BY l_returnflag, l_linestatus;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "error/missing_type.test": {
@@ -40344,6 +41584,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/error/qualified_column_error.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "\"foo_2\"",
+     "sql": "select \"dbt_temp\".\"foo_1\".num_2 FROM  \"dbt_temp\".\"foo_2\""
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -40879,6 +42125,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/export/export_indexes.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Duplicate key \"(x + 7): 17\" violates unique constraint.<slt:ignore>",
+     "sql": "insert into tbl VALUES (10, 'world');"
     }
    ],
    "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
@@ -41912,6 +43164,16 @@
      "path": "sdb/duck/formats/text_parse.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Invalid hex escape code encountered in string -> blob conversion of string \"a\\xZZ\": \\xZZ<slt:ignore>",
+     "sql": "SELECT 'a\\xZZ'::BLOB"
+    },
+    {
+     "error": "unterminated escape code at end of blob",
+     "sql": "SELECT 'ab\\x4'::BLOB"
+    }
+   ],
    "why": "2 records fail on duck; no good split"
   },
   "formats/utf8_validation.test": {
@@ -42555,6 +43817,16 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/function/autocomplete/sql_format.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "duckdb_format_sql: unknown config key 'bad_key'",
+     "sql": "SELECT sdb_format_sql('select 1', MAP {'bad_key': 'x'})"
+    },
+    {
+     "error": "duckdb_format_sql: keyword_case must be 'upper', 'lower', or 'preserve'",
+     "sql": "SELECT sdb_format_sql('select 1', MAP {'keyword_case': 'mixed'})"
     }
    ],
    "why": "99 records fail on pg; 99 records fail on duck; no good split"
@@ -44182,6 +45454,12 @@
     {
      "dest": "duck",
      "path": "any/duck/function/generic/error.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "x must be even but is 3",
+     "sql": "SELECT *\nFROM (SELECT 3 AS x)\nWHERE IF(x % 2 = 0, true, ERROR(FORMAT('x must be even but is {}', x)));"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -47517,6 +48795,12 @@
      "path": "any/duck/function/list/list_value_arrays.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Conversion Error: Cannot cast array of size 2 to array of size 3\n\nLINE 1: SELECT list_value([1, 2]::INTEGER[2], [3, 4, 5]::INTEGER[3], [6]::INTEGER[1]);\n                                ^^^^^^^^^^^^",
+     "sql": "SELECT list_value([1, 2]::INTEGER[2], [3, 4, 5]::INTEGER[3], [6]::INTEGER[1]);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/list/list_value_nested_lists.test": {
@@ -49662,6 +50946,12 @@
      "path": "any/duck/function/string/regex_extract_all.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>id Input Error: bad repetition operator: ++<slt:ignore>",
+     "sql": "SELECT str, \n  REGEXP_EXTRACT_ALL(str,'ab++') AS m1_long, \nFROM (\n  VALUES ('acd'), ('abcd'), ('abbcd'), ('abbbcd')\n) AS t(str)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/regex_extract_all_struct.test": {
@@ -49696,6 +50986,12 @@
     {
      "dest": "duck",
      "path": "any/duck/function/string/regex_extract_all_struct.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>inder Error: Pattern failed to parse: missing )<slt:ignore>",
+     "sql": "SELECT regexp_extract_all('abc', '(', ['g1']);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -49953,6 +51249,12 @@
     {
      "dest": "duck",
      "path": "any/duck/function/string/regex_search.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: invalid escape sequence: \\X",
+     "sql": "SELECT regexp_matches('', '\\X')"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -51215,6 +52517,20 @@
      "path": "any/duck/function/string/test_reverse.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:^Binder Error: No function matches.*",
+     "sql": "select REVERSE('hello', 'world')"
+    },
+    {
+     "error": "<REGEX>:^Binder Error: No function matches.*",
+     "sql": "select REVERSE()"
+    },
+    {
+     "error": "<REGEX>:^Binder Error: No function matches.*",
+     "sql": "select REVERSE(1, 2)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_reverse_mixed.test": {
@@ -51313,6 +52629,12 @@
     {
      "dest": "duck",
      "path": "any/duck/function/string/test_right.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:^Binder Error: No function matches.*",
+     "sql": "SELECT right_grapheme('a', 9223372036854775808);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -53055,6 +54377,60 @@
      "path": "sdb/duck/function/timestamp/test_icu_dateadd.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-1) hour) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-1) microsecond) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-1) millisecond) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-1) minute) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-1) second) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-118) second) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-150) millisecond) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-485) microsecond) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + (INTERVAL (-72) minute) FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: ICU date overflows timestamp range",
+     "sql": "SELECT ts + (INTERVAL 612 microsecond) FROM limits WHERE label = 'tsmax';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + INTERVAL (-150) millisecond FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "SELECT ts + INTERVAL (-485) microsecond FROM limits WHERE label = 'tsmin';"
+    },
+    {
+     "error": "Conversion Error: Unable to convert TIMESTAMPTZ to local TIMESTAMP",
+     "sql": "select 'epoch'::timestamptz - '9223372022400001001 microseconds'::interval"
+    }
+   ],
    "why": "split: duck 56 records, pg 23 records, sdb 5 records"
   },
   "function/timestamp/test_icu_datediff.test": {
@@ -53382,6 +54758,12 @@
     {
      "dest": "duck",
      "path": "any/duck/function/timestamp/test_icu_makedate.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Overflow in subtraction",
+     "sql": "WITH all_types AS (\n\tselect * exclude(small_enum, medium_enum, large_enum) \n\tfrom test_all_types()\n)\nSELECT make_timestamptz(\n\tCAST(century(CAST(a.\"interval\" AS INTERVAL)) AS BIGINT), \n\tCAST(a.\"bigint\" AS BIGINT), \n\tCAST(a.\"bigint\" AS BIGINT), \n\tCAST(a.\"bigint\" AS BIGINT), \n\tCAST(a.\"bigint\" AS BIGINT), \n\tCAST(txid_current() AS BIGINT), \n\t'UTC')\nFROM all_types a;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -54604,6 +55986,16 @@
      "path": "any/duck/function/variant/variant_normalize.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "the duckdb engine prints no VARIANT values: SereneDB sends none it could match",
+     "sql": "WITH RECURSIVE t(d, v) AS (\n    SELECT 0, 1::VARIANT\n    UNION ALL\n    SELECT d + 1, ${wrapper}::VARIANT FROM t WHERE d < 128\n)\nSELECT variant_normalize(v) FROM t WHERE d = 128;"
+    },
+    {
+     "error": "the duckdb engine prints no VARIANT values: SereneDB sends none it could match",
+     "sql": "WITH RECURSIVE t(d, v) AS (\n    SELECT 0, [1]::VARIANT\n    UNION ALL\n    SELECT d + 1, [v]::VARIANT FROM t WHERE d < 128\n)\nSELECT variant_normalize(v) FROM t WHERE d = 128;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/variant/variant_shredded_extract_nested.test": {
@@ -55291,6 +56683,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/fuzzer/duckfuzz/duckdb_fuzzer_4430.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Cannot detach database \"db1\"",
+     "sql": "DETACH db1"
+    },
+    {
+     "error": "Cannot detach database \"db1\"",
+     "sql": "DROP DATABASE db1;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -56198,6 +57600,12 @@
      "path": "any/duck/fuzzer/pedro/alter_column_generated.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*NOT NULL.*failed.*",
+     "sql": "ALTER TABLE t0 ALTER c1 SET NOT NULL;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/alter_dependencies.test": {
@@ -56687,6 +58095,16 @@
      "path": "sdb/duck/fuzzer/pedro/create_index_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Failure in decode.*blob to UTF8.*",
+     "sql": "CREATE INDEX i1 ON t0 ((decode(from_hex('0CE485F5')::BLOB)::VARCHAR), c1);"
+    },
+    {
+     "error": "Could not convert string 'c' to INT32",
+     "sql": "CREATE INDEX i1 ON t0 (c1, CAST('c' AS INT));"
+    }
+   ],
    "why": "a split part fails on its reference (pg): whole file in sdb"
   },
   "fuzzer/pedro/create_replace_table_union.test": {
@@ -57163,6 +58581,12 @@
     {
      "dest": "duck",
      "path": "any/duck/fuzzer/pedro/index_on_altered_table.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*cannot add.*index.*table.*altered.*",
+     "sql": "CREATE INDEX i3 ON t4 (c3);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -57707,6 +59131,12 @@
      "path": "any/duck/fuzzer/pedro/restart_current_time.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Table does not contain column \"CURRENT_TIME\"",
+     "sql": "CREATE TABLE t0 (c1 INT, CHECK (CURRENT_TIME >= TIME '00:00:00'));"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/restart_random.test": {
@@ -57973,6 +59403,12 @@
      "path": "any/duck/fuzzer/pedro/update_default_segv.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Cannot SET DEFAULT for generated column \"c0\"",
+     "sql": "ALTER TABLE t1 ALTER c0 SET DEFAULT 0;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/update_join_bind_error.test": {
@@ -58135,6 +59571,12 @@
      "path": "recovery/duckdb/fuzzer/pedro/view_not_rebound_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>view \"t0\" depends on table \"t1\".<slt:ignore>",
+     "sql": "DROP TABLE t1;"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "fuzzer/pedro/view_not_rebound_error_no_view_dependencies.test": {
@@ -58206,6 +59648,12 @@
      "path": "any/duck/fuzzer/public/cast_index_expression.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid type for index key",
+     "sql": "CREATE INDEX i_index ON v00 ( NULLIF ( v00, 'string' ) );"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/public/columns_using.test": {
@@ -58271,6 +59719,12 @@
     {
      "dest": "duck",
      "path": "any/duck/fuzzer/public/enum_empty_type.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Type with name M does not exist!",
+     "sql": "CREATE TYPE f AS M();"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -58589,6 +60043,20 @@
      "path": "any/duck/fuzzer/sqlsmith/interval_diff_overflow.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Interval days subtraction out of range",
+     "sql": "SELECT subtract(\n\tCAST(main.all_types.\"interval\" AS INTERVAL), \n\tCAST(to_days(CAST(main.all_types.\"int\" AS INTEGER)) AS INTERVAL))\nFROM main.all_types "
+    },
+    {
+     "error": "Interval micros subtraction out of range",
+     "sql": "SELECT subtract(\n\tCAST(main.all_types.\"interval\" AS INTERVAL), \n\tCAST(to_microseconds(CAST(main.all_types.\"bigint\" AS BIGINT)) AS INTERVAL))\nFROM main.all_types "
+    },
+    {
+     "error": "Interval months subtraction out of range",
+     "sql": "SELECT subtract(\n\tCAST(main.all_types.\"interval\" AS INTERVAL), \n\tCAST(to_months(CAST(main.all_types.\"int\" AS INTEGER)) AS INTERVAL))\nFROM main.all_types "
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/sqlsmith/interval_multiply_overflow.test": {
@@ -58710,6 +60178,12 @@
      "path": "any/duck/fuzzer/sqlsmith/statistics_assertion_trigger.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Could not convert string.*to BOOL.*",
+     "sql": "SELECT NULL AS c3\nFROM\n  (SELECT NULL AS c0,\n          NULL AS c1,\n          NULL AS c2\n   FROM main.all_types AS ref_0\n   INNER JOIN main.all_types AS ref_1\n   INNER JOIN main.all_types AS ref_2\n   LEFT JOIN main.all_types AS ref_3 ON (ref_2.\"struct\" = ref_3.\"struct\") ON (ref_3.\"varchar\") ON (ref_1.\"varchar\")\n   LEFT JOIN main.all_types AS ref_4\n   INNER JOIN main.all_types AS ref_5 ON (NULL) ON (ref_0.\"double\" = ref_5.\"double\")) AS subq_0\nWHERE EXISTS\n    (SELECT NULL AS c0,\n            NULL AS c1,\n            NULL AS c2,\n            NULL AS c3,\n            NULL AS c4,\n            NULL AS c5,\n            NULL AS c6,\n            NULL AS c7\n     FROM\n       (SELECT NULL AS c1) AS subq_1\n     WHERE (\n              (SELECT 'duck') ~~ CASE\n                                     WHEN ((subq_0.c1 IS NOT NULL)) THEN (CASE\n                                                                              WHEN ((\n                                                                                       (SELECT 'duck') ~~\n                                                                                       (SELECT 'duck'))) THEN (\n                                                                                                                 (SELECT 'duck'))\n                                                                              ELSE\n                                                                                     (SELECT 'duck')\n                                                                          END)\n                                     ELSE CASE\n                                              WHEN ((\n                                                       (SELECT 'duck') ~~\n                                                       (SELECT 'duck'))) THEN (\n                                                                                 (SELECT 'duck'))\n                                              ELSE\n                                                     (SELECT 'duck')\n                                          END\n                                 END))"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/sqlsmith/strptime_nullpointer.test": {
@@ -58817,6 +60291,12 @@
      "path": "any/duck/fuzzer/sqlsmith/timestamptz_double_cast.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Type INT64 with value",
+     "sql": "SELECT \n\targ_min(CAST(ref_0.timestamp_tz AS TIMESTAMP WITH TIME ZONE), \n\tCAST(make_timestamptz(\n\t\tCAST(ref_0.\"bigint\" AS BIGINT), \n\t\tCAST(ref_0.\"bigint\" AS BIGINT), \n\t\tCAST(ref_0.\"bigint\" AS BIGINT), \n\t\tCAST(ref_0.\"bigint\" AS BIGINT), \n\t\tCAST(txid_current() AS BIGINT), \n\t\tCAST(ref_0.\"bigint\" AS BIGINT)) AS TIMESTAMP WITH TIME ZONE)) \n\t\tOVER (PARTITION BY ref_0.\"smallint\" ORDER BY ref_0.int_array) AS c2 \nFROM main.all_types AS ref_0"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/sqlsmith/timestamptz_null_range.test": {
@@ -58911,6 +60391,12 @@
     {
      "dest": "duck",
      "path": "any/duck/fuzzer/sqlsmith/window_scalar_range.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid type for Window RANGE expression",
+     "sql": "SELECT NULL \nFROM all_types AS t51(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51)\nQUALIFY row_number() OVER (ORDER BY main.list_value() ASC NULLS FIRST RANGE BETWEEN c46 FOLLOWING AND UNBOUNDED FOLLOWING)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -59024,6 +60510,16 @@
     {
      "dest": "duck",
      "path": "any/duck/generated_columns/virtual/check.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE tbl (\n\tprice INTEGER,\n\tamount_sold AS (price) CHECK (amount_sold > 5)\n);"
+    },
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE tbl (\n\tprice INTEGER,\n\tamount_sold AS (price),\n\tCHECK (amount_sold > price)\n);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -59184,6 +60680,12 @@
      "path": "any/duck/generated_columns/virtual/foreign_key.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO a VALUES (5);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "generated_columns/virtual/foreign_key_extensive.test": {
@@ -59331,6 +60833,12 @@
      "path": "any/duck/generated_columns/virtual/null.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE unit (\n\tprice INTEGER,\n\tamount_sold AS (price) NOT NULL,\n);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "generated_columns/virtual/partition.test": {
@@ -59399,6 +60907,20 @@
     {
      "dest": "duck",
      "path": "any/duck/generated_columns/virtual/primary_key.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE unit (\n\tprice INTEGER,\n\tamount_sold AS (price) PRIMARY KEY,\n);"
+    },
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE unit (\n\tprice INTEGER,\n\tamount_sold AS (price),\n\tPRIMARY KEY (amount_sold),\n);"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO tbl VALUES (5);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -59535,6 +61057,12 @@
      "path": "any/duck/generated_columns/virtual/typechange.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*generated columns in alter statement.*",
+     "sql": "ALTER TABLE unit ALTER COLUMN total_profit TYPE BOOLEAN;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "generated_columns/virtual/typechange_dependency.test": {
@@ -59591,6 +61119,20 @@
     {
      "dest": "duck",
      "path": "any/duck/generated_columns/virtual/unique.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE unit (\n\tprice INTEGER,\n\tamount_sold AS (price) UNIQUE,\n);"
+    },
+    {
+     "error": "Binder Error: Constraints on generated columns are not supported yet",
+     "sql": "CREATE TABLE unit (\n\tprice INTEGER,\n\tamount_sold AS (price),\n\tUNIQUE (amount_sold),\n);"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO tbl VALUES (5);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -59937,6 +61479,12 @@
      "path": "recovery/duckdb/index/art/constraints/test_art_eager_with_wal.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO tbl VALUES (1);"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "index/art/constraints/test_art_large_abort.test": {
@@ -60053,6 +61601,16 @@
     {
      "dest": "duck",
      "path": "any/duck/index/art/constraints/test_art_tx_deletes_rollback.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO tbl_rollback VALUES (1, ['con1 payload']);"
+    },
+    {
+     "error": "TransactionContext Error: Current transaction is aborted (please ROLLBACK)",
+     "sql": "SELECT 42;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -60231,6 +61789,16 @@
      "path": "any/duck/index/art/constraints/test_art_tx_updates_rollback.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO tbl_rollback VALUES (1, ['con1 payload']);"
+    },
+    {
+     "error": "TransactionContext Error: Current transaction is aborted (please ROLLBACK)",
+     "sql": "SELECT 42;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_tx_upsert_with_global_nested.test": {
@@ -60308,6 +61876,16 @@
      "path": "any/duck/index/art/constraints/test_art_tx_upserts_rollback.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO tbl_rollback VALUES (2, ['second payload']);"
+    },
+    {
+     "error": "TransactionContext Error: Current transaction is aborted (please ROLLBACK)",
+     "sql": "SELECT 42;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_upsert_duplicate.test": {
@@ -60367,6 +61945,12 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/index/art/create_drop/test_art_create_if_exists.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*write-write.*",
+     "sql": "CREATE INDEX IF NOT EXISTS my_idx ON tbl(i);"
     }
    ],
    "why": "10 records fail on pg; 2 records fail on duck; no good split"
@@ -60495,6 +62079,12 @@
      "path": "any/duck/index/art/create_drop/test_art_create_unique.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*contains duplicates on indexed column.*",
+     "sql": "CREATE UNIQUE INDEX idx ON merge_violation(id);"
+    }
+   ],
    "why": "split: pg 16 records, duck 8 records"
   },
   "index/art/create_drop/test_art_create_unique_deleted_in_use.test": {
@@ -60555,6 +62145,12 @@
      "path": "sdb/duck/index/art/create_drop/test_art_create_unique_deleted_in_use.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO pk VALUES (1, 'again');"
+    }
+   ],
    "why": "split: pg 12 records, sdb 16 records"
   },
   "index/art/create_drop/test_art_drop_index.test": {
@@ -60589,6 +62185,12 @@
     {
      "dest": "duck",
      "path": "any/duck/index/art/create_drop/test_art_invalid_create_index.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Unknown index type.*",
+     "sql": "CREATE INDEX i_index ON integers using blabla(i)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -60685,6 +62287,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/index/art/create_index_session_dependent.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Index keys cannot contain expressions with side effects",
+     "sql": "CREATE UNIQUE INDEX i2 ON w.t((v + txid_current()));"
     }
    ],
    "why": "persistence across a restart"
@@ -60914,6 +62522,12 @@
     {
      "dest": "duck",
      "path": "any/duck/index/art/issues/test_art_fuzzer.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Data contains duplicates on indexed column(s)<slt:ignore>",
+     "sql": "CREATE UNIQUE INDEX i_leak ON t_leak (c1);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -61619,6 +63233,12 @@
      "path": "any/duck/index/art/scan/test_art_null_bytes.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO varchars VALUES ('hello' || chr(0) || chr(0) || chr(0));"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/scan/test_art_prepared_scan.test": {
@@ -61932,6 +63552,12 @@
      "path": "recovery/duckdb/index/art/storage/test_art_buffered_replays_interleaved.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Duplicate key \"i: 12501\" violates unique constraint.<slt:ignore>",
+     "sql": "INSERT INTO tbl VALUES (12501);"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "index/art/storage/test_art_buffered_replays_interval_merging.test": {
@@ -61958,6 +63584,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/index/art/storage/test_art_buffered_replays_interval_merging.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Duplicate key \"i: 60000\" violates unique constraint.<slt:ignore>",
+     "sql": "INSERT INTO tbl VALUES (60000);"
     }
    ],
    "why": "persistence across a restart"
@@ -62020,6 +63652,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/index/art/storage/test_art_checkpoint.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO integers VALUES (1);"
     }
    ],
    "why": "persistence across a restart"
@@ -62247,6 +63885,16 @@
      "path": "recovery/duckdb/index/art/storage/test_art_shared_macro_key.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Duplicate key \"slashed(lower(s)): ab/ab\" violates unique constraint.<slt:ignore>",
+     "sql": "INSERT INTO tbl VALUES (3, 'aB');"
+    },
+    {
+     "error": "<slt:ignore>Duplicate key \"slashed(lower(s)): ab/ab\" violates unique constraint.<slt:ignore>",
+     "sql": "INSERT INTO tbl VALUES (4, 'AB');"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "index/art/storage/test_art_storage.test": {
@@ -62266,6 +63914,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/index/art/storage/test_art_storage.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Duplicate key \"(x + 7): 17\" violates unique constraint.<slt:ignore>",
+     "sql": "insert into tbl_m VALUES (10, 'world');"
     }
    ],
    "why": "persistence across a restart"
@@ -62360,6 +64014,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/index/art/storage/test_art_wal_replay_in_tx.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO alter_test VALUES (0);"
     }
    ],
    "why": "persistence across a restart"
@@ -62504,6 +64164,12 @@
     {
      "dest": "duck",
      "path": "any/duck/index/art/types/test_art_coverage_types.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Data contains duplicates on indexed column(s)<slt:ignore>",
+     "sql": "CREATE UNIQUE INDEX idx ON duplicate_id(id, id2);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -62974,6 +64640,12 @@
      "path": "any/pg/duckdb/index/create_index_options.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Unknown index type.*",
+     "sql": "CREATE INDEX i3 ON t1 USING random_index_method (foo) WITH (my_option = 2, is_cool);"
+    }
+   ],
    "why": "split: duck 14 records, recovery 8 records, pg 2 records"
   },
   "insert/big_insert_rollback.test_slow": {
@@ -63127,6 +64799,24 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/insert/parallel_insert_index.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO integers2 SELECT i FROM integers;"
+    },
+    {
+     "error": "violates primary key constraint",
+     "sql": "INSERT INTO integers2 SELECT i FROM integers;"
+    },
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO integers2 VALUES (42);"
+    },
+    {
+     "error": "violates primary key constraint",
+     "sql": "INSERT INTO integers2 VALUES (42);"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -66551,6 +68241,12 @@
      "path": "any/duck/issues/rigger/test_589.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*cannot create an index.*",
+     "sql": "CREATE INDEX i0 ON t0(rowid, c0);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/test_590.test": {
@@ -69564,6 +71260,12 @@
      "path": "any/duck/json/copy_geojson.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "INTERNAL Error: Function \"__internal_json_copy_to_geojson\" changed the type of argument 1 from STRUCT(geom GEOMETRY, prop VARIANT) to STRUCT(geom GEOMETRY, prop JSON) in its bind callback - argument types must be resolved in the resolve_types callback\n\nStack Trace:\n\n<slt:ignore>\n\nThis error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.\nFor more information, see https://duckdb.org/docs/current/dev/internal_errors",
+     "sql": "COPY (\n    WITH RECURSIVE t(d, v) AS (\n        SELECT 0, [1]::VARIANT\n        UNION ALL\n        SELECT d + 1, [v]::VARIANT FROM t WHERE d < 128\n    )\n    SELECT 'POINT(1 2)'::GEOMETRY AS geom, v AS prop FROM t WHERE d = 128\n) TO '${__TEST_DIR__}/deep_variant.geojson' (FORMAT GEOJSON);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/copy_json_nested_in_place.test": {
@@ -69625,6 +71327,16 @@
      "path": "any/duck/json/copy_json_null_options.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: COPY (FORMAT JSON) parameter \"array\" cannot be NULL.",
+     "sql": "COPY (SELECT 1 AS a) TO '${__TEST_DIR__}/test_null_array.json' (FORMAT JSON, array NULL);"
+    },
+    {
+     "error": "<REGEX>:.*NULL is not supported as a valid option for COPY option \"use_tmp_file\".*",
+     "sql": "COPY (SELECT 1 AS a) TO '${__TEST_DIR__}/test_null_use_tmp_file.csv' (FORMAT CSV, use_tmp_file NULL);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/copy_json_partition_by.test": {
@@ -69657,6 +71369,12 @@
     {
      "dest": "duck",
      "path": "any/duck/json/copy_json_partition_by.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Copy option \"write_partition_columns\" did not expect a list as argument",
+     "sql": "COPY (SELECT 1 AS a, 2 AS b)\nTO '${__TEST_DIR__}/json_partition_bad_wpc' (FORMAT JSON, PARTITION_BY (a), WRITE_PARTITION_COLUMNS (true, false));"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -70297,6 +72015,12 @@
      "path": "any/duck/json/issues/issue22764.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Serialization Error: Failed to deserialize query node: missing select list expression",
+     "sql": "SELECT json_deserialize_sql($json$\n{\"error\":false,\"statements\":[{\"node\":{\"type\":\"SELECT_NODE\",\"modifiers\":[],\"cte_map\":{\"map\":[]},\"select_list\":[null,{\"class\":\"CONSTANT\",\"type\":\"VALUE_CONSTANT\",\"alias\":\"\",\"query_location\":7,\"value\":{\"type\":{\"id\":\"INTEGER\",\"type_info\":null},\"is_null\":false,\"value\":42}}],\"from_table\":{\"type\":\"EMPTY\",\"alias\":\"\",\"sample\":null,\"query_location\":18446744073709551615},\"where_clause\":null,\"group_expressions\":[],\"group_sets\":[],\"aggregate_handling\":\"STANDARD_HANDLING\",\"having\":null,\"sample\":null,\"qualify\":null},\"named_param_map\":[]}]}\n$json$);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/issues/issue23114.test": {
@@ -70457,6 +72181,12 @@
     {
      "dest": "duck",
      "path": "any/duck/json/read_json_lenient_batches.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: Invalid named parameter \"strict\" for function read_json\n\nLINE 1: ...', 'x': 'DOUBLE', 's': 'VARCHAR', 'l': 'BIGINT[]'}, strict = true)\n                                                                        ^^^^",
+     "sql": "SELECT count(*) FROM read_json('${__TEST_DIR__}/lenient_late.json', columns = {'id': 'BIGINT', 'x': 'DOUBLE', 's': 'VARCHAR', 'l': 'BIGINT[]'}, strict = true)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -70828,6 +72558,20 @@
      "path": "any/duck/json/scalar/test_json_document_edges.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Conversion Error: Malformed JSON at byte 1 of input: invalid literal.  Input: \"[fals]\"\n\nLINE 1: SELECT '[fals]'::JSON;\n                       ^^^^^^",
+     "sql": "SELECT '[fals]'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 10 of input: invalid literal.  Input: \"{\"a\": [1, nul]}\"\n\nLINE 1: SELECT '{\"a\": [1, nul]}'::JSON;\n                                ^^^^^^",
+     "sql": "SELECT '{\"a\": [1, nul]}'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 6 of input: invalid literal.  Input: \"{\"a\": tru}\"\n\nLINE 1: SELECT '{\"a\": tru}'::JSON;\n                           ^^^^^^",
+     "sql": "SELECT '{\"a\": tru}'::JSON;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/scalar/test_json_document_errors.test": {
@@ -71027,6 +72771,60 @@
     {
      "dest": "duck",
      "path": "any/duck/json/scalar/test_json_document_errors.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Conversion Error: Malformed JSON at byte 6 of input: unexpected content after document.  Input: \" falsey\"\n\nLINE 1: SELECT ' falsey'::JSON;\n                        ^^^^^^",
+     "sql": "SELECT ' falsey'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 16 of input: no low surrogate in string.  Input: \"[\"ok\\n\", \"\\uD800\"]\"\n\nLINE 1: SELECT '[\"ok\\n\", \"\\uD800\"]'::JSON;\n                                   ^^^^^^",
+     "sql": "SELECT '[\"ok\\n\", \"\\uD800\"]'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 3 of input: unexpected end of data.  Input: \"tru\"\n\nLINE 1: SELECT 'tru'::JSON;\n                    ^^^^^^",
+     "sql": "SELECT 'tru'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 4 of input: unexpected content after document.  Input: \"truex\"\n\nLINE 1: SELECT 'truex'::JSON;\n                      ^^^^^^",
+     "sql": "SELECT 'truex'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 0 of input: invalid literal.  Input: \"trux\"\n\nLINE 1: SELECT 'trux'::JSON;\n                     ^^^^^^",
+     "sql": "SELECT 'trux'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 6 of input: unexpected character.  Input: \"{\"a\":1]\"\n\nLINE 1: SELECT '{\"a\":1]'::JSON;\n                        ^^^^^^",
+     "sql": "SELECT '{\"a\":1]'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 4 of input: invalid escaped character in string.  Input: \"{\"a\\q\": 1}\"\n\nLINE 1: SELECT '{\"a\\q\": 1}'::JSON;\n                           ^^^^^^",
+     "sql": "SELECT '{\"a\\q\": 1}'::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 31 of input: invalid escaped character in string.  Input: \"[\"\\\\\", \"\\/\", \"\\uD83D\\uDE00\", \"\\z\"]\"\n\nLINE 1: ..., \"\\/\", \"' || chr(92) || 'uD83D' || chr(92) || 'uDE00\", \"\\z\"]')::JSON;\n                                                                          ^^^^^^",
+     "sql": "SELECT ('[\"\\\\\", \"\\/\", \"' || chr(92) || 'uD83D' || chr(92) || 'uDE00\", \"\\z\"]')::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 16 of input: invalid low surrogate in string.  Input: \"[\"ok\\n\", \"\\uD800\\u0041\"]\"\n\nLINE 1: ... ('[\"ok\\n\", \"' || chr(92) || 'uD800' || chr(92) || 'u0041\"]')::JSON;\n                                                                        ^^^^^^",
+     "sql": "SELECT ('[\"ok\\n\", \"' || chr(92) || 'uD800' || chr(92) || 'u0041\"]')::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 16 of input: no low surrogate in string.  Input: \"[\"ok\\n\", \"\\uD800A\"]\"\n\nLINE 1: SELECT ('[\"ok\\n\", \"' || chr(92) || 'uD800A\"]')::JSON;\n                                                      ^^^^^^",
+     "sql": "SELECT ('[\"ok\\n\", \"' || chr(92) || 'uD800A\"]')::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 39 of input: invalid escaped character in string.  Input: \"[\"a\\\"b\", \"\\b\\f\\r\\t\", \"\\u0041\\uE000\", \"\\x\"]\"\n\nLINE 1: ...('[\"a~\"b\", \"~b~f~r~t\", \"~u0041~uE000\", \"~x\"]', '~', chr(92))::JSON;\n                                                                       ^^^^^^",
+     "sql": "SELECT replace('[\"a~\"b\", \"~b~f~r~t\", \"~u0041~uE000\", \"~x\"]', '~', chr(92))::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 8 of input: invalid low surrogate in string.  Input: \"[\"\\uD800\\uE000\"]\"\n\nLINE 1: SELECT replace('[\"~uD800~uE000\"]', '~', chr(92))::JSON;\n                                                        ^^^^^^",
+     "sql": "SELECT replace('[\"~uD800~uE000\"]', '~', chr(92))::JSON;"
+    },
+    {
+     "error": "Conversion Error: Malformed JSON at byte 19 of input: invalid escaped character in string.  Input: \"[\"\\uDBFF\\uDFFF\", \"\\q\"]\"\n\nLINE 1: SELECT replace('[\"~uDBFF~uDFFF\", \"~q\"]', '~', chr(92))::JSON;\n                                                              ^^^^^^",
+     "sql": "SELECT replace('[\"~uDBFF~uDFFF\", \"~q\"]', '~', chr(92))::JSON;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -71981,6 +73779,20 @@
      "path": "any/duck/json/scalar/test_json_transform.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Unable to cast '42' to DATE",
+     "sql": "select from_json_strict('42', '\"DATE\"')"
+    },
+    {
+     "error": "Invalid Input Error: Value \"ARRAY\" can not be converted to a DuckDB Type.\nPossible examples as suggestions: \n* VARCHAR\n* VARBINARY\n* REAL\n* BINARY,\n* INTERVAL",
+     "sql": "select json_transform('{\"a\": 42}', '{\"a\":\"ARRAY\"}')"
+    },
+    {
+     "error": "Invalid Input Error: Failed to cast value to numerical: -42",
+     "sql": "select json_transform_strict('-42', '\"UINTEGER\"')"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/scalar/test_json_transform_direct.test": {
@@ -72082,6 +73894,24 @@
      "path": "any/duck/json/scalar/test_json_transform_direct.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON at byte 14 of input: invalid literal.  Input: \"{\"a\": 1, \"a\": tru}\"",
+     "sql": "SELECT from_json('{\"a\": 1, \"a\": tru}', '{\"a\": \"INTEGER\"}');"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON at byte 18 of input: invalid literal.  Input: \"{\"a\": 1, \"b\": [1, nul]}\"",
+     "sql": "SELECT from_json('{\"a\": 1, \"b\": [1, nul]}', '{\"a\": \"INTEGER\", \"b\": [\"INTEGER\"]}');"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON at byte 14 of input: invalid literal.  Input: \"{\"a\": 1, \"b\": tru}\"",
+     "sql": "SELECT from_json('{\"a\": 1, \"b\": tru}', '{\"a\": \"INTEGER\", \"b\": \"BOOLEAN\"}');"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON at byte 14 of input: invalid literal.  Input: \"{\"a\": 1, \"b\": tru}\"",
+     "sql": "SELECT from_json('{\"a\": 1, \"b\": tru}', '{\"a\": \"INTEGER\"}');"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/scalar/test_json_transform_malformed.test": {
@@ -72110,6 +73940,12 @@
     {
      "dest": "duck",
      "path": "any/duck/json/scalar/test_json_transform_malformed.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON at byte 6 of input: invalid literal.  Input: \"{\"m\": nul}\"",
+     "sql": "SELECT json_transform('{\"m\": nul}', '{\"m\": \"MAP(VARCHAR, INTEGER)\"}')"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -72964,6 +74800,12 @@
      "path": "any/duck/json/table/read_json_decimal.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/decimal_overflow.ndjson\", in line 1: Failed to cast value to decimal: 12345\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT d FROM read_json('${__TEST_DIR__}/decimal_overflow.ndjson', columns={'d': 'DECIMAL(4,1)'});"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/table/read_json_detect_prefix.test": {
@@ -73192,6 +75034,36 @@
      "path": "any/duck/json/table/read_json_direct_nested_fallbacks.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>at byte 16 in line 3: unexpected character.<slt:ignore>",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/json_leaf.ndjson', columns := {s: 'STRUCT(j JSON)'});"
+    },
+    {
+     "error": "<slt:ignore>at byte 10 in line 3: unexpected character.<slt:ignore>",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_element.ndjson', columns := {l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/list_nan.ndjson\", in line 2: Expected ARRAY, but got DOUBLE: nan\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_nan.ndjson', columns := {l: 'BIGINT[]'});"
+    },
+    {
+     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/list_nul.ndjson', columns ...<slt:ignore>",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_nul.ndjson', columns := {l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/map_leaf.ndjson\", in line 2: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/map_leaf.ndjson', columns := {s: 'STRUCT(m MAP(VARCHAR, INTEGER))'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/struct_nan.ndjson\", in line 2: Expected OBJECT, but got DOUBLE: nan\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/struct_nan.ndjson', columns := {s: 'STRUCT(a BIGINT)'});"
+    },
+    {
+     "error": "<slt:ignore>at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/struct_nul.ndjson', columns...<slt:ignore>",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/struct_nul.ndjson', columns := {s: 'STRUCT(a BIGINT)'});"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/table/read_json_direct_nested_paths.test": {
@@ -73252,6 +75124,16 @@
     {
      "dest": "duck",
      "path": "any/duck/json/table/read_json_document_edges.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/latin1.json\", at byte 11 in record/value 2: invalid UTF-8 encoding in string.",
+     "sql": "SELECT * FROM read_json_objects('${__TEST_DIR__}/latin1.json');"
+    },
+    {
+     "error": "Binder Error: Invalid named parameter \"strict\" for function read_ndjson_objects\n\nLINE 1: ... read_ndjson_objects('<slt:ignore>/plus.ndjson', strict := true);\n                                                                         ^^^^",
+     "sql": "SELECT * FROM read_ndjson_objects('${__TEST_DIR__}/plus.ndjson', strict := true);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -73354,6 +75236,20 @@
     {
      "dest": "duck",
      "path": "any/duck/json/table/read_json_format_edges.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/scalars_bad.json\", at byte 1 in record/value 3: invalid literal. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/scalars_bad.json');\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_json('${__TEST_DIR__}/scalars_bad.json');"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/trailing_backslash.json\", at byte 10 in record/value 2: unexpected end of data.",
+     "sql": "SELECT * FROM read_json('${__TEST_DIR__}/trailing_backslash.json', format := 'unstructured', columns := {a: 'VARCHAR'}, records := true);"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/unclosed.json\", at byte 9 in record/value 3: unexpected character.",
+     "sql": "SELECT * FROM read_json('${__TEST_DIR__}/unclosed.json', format := 'array', columns := {a: 'INTEGER'}, records := true);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -73638,6 +75534,24 @@
      "path": "any/duck/json/table/read_json_parse_error_line.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_element.json\", at byte 7 in record/value 3: invalid literal. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/bad_element.json', format :=...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_json('${__TEST_DIR__}/bad_element.json', format := 'array', columns := {a: 'INTEGER'});"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/missing_comma.json\", at byte 9 in record/value 3: unexpected character. \n\nLINE 1: SELECT * FROM read_json('<slt:ignore>/missing_comma.json', format ...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_json('${__TEST_DIR__}/missing_comma.json', format := 'array', columns := {a: 'INTEGER'});"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_first.ndjson\", at byte 7 in line 2: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/bad_first.ndjson', columns...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/bad_first.ndjson', columns := {a: 'BOOLEAN'});"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad_second.ndjson\", at byte 7 in line 3: invalid literal. \n\nLINE 1: SELECT * FROM read_ndjson('<slt:ignore>/bad_second.ndjson', columns...\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/bad_second.ndjson', columns := {a: 'INTEGER'});"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/table/read_json_pipes.test": {
@@ -73698,6 +75612,16 @@
     {
      "dest": "duck",
      "path": "any/duck/json/table/read_json_range_edges.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/two_bad.ndjson\", at byte 7 in line 18392: invalid literal.",
+     "sql": "SELECT count(*) FROM read_ndjson_objects('${__TEST_DIR__}/two_bad.ndjson');"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/two_bad.ndjson\", at byte 7 in line 18392: invalid literal.",
+     "sql": "SELECT sum(id) FROM read_ndjson('${__TEST_DIR__}/two_bad.ndjson', columns := {id: 'BIGINT', pad: 'VARCHAR'});"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -73903,6 +75827,40 @@
      "path": "any/duck/json/table/read_json_transform_error_lines.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/array_element.ndjson\", in line 4: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/array_element.ndjson', columns := {id: 'BIGINT', a: 'BIGINT[2]'});"
+    },
+    {
+     "error": "<slt:ignore>in line 1: Expected array of size 2, but got '[3]' with size 1<slt:ignore>",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/array_size.ndjson', columns := {id: 'BIGINT', a: 'BIGINT[2]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/list_element.ndjson\", in line 4: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_element.ndjson', columns := {id: 'BIGINT', l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/list_element_first.ndjson\", in line 2: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_element_first.ndjson', columns := {id: 'BIGINT', l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/list_shape.ndjson\", in line 1: Expected ARRAY, but got UBIGINT: 5\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_shape.ndjson', columns := {id: 'BIGINT', l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/list_shape_first.ndjson\", in line 2: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/list_shape_first.ndjson', columns := {id: 'BIGINT', l: 'BIGINT[]'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/map_shape_first.ndjson\", in line 1: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/map_shape_first.ndjson', columns := {id: 'BIGINT', m: 'MAP(VARCHAR, BIGINT)'});"
+    },
+    {
+     "error": "Invalid Input Error: JSON transform error in file \"<slt:ignore>/map_value.ndjson\", in line 3: Failed to cast value to numerical: \"x\"\nTry setting 'auto_detect' to true, specifying 'format' or 'records' manually, or setting 'ignore_errors' to true.",
+     "sql": "SELECT * FROM read_ndjson('${__TEST_DIR__}/map_value.ndjson', columns := {id: 'BIGINT', m: 'MAP(VARCHAR, BIGINT)'});"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/table/read_json_union.test": {
@@ -74025,6 +75983,16 @@
       "156-179"
      ],
      "path": "any/duck/json/table/read_json_value_ranges.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad.json\", at byte 7 in record/value 18392: invalid literal. Parse errors cannot be ignored for JSON formats other than 'newline_delimited'",
+     "sql": "SELECT count(*) FROM read_json('${__TEST_DIR__}/bad.json', format = 'array', columns = {id: 'BIGINT', pad: 'VARCHAR'}, ignore_errors = true);"
+    },
+    {
+     "error": "Invalid Input Error: Malformed JSON in file \"<slt:ignore>/bad.json\", at byte 7 in record/value 18392: invalid literal.",
+     "sql": "SELECT sum(id) FROM read_json('${__TEST_DIR__}/bad.json', format = 'array', columns = {id: 'BIGINT', pad: 'VARCHAR'});"
     }
    ],
    "why": "split: sdb 39 records, duck 29 records"
@@ -74229,6 +76197,12 @@
       "474-527"
      ],
      "path": "sdb/duck/json/table/read_single_json_file.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: \"read_single_json_file\" reads a single file - given as a VARCHAR path or as a file struct, not as VARCHAR[]\n\nLINE 1: SELECT * FROM read_single_json_file(['<slt:ignore>\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT * FROM read_single_json_file(['${TEST_RESOURCES}/duckdb/data/json/example_n.ndjson'])"
     }
    ],
    "why": "split: duck 88 records, sdb 50 records"
@@ -74617,6 +76591,12 @@
      "path": "any/duck/json/test_json_empty_object.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Value \"STRUCT()\" can not be converted to a DuckDB Type.<slt:ignore>",
+     "sql": "select * from read_json('${__TEST_DIR__}/my.json', columns={a: 'STRUCT()'})"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/test_json_export.test": {
@@ -74851,6 +76831,20 @@
       "219-348"
      ],
      "path": "sdb/duck/json/test_json_serialize_sql.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Parser Error: property 'node' expected type 'object', but got type: 'uint'",
+     "sql": "SELECT json_deserialize_sql('{\"statements\":[{\"node\":42}]}');"
+    },
+    {
+     "error": "Parser Error: Sequence expect child of type 'object', but got type: uint",
+     "sql": "SELECT json_deserialize_sql('{\"statements\":[{\"node\":{\"type\":\"SELECT_NODE\",\"modifiers\":[42]}}]}');"
+    },
+    {
+     "error": "Parser Error: property 'type' expected type 'string', but got type: 'uint'",
+     "sql": "SELECT json_deserialize_sql('{\"statements\":[{\"node\":{\"type\":42}}]}');"
     }
    ],
    "why": "split: duck 31 records, sdb 37 records"
@@ -76438,6 +78432,12 @@
      "path": "sdb/duck/markdown/markdown_error_reporting.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Error reading Markdown file data/markdown/md/invalid_utf8.md<slt:ignore>",
+     "sql": "SELECT content FROM read_markdown(['${TEST_RESOURCES}/duckdb/data/markdown/md/invalid_utf8.md', '${TEST_RESOURCES}/duckdb/data/markdown/markdown/simple.md']);"
+    }
+   ],
    "why": "4 records fail on duck; no good split"
   },
   "markdown/markdown_extraction_comprehensive.test": {
@@ -77792,6 +79792,16 @@
      "path": "sdb/duck/markdown/named_parameter_binding.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Could not cast value 'col' to named parameter \"filename\" of type BOOLEAN: Could not convert string 'col' to BOOL\n\nLINE 1: ...rces/duckdb/data/markdown/markdown/simple.md', filename := 'col');\n                                                                      ^^^^^",
+     "sql": "SELECT * FROM read_markdown('${TEST_RESOURCES}/duckdb/data/markdown/markdown/simple.md', filename := 'col');"
+    },
+    {
+     "error": "Invalid Input Error: Could not cast value 'col' to named parameter \"filename\" of type BOOLEAN: Could not convert string 'col' to BOOL\n\nLINE 1: ...rces/duckdb/data/markdown/markdown/simple.md', filename := 'col');\n                                                                      ^^^^^",
+     "sql": "SELECT * FROM read_markdown_blocks('${TEST_RESOURCES}/duckdb/data/markdown/markdown/simple.md', filename := 'col');"
+    }
+   ],
    "why": "split: duck 21 records, sdb 17 records"
   },
   "markdown/read_markdown_line_endings.test": {
@@ -77942,6 +79952,12 @@
      "path": "sdb/duck/markdown/read_markdown_remote_globs.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "File does not exist",
+     "sql": "SELECT count(*) FROM read_markdown('${PYTHON_HTTP_SERVER_URL}/missing_*.md');"
+    }
+   ],
    "why": "needs http, which the references lack: serened's test"
   },
   "markdown/read_markdown_s3_globs.test": {
@@ -78044,6 +80060,12 @@
     {
      "dest": "duck",
      "path": "any/duck/markdown/replacement_scan_registration.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: File is not a markdown file: <slt:ignore>data/markdown/data/vfs_decorated.png@HEAD",
+     "sql": "SELECT count(*) FROM '${TEST_RESOURCES}/duckdb/data/markdown/data/*.png@HEAD';"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -78237,6 +80259,12 @@
      "path": "recovery/duckdb/match_recognize/test_match_recognize_clauses.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "cannot be used directly",
+     "sql": "SELECT main.\"match_recognize\"(x) OVER (ORDER BY x) FROM range(3) t(x)"
+    }
+   ],
    "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "match_recognize/test_match_recognize_composition.test": {
@@ -78374,6 +80402,32 @@
       "299-303"
      ],
      "path": "any/duck/match_recognize/test_match_recognize_errors.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*SUBSET name \"A\" is already a pattern variable.*",
+     "sql": "SELECT 1 FROM q MATCH_RECOGNIZE(\n    ORDER BY i MEASURES count(*) AS n ONE ROW PER MATCH\n    PATTERN (A B+) SUBSET A = (A, B) DEFINE B AS B.j > 0\n)"
+    },
+    {
+     "error": "<REGEX>:.*SUBSET \"U\" refers to unknown pattern variable \"NOSUCH\".*",
+     "sql": "SELECT 1 FROM q MATCH_RECOGNIZE(\n    ORDER BY i MEASURES count(*) AS n ONE ROW PER MATCH\n    PATTERN (A B+) SUBSET U = (A, NOSUCH) DEFINE B AS B.j > 0\n)"
+    },
+    {
+     "error": "<REGEX>:.*defines pattern variable \"A\" more than once.*",
+     "sql": "SELECT 1 FROM q MATCH_RECOGNIZE(MEASURES i AS x PATTERN (A A) DEFINE A as i=1, A as i=2)"
+    },
+    {
+     "error": "<REGEX>:.*SKIP TO A resumes at the row the match started on.*",
+     "sql": "SELECT count(*) FROM skips MATCH_RECOGNIZE(\n    ORDER BY seq MEASURES count(*) AS n AFTER MATCH SKIP TO FIRST A\n    PATTERN (A+ B) DEFINE A AS c='a', B AS c='b'\n)"
+    },
+    {
+     "error": "<REGEX>:.*SKIP TO A resumes at the row the match started on.*",
+     "sql": "SELECT count(*) FROM skips MATCH_RECOGNIZE(\n    ORDER BY seq MEASURES count(*) AS n AFTER MATCH SKIP TO LAST A\n    PATTERN (A B) DEFINE A AS c='a', B AS c='b'\n)"
+    },
+    {
+     "error": "<REGEX>:.*SKIP TO B found a match with no row matched to B.*",
+     "sql": "SELECT count(*) FROM skips MATCH_RECOGNIZE(\n    ORDER BY seq MEASURES count(*) AS n AFTER MATCH SKIP TO LAST B\n    PATTERN (A+ B?) DEFINE A AS c='a', B AS c='z'\n)"
     }
    ],
    "why": "split: pg 11 records, sdb 95 records, duck 7 records"
@@ -89087,6 +91141,16 @@
      "path": "any/duck/parallelism/interquery/concurrent_writes_during_constraint_index_creation.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO unique_keys VALUES (1_002_000)"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO unique_keys VALUES (1_020_001)"
+    }
+   ],
    "why": "split: sdb 11 records, duck 15 records"
   },
   "parallelism/interquery/concurrent_writes_during_index_creation.test_slow": {
@@ -89786,6 +91850,16 @@
       "21-40"
      ],
      "path": "sdb/duck/parquet/parquet_footer_thrift.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Error: TProtocolException: Exceeded size limit",
+     "sql": "SELECT * FROM '${TEST_RESOURCES}/duckdb/data/parquet-testing/broken/footer_list_too_long.parquet'"
+    },
+    {
+     "error": "Invalid Error: don't know what type:",
+     "sql": "SELECT * FROM '${TEST_RESOURCES}/duckdb/data/parquet-testing/broken/footer_unknown_type.parquet'"
     }
    ],
    "why": "split: duck 4 records, sdb 4 records"
@@ -90684,6 +92758,12 @@
       "65-82"
      ],
      "path": "sdb/duck/parquet/test_parquet_schema.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Binder Error: 'schema' cannot be combined with union_by_name=true\n\nLINE 2: FROM read_parquet('<slt:ignore>/integers.parquet', schema...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "SELECT *\nFROM read_parquet('${__TEST_DIR__}/integers.parquet', schema=map {\n                    0: {name: 'renamed_i', type: 'BIGINT', default_value: NULL},\n                    1: {name: 'new_column', type: 'UTINYINT', default_value: 43}\n                  }, union_by_name=true)"
     }
    ],
    "why": "split: duck 50 records, sdb 5 records"
@@ -92411,6 +94491,12 @@
      "path": "any/duck/parser/expression_depth_limit.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Parser Error: Max expression depth limit of 1000 exceeded. Use \"SET max_expression_depth TO x\" to increase the maximum expression depth.\n\nLINE 1: FROM query('SELECT ' || repeat('(1+', 300000) || '1' || repeat...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM query('SELECT ' || repeat('(1+', 300000) || '1' || repeat(')', 300000))"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/external_resource_roundtrip.test": {
@@ -92592,6 +94678,16 @@
      "path": "any/duck/parser/invisible_spaces.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error: syntax error.*|.*Catalog Error: Table with name S does not exist!.*)",
+     "sql": "S"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error: syntax error.*|.*Catalog Error: Table with name SELEC does not exist!.*)",
+     "sql": "SELEC\u2000"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/join_alias.test": {
@@ -92684,6 +94780,12 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/parser/question_mark_operators.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Scalar Function with name \\?# does not exist.*",
+     "sql": "SELECT 7 ?# 2"
     }
    ],
    "why": "8 records fail on pg; 4 records fail on duck; no good split"
@@ -92926,6 +95028,12 @@
      "path": "any/duck/parser/test_long_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near.*|.*Catalog Error: Table with name.*)",
+     "sql": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/test_operator_precedence.test": {
@@ -92992,6 +95100,12 @@
     {
      "dest": "duck",
      "path": "any/duck/parser/values_list_error.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "FROM (VALUES ('1', '2'), ('1'))"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -93074,6 +95188,16 @@
      "path": "any/duck/peg_parser/deep_nesting.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Parser Error: Max expression depth limit of 1000 exceeded. Use \"SET max_expression_depth TO x\" to increase the maximum expression depth.\n\nLINE 1: FROM query('SELECT (' || repeat('[', 300000) || '1' || repeat...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM query('SELECT (' || repeat('[', 300000) || '1' || repeat(']', 300000) || ') IS NOT NULL AS result');"
+    },
+    {
+     "error": "Parser Error: Max expression depth limit of 1000 exceeded. Use \"SET max_expression_depth TO x\" to increase the maximum expression depth.\n\nLINE 1: FROM query('SELECT (NULL::INT' || repeat('[]', 300000) || ')...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "FROM query('SELECT (NULL::INT' || repeat('[]', 300000) || ') IS NULL');"
+    }
+   ],
    "why": "split: sdb 1 records, duck 7 records"
   },
   "peg_parser/enable_peg_parser.test": {
@@ -93118,6 +95242,12 @@
     {
      "dest": "sdb",
      "path": "sdb/duck/peg_parser/expression_statement.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Table with name SEL does not exist!",
+     "sql": "SEL "
     }
    ],
    "why": "7 records fail on duck; no good split"
@@ -93224,6 +95354,16 @@
       "19-32"
      ],
      "path": "any/duck/peg_parser/fuzzer/diverge_0014.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Not implemented Error: RESET LOCAL is not implemented.",
+     "sql": "RESET LOCAL allowed_paths"
+    },
+    {
+     "error": "RESET LOCAL can only be used in transaction blocks",
+     "sql": "RESET LOCAL allowed_paths"
     }
    ],
    "why": "split: sdb 5 records, duck 5 records"
@@ -94225,6 +96365,16 @@
      "path": "any/duck/peg_parser/syntax_error_after_identifier.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>syntax error at or near \"y\"<slt:ignore>",
+     "sql": "SELECT f(x y);"
+    },
+    {
+     "error": "Parser Error: syntax error at or near \"OVER\"\n\nLINE 1: SELECT x OVER w FROM t;\n                 ^^^^",
+     "sql": "SELECT x OVER w FROM t;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "peg_parser/transformer/alter_statement.test": {
@@ -94253,12 +96403,17 @@
      "path": "any/duck/peg_parser/transformer/alter_statement.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Table with name T_1 does not exist!",
+     "sql": "ALTER TABLE T_1 ADD COLUMN b INTEGER DEFAULT 2;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "peg_parser/transformer/attach_statement.test": {
    "area": "peg_parser/*",
    "blob": "68ff8576396c7342c67c17feb72843d07bd3f50b",
-   "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `require no_extension_autoloading`: serened links its extensions, dropped",
@@ -94269,13 +96424,22 @@
     "line 9: ATTACH creates our database",
     "line 12: ATTACH creates our database",
     "line 18: ATTACH creates our database",
+    "line 26: ATTACH creates our database",
     "line 39: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 42: ATTACH creates our database",
     "line 45: ATTACH creates our database",
     "line 60: ATTACH creates our database",
     "line 63: DETACH drops our database",
-    "line 9: creates databases, which are server-wide: the file runs on a server of its own"
-   ]
+    "line 9: creates databases, which are server-wide: the file runs on a server of its own",
+    "line 26: 11 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 26-66, are left out"
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/peg_parser/transformer/attach_statement.test"
+    }
+   ],
+   "why": "creates databases, which are server-wide: a server of its own"
   },
   "peg_parser/transformer/between_asymmetric.test": {
    "area": "peg_parser/*",
@@ -95309,6 +97473,12 @@
      "path": "any/duck/pivot/test_pivot.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "MONTHx",
+     "sql": "SELECT *\n  FROM monthly_sales\n    PIVOT(SUM(amount) FOR MONTHx IN ('JAN', 'FEB', 'MAR', 'DEC'))\n      AS p\n  ORDER BY EMPID;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "pivot/test_pivot_duplicate_aggregates.test": {
@@ -95378,6 +97548,12 @@
     {
      "dest": "duck",
      "path": "any/duck/pivot/top_level_pivot_syntax.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>PIVOT ... ON \"MONTH\" IN (val1, val2, ...)<slt:ignore>",
+     "sql": "CREATE VIEW v1 AS PIVOT monthly_sales ON MONTH USING SUM(AMOUNT)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -96247,6 +98423,16 @@
      "path": "any/duck/pragma/test_pragma_parsing.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"PRAG\".*|.*Catalog Error: Table with name PRAG does not exist!.*)",
+     "sql": "PRAG"
+    },
+    {
+     "error": "Parser Error: syntax error at or near \"PRAGMA\"\n\nLINE 1: PRAGMA \n        ^^^^^^",
+     "sql": "PRAGMA "
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "pragma/test_pragma_sanitized_inputs.test": {
@@ -96923,6 +99109,12 @@
     {
      "dest": "duck",
      "path": "any/duck/prepared/prepared_named_param.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Parameter argument/count mismatch, identifiers of the excess parameters: 3",
+     "sql": "execute q01(4, 2, 0)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -98654,6 +100846,16 @@
      "path": "recovery/duckdb/secrets/create_secret_expression.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Persistent secret with name \"b\" already exists in secret storage 'local_file'!",
+     "sql": "CREATE PERSISTENT SECRET b (TYPE http);"
+    },
+    {
+     "error": "Temporary secret with name \"a\" already exists!",
+     "sql": "CREATE SECRET a (TYPE http);"
+    }
+   ],
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "secrets/create_secret_filesystem_logging.test": {
@@ -98693,6 +100895,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/secrets/create_secret_persistence_no_client_context.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Failed to download extension",
+     "sql": "INSTALL bogus FROM 'http://example.com';"
     }
    ],
    "why": "persistence across a restart"
@@ -99529,6 +101737,12 @@
      "path": "recovery/duckdb/settings/enable_caching_operators.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Out of Memory",
+     "sql": "copy (\n    select c\n    from '${__TEST_DIR__}/enable_caching_operators_input*.parquet'\n    where id in (from build)\n) to '${__TEST_DIR__}/enable_caching_operators_output.parquet' (row_group_size 8);"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "settings/errors_as_json.test": {
@@ -99539,6 +101753,24 @@
     {
      "dest": "duck",
      "path": "any/duck/settings/errors_as_json.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "SYNTAX_ERROR",
+     "sql": "SECT cbl FROM (VALUES (42)) t(col)"
+    },
+    {
+     "error": "MISSING_ENTRY",
+     "sql": "SELECT * FROM nonexistent_table"
+    },
+    {
+     "error": "COLUMN_NOT_FOUND",
+     "sql": "SELECT cbl FROM (VALUES (42)) t(col)"
+    },
+    {
+     "error": "NO_MATCHING_FUNCTION",
+     "sql": "select corr('hello'::VARCHAR, 'world'::VARCHAR)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -99636,6 +101868,24 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/settings/operator_memory_limit.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Out of Memory",
+     "sql": "SELECT * FROM range(10000000) ORDER BY random();"
+    },
+    {
+     "error": "Out of Memory",
+     "sql": "SELECT DISTINCT i FROM range(10000000) t(i);"
+    },
+    {
+     "error": "Out of Memory",
+     "sql": "SELECT i % 1000000 as g, COUNT(*) FROM range(10000000) t(i) GROUP BY 1;"
+    },
+    {
+     "error": "Out of Memory",
+     "sql": "SELECT i, SUM(i) OVER (PARTITION BY i % 100000 ORDER BY i) FROM range(5000000) t(i);"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -99934,6 +102184,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/settings/test_disabled_local_filesystem_metadata.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "File system LocalFileSystem has been disabled by configuration",
+     "sql": "SELECT * FROM duckdb_extensions();"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -101416,6 +103672,20 @@
      "path": "sdb/duck/sql_export/range_frames.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:Out\\ of\\ Range\\ Error:\\ Invalid\\ RANGE\\ FOLLOWING\\ value.*",
+     "sql": "SELECT sum(x) OVER (ORDER BY x DESC RANGE BETWEEN CURRENT ROW AND -1 FOLLOWING) FROM (VALUES (1),(2)) t(x);"
+    },
+    {
+     "error": "<REGEX>:Out\\ of\\ Range\\ Error:\\ Invalid\\ RANGE\\ PRECEDING\\ value.*",
+     "sql": "SELECT sum(x) OVER (ORDER BY x RANGE BETWEEN -1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2)) t(x);"
+    },
+    {
+     "error": "<REGEX>:Out\\ of\\ Range\\ Error:\\ Overflow\\ in\\ addition\\ of\\ INT32\\ \\(2147483647\\ \\+\\ 1\\)!.*",
+     "sql": "SELECT sum(x) OVER (ORDER BY x RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM (VALUES (2147483647::INTEGER),(2147483646)) t(x);"
+    }
+   ],
    "why": "checks query plans"
   },
   "sql_export/range_origin_inputs.test": {
@@ -101861,6 +104131,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/sql_export/slices_and_limits.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*array_slice is not a scalar function.*",
+     "sql": "EXPLAIN (SQL) SELECT b[:] FROM slice_input ORDER BY id;"
+    },
+    {
+     "error": "<REGEX>:.*array_slice is not a scalar function.*",
+     "sql": "SELECT b[:] FROM slice_input ORDER BY id;"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -103289,6 +105569,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/storage/checkpoint/test_checkpoint_failure_delayed_commit.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Checkpoint aborted before header write because of PRAGMA checkpoint_abort flag",
+     "sql": "COMMIT;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -107968,6 +110254,16 @@
      "path": "sdb/duck/storage/compression/test_using_compression.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Can't compress column \"x\" with type 'BIGINT' (physical: INT64) using compression type 'Dictionary'<slt:ignore>",
+     "sql": "CREATE OR REPLACE TABLE t(\n\tx BIGINT USING COMPRESSION Dictionary\n);"
+    },
+    {
+     "error": "Can't compress using user-provided compression type 'Chimp', that type is deprecated and only has decompress support",
+     "sql": "CREATE OR REPLACE TABLE t(\n\tx VARCHAR USING COMPRESSION chimp\n);"
+    }
+   ],
    "why": "split: duck 2 records, sdb 2 records"
   },
   "storage/compression/uncompressed/uncompressed_count.test": {
@@ -108667,6 +110963,16 @@
      "path": "recovery/duckdb/storage/concurrent_wal/concurrent_primary_key_race.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key.*",
+     "sql": "INSERT INTO db.t VALUES (0, 99)"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key.*",
+     "sql": "INSERT INTO db.t VALUES (100, 99)"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "storage/concurrent_wal/concurrent_updates_cleanup_order.test_slow": {
@@ -108709,6 +111015,28 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/storage/constraints/foreignkey/foreign_key_persistent.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "DELETE FROM pk_integers WHERE i = 3;"
+    },
+    {
+     "error": "<REGEX>:.*table is main key table of the table.*",
+     "sql": "DROP TABLE pk_integers;"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "INSERT INTO fk_integers VALUES (4);"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "UPDATE fk_integers SET j = 4 WHERE j = 2;"
+    },
+    {
+     "error": "<REGEX>:.*Violates foreign key constraint.*",
+     "sql": "UPDATE pk_integers SET i = 5 WHERE i = 2;"
     }
    ],
    "why": "persistence across a restart"
@@ -110709,6 +113037,12 @@
      "path": "recovery/duckdb/storage/optimistic_write/optimistic_write_unique_index_wal_replay.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO t VALUES (0, 99);"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "storage/optimistic_write/optimistic_write_unique_index_wal_replay_desync.test": {
@@ -111295,6 +113629,16 @@
      "path": "any/duck/storage/parallel/reclaim_space_batch_insert.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO integers2 SELECT * FROM integers WHERE i <= 9999998;"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO integers2 SELECT * FROM integers;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "storage/parallel/reclaim_space_insert_unique_idx_optimistic.test_slow": {
@@ -111338,6 +113682,12 @@
      "path": "any/duck/storage/parallel/reclaim_space_insert_unique_idx_optimistic.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO integers2 SELECT * FROM integers WHERE i <= 999_998;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "storage/parallel/reclaim_space_primary_key_optimistic.test_slow": {
@@ -111357,6 +113707,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/storage/parallel/reclaim_space_primary_key_optimistic.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*PRIMARY KEY or UNIQUE constraint violation.*",
+     "sql": "INSERT INTO integers2 SELECT * FROM integers WHERE i <= 9999998;"
+    },
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO integers2 SELECT * FROM integers;"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -113507,6 +115867,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/storage/test_unique_index_checkpoint.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Duplicate key \"i: 1\" violates unique constraint",
+     "sql": "INSERT INTO test VALUES (1,101),(2,201);"
+    },
+    {
+     "error": "Duplicate key \"ordernumber: 1\" violates unique constraint",
+     "sql": "INSERT INTO unique_index_test VALUES (1,101),(2,201);"
     }
    ],
    "why": "persistence across a restart"
@@ -116900,6 +119270,12 @@
      "path": "recovery/duckdb/storage/wal/wal_view_storage.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>view \"v\" depends on table \"t\".<slt:ignore>",
+     "sql": "drop table test.t;"
+    }
+   ],
    "why": "persistence across a restart"
   },
   "storage/wal/wal_view_storage_no_view_dependencies.test": {
@@ -117777,6 +120153,12 @@
      "path": "recovery/duckdb/subquery/scalar/array_subquery.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*inder Error.*Subquery returns 2 columns.*",
+     "sql": "select array(select 1,2)"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "subquery/scalar/coalesce_subquery.test": {
@@ -117839,6 +120221,12 @@
     {
      "dest": "duck",
      "path": "any/duck/subquery/scalar/correlated_scope_resolution.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*No files found that match the pattern.*",
+     "sql": "SELECT * FROM files, read_csv(data.csv);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -118627,6 +121015,12 @@
      "path": "any/duck/table_function/create_external_resource_timeout.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*timed out awaiting readiness.*",
+     "sql": "SELECT * FROM create_external_resource('stuck_timeout@local', timeout_seconds := 1, poll_interval_seconds := 1);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "table_function/database_oid.test": {
@@ -119175,6 +121569,20 @@
      "path": "recovery/duckdb/table_function/external_resource_discovery_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*list callback \"no_such_list_fn\" failed.*",
+     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
+    },
+    {
+     "error": "<REGEX>:.*list callback \"nohandle_list\" did not return a \"handle\" column.*",
+     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
+    },
+    {
+     "error": "<REGEX>:.*must return a MAP in its 'handle' column.*",
+     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
+    }
+   ],
    "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/external_resource_logging.test": {
@@ -119287,6 +121695,24 @@
       "51-109"
      ],
      "path": "any/duck/table_function/external_resource_types.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)",
+     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := '.foo');"
+    },
+    {
+     "error": "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)",
+     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'a..b');"
+    },
+    {
+     "error": "Invalid Input Error: external resource type \"q@x\": 'destroy_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)",
+     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', destroy_function := 'a..b');"
+    },
+    {
+     "error": "Invalid Input Error: external resource type \"q@x\": 'resolve_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)",
+     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', resolve_function := '.foo');"
     }
    ],
    "why": "split: sdb 11 records, duck 14 records"
@@ -119451,6 +121877,12 @@
     {
      "dest": "duck",
      "path": "any/duck/table_function/lateral_table_function.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "No files found that match the pattern",
+     "sql": "SELECT * FROM read_csv(thisishopefullyanonexistentfile)"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -121804,6 +124236,12 @@
      "path": "any/duck/timezone/test_icu_datetime_overflow.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*(Conversion|out of range|Out of Range).*",
+     "sql": "SELECT date_part(['decade','timezone'], '294247-01-10 04:00:54.775806+00'::TIMESTAMPTZ);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "timezone/test_icu_datetime_sweep.test": {
@@ -121985,6 +124423,12 @@
       "1142-1156"
      ],
      "path": "any/duck/timezone/test_icu_timezone.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Unknown TimeZone",
+     "sql": "SET TimeZone = 'Europe/Duck';"
     }
    ],
    "why": "split: sdb 38 records, pg 72 records, duck 45 records"
@@ -123309,6 +125753,16 @@
      "path": "recovery/duckdb/tpch/dbgen_error.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*TPC-H table.*lineitem_invalid.*incompatible schema.*",
+     "sql": "CALL dbgen(sf=0.01, suffix='_invalid');"
+    },
+    {
+     "error": "<REGEX>:.*Failed to create directory.*",
+     "sql": "CALL dbgen(sf=1);"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "tpch/dbgen_readonly.test": {
@@ -123426,6 +125880,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/tpch/test_tpch_options.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*DBGen requires a valid scale factor.*",
+     "sql": "CALL dbgen(sf='nan'::DOUBLE);"
+    },
+    {
+     "error": "<REGEX>:.*does not support a scale factor exceeding 100000.*",
+     "sql": "CALL dbgen(sf=1e19);"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -124175,6 +126639,16 @@
      "path": "any/duck/transactions/revert_commit_index_corruption_drop_table.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
+    },
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO t1 VALUES (42, 999)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/rollback_drop.test": {
@@ -124224,6 +126698,12 @@
      "path": "sdb/duck/transactions/rollback_drop_index.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
+    }
+   ],
    "why": "pg run incomplete (timeout); 2 records fail on duck; no good split"
   },
   "transactions/rollback_drop_table.test": {
@@ -124237,6 +126717,12 @@
     {
      "dest": "duck",
      "path": "any/duck/transactions/rollback_drop_table.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -124255,6 +126741,20 @@
      "path": "any/duck/transactions/rollback_drop_table_with_delete.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
+    },
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO t1 VALUES (1)"
+    },
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO t1 VALUES (5)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/rollback_drop_table_with_delete_concurrent.test": {
@@ -124271,6 +126771,20 @@
      "path": "any/duck/transactions/rollback_drop_table_with_delete_concurrent.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
+    },
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO t1 VALUES (1)"
+    },
+    {
+     "error": "Duplicate key",
+     "sql": "INSERT INTO t1 VALUES (5)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/rollback_drop_table_with_pk.test": {
@@ -124284,6 +126798,12 @@
     {
      "dest": "duck",
      "path": "any/duck/transactions/rollback_drop_table_with_pk.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "another transaction has dropped this table",
+     "sql": "COMMIT"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -124566,6 +127086,16 @@
      "path": "any/duck/transactions/test_basic_transactions.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Table.*already exists.*",
+     "sql": "CREATE TABLE integers2(i INTEGER)"
+    },
+    {
+     "error": "<REGEX>:.*Table.*not exist.*",
+     "sql": "SELECT * FROM integers"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/test_cardinality_estimation_uncommitted.test": {
@@ -124618,6 +127148,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/transactions/test_commit_cleanup_oom_index_retry.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Duplicate key \"id: 7\" violates primary key constraint",
+     "sql": "INSERT INTO d VALUES (7);"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -124714,6 +127250,12 @@
     {
      "dest": "duck",
      "path": "any/duck/transactions/test_index_abort.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Failed to commit.*duplicate key.*",
+     "sql": "COMMIT"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -124879,6 +127421,12 @@
     {
      "dest": "duck",
      "path": "any/duck/transactions/test_index_rollback_flushed_data.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "PRIMARY KEY or UNIQUE constraint violation",
+     "sql": "COMMIT;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -125940,6 +128488,20 @@
      "path": "recovery/duckdb/trigger/trigger_dependency.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*trigger \"tr\" on table \"t\" depends on table \"log\".*",
+     "sql": "DROP TABLE log RESTRICT;"
+    },
+    {
+     "error": "<REGEX>:.*trigger \"tr1b\" on table \"t1b\" depends on table \"log1b\".*",
+     "sql": "DROP TABLE log1b;"
+    },
+    {
+     "error": "<REGEX>:.*trigger \"same\" on table \"b\".*",
+     "sql": "DROP TABLE log_b RESTRICT;"
+    }
+   ],
    "why": "a split part fails on its reference (pg): whole file in recovery"
   },
   "trigger/trigger_dependency_restart.test": {
@@ -125960,6 +128522,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/trigger/trigger_dependency_restart.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*trigger \"tr\" on table \"t\" depends on table \"log\".*",
+     "sql": "DROP TABLE log RESTRICT;"
+    },
+    {
+     "error": "<REGEX>:.*trigger \"same\" on table \"b\".*",
+     "sql": "DROP TABLE log_b RESTRICT;"
     }
    ],
    "why": "persistence across a restart"
@@ -126029,6 +128601,16 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/trigger/trigger_macro_unused_argument.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Cannot drop entry \"probe_callee2\" because there are entries that depend on it.*",
+     "sql": "DROP MACRO probe_mem.public.probe_callee2;"
+    },
+    {
+     "error": "<REGEX>:.*Cannot drop entry \"probe_ignore\" because there are entries that depend on it.*",
+     "sql": "DROP MACRO probe_mem.public.probe_ignore;"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
@@ -126239,6 +128821,12 @@
     {
      "dest": "duck",
      "path": "any/duck/types/alias/test_alias.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Type with name.*already exists!.*",
+     "sql": "CREATE TYPE alias AS INTEGER;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -129675,6 +132263,12 @@
      "path": "any/duck/types/geo/geometry_try_cast_malformed.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Could not convert string \"POINT(1\" to 'GEOMETRY'\n\nColumn g is being converted as type GEOMETRY\nThis type was either manually set or derived from an existing table. Select a different type to correctly parse this column.\n* Check whether the null string value is set correctly (e.g., nullstr = 'N/A')\n\n  file = <slt:ignore>/malformed_wkt.csv\n  delimiter = , (Auto-Detected)\n  quote = (empty) (Auto-Detected)\n  escape = (empty) (Auto-Detected)\n  new_line = \\n (Auto-Detected)\n  header = true (Set By User)\n  skip_rows = 0 (Auto-Detected)\n  comment = (empty) (Auto-Detected)\n  strict_mode = true (Auto-Detected)\n  date_format =  (Auto-Detected)\n  timestamp_format =  (Auto-Detected)\n  null_padding = 0\n  sample_size = 20480\n  ignore_errors = false\n  all_varchar = 0\nThe Column types set by the user do not match the ones found by the sniffer. \nColumn at position: 0 Set type: GEOMETRY<slt:ignore>",
+     "sql": "SELECT g FROM read_csv('${__TEST_DIR__}/malformed_wkt.csv', columns={'g': 'GEOMETRY'}, header=true);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/geo/geometry_update.test": {
@@ -130035,6 +132629,20 @@
      "path": "any/duck/types/interval/interval_colon_time_overflow.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT '9223372036854775807 microseconds 999999999:00:00'::INTERVAL;"
+    },
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '-9223372036854775807 microseconds -999999999:00:00';"
+    },
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '9223372036854775807 microseconds 999999999:00:00';"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/interval/interval_constants.test": {
@@ -130155,6 +132763,12 @@
     {
      "dest": "duck",
      "path": "any/duck/types/interval/interval_try_cast.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Type INT64 with value 2147483648 can't be cast because the value is out of range for the destination type INT32",
+     "sql": "SELECT CAST('2147483648 days' AS INTERVAL);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -130444,6 +133058,44 @@
       "328-443"
      ],
      "path": "any/duck/types/interval/test_interval.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '-1294967296months -1294967296months';"
+    },
+    {
+     "error": "Invalid Input Error: Could not convert string '9223372036854775810' to INT64",
+     "sql": "SELECT INTERVAL '-9223372036854775810msecs';"
+    },
+    {
+     "error": "Invalid Input Error: Could not convert string '100000000000000000000' to INT64",
+     "sql": "SELECT INTERVAL '100000000000000000000msecs';"
+    },
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '100000000000000000hours';"
+    },
+    {
+     "error": "Invalid Input Error: Type INT64 with value 100000000000000000 can't be cast because the value is out of range for the destination type INT32",
+     "sql": "SELECT INTERVAL '100000000000000000months';"
+    },
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '1294967296months 1294967296months';"
+    },
+    {
+     "error": "Out of Range Error: interval value is out of range",
+     "sql": "SELECT INTERVAL '2562047788 hours 2562047788 hours';"
+    },
+    {
+     "error": "Invalid Input Error: Type INT64 with value 4294967296 can't be cast because the value is out of range for the destination type INT32",
+     "sql": "SELECT INTERVAL '4294967296months';"
+    },
+    {
+     "error": "Invalid Input Error: Could not convert string '9223372036854775810' to INT64",
+     "sql": "SELECT INTERVAL '9223372036854775810msecs';"
     }
    ],
    "why": "split: pg 39 records, duck 43 records"
@@ -131200,6 +133852,12 @@
      "path": "any/duck/types/list/recursive_unnest.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>UNNEST([1, 2, 3], 'hello');\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^<slt:ignore>",
+     "sql": "SELECT UNNEST([1, 2, 3], 'hello');"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/list/unnest_aggregate.test": {
@@ -131462,6 +134120,12 @@
      "path": "any/duck/types/map/map_empty.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Binder Error: STAR expression is only allowed as the root element of an expression. Use COLUMNS(*) instead.",
+     "sql": "SELECT DISTINCT MAP { * : ? IN ( SELECT TRUE ) } ;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/map/map_extract_nested_null.test": {
@@ -131610,6 +134274,32 @@
     {
      "dest": "duck",
      "path": "any/duck/types/nested/array/array_invalid.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"'foobar'\".*|Binder Error.*Expected an integer as array bound instead of foobar.*)",
+     "sql": "CREATE TABLE t1(a INT, b INT['foobar']);"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"-\".*|Parser Error: Array size must be greater than 0.*)",
+     "sql": "CREATE TABLE t1(a INT, b INT[-1]);"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"4294967299\".*|.*Binder Error.* ARRAY type size must be at most 100000.*)",
+     "sql": "CREATE TABLE t1(a INT, b INT[4294967299]);"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"'foobar'\".*|Binder Error.*Expected an integer as array bound instead of foobar.*)",
+     "sql": "SELECT ([1,2,3]::INTEGER[3])::INTEGER['foobar'];"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near \"-\".*|Parser Error: Array size must be greater than 0.*)",
+     "sql": "SELECT ([1,2,3]::INTEGER[3])::INTEGER[-1];"
+    },
+    {
+     "error": "<REGEX>:(.*Parser Error.*syntax error at or near.*|Binder Error.*Expected an integer as array bound instead of.*)",
+     "sql": "SELECT ([1,2,3]::INTEGER[3])::INTEGER[1.5];"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -132636,6 +135326,12 @@
     {
      "dest": "duck",
      "path": "any/duck/types/nested/map/map_from_entries/data_types.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Table with name \"hugeint_key\" already exists.*",
+     "sql": "create table hugeint_key as select MAP_FROM_ENTRIES(ARRAY[(123, 'x'), (123, 'y')]) col;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -135275,6 +137971,20 @@
      "path": "any/duck/types/test_user_type_errors_18452.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Type with name X does not exist!",
+     "sql": "CREATE TYPE l AS X(0,0,0,0,0,0,0,0,0,0,0);"
+    },
+    {
+     "error": "Type with name XX does not exist!",
+     "sql": "CREATE TYPE ll AS XX(1,2,3,4,5,6,7,8,9);"
+    },
+    {
+     "error": "Type with name XX does not exist!",
+     "sql": "CREATE TYPE ll AS XX(1,2,3,4,5,6,7,8,9,10);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/time/test_time.test": {
@@ -136318,6 +139028,28 @@
      "path": "any/duck/types/type_constructor_error_location.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT NULL::DECIMAL(1, 2, 3)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT NULL::DECIMAL(3, 4)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT NULL::DECIMAL(NULL)"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT NULL::MAP"
+    },
+    {
+     "error": "<slt:ignore>^<slt:ignore>",
+     "sql": "SELECT NULL::STRUCT(a INT, a INT)"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/type_constructors.test": {
@@ -136417,6 +139149,12 @@
     {
      "dest": "duck",
      "path": "any/duck/types/type_literal.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Type with name Q3 does not exist",
+     "sql": "SELECT * FROM Produce\nPIVOT(SUM(sales) FOR quarter IN ('Q1', 'Q2', Q3', $Q4'))\nORDER BY ALL;"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -138848,6 +141586,16 @@
      "path": "sdb/duck/update/test_update_unchanged_index_columns.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "INSERT INTO t VALUES (6000, 420, 'dup');"
+    },
+    {
+     "error": "<REGEX>:.*Duplicate key.*",
+     "sql": "UPDATE t SET u = 30, v = 'x' WHERE id = 2;"
+    }
+   ],
    "why": "split: duck 91 records, pg 73 records, sdb 70 records"
   },
   "update/test_update_with_non_regular_type.test": {
@@ -139420,6 +142168,12 @@
      "path": "any/duck/upsert/upsert_basic.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*violates primary key constraint.*",
+     "sql": "INSERT INTO tbl VALUES (3, 30, 2)\nON CONFLICT (i) DO UPDATE SET i = i - 2;"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "upsert/upsert_conflict_target.test": {
@@ -139434,6 +142188,12 @@
     {
      "dest": "duck",
      "path": "any/duck/upsert/upsert_conflict_target.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "PRIMARY KEY or UNIQUE constraint violation: duplicate key",
+     "sql": "INSERT INTO tbl VALUES (1, 2, 3), (1, 2, 3);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -139512,6 +142272,12 @@
      "path": "any/duck/upsert/upsert_default_value_causes_conflict.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Duplicate key \"a: 5\" violates primary key constraint",
+     "sql": "insert into tbl(b) VALUES (10);"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "upsert/upsert_default_values.test": {
@@ -139569,6 +142335,12 @@
     {
      "dest": "duck",
      "path": "any/duck/upsert/upsert_excluded_references.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Duplicate key \"a: 1\" violates primary key constraint",
+     "sql": "insert into tbl VALUES (1,3), (3,4);"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -139836,6 +142608,16 @@
     {
      "dest": "duck",
      "path": "any/duck/variables/test_variable_syntax.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Values were not provided for the following parameters: 1",
+     "sql": "EXECUTE stmt_positional_auto"
+    },
+    {
+     "error": "Invalid Input Error: Values were not provided for the following parameters: 1",
+     "sql": "EXECUTE stmt_positional_numbered"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -141458,6 +144240,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb/window/window_distinct_build_oom.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Out of Memory",
+     "sql": "SELECT sum(length(x))\nFROM (\n\tSELECT string_agg(DISTINCT s, '|') OVER (PARTITION BY p ORDER BY j ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) AS x\n\tFROM t\n);"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"

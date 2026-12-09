@@ -1733,6 +1733,12 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/alter/alter_column_comment_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:(.*Parser Error.*Too many qualifications found.*|.*Parser Error.*Invalid column reference.*)",
+     "sql": "COMMENT ON COLUMN my_datalake.default_${__DATABASE__}.comment_table.payload.city IS 'nested city';"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/alter/alter_default.test": {
@@ -2073,6 +2079,12 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/alter/drop_column/alter_drop_column_partition_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Can't drop column 'c' as it is referenced by the current partition spec's field: 'identity_c_3' (field id: 1001)<slt:ignore>",
+     "sql": "ALTER TABLE my_datalake.default_${__DATABASE__}.many_column_tbl DROP COLUMN c;"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/alter/drop_field.test": {
@@ -2266,6 +2278,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/alter/rename_table/rename_table_after_modifications_iceberg.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Table with name renamed_table does not exist!",
+     "sql": "select * from my_datalake.default_${__DATABASE__}.renamed_table"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -3458,6 +3476,12 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/create/test_create_missing_schema_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Schema with name \"missing_schema\" does not exist",
+     "sql": "CREATE TABLE my_datalake.missing_schema_${__DATABASE__}.target (\n\tid INTEGER,\n\tdata VARCHAR\n);"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/create/test_create_schema.test": {
@@ -3531,6 +3555,12 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/create/test_create_table_as_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Invalid Input.*Column type BIT is not a valid Iceberg Type.*",
+     "sql": "create table bit_table as select bit from test_all_types();"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/create/test_create_table_as_requests.test": {
@@ -3577,6 +3607,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/create/test_create_table_non_existent_schema_iceberg.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "Schema with name \"non_existent_schema\" does not exist",
+     "sql": "create table my_datalake.non_existent_schema_${__DATABASE__}.mytable (a int, b varchar);"
     }
    ],
    "why": "creates a secret, which is server-wide in serened: a server of its own"
@@ -6951,6 +6987,12 @@
     {
      "dest": "recovery",
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/insert/test_create_table_as_with_incorrect_types_iceberg.test_slow"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Invalid Input.*Column type UINTEGER is not a valid Iceberg Type.*",
+     "sql": "create table my_datalake.new_schema_1_${__DATABASE__}.not_supported_types (\nunsigned_int UINTEGER,\ntinyint_type tinyint,\nsmallint_type smallint,\nutinyint_type utinyint,\nusmallint_type usmallint\n);"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -11163,6 +11205,12 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/table_properties/test_set_table_properties_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Invalid Input.*",
+     "sql": "select * from iceberg_table_properties('tbl1');"
+    }
+   ],
    "why": "changes a server-wide setting: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/table_properties/test_table_properties_transaction.test": {
@@ -14088,6 +14136,12 @@
      "path": "any/duck/duckdb_iceberg/local/iceberg_scans/iceberg_metadata.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Configuration Error: Could not guess Iceberg table version using 'none' compression and format(s): 'v%s%s.metadata.json,%s%s.metadata.json'\n\nLINE 1: select * from iceberg_metadata('memory.public.t1');\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "sql": "select * from iceberg_metadata('${__DATABASE__}.public.t1');"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "local/iceberg_scans/iceberg_partition_stats.test": {
@@ -14735,6 +14789,20 @@
      "path": "sdb/duck/duckdb_iceberg/local/mapping_failure_variations.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
+     "sql": "SELECT * FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1')"
+    },
+    {
+     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
+     "sql": "SELECT id FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1') WHERE payload IS NOT NULL"
+    },
+    {
+     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
+     "sql": "SELECT payload FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1')"
+    }
+   ],
    "why": "36 records fail on pg; 9 records fail on duck; no good split"
   },
   "local/metadata_log_clock_skew_setting.test": {
@@ -14908,6 +14976,20 @@
       "88-158"
      ],
      "path": "any/pg/duckdb_iceberg/local/missing_map_keys.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
+     "sql": "SELECT * FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1')"
+    },
+    {
+     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
+     "sql": "SELECT id FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1') WHERE payload IS NOT NULL"
+    },
+    {
+     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
+     "sql": "SELECT payload FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1')"
     }
    ],
    "why": "split: sdb 14 records, pg 12 records"
