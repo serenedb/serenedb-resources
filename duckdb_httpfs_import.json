@@ -61,6 +61,8 @@
     "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "`extension/tpch/dbgen/answers/sf1/q0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpch/dbgen/answers/sf1/q${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "line 60: DuckDB's `memory` catalog is the file's database",
     "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 36: 12 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 36-69, are left out",
@@ -141,12 +143,6 @@
   "copy/csv/glob/copy_csv_glob_s3.test": {
    "area": "copy/*",
    "blob": "ec581491e01d9c6ed92316ebc68186059acb5ae6",
-   "data": [
-    "data/csv/glob/a1/a1.csv",
-    "data/csv/glob/a2/a2.csv",
-    "data/csv/glob/a3/b1.csv",
-    "data/csv/glob/i1/integer.csv"
-   ],
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
@@ -156,6 +152,10 @@
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "`data/csv/glob/a1/a1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a2/a2.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a3/b1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/i1/integer.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -169,12 +169,6 @@
   "copy/csv/glob/read_csv_glob_s3.test": {
    "area": "copy/*",
    "blob": "8dcb029abbb3aedff1979f5ad0935acb25119761",
-   "data": [
-    "data/csv/glob/a1/a1.csv",
-    "data/csv/glob/a2/a2.csv",
-    "data/csv/glob/a3/b1.csv",
-    "data/csv/glob/i1/integer.csv"
-   ],
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require-env S3_TEST_SERVER_AVAILABLE`: holds as in today's CI, dropped",
@@ -184,6 +178,12 @@
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "`data/csv/glob/a1/a1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a2/a2.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a3/b1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/i1/integer.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a1/a1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/csv/glob/a2/a2.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -569,11 +569,6 @@
   "copy/parquet/parquet_glob_s3.test": {
    "area": "copy/*",
    "blob": "90d2f348453e9419792fd540d6b21609e6e65c8b",
-   "data": [
-    "data/parquet-testing/glob/t1.parquet",
-    "data/parquet-testing/glob/t2.parquet",
-    "data/parquet-testing/glob2/t1.parquet"
-   ],
    "edits": [
     "line 33: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
@@ -586,6 +581,11 @@
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/parquet-testing/glob/t2.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/parquet-testing/glob2/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
     "line 104: `threads`: a DuckDB test configuration, dropped",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
     "line 157: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
@@ -983,29 +983,6 @@
   "copy/s3/hive_partitioned_write_s3.test_slow": {
    "area": "copy/*",
    "blob": "0ba7c04548605e177f78cc74e5885b1837df72a5",
-   "data": [
-    "extension/tpch/dbgen/answers/sf1/q01.csv",
-    "extension/tpch/dbgen/answers/sf1/q02.csv",
-    "extension/tpch/dbgen/answers/sf1/q03.csv",
-    "extension/tpch/dbgen/answers/sf1/q04.csv",
-    "extension/tpch/dbgen/answers/sf1/q05.csv",
-    "extension/tpch/dbgen/answers/sf1/q06.csv",
-    "extension/tpch/dbgen/answers/sf1/q07.csv",
-    "extension/tpch/dbgen/answers/sf1/q08.csv",
-    "extension/tpch/dbgen/answers/sf1/q10.csv",
-    "extension/tpch/dbgen/answers/sf1/q11.csv",
-    "extension/tpch/dbgen/answers/sf1/q12.csv",
-    "extension/tpch/dbgen/answers/sf1/q13.csv",
-    "extension/tpch/dbgen/answers/sf1/q14.csv",
-    "extension/tpch/dbgen/answers/sf1/q15.csv",
-    "extension/tpch/dbgen/answers/sf1/q16.csv",
-    "extension/tpch/dbgen/answers/sf1/q17.csv",
-    "extension/tpch/dbgen/answers/sf1/q18.csv",
-    "extension/tpch/dbgen/answers/sf1/q19.csv",
-    "extension/tpch/dbgen/answers/sf1/q20.csv",
-    "extension/tpch/dbgen/answers/sf1/q21.csv",
-    "extension/tpch/dbgen/answers/sf1/q22.csv"
-   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
@@ -1018,6 +995,8 @@
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 26: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
+    "`extension/tpch/dbgen/answers/sf1/q0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpch/dbgen/answers/sf1/q${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -1129,103 +1108,6 @@
   "copy/s3/parquet_s3_tpcds.test_slow": {
    "area": "copy/*",
    "blob": "2d2e628944fe17c2bb503b5e7d4f3b9bc717edd9",
-   "data": [
-    "extension/tpcds/dsdgen/answers/sf0.01/01.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/02.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/03.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/04.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/05.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/06.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/07.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/08.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/10.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/11.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/12.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/13.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/14.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/15.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/16.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/17.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/18.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/19.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/20.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/21.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/22.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/23.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/24.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/25.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/26.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/27.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/28.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/29.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/30.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/31.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/32.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/33.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/34.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/35.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/36.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/37.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/38.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/39.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/40.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/41.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/42.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/43.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/44.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/45.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/46.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/47.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/48.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/49.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/50.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/51.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/52.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/53.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/54.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/55.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/56.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/57.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/58.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/59.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/60.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/61.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/62.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/63.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/65.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/66.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/67.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/68.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/69.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/70.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/71.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/72.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/73.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/74.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/75.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/76.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/77.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/78.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/79.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/80.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/81.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/82.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/83.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/84.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/86.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/87.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/88.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/89.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/90.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/91.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/92.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/93.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/94.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/95.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/96.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/97.csv",
-    "extension/tpcds/dsdgen/answers/sf0.01/98.csv"
-   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
@@ -1238,6 +1120,10 @@
     "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 30: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
+    "`extension/tpcds/dsdgen/answers/sf0.01/0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -1251,29 +1137,6 @@
   "copy/s3/parquet_s3_tpch.test_slow": {
    "area": "copy/*",
    "blob": "8c16b2f1b43c533a6c445e6d40bae4f7f9309495",
-   "data": [
-    "extension/tpch/dbgen/answers/sf0.01/q01.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q02.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q03.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q04.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q05.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q06.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q07.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q08.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q10.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q11.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q12.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q13.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q14.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q15.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q16.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q17.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q18.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q19.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q20.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q21.csv",
-    "extension/tpch/dbgen/answers/sf0.01/q22.csv"
-   ],
    "edits": [
     "line 43: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 54: a record of several statements is one record each: the extended protocol takes one statement a message",
@@ -1289,6 +1152,8 @@
     "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 28: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
+    "`extension/tpch/dbgen/answers/sf0.01/q0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
+    "`extension/tpch/dbgen/answers/sf0.01/q${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -1545,9 +1410,6 @@
   "copy/s3/upload_small_file.test": {
    "area": "copy/*",
    "blob": "e7b5be388b5fe47f61ce362b9a27bbe1298ba35f",
-   "data": [
-    "data/csv/real/web_page.csv"
-   ],
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
@@ -1558,6 +1420,7 @@
     "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
+    "`data/csv/real/web_page.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 32: the expected rows are sorted as the runner sorts the rows it gets",
     "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -1706,7 +1569,7 @@
   "curl_client/test_load_other_extensions.test": {
    "area": "*",
    "blob": "1f91a0519932b622287fecb15d12b388b8a1b856",
-   "dropped": "never ran in CI: tests/duckdb/config/httpfs.json skips it: There is no runtime extension loader: SereneDB builds with DISABLE_EXTENSION_LOAD and links its extension set statically, so `INSTALL non_existent_extension` reports that instead of the HTTP download failure the file asserts",
+   "dropped": "never ran in CI, which skipped it: There is no runtime extension loader: SereneDB builds with DISABLE_EXTENSION_LOAD and links its extension set statically, so `INSTALL non_existent_extension` reports that instead of the HTTP download failure the file asserts",
    "edits": []
   },
   "curl_client/test_option_errors.test": {
@@ -2158,7 +2021,7 @@
   "s3/connection_caching_s3.test": {
    "area": "*",
    "blob": "c82f0754897dfc55879bb39d886661f1fbde0d8e",
-   "dropped": "never ran in CI: tests/duckdb/config/httpfs.json skips it: Flaky by construction: the only test in this suite that reads a live third-party bucket (Overture Maps on S3) with no require-env guard, while every other network test here is guarded",
+   "dropped": "never ran in CI, which skipped it: Flaky by construction: the only test in this suite that reads a live third-party bucket (Overture Maps on S3) with no require-env guard, while every other network test here is guarded",
    "edits": []
   },
   "s3/glob_user_agent.test": {

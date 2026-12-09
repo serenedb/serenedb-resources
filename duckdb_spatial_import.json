@@ -33,67 +33,67 @@
   "gdal/gdal_axis_order.test": {
    "area": "*",
    "blob": "086a3793d72ea095d0ef32f7e6416fbb344dd71e",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/gdal_filter_pushdown.test": {
    "area": "*",
    "blob": "4b8de39001d7fbd37d36e1dac69606eb69057aa4",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/gdal_read.test": {
    "area": "*",
    "blob": "a3c1fe91656b338503c740b83c2c65e2f18ed65f",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/gdal_shapefile.test": {
    "area": "*",
    "blob": "372b08cf5594f4228c8f4f0b08e13c618ffb05a0",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/gdal_vsi.test": {
    "area": "*",
    "blob": "a6d6faed4bedc1c103f257de05d3791e0e22a7c6",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_read_gdb.test": {
    "area": "*",
    "blob": "04f7f27f2a0e1f36b123ac2c48be4f5190c4643b",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_read_gpkg_fid.test": {
    "area": "*",
    "blob": "f04319931feee247fba777129540919b197bd430",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_read_order.test": {
    "area": "*",
    "blob": "99e340f32e29d4858a5527fa026a2b3a4358787e",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_read_xlsx.test": {
    "area": "*",
    "blob": "fd4692bc3884fde373a1f98b54e10d8038ef59a6",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_write_basic.test": {
    "area": "*",
    "blob": "dc27f3916081ead353c68f1b8dadadac1da71d6f",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "gdal/st_write_types.test": {
    "area": "*",
    "blob": "0fbacbb6b69a2b2de74589830e02a0ac4656c829",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "geometry/geometry_types.test": {
@@ -2189,13 +2189,13 @@
   "geos/st_concavehull.test": {
    "area": "*",
    "blob": "fbef9ada1f9b7ac2523bfdcb759946cc8b33e296",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "geos/st_coverageclean.test": {
    "area": "*",
    "blob": "69ba834f84695c52586f05bb39e3100a4d7b040c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "geos/st_isvalid.test": {
@@ -2215,19 +2215,19 @@
   "geos/st_maximuminscribedcircle.test": {
    "area": "*",
    "blob": "0a651b7760f94ce293707bdc168f7d897046ec49",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "geos/st_minimumrotatedrectangle.test": {
    "area": "*",
    "blob": "06c31acf5fd84c5a4128e5e6630062ced28f7fc7",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "geos/st_polygonize.test": {
    "area": "*",
    "blob": "ad7a88046b4148138055622074b62701fc531089",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "geos/st_reverse.test": {
@@ -2278,79 +2278,79 @@
   "geos/st_voronoidiagram.test": {
    "area": "*",
    "blob": "027a8c9a6fa6557e393482754637bada69ccd38d",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "index/rtree_basic.test": {
    "area": "index/*",
    "blob": "dbadb87e8b755be45019247747ac72df0ad4ec94",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_basic_data.test_slow": {
    "area": "index/*",
    "blob": "b0574aef6619c0ecf5e88c1dcbb415043d0370f4",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_basic_points.test": {
    "area": "index/*",
    "blob": "8fd18aa49d42cea4ac441f84117322c86b6c5174",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_block_reclaim.test_slow": {
    "area": "index/*",
    "blob": "d1bf8512ef98371f71d3b0c7fbf2f5a6c28133b5",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_conflict.test": {
    "area": "index/*",
    "blob": "232c2d2d33bd9e4caa96043d7fc879cdfc203cb3",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_crs.test": {
    "area": "index/*",
    "blob": "b2781fb4013f6b8ca6641cf34542410f5227f2f7",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_crud.test": {
    "area": "index/*",
    "blob": "47f22bbef631da95f410547a63b0f74d39558e2c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_crud_noreinsert.test": {
    "area": "index/*",
    "blob": "348f9a293d4308a0c9172a53461fcf7473d87c9c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_delete_verification.test": {
    "area": "index/*",
    "blob": "348b87ae4f5383cfd02e4e58e03bd34dff1c9c93",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_dump.test": {
    "area": "index/*",
    "blob": "09ce42c671a6cc97438019452e32fcd6a6d30085",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_empty.test": {
    "area": "index/*",
    "blob": "cd352ca7697c4d036884b17d2cd5676a58cc7646",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_filter_prune.test": {
    "area": "index/*",
    "blob": "3689bf16f506821cb3568ff8035de0038993d841",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_filter_pullup.test": {
@@ -2374,127 +2374,127 @@
   "index/rtree_filter_pullup_2.test": {
    "area": "index/*",
    "blob": "46cacf16cb06ac744f930ac69e2587cb3dbaab16",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_filter_pullup_optional.test": {
    "area": "index/*",
    "blob": "6348d04144e3f172b8be295a954de2695d2f8bc4",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_generated_columns.test": {
    "area": "index/*",
    "blob": "dbcded37c6de0ad85f29c46d730dc824087463b5",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_insert.test_slow": {
    "area": "index/*",
    "blob": "d99f9613c383bc0901668edce9fc61b4da94549f",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_insert_empty.test": {
    "area": "index/*",
    "blob": "deda38dd03f2aeb1aa9d70de4373871f4912cef7",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_join_deferred.test": {
    "area": "index/*",
    "blob": "c1bfa1e58c9f4a8e372f3779101e434702d5eea0",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_join_deferred_projection.test": {
    "area": "index/*",
    "blob": "7facb54e897b3338775d6121be4bba56e8061667",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_limits.test": {
    "area": "index/*",
    "blob": "8bdab468a72069fdaa3eb1986a2e617b1618b21c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_multi.test": {
    "area": "index/*",
    "blob": "f7c815aa7236bdcc0e030da87d8a61fa2c82f55a",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_multiple_index.test": {
    "area": "index/*",
    "blob": "8941bbbd9ab9e5dfc4b577bdb258cec4a30296ac",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_parallel_scan.test": {
    "area": "index/*",
    "blob": "50ee38c563ed099df28005b4d3407b2656f3ff30",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_persistence.test_slow": {
    "area": "index/*",
    "blob": "cc414eef2b665749759e1bf460c5dc0bea64e6fd",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_persistence_load.test": {
    "area": "index/*",
    "blob": "9934e60ea1ef5a577c44366e0b85f77772d225b7",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_persistence_wal.test": {
    "area": "index/*",
    "blob": "ac1079fbcd20f45d7869853926dca36a6edce2da",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_persistence_wal_append.test": {
    "area": "index/*",
    "blob": "8b9c09cb217ad2df1714d45f744dbd7a5f7812d5",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_projection.test": {
    "area": "index/*",
    "blob": "93be63075f02af9dd157fb0d6d8c390ea7ea3102",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_pushdown.test": {
    "area": "index/*",
    "blob": "74872bb65941528027f4fd6cccab9c8022f5a791",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_scan_cost.test": {
    "area": "index/*",
    "blob": "43248e08152edd6ef243ecb1029e15e8dbb66e7b",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_single.test": {
    "area": "index/*",
    "blob": "27ddf39f41ae1efbfacec333afa99599ac66486c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_struct_column.test": {
    "area": "index/*",
    "blob": "85092acc3a985559744099994e1a2520f4ca2cad",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "index/rtree_transaction.test": {
    "area": "index/*",
    "blob": "533cfa614d417bf76c11a8639b5909931206abb6",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
+   "dropped": "never ran in CI, which skipped it: The persistent RTREE index is not built (SPATIAL_USE_RTREE=OFF)",
    "edits": []
   },
   "join/spatial_join_crs_pushdown.test": {
@@ -2765,7 +2765,7 @@
   "mvt/st_asmvt.test": {
    "area": "*",
    "blob": "a12ad38c536d1723fdc325991fcb9698a317b37e",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "mvt/st_asmvt_encoding.test": {
@@ -2785,13 +2785,13 @@
   "mvt/st_asmvt_linestring.test": {
    "area": "*",
    "blob": "9d3adee30b7517f4a2d23bebd4cda09e840eb209",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "mvt/st_asmvtgeom.test": {
    "area": "*",
    "blob": "5de96c0e0c153717604032faf627ee71b70c9be8",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "mvt/st_tileenvelope.test": {
@@ -2914,7 +2914,7 @@
   "postgis/st_coverageunion.test": {
    "area": "*",
    "blob": "5f38edef54304de72e4e4109fcdba280f2f7dab5",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "postgis/st_interpolatepoint.test": {
@@ -2948,7 +2948,7 @@
   "postgis/st_linemerge.test": {
    "area": "*",
    "blob": "935c2e39bd85fa4f47c2021195bdc44684e056c8",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "postgis/st_locatealong.test": {
@@ -2996,19 +2996,19 @@
   "postgis/st_reduceprecision.test": {
    "area": "*",
    "blob": "cf7b54bdbc8cf9b252e6792e5f06975204e4ca98",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
+   "dropped": "never ran in CI, which skipped it: GEOS is not vendored (SPATIAL_USE_GEOS=OFF, SPATIAL_USE_BOOST=ON): geometry operations run on Boost.Geometry, which has no equivalent for ST_MakeValid, ST_Node, ST_Polygonize, ST_BuildArea, ST_LineMerge, ST_SimplifyPreserveTopology, ST_ConcaveHull, ST_VoronoiDiagram, ST_MaximumInscribedCircle, ST_MinimumRotatedRectangle, ST_ReducePrecision, ST_AsMVTGeom or the seven ST_Coverage* functions, so none of them is registered, and each file below tests one of them",
    "edits": []
   },
   "proj.test": {
    "area": "*",
    "blob": "eed7edb7f17d1b1591560ec862dd06317b44578c",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "shapefile/test_shapefile_read.test": {
    "area": "*",
    "blob": "23b101c331f3831f85155b95eee48c57883a88ac",
-   "dropped": "never ran in CI: tests/duckdb/config/spatial.json skips it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
+   "dropped": "never ran in CI, which skipped it: GDAL and PROJ are not vendored (feat: Boost.Geometry backend, drop PROJ/GDAL/SQLite): ST_Read, ST_Read_Meta, ST_Drivers, COPY ..",
    "edits": []
   },
   "st_area_spheroid.test": {
