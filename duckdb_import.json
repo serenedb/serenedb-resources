@@ -98654,21 +98654,10 @@
    "edits": []
   },
   "secrets/secret_compatibility_http.test": {
-   "area": "secrets/*",
+   "area": "secrets/secret_compatibility_http.test",
    "blob": "98df0034d44c23c8b6d32a3d0b8e1e2c13e2d5ee",
-   "edits": [
-    "line 5: `require-env TEST_PERSISTENT_SECRETS_AVAILABLE`: holds as in today's CI, dropped",
-    "line 8: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/secrets/secret_compatibility_http.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "its expected rows hold Stripe's published test key, which the key scan and GitHub's push protection refuse",
+   "edits": []
   },
   "secrets/test_secret_type_parameters.test": {
    "area": "secrets/*",
