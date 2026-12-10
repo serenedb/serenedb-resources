@@ -594,7 +594,6 @@
     "`data/parquet-testing/glob2/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
-    "line 104: `threads`: a DuckDB test configuration, dropped",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
     "line 157: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -682,8 +681,6 @@
     "line 49: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 51: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 53: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
-    "line 58: `threads`: a DuckDB test configuration, dropped",
-    "line 80: `threads`: a DuckDB test configuration, dropped",
     "line 83: `verify_parallelism`: a DuckDB test configuration, dropped",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
     "line 77: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session",
@@ -799,7 +796,6 @@
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 25: `require no_vector_verification`: a DuckDB test configuration, dropped",
-    "line 30: `threads`: a DuckDB test configuration, dropped",
     "the S3 settings DuckDB's CI took from its environment are set in each session"
    ],
    "parts": [
@@ -921,7 +917,6 @@
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 21: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "line 23: `threads`: a DuckDB test configuration, dropped",
     "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 129: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -1986,7 +1981,6 @@
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 8: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -2737,7 +2731,6 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",

@@ -42,8 +42,6 @@
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
-    "line 22: `threads`: a DuckDB test configuration, dropped",
-    "line 60: `threads`: a DuckDB test configuration, dropped",
     "line 63: DuckDB's `memory` catalog is the file's database",
     "line 69: `pg_pool_enable_thread_local_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 129: DuckDB's `memory` catalog is the file's database",
@@ -1662,7 +1660,6 @@
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
-    "line 24: `threads`: a DuckDB test configuration, dropped",
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
@@ -2500,7 +2497,6 @@
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
-    "line 24: `threads`: a DuckDB test configuration, dropped",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 57: DuckDB's duckdb_* system functions are serened's sdb_*",

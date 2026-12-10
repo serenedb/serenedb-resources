@@ -33,7 +33,6 @@
    "area": "aggregate/aggregate_state_export/*",
    "blob": "2a38fca8f42eb10f9d1088e46ce29837ae1ff023",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 42: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -105,9 +104,7 @@
   "aggregate/aggregate_state_export/first_last_export_state.test": {
    "area": "aggregate/aggregate_state_export/*",
    "blob": "1b6e55a63a9676113953c15ae64b56c0b52f3088",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -155,9 +152,7 @@
      }
     ]
    },
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -193,9 +188,7 @@
   "aggregate/aggregate_state_export/ordered_aggregate_export_state.test": {
    "area": "aggregate/aggregate_state_export/*",
    "blob": "375a5452372b6e29140ddd44d40eba4c0ce1d0b8",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -505,9 +498,7 @@
   "aggregate/aggregates/aggregate_limit.test_slow": {
    "area": "*",
    "blob": "436d9c9d4fadbc91fb630ee9904399b017d520b1",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -521,7 +512,6 @@
    "blob": "9ca3b95d391d2ab6c2c36ff10f54a74fe6077834",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -537,7 +527,6 @@
    "blob": "73c9c26b52245e85aec6e4b2097e69c21c8f04e6",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 67: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 141: `debug_force_external`: a DuckDB test configuration, dropped",
@@ -566,9 +555,7 @@
   "aggregate/aggregates/approx_quantile_in_place_combine.test": {
    "area": "*",
    "blob": "cc133af9c55e9fde34053968a7f7eee1b5733a0c",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -582,8 +569,7 @@
    "blob": "a415a6c541fecc11e63a4c93acac5db91e4431b1",
    "edits": [
     "line 5: `require tpcds`: serened links tpcds, dropped",
-    "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 13: `threads`: a DuckDB test configuration, dropped"
+    "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -645,9 +631,7 @@
   "aggregate/aggregates/approx_quantile_parallel_finalize.test": {
    "area": "*",
    "blob": "6cbbbf60a250fa7eaa4bc8768d7c2b6db6fff491",
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -833,7 +817,6 @@
    "blob": "cdb150cdfea2b2171096a9c49d2c70550854815c",
    "edits": [
     "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 21: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -863,7 +846,6 @@
    "blob": "1dc4ae5025c0ad75e5d293377ed001779783506f",
    "edits": [
     "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 25: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -908,7 +890,6 @@
    "blob": "121dd27d22b396ed17496ce3cd8515b1cf466f3f",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -1084,7 +1065,6 @@
    "area": "*",
    "blob": "960fa02ca11739eba8344fde8dc01557a520a588",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 206: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 212: the expected error names only its kind, which serened's errors do not carry: any error",
@@ -1108,7 +1088,6 @@
    "edits": [
     "line 5: `require exact_vector_size 2048`: holds, dropped",
     "line 7: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 15: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
@@ -1247,12 +1226,9 @@
     "line 5: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 8: `set seed` runs setseed()",
     "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 209: `threads`: a DuckDB test configuration, dropped",
     "line 212: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 256: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 330: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 333: `threads`: a DuckDB test configuration, dropped",
-    "line 350: `threads`: a DuckDB test configuration, dropped"
+    "line 330: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -1939,9 +1915,7 @@
   "aggregate/aggregates/test_kurtosis_skewness_shifted.test": {
    "area": "*",
    "blob": "5c7e9716e319f16f0127d5ee9047040021a2100c",
-   "edits": [
-    "line 33: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -1980,9 +1954,7 @@
    "area": "*",
    "blob": "aaa2843c1784d21c30aa73480642859371c8ba1d",
    "edits": [
-    "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 40: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -2114,8 +2086,7 @@
    "blob": "8a5eda3bb0c91279e0889e041932f8850bd79739",
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 308: `threads`: a DuckDB test configuration, dropped"
+    "line 8: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -2231,7 +2202,6 @@
     "line 179: the expected error's kind is left out: serened's errors do not carry it",
     "line 184: the expected error's kind is left out: serened's errors do not carry it",
     "line 189: the expected error's kind is left out: serened's errors do not carry it",
-    "line 194: `threads`: a DuckDB test configuration, dropped",
     "line 197: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -2248,7 +2218,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 93: `threads`: a DuckDB test configuration, dropped",
     "line 96: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -2265,7 +2234,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 237: `threads`: a DuckDB test configuration, dropped",
     "line 240: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -2282,7 +2250,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 117: `threads`: a DuckDB test configuration, dropped",
     "line 120: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 183: the expected error's kind is left out: serened's errors do not carry it",
     "line 188: the expected error's kind is left out: serened's errors do not carry it",
@@ -2491,8 +2458,7 @@
    "area": "*",
    "blob": "dcaa3b5fd9c3d8070636d40838fcd667642372d9",
    "edits": [
-    "line 5: `require ram 16gb`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require ram 16gb`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -2556,9 +2522,7 @@
   "aggregate/distinct/distinct_consecutive_repeats.test": {
    "area": "*",
    "blob": "11a7f8683188a79c689098c66b8c9877d5e518aa",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -2571,7 +2535,6 @@
    "area": "*",
    "blob": "70f188cb46d1f32e7e4665a6ec601528d63265b5",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -2587,7 +2550,7 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-6",
+      "1-9",
       "23-27",
       "41-43",
       "62-64",
@@ -2605,7 +2568,7 @@
      "path": "any/pg/duckdb/aggregate/distinct/distinct_limit.test"
     }
    ],
-   "why": "split: duck 15 records, sdb 16 records, pg 2 records"
+   "why": "split: duck 16 records, sdb 17 records, pg 2 records"
   },
   "aggregate/distinct/distinct_on_nulls.test": {
    "area": "*",
@@ -2772,7 +2735,6 @@
    "edits": [
     "line 4: `require tpch`: serened links tpch, dropped",
     "line 6: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 14: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -2788,8 +2750,7 @@
    "blob": "dddd7fe604382e1b9b88d2b3e405e8209904d5ad",
    "edits": [
     "line 4: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 7: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 270: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -2823,9 +2784,7 @@
    "blob": "39773e976f283687ab66c70af649a8e96216c7c4",
    "edits": [
     "line 5: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 8: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 37: `threads`: a DuckDB test configuration, dropped",
-    "line 44: `threads`: a DuckDB test configuration, dropped"
+    "line 8: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -2853,16 +2812,14 @@
   "aggregate/distinct/issue19616.test": {
    "area": "*",
    "blob": "ca6e9dc6ec8252e87d759347f6ff3aa1d3162dae",
-   "edits": [
-    "line 18: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/aggregate/distinct/issue19616.test"
+     "dest": "duck",
+     "path": "any/duck/aggregate/distinct/issue19616.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "aggregate/distinct/issue21002.test_slow": {
    "area": "*",
@@ -3098,7 +3055,6 @@
    "blob": "c271c88e9b98103aff54499c8e6c8353571f3a7f",
    "edits": [
     "line 14: `load`: serened keeps the test's database itself, dropped",
-    "line 17: `threads`: a DuckDB test configuration, dropped",
     "line 32: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -3129,7 +3085,6 @@
    "blob": "dd9f116caf2e5d8258b81e55684c3e78bc61b561",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 29: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -3145,7 +3100,6 @@
    "blob": "abe4df0aca02cd8cbfbe475695dd9ad4a4526e22",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 37: `threads`: a DuckDB test configuration, dropped",
     "line 40: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -3172,7 +3126,6 @@
    "area": "*",
    "blob": "2cb99003931d33394481b94a133f3640ca462b2c",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -3227,9 +3180,7 @@
   "aggregate/group/group_by_consecutive_repeats.test": {
    "area": "*",
    "blob": "8bad1747930449b4581f39b75ed35abf74b50512",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -3242,8 +3193,6 @@
    "area": "*",
    "blob": "f10031d553c04169828d53b624dc07c6a18b3fa1",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 226: `threads`: a DuckDB test configuration, dropped",
     "line 229: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
     "line 11: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -3266,7 +3215,7 @@
      "path": "any/duck/aggregate/group/group_by_limit_admission.test"
     }
    ],
-   "why": "split: sdb 45 records, duck 17 records"
+   "why": "split: sdb 47 records, duck 18 records"
   },
   "aggregate/group/group_by_limits.test": {
    "area": "*",
@@ -3339,9 +3288,7 @@
   "aggregate/group/test_group_by_finalize_slices.test": {
    "area": "*",
    "blob": "5d73a07a2a2e509c6c5662c5675ef440428ba42b",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -3353,9 +3300,7 @@
   "aggregate/group/test_group_by_in_place_finalize.test": {
    "area": "*",
    "blob": "8b19ab666a1cf19c392a23c622d6ed1fbfcc1815",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -3420,7 +3365,6 @@
    "area": "*",
    "blob": "8f3c5fd311930de3ee21a044ae857f5dde1ea5dd",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -3435,7 +3379,6 @@
    "area": "*",
    "blob": "0a9304b41cc75090aaeef3a995e1bf8288ebb6b3",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 34: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -3449,9 +3392,7 @@
   "aggregate/group/test_group_by_skip_lookups.test": {
    "area": "*",
    "blob": "50aba7883579380d6ac5e3727eda487694356b9f",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -3463,9 +3404,7 @@
   "aggregate/group/test_group_by_string_partition_growth.test": {
    "area": "*",
    "blob": "852ddbd42daf53f8ba6e9508fce647f981a4051b",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -3492,7 +3431,6 @@
    "area": "*",
    "blob": "3c54d49fa947beafd3efeef40e61f4d432c8959a",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 14: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -7348,13 +7286,7 @@
    "blob": "37e28fd396ebd2b14fc98dc256b9e12d4e33a90a",
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
-    "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 19: `threads`: a DuckDB test configuration, dropped",
-    "line 61: `threads`: a DuckDB test configuration, dropped",
-    "line 67: `threads`: a DuckDB test configuration, dropped",
-    "line 76: `threads`: a DuckDB test configuration, dropped",
-    "line 82: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `test-env DATA_PATH`: substituted with its default"
    ],
    "parts": [
     {
@@ -7386,7 +7318,6 @@
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -7523,7 +7454,6 @@
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 40: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -7543,7 +7473,7 @@
      "path": "any/duck/arrow/filter_pushdown.test"
     }
    ],
-   "why": "split: sdb 35 records, duck 14 records"
+   "why": "split: sdb 36 records, duck 15 records"
   },
   "arrow/filter_pushdown_types.test": {
    "area": "arrow/*",
@@ -7663,7 +7593,6 @@
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 125: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 125: the expected rows are sorted as the runner sorts the rows it gets",
     "line 120: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session",
@@ -7686,7 +7615,7 @@
      "path": "any/duck/arrow/lookup_join.test"
     }
    ],
-   "why": "split: sdb 32 records, duck 7 records"
+   "why": "split: sdb 33 records, duck 8 records"
   },
   "arrow/mapped_file.test": {
    "area": "arrow/*",
@@ -7753,8 +7682,7 @@
    ],
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
-    "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 13: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `test-env DATA_PATH`: substituted with its default"
    ],
    "parts": [
     {
@@ -7772,8 +7700,7 @@
    ],
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
-    "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 15: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `test-env DATA_PATH`: substituted with its default"
    ],
    "parts": [
     {
@@ -7793,7 +7720,7 @@
      "path": "any/duck/arrow/parallel_stream_scan.test"
     }
    ],
-   "why": "split: sdb 10 records, duck 8 records"
+   "why": "split: sdb 11 records, duck 9 records"
   },
   "arrow/projection_io.test": {
    "area": "arrow/*",
@@ -7926,9 +7853,7 @@
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `test-env DATA_PATH`: substituted with its default",
-    "line 85: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 101: `threads`: a DuckDB test configuration, dropped",
-    "line 117: `threads`: a DuckDB test configuration, dropped"
+    "line 85: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -7949,7 +7874,6 @@
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 12: `logging_storage` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
     "line 27: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 39: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: `require notwindows`: a DuckDB test configuration, dropped",
@@ -7984,8 +7908,7 @@
     ]
    },
    "edits": [
-    "line 5: `require arrow`: serened links arrow, DuckDB loads it",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require arrow`: serened links arrow, DuckDB loads it"
    ],
    "parts": [
     {
@@ -8323,11 +8246,9 @@
     "line 5: `require arrow`: serened links arrow, DuckDB loads it",
     "line 7: `test-env DATA_PATH`: substituted with its default",
     "line 15: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
-    "line 34: `threads`: a DuckDB test configuration, dropped",
     "line 37: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 52: the expected error's kind is left out: serened's errors do not carry it",
     "line 62: the expected error's kind is left out: serened's errors do not carry it",
-    "line 74: `threads`: a DuckDB test configuration, dropped",
     "line 89: the expected error's kind is left out: serened's errors do not carry it",
     "line 103: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string"
    ],
@@ -10249,9 +10170,7 @@
    },
    "edits": [
     "line 5: `require avro`: serened links avro, dropped",
-    "line 76: `threads`: a DuckDB test configuration, dropped",
-    "line 92: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 140: `threads`: a DuckDB test configuration, dropped"
+    "line 92: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
@@ -10273,7 +10192,7 @@
      "path": "sdb/duck/avro/copy/codec.test"
     }
    ],
-   "why": "split: duck 15 records, sdb 46 records"
+   "why": "split: duck 15 records, sdb 48 records"
   },
   "avro/copy/copy_from.test": {
    "area": "avro/*",
@@ -10611,9 +10530,7 @@
    "blob": "ef019cfb02a69e567f90e0fb79d1932fdfb21a44",
    "edits": [
     "line 5: `require avro`: serened links avro, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 19: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 85: `threads`: a DuckDB test configuration, dropped",
     "line 101: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 105: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -10875,8 +10792,6 @@
    "blob": "a257da758b11fba80885ba4f7fbabdd30fc28bf0",
    "edits": [
     "line 5: `require avro`: serened links avro, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 74: `threads`: a DuckDB test configuration, dropped",
     "line 13: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -10914,8 +10829,7 @@
    "area": "avro/*",
    "blob": "06d49751aae70eeefb1bbd647cf071f46482b737",
    "edits": [
-    "line 5: `require avro`: serened links avro, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require avro`: serened links avro, dropped"
    ],
    "parts": [
     {
@@ -12176,9 +12090,7 @@
    "edits": [
     "line 5: `require avro`: serened links avro, dropped",
     "line 7: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 7: the expected rows are sorted as the runner sorts the rows it gets",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
-    "line 52: `threads`: a DuckDB test configuration, dropped"
+    "line 7: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -12242,7 +12154,6 @@
    ],
    "edits": [
     "line 5: `require avro`: serened links avro, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 44: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string"
    ],
    "parts": [
@@ -12372,7 +12283,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
     "line 11: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 24: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -12397,7 +12307,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
     "line 11: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 57: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "line 30: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -17766,7 +17675,6 @@
    "area": "*",
    "blob": "57c6869b513a10c44eee491ac7d20d343c8bdf99",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -19690,9 +19598,7 @@
   "constraints/deferred/test_deferred_large.test_slow": {
    "area": "*",
    "blob": "2bb7e5b1e803acb2420f76b4c95eb3af3a0f72dc",
-   "edits": [
-    "line 32: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
@@ -19717,7 +19623,7 @@
      "sql": "INSERT INTO t SELECT range, range FROM range(5000) UNION ALL SELECT 4999, 0;"
     }
    ],
-   "why": "21 records fail on pg; 21 records fail on duck; no good split"
+   "why": "22 records fail on pg; 21 records fail on duck; no good split"
   },
   "constraints/deferred/test_deferred_metadata.test": {
    "area": "*",
@@ -21523,8 +21429,6 @@
    "blob": "a3c7a9af05cc3868770b8d6ed96172127f395b70",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 53: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -21612,7 +21516,6 @@
    "area": "copy/*",
    "blob": "560eba64c4d2ab022de8ce6995febb1c829fd600",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -23300,8 +23203,7 @@
    "area": "copy/*",
    "blob": "8b65f826abc2d77fd7caf8de7ab3c48cb48c5896",
    "edits": [
-    "line 12: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 15: `threads`: a DuckDB test configuration, dropped"
+    "line 12: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -23486,7 +23388,6 @@
    "area": "copy/*",
    "blob": "1864bc66ad7af52c4986c90683adedaeaae25182",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -23884,9 +23785,7 @@
    "area": "copy/*",
    "blob": "8f13b440c99208755706d3afe4ab283214076633",
    "edits": [
-    "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
-    "line 32: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -24077,9 +23976,7 @@
   "copy/csv/csv_quoted_buffer_boundary.test": {
    "area": "copy/*",
    "blob": "b78b7ffbd63afc457c6bdef4139609ba19131b24",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -24120,9 +24017,7 @@
   "copy/csv/csv_unquoted_buffer_boundary.test": {
    "area": "copy/*",
    "blob": "43e14dca74d671329e60961cb5c67565298485c4",
-   "edits": [
-    "line 4: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -24317,7 +24212,6 @@
    },
    "edits": [
     "line 202: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 278: `threads`: a DuckDB test configuration, dropped",
     "line 5: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -24865,9 +24759,7 @@
   "copy/csv/parallel/csv_parallel_null_option.test": {
    "area": "copy/*",
    "blob": "93920fe17db900c65d43267a0389437b9598a59c",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -24981,7 +24873,6 @@
    ],
    "edits": [
     "line 5: `require tpcds`: serened links tpcds, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 37: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25019,8 +24910,7 @@
     "extension/tpch/dbgen/answers/sf1/q22.csv"
    ],
    "edits": [
-    "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require tpch`: serened links tpch, dropped"
    ],
    "parts": [
     {
@@ -25028,7 +24918,7 @@
      "path": "sdb/duck/copy/csv/parallel/csv_parallel_tpch.test_slow"
     }
    ],
-   "why": "8 records fail on pg; 2 records fail on duck; no good split"
+   "why": "9 records fail on pg; 2 records fail on duck; no good split"
   },
   "copy/csv/parallel/parallel_csv_hive_partitioning.test": {
    "area": "copy/*",
@@ -25117,8 +25007,7 @@
     "data/csv/bug_7578.csv"
    ],
    "edits": [
-    "line 6: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 31: `threads`: a DuckDB test configuration, dropped"
+    "line 6: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -25192,10 +25081,7 @@
      }
     ]
    },
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 49: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -25207,10 +25093,7 @@
   "copy/csv/parallel/test_parallel_column_count_errors.test": {
    "area": "copy/*",
    "blob": "6b5fa272e9994a773b1c8c47e30d9b76908d9495",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 52: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -25276,7 +25159,6 @@
    ],
    "edits": [
     "line 5: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 13: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25291,8 +25173,7 @@
    "area": "copy/*",
    "blob": "8208df2ef7e4f45e85da3981932c2477fb2a8bf1",
    "edits": [
-    "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require skip_reload`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -25300,7 +25181,7 @@
      "path": "sdb/duck/copy/csv/parallel/test_parallel_long_quoted.test_slow"
     }
    ],
-   "why": "7 records fail on pg; 3 records fail on duck; no good split"
+   "why": "8 records fail on pg; 3 records fail on duck; no good split"
   },
   "copy/csv/parallel/test_parallel_quoted_ranges.test": {
    "area": "copy/*",
@@ -25369,7 +25250,6 @@
    "area": "copy/*",
    "blob": "073e48e60da4ccf5588e1a30552251f2c532eca7",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 43: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 43: the expected rows are sorted as the runner sorts the rows it gets"
    ],
@@ -25401,7 +25281,6 @@
    "blob": "8cec433c3c7a3b92fa174542d19c850c5d913c7e",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 34: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -25519,7 +25398,6 @@
    "area": "copy/*",
    "blob": "2e28786a46cbdf9562bdb6981f59f15bca4d7d32",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 19: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25534,7 +25412,6 @@
    "area": "copy/*",
    "blob": "2013562acd18d2f2899cf5204715639040855179",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 22: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25550,7 +25427,6 @@
    "blob": "d616b18948b764a98f8417abedc02462a11ced2d",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 23: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25565,7 +25441,6 @@
    "area": "copy/*",
    "blob": "7523194e0ec06821e3324977ee2884bac9c637b1",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 14: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25618,7 +25493,6 @@
    "area": "copy/*",
    "blob": "b3a3baaa093a33c777b98283baa3381a715d8920",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 11: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -25667,9 +25541,7 @@
   "copy/csv/read_csv_verified_range.test": {
    "area": "copy/*",
    "blob": "05f62ca581bace9eeb12c0195aaef313fc0ff715",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -26901,9 +26773,7 @@
    "data": [
     "data/csv/drug_exposure.csv"
    ],
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -27433,7 +27303,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require json`: serened links json, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 17: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -27653,7 +27522,6 @@
    ],
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -27806,7 +27674,6 @@
     ]
    },
    "edits": [
-    "line 90: `threads`: a DuckDB test configuration, dropped",
     "line 143: a file a COPY wrote is read back in its row order: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -28841,8 +28708,6 @@
     "data/csv/17451/extra/3.csv"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 8: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -29523,8 +29388,7 @@
     "line 119: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 119: the expected rows are sorted as the runner sorts the rows it gets",
     "line 130: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 130: the expected rows are sorted as the runner sorts the rows it gets",
-    "line 142: `threads`: a DuckDB test configuration, dropped"
+    "line 130: the expected rows are sorted as the runner sorts the rows it gets"
    ],
    "parts": [
     {
@@ -29787,9 +29651,7 @@
   "copy/csv/test_rows_longer_than_ranges.test": {
    "area": "copy/*",
    "blob": "ef92ed3a00f133e2518d7f97aca8cffb073fd771",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -30351,9 +30213,7 @@
   "copy/csv/test_sniff_parallel_load.test": {
    "area": "copy/*",
    "blob": "bb245caffc3c01ae55d7a5a06f8b191b58b70367",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -30512,9 +30372,7 @@
    "area": "copy/*",
    "blob": "82407b5cf9b5df2a9d851fd283b593f64831b512",
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 21: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -31367,11 +31225,9 @@
    "edits": [
     "line 6: `require no_vector_verification`: a DuckDB test configuration, dropped",
     "line 8: `require vector_size 2048`: holds for 2048, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 47: `require json`: serened links json, dropped",
     "line 63: `require parquet`: serened links parquet, dropped",
     "line 86: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 89: `threads`: a DuckDB test configuration, dropped",
     "line 156: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -31403,8 +31259,7 @@
    },
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require arrow`: serened links arrow, DuckDB loads it",
-    "line 9: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require arrow`: serened links arrow, DuckDB loads it"
    ],
    "parts": [
     {
@@ -31417,7 +31272,7 @@
     {
      "dest": "duck",
      "lines": [
-      "1-7",
+      "1-10",
       "30-69"
      ],
      "path": "any/duck/copy/file_size_bytes_below_header.test"
@@ -31429,14 +31284,12 @@
      "sql": "COPY (SELECT i AS a FROM range(10000) t(i)) TO '${__TEST_DIR__}/zero_row_groups_per_file' (FORMAT PARQUET, ROW_GROUP_SIZE 2048, ROW_GROUPS_PER_FILE 0)"
     }
    ],
-   "why": "split: sdb 5 records, duck 10 records"
+   "why": "split: sdb 6 records, duck 11 records"
   },
   "copy/file_size_bytes_csv_compression.test": {
    "area": "copy/*",
    "blob": "b3ab2abd15ab8add563d39c020a00b80c3d8d37b",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -31449,8 +31302,7 @@
    "area": "copy/*",
    "blob": "1f5e99dc08096e73da23702bc1f607da123b8447",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -31477,9 +31329,7 @@
   "copy/file_size_bytes_large.test_slow": {
    "area": "copy/*",
    "blob": "9ecbf08308e7cdb5902eeeab78a3a5e83fa0a301",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -31495,9 +31345,7 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 512`: holds for 2048, dropped",
     "line 9: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
-    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 192: `threads`: a DuckDB test configuration, dropped"
+    "line 30: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
@@ -31752,8 +31600,7 @@
    "area": "copy/*",
    "blob": "dc0e07e6dabda45f38752d40176c50f8e67eec33",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 30: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -31868,9 +31715,7 @@
    "area": "copy/*",
    "blob": "cb6ef895557e977fe0d6d74dc98d1d001a7308af",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 14: `threads`: a DuckDB test configuration, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -32207,7 +32052,6 @@
    "blob": "b9ab6d626a3a60e468003877a672b1a7be2bc4b5",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 13: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -32694,7 +32538,6 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 9: `require vector_size 2048`: holds for 2048, dropped",
     "line 11: `require block_size 262144`: DuckDB's default, dropped",
-    "line 14: `threads`: a DuckDB test configuration, dropped",
     "line 17: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -32712,7 +32555,6 @@
     "line 139: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 146: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 158: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 161: `threads`: a DuckDB test configuration, dropped",
     "line 170: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 180: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
@@ -32822,8 +32664,7 @@
     "data/parquet-testing/glob/t?.parquet"
    ],
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -33220,8 +33061,7 @@
    "blob": "d1d684d065006f4c1a4667c633b6a38d20bfcd5e",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require vector_size 2048`: holds for 2048, dropped"
    ],
    "parts": [
     {
@@ -33513,8 +33353,7 @@
    "area": "copy/*",
    "blob": "53c54168a721272e8ae0f0548442847a72e39697",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -34670,7 +34509,6 @@
     "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 63: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 77: `threads`: a DuckDB test configuration, dropped",
     "line 82: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 82: the expected rows are sorted as the runner sorts the rows it gets"
    ],
@@ -34715,7 +34553,6 @@
    "blob": "70f1bffb71b2f10a8b2cd1d39e8a31aa761051fb",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34738,7 +34575,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 13: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34757,7 +34593,6 @@
    "blob": "715c52d5108189b901fc50700f6ecadc01ac04d4",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 15: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -34775,7 +34610,6 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 9: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 27: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 33: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
@@ -34793,7 +34627,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 57: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 71: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34813,7 +34646,6 @@
    "blob": "2a6466a6e36f5f303d2b65d1b38098523683cafc",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34835,7 +34667,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34867,7 +34698,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -34889,10 +34719,8 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 11: `require vector_size 2048`: holds for 2048, dropped",
     "line 13: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
     "line 21: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 41: `restart` of an in-memory database, dropped",
-    "line 43: `threads`: a DuckDB test configuration, dropped"
+    "line 41: `restart` of an in-memory database, dropped"
    ],
    "parts": [
     {
@@ -34961,8 +34789,7 @@
    "area": "copy/*",
    "blob": "63cf0f926889de2ee6c8b1cec208c6d69ee0086b",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 140: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -35186,7 +35013,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `require parquet`: serened links parquet, dropped",
-    "line 129: `threads`: a DuckDB test configuration, dropped",
     "line 100: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -35239,8 +35065,7 @@
    "blob": "802b910472fdf667238d2223d0c5632ff63ca474",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require json`: serened links json, dropped",
-    "line 89: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -35405,7 +35230,6 @@
    "blob": "b0a2a000091a8bbe9c53e982263373f60b8648a6",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 18: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
@@ -35423,7 +35247,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 15: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
@@ -35456,7 +35279,6 @@
    "blob": "d3bf307146d493d2a1aacca86e0f36983c3c650d",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*"
@@ -35475,9 +35297,7 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 21: `threads`: a DuckDB test configuration, dropped",
     "line 26: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 33: `threads`: a DuckDB test configuration, dropped",
     "line 38: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -35493,7 +35313,6 @@
    "blob": "5670a24559b3599ea154c07fa4d37c79929291c7",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 18: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
@@ -35510,13 +35329,11 @@
    "blob": "ea6b9fb559bb95006802ed8385560c0bf2969441",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 21: `debug_local_file_system_delay_ms` is a server-wide setting in serened: the file runs on a server of its own",
     "line 27: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 33: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 46: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 51: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 59: `threads`: a DuckDB test configuration, dropped",
     "line 64: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 69: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
@@ -35533,7 +35350,6 @@
    "blob": "f452edf179e6785115957ea5db22132324ddaddb",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 35: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -35549,7 +35365,6 @@
    "blob": "642848a9351f1f3c75a8e0f62153b5b97f481ba0",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -35581,7 +35396,6 @@
    "blob": "a363aaa7c9fa60ddcaede0b6cd506272e1d742ab",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 13: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 22: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
@@ -35598,8 +35412,7 @@
    "blob": "ca366f45e4a2195c96a65a9cd5df2d9a97a9f1f8",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
-    "line 16: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 10: `threads` is a server-wide setting in serened: the file runs on a server of its own",
     "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 24: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
@@ -35854,8 +35667,7 @@
     "data/parquet-testing/manyrowgroups.parquet"
    ],
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 18: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -36836,7 +36648,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 14: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -37257,9 +37068,7 @@
    "blob": "1fe1f9436bf20857a16e808bf49dbe93e6b1b7b6",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 12: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 73: `threads`: a DuckDB test configuration, dropped",
-    "line 109: `threads`: a DuckDB test configuration, dropped"
+    "line 12: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -37308,8 +37117,7 @@
    "area": "copy/*",
    "blob": "9e3f247d82c96f8fe70812978953b7ec92cf954a",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 27: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -37746,8 +37554,7 @@
    "area": "copy/*",
    "blob": "5111569df504eb63a8f3d70472bc32d6bec49e5e",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -37802,8 +37609,7 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require tpch`: serened links tpch, dropped",
-    "line 9: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 50: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -37833,8 +37639,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 101: `threads`: a DuckDB test configuration, dropped",
     "line 137: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -37949,8 +37753,7 @@
    "area": "copy/*",
    "blob": "e95870095ef0fe12a7de3ddffdd1ad73e60b62b5",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -37965,9 +37768,7 @@
    "blob": "83dae17612e37832a46eb15aeced19f871a27b9e",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 127: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require vector_size 2048`: holds for 2048, dropped"
    ],
    "parts": [
     {
@@ -37988,14 +37789,13 @@
      "path": "sdb/duck/copy/partitioned/partitioned_file_rotation.test"
     }
    ],
-   "why": "split: duck 12 records, sdb 7 records"
+   "why": "split: duck 13 records, sdb 9 records"
   },
   "copy/partitioned/partitioned_flush_join_race.test": {
    "area": "copy/*",
    "blob": "8fa5627479d6255db39fa694ca126843524e69bc",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -38037,9 +37837,7 @@
    "area": "copy/*",
    "blob": "f5c4ddc259299b79de47b99bb1cc78f364777a9a",
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 121: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -38054,7 +37852,6 @@
    "blob": "2d59c7295da30b4b593009f62f99bfa3f828a834",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 138: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
@@ -38070,8 +37867,7 @@
    "blob": "c8fa9f30a25006f46fbed9c50b422fcdb491315b",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -38102,7 +37898,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 33: a DML query's count is checked as `statement count`"
    ],
@@ -38178,7 +37973,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 57: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 69: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
@@ -38197,9 +37991,7 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 10: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 26: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 31: `threads`: a DuckDB test configuration, dropped",
-    "line 41: `require notwindows`: a DuckDB test configuration, dropped",
-    "line 43: `threads`: a DuckDB test configuration, dropped"
+    "line 41: `require notwindows`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -38245,7 +38037,6 @@
    "blob": "1f768436258eb72861e6b6f9d756da81ec0b0022",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 156: `threads`: a DuckDB test configuration, dropped",
     "line 161: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -38306,8 +38097,7 @@
    "blob": "ede3d30c5e703229f310788f02e98aeab85238da",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require avro`: serened links avro, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require avro`: serened links avro, dropped"
    ],
    "parts": [
     {
@@ -38315,7 +38105,7 @@
      "path": "sdb/duck/copy/rotation_prepared_batches.test"
     }
    ],
-   "why": "8 records fail on pg; 2 records fail on duck; no good split"
+   "why": "9 records fail on pg; 2 records fail on duck; no good split"
   },
   "copy/row_groups_per_file.test": {
    "area": "copy/*",
@@ -38323,9 +38113,7 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 65: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 68: `threads`: a DuckDB test configuration, dropped",
     "line 152: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
@@ -38356,29 +38144,13 @@
      "path": "any/pg/duckdb/copy/row_groups_per_file.test"
     }
    ],
-   "why": "split: duck 32 records, sdb 5 records, pg 1 records"
+   "why": "split: duck 34 records, sdb 6 records, pg 1 records"
   },
   "copy/row_groups_per_file_large.test_slow": {
    "area": "copy/*",
    "blob": "cfb4ced7d732d31b286dfbf224e87b78cd94c4b8",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 45,
-      "reference": [
-       "f"
-      ],
-      "source": [
-       "true"
-      ],
-      "sql": "SELECT count(*) BETWEEN 10 AND 25 FROM glob('${__TEST_DIR__}/row_groups_per_file43/*.parquet')"
-     }
-    ]
-   },
    "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -38394,9 +38166,7 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require json`: serened links json, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 97: `threads`: a DuckDB test configuration, dropped"
+    "line 53: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
@@ -38404,7 +38174,7 @@
      "path": "sdb/duck/copy/test_copy_compression_level.test"
     }
    ],
-   "why": "20 records fail on pg; 16 records fail on duck; no good split"
+   "why": "22 records fail on pg; 16 records fail on duck; no good split"
   },
   "copy/tmp_file.test": {
    "area": "copy/*",
@@ -39120,7 +38890,6 @@
    "area": "*",
    "blob": "26537fda4e027bb754edb0fde970cf76fee51d8f",
    "edits": [
-    "line 48: `threads`: a DuckDB test configuration, dropped",
     "line 32: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session",
     "line 57: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -39201,8 +38970,6 @@
    "blob": "a4a076861431a070e088d77a74d85d9a501e7547",
    "edits": [
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 36: `threads`: a DuckDB test configuration, dropped",
-    "line 56: `threads`: a DuckDB test configuration, dropped",
     "line 691: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 1290: `load`: serened keeps the test's database itself, dropped",
     "line 1307: `restart` restarts serened: each connection opens a new session on its next record",
@@ -39470,7 +39237,6 @@
    },
    "edits": [
     "line 5: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 13: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -39486,7 +39252,6 @@
    "blob": "dacd2a992a03c0e232e11aff1e8d2066f083e87b",
    "edits": [
     "line 5: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 13: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
@@ -39517,7 +39282,6 @@
    "blob": "63f1ad94fe61b3f75d23d69dc4b96cb5f80266c3",
    "edits": [
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 37: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -39526,7 +39290,6 @@
     "line 200: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 200: the expected rows are sorted as the runner sorts the rows it gets",
     "line 209: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 263: `threads`: a DuckDB test configuration, dropped",
     "line 266: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 13: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session",
     "line 13: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
@@ -39611,9 +39374,7 @@
    },
    "edits": [
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 16: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 191: `threads`: a DuckDB test configuration, dropped",
     "line 75: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session",
     "line 19: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -39635,14 +39396,13 @@
      "path": "any/duck/cte/materialized/materialized_cte_parallel_buffered.test"
     }
    ],
-   "why": "split: sdb 10 records, duck 25 records"
+   "why": "split: sdb 11 records, duck 27 records"
   },
   "cte/materialized/materialized_cte_prepared.test": {
    "area": "*",
    "blob": "e396144db3146d3426f09a686a327dfda9e1b67a",
    "edits": [
     "line 5: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 23: `threads`: a DuckDB test configuration, dropped",
     "line 26: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 44: inspects DuckDB's storage, left out",
@@ -39754,8 +39514,6 @@
    "area": "*",
    "blob": "041374d509828c5b4604c86c450b24f42a6c7bc9",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
-    "line 273: `threads`: a DuckDB test configuration, dropped",
     "line 276: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 316: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 351: `debug_force_external`: a DuckDB test configuration, dropped",
@@ -39829,8 +39587,6 @@
    "blob": "cf17d4b106195684e886522c989fa0cc0df18160",
    "edits": [
     "line 79: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 92: `threads`: a DuckDB test configuration, dropped",
-    "line 138: `threads`: a DuckDB test configuration, dropped",
     "line 248: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 248: the expected rows are sorted as the runner sorts the rows it gets",
     "line 79: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session",
@@ -39979,7 +39735,6 @@
     "benchmark/recursive_cte/queries/performance/aoc2022_day25.sql"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `test-env TEST_MAX_EXECUTION_TIME`: substituted with its default"
    ],
    "parts": [
@@ -39999,7 +39754,6 @@
     "benchmark/recursive_cte/queries/performance/aoc2024_day20_using_key.sql"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `test-env TEST_MAX_EXECUTION_TIME`: substituted with its default",
     "line 57: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -40023,7 +39777,7 @@
      "path": "sdb/duck/cte/recursive_cte_aoc2024_using_key.test_slow"
     }
    ],
-   "why": "split: duck 14 records, sdb 15 records"
+   "why": "split: duck 15 records, sdb 16 records"
   },
   "cte/recursive_cte_asql_ws2526.test_slow": {
    "area": "*",
@@ -40037,12 +39791,9 @@
     "benchmark/recursive_cte/queries/performance/asql_sudoku.sql"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `test-env TEST_MAX_EXECUTION_TIME`: substituted with its default",
     "line 133: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 149: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 158: `threads`: a DuckDB test configuration, dropped",
-    "line 166: `threads`: a DuckDB test configuration, dropped",
     "line 229: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 246: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 130: changes the logging, which is server-wide in serened: the file runs on a server of its own",
@@ -40060,7 +39811,6 @@
    "area": "*",
    "blob": "cb24e902fdbebcb533f15ab251e3948a0f484bbd",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 12: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session"
    ],
@@ -40202,23 +39952,15 @@
     "benchmark/recursive_cte/queries/smoke/flummi_paths.sql"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `test-env TEST_MAX_EXECUTION_TIME`: substituted with its default",
-    "line 193: `threads`: a DuckDB test configuration, dropped",
     "line 214: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 225: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 238: `threads`: a DuckDB test configuration, dropped",
-    "line 304: `threads`: a DuckDB test configuration, dropped",
-    "line 312: `threads`: a DuckDB test configuration, dropped",
-    "line 338: `threads`: a DuckDB test configuration, dropped",
     "line 344: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 370: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 381: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 414: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 422: `threads`: a DuckDB test configuration, dropped",
     "line 428: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 446: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 454: `threads`: a DuckDB test configuration, dropped",
     "line 211: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "line 326: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -40233,10 +39975,7 @@
   "cte/recursive_cte_invariant_build.test": {
    "area": "*",
    "blob": "b796f024021abc155b74ce27824afc796161fd9d",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 72: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40249,7 +39988,6 @@
    "area": "*",
    "blob": "7f7d3f066494e7de61fac1a0a1d8831d2af0a812",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -40263,11 +40001,9 @@
     "line 176: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 199: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 207: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 225: `threads`: a DuckDB test configuration, dropped",
     "line 228: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 250: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 258: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 268: `threads`: a DuckDB test configuration, dropped",
     "line 12: changes the logging, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -40295,9 +40031,7 @@
   "cte/recursive_cte_key_final_drain.test": {
    "area": "*",
    "blob": "32daadc84583ebe298791361785a2d6e9efc4d77",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40322,14 +40056,10 @@
    "area": "*",
    "blob": "e996d28eabeb291fbd01b5c8ed0db1c380dac134",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 308: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 323: `debug_verify_serializer`: a DuckDB test configuration, dropped",
-    "line 327: `threads`: a DuckDB test configuration, dropped",
-    "line 381: `threads`: a DuckDB test configuration, dropped",
     "line 703: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 719: `debug_verify_serializer`: a DuckDB test configuration, dropped",
-    "line 736: `threads`: a DuckDB test configuration, dropped",
     "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -40338,7 +40068,7 @@
      "lines": [
       "1-12",
       "27-127",
-      "185-379",
+      "185-382",
       "426-717",
       "735-759"
      ],
@@ -40353,26 +40083,25 @@
       "129-183",
       "288-290",
       "304-305",
+      "323-328",
       "381-424",
       "586-588",
       "604-605",
       "658-660",
       "675-680",
       "699-700",
-      "719-733",
+      "719-737",
       "761-848"
      ],
      "path": "sdb/duck/cte/recursive_cte_key_probe.test"
     }
    ],
-   "why": "split: duck 45 records, sdb 28 records"
+   "why": "split: duck 49 records, sdb 32 records"
   },
   "cte/recursive_cte_key_snapshot.test": {
    "area": "*",
    "blob": "bf257a42fecf7262c42e6cb6a728cab716333287",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40385,10 +40114,7 @@
    "area": "*",
    "blob": "502671a6b5e870cc32130a1b23089b19ff152c21",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 370: `threads`: a DuckDB test configuration, dropped",
     "line 394: `default_collation` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 693: `threads`: a DuckDB test configuration, dropped",
     "line 720: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 743: `debug_verify_serializer`: a DuckDB test configuration, dropped"
    ],
@@ -40404,7 +40130,6 @@
    "area": "*",
    "blob": "07894b5dc7a5320bc96dec9487c364e0119edb34",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -40452,7 +40177,6 @@
    "blob": "f2e4e5094c4800b741c8e69d7a30e77755c46bdc",
    "edits": [
     "line 5: `test-env TEST_MAX_EXECUTION_TIME`: substituted with its default",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 14: the expected rows are sorted as the runner sorts the rows it gets",
     "line 34: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -40471,7 +40195,6 @@
    "area": "*",
    "blob": "205cf5edaddb011a60968245e3076111be21f337",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 33: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -40515,9 +40238,7 @@
     "line 619: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 639: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 663: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 669: `threads`: a DuckDB test configuration, dropped",
     "line 686: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 706: `threads`: a DuckDB test configuration, dropped",
     "line 712: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 738: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 762: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -40547,9 +40268,7 @@
   "cte/recursive_cte_ordered_aggregate.test": {
    "area": "*",
    "blob": "db7646d9a784d94eb7abf410d24255105833584b",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40562,7 +40281,6 @@
    "area": "*",
    "blob": "71c325196f0fd7ad47581e9a88a78dd9a4c7e595",
    "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -40579,7 +40297,6 @@
    "blob": "50174b58167a264ee427ab189ea0543a9485fbae",
    "edits": [
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 13: changes the logging, which is server-wide in serened: the file runs on a server of its own"
@@ -40596,7 +40313,6 @@
    "area": "*",
    "blob": "e77e9ca839b16197003433f9774f61f621841e9f",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 60: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -40610,11 +40326,7 @@
   "cte/recursive_cte_parallel_union_distinct_sink.test": {
    "area": "*",
    "blob": "e135cb5cedb83368de95eec035fe371cc5fae047",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 59: `threads`: a DuckDB test configuration, dropped",
-    "line 73: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40643,9 +40355,7 @@
     "benchmark/recursive_cte/queries/smoke/kruskal.sql",
     "benchmark/recursive_cte/queries/smoke/pagerank.sql"
    ],
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -40915,8 +40625,7 @@
    "area": "*",
    "blob": "c1d9b2941dce1983de03cd7430ace17b58587db4",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require httpfs`: serened links httpfs, dropped"
    ],
    "parts": [
     {
@@ -40930,8 +40639,7 @@
    "area": "*",
    "blob": "eaa4e9759686a642963ff27ddaaaf25deeaca38d",
    "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require httpfs`: serened links httpfs, dropped"
    ],
    "parts": [
     {
@@ -41166,7 +40874,6 @@
    "area": "*",
    "blob": "770a865dd4c351c560213d0d95a5c21fcfb581ee",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 9: `debug_skip_checkpoint_on_commit`: a DuckDB test configuration, dropped",
     "line 19: a DML query's count is checked as `statement count`",
     "line 24: a DML query's count is checked as `statement count`",
@@ -41204,7 +40911,6 @@
    "edits": [
     "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 306: a DML query's count is checked as `statement count`",
-    "line 335: `threads`: a DuckDB test configuration, dropped",
     "line 370: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -41233,7 +40939,6 @@
    "area": "*",
    "blob": "5ee873f5b8eb0167b95e03a96e4198cb49709580",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -41247,9 +40952,7 @@
   "delete/test_parallel_delete_transaction_local.test": {
    "area": "*",
    "blob": "f705815e0cc1d0267fff5fe095bba6b6aaf93ca1",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -41375,7 +41078,6 @@
    ],
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 19: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -42751,7 +42453,6 @@
    "blob": "1dd32d6d1d56ff530195f8f18198d5082af228a0",
    "edits": [
     "line 6: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `force_compression`: a DuckDB test configuration, dropped",
     "line 31: inspects DuckDB's storage, left out"
    ],
@@ -46073,7 +45774,6 @@
    },
    "edits": [
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 23: `threads`: a DuckDB test configuration, dropped",
     "line 26: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -55957,10 +55657,17 @@
   "function/variant/variant_group_array.test": {
    "area": "*",
    "blob": "f5189e3934083c892785d092759b80fa62b472e1",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-8",
+      "50-55",
+      "75-95"
+     ],
+     "path": "any/duck/function/variant/variant_group_array.test"
+    },
     {
      "dest": "sdb",
      "lines": [
@@ -55968,17 +55675,9 @@
       "57-73"
      ],
      "path": "sdb/duck/function/variant/variant_group_array.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "50-55",
-      "75-95"
-     ],
-     "path": "any/duck/function/variant/variant_group_array.test"
     }
    ],
-   "why": "split: sdb 8 records, duck 5 records"
+   "why": "split: duck 6 records, sdb 9 records"
   },
   "function/variant/variant_group_array_shredded.test": {
    "area": "*",
@@ -56527,9 +56226,7 @@
   "fuzzer/duckfuzz/array_hash.test": {
    "area": "*",
    "blob": "4c04b83346dd63074325900d79b573d9b17d42b1",
-   "edits": [
-    "line 4: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -57464,8 +57161,7 @@
    "area": "*",
    "blob": "477a3e0e7164999d2ead84e72f792c45792d6452",
    "edits": [
-    "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require tpch`: serened links tpch, dropped"
    ],
    "parts": [
     {
@@ -57943,7 +57639,6 @@
    "blob": "c524168012db1501984b72c880a02257ffe2380d",
    "edits": [
     "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 11: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string"
    ],
    "parts": [
@@ -63961,7 +63656,6 @@
    "blob": "599cad7f8d2123c3b8feac9bf3d5221092c72b71",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
     "line 13: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 29: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -63980,7 +63674,6 @@
    "blob": "4cae6c76319490055e86fdc68bc8006f452bcdd5",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
     "line 13: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 35: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -64487,7 +64180,6 @@
    "area": "index/*",
    "blob": "0be51bf7b25ea562754ab9b5f29f776186386d46",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 14: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 51: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
     "line 8: ATTACH creates our database",
@@ -65067,16 +64759,14 @@
   "issues/fuzz/recursive_view_expression_assertion.test": {
    "area": "*",
    "blob": "eeac82496310988e6ef28219c6129468cbe5c630",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/fuzz/recursive_view_expression_assertion.test"
+     "dest": "duck",
+     "path": "any/duck/issues/fuzz/recursive_view_expression_assertion.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/fuzz/sequence_overflow.test": {
    "area": "*",
@@ -65151,8 +64841,7 @@
    "blob": "bd9402d5d6984ac3c5db4ec81a2c355f077754d3",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require tpch`: serened links tpch, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require tpch`: serened links tpch, dropped"
    ],
    "parts": [
     {
@@ -65741,7 +65430,6 @@
    "blob": "195d5bd02bacd3d52b6719f0d9e1636dbe7675a3",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `wal_autocheckpoint`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -66165,7 +65853,6 @@
    "area": "*",
    "blob": "fb7bce47b9efd6dea08980b5b564d48521085d23",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 157: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -66192,7 +65879,7 @@
      "path": "sdb/duck/issues/general/test_25700.test"
     }
    ],
-   "why": "split: duck 26 records, sdb 20 records"
+   "why": "split: duck 27 records, sdb 21 records"
   },
   "issues/general/test_26274.test": {
    "area": "*",
@@ -66223,7 +65910,6 @@
    "blob": "94a4814a0588a15775f4564df3879e7799f17d89",
    "edits": [
     "line 25: `require tpch`: serened links tpch, dropped",
-    "line 30: `threads`: a DuckDB test configuration, dropped",
     "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
@@ -66801,7 +66487,6 @@
    "area": "*",
    "blob": "75cda682ab0c379635cc89b1e385e8f3b53ef717",
    "edits": [
-    "line 6: `threads`: a DuckDB test configuration, dropped",
     "line 10: `set seed` runs setseed()"
    ],
    "parts": [
@@ -68651,8 +68336,7 @@
    "area": "*",
    "blob": "7aa881345ceed12d6c888b569f1e305b8964ce23",
    "edits": [
-    "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -68859,7 +68543,6 @@
    "area": "*",
    "blob": "789d4ba2871dee04ef25fe92be3724218e0f1c76",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -68905,7 +68588,6 @@
    "blob": "1e90beb45e7ffe749b5e9d9fdeacd7bb15449329",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 17: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -68922,9 +68604,7 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 22: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 26: `threads`: a DuckDB test configuration, dropped",
     "line 29: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 38: `threads`: a DuckDB test configuration, dropped",
     "line 47: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 59: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
@@ -68942,7 +68622,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require tpch`: serened links tpch, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 15: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -69100,7 +68779,6 @@
    "area": "*",
    "blob": "233d80a54e242b21d1395fd77a315abd93477c92",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 11: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
@@ -69146,7 +68824,6 @@
    "area": "*",
    "blob": "4fd8822961c805ef8a62a8e8263704cfddb69c86",
    "edits": [
-    "line 6: `threads`: a DuckDB test configuration, dropped",
     "line 9: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 227: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 282: `debug_force_external`: a DuckDB test configuration, dropped",
@@ -69167,8 +68844,7 @@
    "area": "*",
    "blob": "7bf525bcbe01903341a9d3471bbcc3224adfb330",
    "edits": [
-    "line 29: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 34: `threads`: a DuckDB test configuration, dropped"
+    "line 29: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -69336,7 +69012,6 @@
    "area": "*",
    "blob": "e4a65a1c930da7b65b1b03be1672a2ba84d7da3b",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `set seed` runs setseed()"
    ],
    "parts": [
@@ -69699,7 +69374,6 @@
    "area": "*",
    "blob": "c062f8dda5083ac95d1240b10763062479277aa5",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -70277,7 +69951,6 @@
     ]
    },
    "edits": [
-    "line 156: `threads`: a DuckDB test configuration, dropped",
     "line 37: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -70313,7 +69986,7 @@
      "path": "sdb/duck/join/mark/test_null_safe_semi_uncommitted_stats.test"
     }
    ],
-   "why": "split: duck 35 records, pg 17 records, sdb 37 records"
+   "why": "split: duck 36 records, pg 17 records, sdb 37 records"
   },
   "join/mark/tuple_inequality.test": {
    "area": "*",
@@ -71042,8 +70715,7 @@
    "area": "*",
    "blob": "b80ab2467a255110aac641804d48dfab0d39f172",
    "edits": [
-    "line 5: `require 64bit`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require 64bit`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -71918,8 +71590,7 @@
     "data/json/18301/*.json"
    ],
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -72027,8 +71698,7 @@
    "area": "json/*",
    "blob": "cf55909856e6e4dcb7982328ec45b65ce2ba52ed",
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -72112,7 +71782,6 @@
    ],
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 13: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 39: the expected error names only its kind, which serened's errors do not carry: any error"
@@ -74293,7 +73962,6 @@
    ],
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 12: the expected error's kind is left out: serened's errors do not carry it",
     "line 20: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
@@ -74580,7 +74248,6 @@
     "line 319: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 331: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 346: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 361: `threads`: a DuckDB test configuration, dropped",
     "line 365: the expected error's kind is left out: serened's errors do not carry it",
     "line 373: the expected error's kind is left out: serened's errors do not carry it",
     "line 399: `require httpfs`: serened links httpfs, dropped",
@@ -74601,13 +74268,14 @@
      "lines": [
       "249-251",
       "274-276",
+      "360-362",
       "388-392",
       "410-414"
      ],
      "path": "sdb/duck/json/table/read_json.test"
     }
    ],
-   "why": "split: duck 46 records, sdb 5 records"
+   "why": "split: duck 47 records, sdb 6 records"
   },
   "json/table/read_json_array_framing.test": {
    "area": "json/*",
@@ -74830,7 +74498,6 @@
    "blob": "3976a743083c8a9084cbb753b886491fdba59ebb",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 108: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 108: the expected rows are sorted as the runner sorts the rows it gets",
     "line 129: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -75550,10 +75217,7 @@
    "blob": "e1146aecd13eee3a541f3ea5cf98265dcb9399a7",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
-    "line 7: `require notwindows`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 22: `threads`: a DuckDB test configuration, dropped",
-    "line 35: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require notwindows`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -75595,9 +75259,7 @@
     ]
    },
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 26: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -75621,10 +75283,7 @@
    "area": "json/*",
    "blob": "8ca4d2d97f2a7ea7246df89fc83e16fafd6f550d",
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 74: `threads`: a DuckDB test configuration, dropped",
-    "line 85: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -75638,9 +75297,7 @@
    "area": "json/*",
    "blob": "7f8fac692d3a773e5217f1d31669f3b320db0394",
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 18: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -75940,13 +75597,7 @@
     ]
    },
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 19: `threads`: a DuckDB test configuration, dropped",
-    "line 25: `threads`: a DuckDB test configuration, dropped",
-    "line 125: `threads`: a DuckDB test configuration, dropped",
-    "line 131: `threads`: a DuckDB test configuration, dropped",
-    "line 181: `threads`: a DuckDB test configuration, dropped",
-    "line 187: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -75967,12 +75618,13 @@
     {
      "dest": "duck",
      "lines": [
-      "1-17",
+      "1-20",
       "25-28",
       "44-44",
-      "55-123",
+      "55-126",
+      "131-132",
       "148-149",
-      "156-179"
+      "156-182"
      ],
      "path": "any/duck/json/table/read_json_value_ranges.test_slow"
     }
@@ -75987,7 +75639,7 @@
      "sql": "SELECT sum(id) FROM read_json('${__TEST_DIR__}/bad.json', format = 'array', columns = {id: 'BIGINT', pad: 'VARCHAR'});"
     }
    ],
-   "why": "split: sdb 39 records, duck 29 records"
+   "why": "split: sdb 45 records, duck 34 records"
   },
   "json/table/read_json_values_in_place.test": {
    "area": "json/*",
@@ -76007,8 +75659,7 @@
    "area": "json/*",
    "blob": "3556dc252917b665fa451baa9d0fea59c428b7d7",
    "edits": [
-    "line 5: `require json`: serened links json, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -76510,7 +76161,6 @@
    "edits": [
     "line 5: `require json`: serened links json, dropped",
     "line 7: `require tpch`: serened links tpch, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -77092,7 +76742,6 @@
    "area": "*",
    "blob": "fca07dcb3810a951ede0f34815449335bde7355c",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -77126,9 +76775,7 @@
   "limit/streaming_limit_pipeline_flush2.test": {
    "area": "*",
    "blob": "c9e7d0cdfb1e8a7d3154bbfa03856e2658d311cd",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -77180,7 +76827,6 @@
    "area": "*",
    "blob": "abc960808cbf385c93ecada827c21f6fc65ae133",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: the expected rows are sorted as the runner sorts the rows it gets",
@@ -77204,7 +76850,6 @@
    "area": "*",
    "blob": "3f4a88346483da936e38c2be34a804eb49334545",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: the expected rows are sorted as the runner sorts the rows it gets",
@@ -77225,7 +76870,6 @@
    "area": "*",
    "blob": "e21915d498401aeb3667ef153f9204481a1e4d17",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 16: the expected rows are sorted as the runner sorts the rows it gets",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -77251,7 +76895,6 @@
    "area": "*",
    "blob": "7add92871b95bc9c33278a90ab37ce1577e57cf9",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 16: the expected rows are sorted as the runner sorts the rows it gets",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -77279,7 +76922,6 @@
    "area": "*",
    "blob": "812f308498207ded5cfb0a4b92a399d299388532",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 25: the expected rows are sorted as the runner sorts the rows it gets",
@@ -77673,7 +77315,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 11: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 14: `threads`: a DuckDB test configuration, dropped",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -78222,8 +77863,7 @@
    "area": "markdown/*",
    "blob": "36d1fb56856522b9b5fd41ed56704dc058f4ef29",
    "edits": [
-    "line 5: `require markdown`: serened links markdown, DuckDB loads it",
-    "line 28: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require markdown`: serened links markdown, DuckDB loads it"
    ],
    "parts": [
     {
@@ -78296,9 +77936,7 @@
    "blob": "12f22b57435f67da12ee84994206fb9d9cfda6c3",
    "edits": [
     "line 5: `require markdown`: serened links markdown, DuckDB loads it",
-    "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
-    "line 75: `threads`: a DuckDB test configuration, dropped"
+    "line 7: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -78313,8 +77951,6 @@
    "blob": "8cba5236ff4d69a21032f304b0a1840cb2e9ad56",
    "edits": [
     "line 5: `require markdown`: serened links markdown, DuckDB loads it",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -78603,8 +78239,7 @@
     ]
    },
    "edits": [
-    "line 5: `require markdown`: serened links markdown, DuckDB loads it",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `require markdown`: serened links markdown, DuckDB loads it"
    ],
    "parts": [
     {
@@ -79977,7 +79612,6 @@
    "blob": "d77badd395f06b219d7849784202d973ebfb64b3",
    "edits": [
     "line 5: `require markdown`: serened links markdown, DuckDB loads it",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 19: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -80111,36 +79745,31 @@
   "match_recognize/test_match_recognize.test": {
    "area": "*",
    "blob": "995236ea73df36c59882984fc72e140d9e25dbc3",
-   "edits": [
-    "line 9: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize.test"
     }
    ],
-   "why": "10 records fail on pg; 8 records fail on duck; no good split"
+   "why": "11 records fail on pg; 8 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_aggregate_idioms.test": {
    "area": "*",
    "blob": "f4d2a8e478b8650ba9c4a4d6ee1e98c03afcf429",
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_aggregate_idioms.test"
     }
    ],
-   "why": "11 records fail on pg; 11 records fail on duck; no good split"
+   "why": "12 records fail on pg; 11 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_aggregates.test": {
    "area": "*",
    "blob": "20d1c3857eb42d76e071747f31bd169e2f2aebcf",
    "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 15: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 390: the expected error's kind is left out: serened's errors do not carry it",
     "line 398: the expected error's kind is left out: serened's errors do not carry it",
@@ -80154,55 +79783,48 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_aggregates.test"
     }
    ],
-   "why": "37 records fail on pg; 37 records fail on duck; no good split"
+   "why": "38 records fail on pg; 37 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_anchors.test": {
    "area": "*",
    "blob": "6a4aee5774153d48037a9dd1f8a15fbe72bddc93",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_anchors.test"
     }
    ],
-   "why": "6 records fail on pg; 6 records fail on duck; no good split"
+   "why": "7 records fail on pg; 6 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_backtracking.test": {
    "area": "*",
    "blob": "5156d1bb196520993e86f5b4039735fee4d10e5f",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_backtracking.test"
     }
    ],
-   "why": "39 records fail on pg; 39 records fail on duck; no good split"
+   "why": "40 records fail on pg; 39 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_backtracking_long.test": {
    "area": "*",
    "blob": "f2560ad60dc626306b4dcff8760ab6826bf71b8b",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_backtracking_long.test"
     }
    ],
-   "why": "14 records fail on pg; 11 records fail on duck; no good split"
+   "why": "15 records fail on pg; 11 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_classifier.test": {
    "area": "*",
    "blob": "6ba1895050446792bac1f1f579076aaec7bd8923",
    "edits": [
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 191: the expected error's kind is left out: serened's errors do not carry it",
     "line 198: the expected error's kind is left out: serened's errors do not carry it",
     "line 205: the expected error's kind is left out: serened's errors do not carry it",
@@ -80216,13 +79838,12 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_classifier.test"
     }
    ],
-   "why": "20 records fail on pg; 20 records fail on duck; no good split"
+   "why": "21 records fail on pg; 20 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_clauses.test": {
    "area": "*",
    "blob": "92df6841fd6d9c7eb4c7146b0c754699fc7951fc",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 45: the expected error's kind is left out: serened's errors do not carry it",
     "line 318: the expected error's kind is left out: serened's errors do not carry it",
     "line 373: the expected error's kind is left out: serened's errors do not carry it",
@@ -80246,41 +79867,31 @@
   "match_recognize/test_match_recognize_composition.test": {
    "area": "*",
    "blob": "4c765028e3aeb72a70958bdc22d854d1b5819634",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 198: `threads`: a DuckDB test configuration, dropped",
-    "line 210: `threads`: a DuckDB test configuration, dropped",
-    "line 222: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_composition.test"
     }
    ],
-   "why": "65 records fail on pg; 55 records fail on duck; no good split"
+   "why": "69 records fail on pg; 55 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_cursors.test": {
    "area": "*",
    "blob": "dd642a1903dbbf570892266e513f0fc2186a1297",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
-    "line 67: `threads`: a DuckDB test configuration, dropped",
-    "line 82: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_cursors.test"
     }
    ],
-   "why": "6 records fail on pg; 5 records fail on duck; no good split"
+   "why": "9 records fail on pg; 5 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_errors.test": {
    "area": "*",
    "blob": "64d740ac215430b2798e3b5c6c4b10015f238fb4",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: the expected error's kind is left out: serened's errors do not carry it",
     "line 20: the expected error's kind is left out: serened's errors do not carry it",
     "line 26: the expected error's kind is left out: serened's errors do not carry it",
@@ -80351,14 +79962,14 @@
    ],
    "parts": [
     {
-     "dest": "pg",
+     "dest": "duck",
      "lines": [
       "1-12",
-      "49-71",
+      "73-77",
       "137-146",
-      "349-353"
+      "299-303"
      ],
-     "path": "any/pg/duckdb/match_recognize/test_match_recognize_errors.test"
+     "path": "any/duck/match_recognize/test_match_recognize_errors.test"
     },
     {
      "dest": "sdb",
@@ -80370,14 +79981,14 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_errors.test"
     },
     {
-     "dest": "duck",
+     "dest": "pg",
      "lines": [
-      "1-12",
-      "73-77",
+      "8-12",
+      "49-71",
       "137-146",
-      "299-303"
+      "349-353"
      ],
-     "path": "any/duck/match_recognize/test_match_recognize_errors.test"
+     "path": "any/pg/duckdb/match_recognize/test_match_recognize_errors.test"
     }
    ],
    "relaxed": [
@@ -80406,21 +80017,19 @@
      "sql": "SELECT count(*) FROM skips MATCH_RECOGNIZE(\n    ORDER BY seq MEASURES count(*) AS n AFTER MATCH SKIP TO LAST B\n    PATTERN (A+ B?) DEFINE A AS c='a', B AS c='z'\n)"
     }
    ],
-   "why": "split: pg 11 records, sdb 95 records, duck 7 records"
+   "why": "split: duck 8 records, sdb 96 records, pg 11 records"
   },
   "match_recognize/test_match_recognize_idioms.test": {
    "area": "*",
    "blob": "3ca0719d8fcb93ad474b8424eac6795fb117ff9b",
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_idioms.test"
     }
    ],
-   "why": "14 records fail on pg; 14 records fail on duck; no good split"
+   "why": "15 records fail on pg; 14 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_lambdas.test": {
    "area": "*",
@@ -80438,7 +80047,6 @@
    "area": "*",
    "blob": "04ba5f65b7c913179c408bc0b1b9277dfdaeb227",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 9: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 12: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 26: the expected error names only its kind, which serened's errors do not carry: any error",
@@ -80460,7 +80068,6 @@
    "area": "*",
    "blob": "d448ac0d8a39d928ec223f2e93136e67f0b65247",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 145: the expected error's kind is left out: serened's errors do not carry it",
     "line 286: the expected error's kind is left out: serened's errors do not carry it",
     "line 418: rows without ORDER BY compare sorted: serened keeps no insertion order"
@@ -80471,13 +80078,12 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_measures.test"
     }
    ],
-   "why": "46 records fail on pg; 44 records fail on duck; no good split"
+   "why": "47 records fail on pg; 44 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_names.test": {
    "area": "*",
    "blob": "055a68e3b403124fa78e702e2d0ec9377f4357b6",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: the expected error's kind is left out: serened's errors do not carry it",
     "line 337: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 343: rows without ORDER BY compare sorted: serened keeps no insertion order"
@@ -80488,13 +80094,12 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_names.test"
     }
    ],
-   "why": "41 records fail on pg; 40 records fail on duck; no good split"
+   "why": "42 records fail on pg; 40 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_navigation.test": {
    "area": "*",
    "blob": "331b19bca0c80a8165e1131e992e3a64ff028be2",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 101: the expected error's kind is left out: serened's errors do not carry it",
     "line 108: the expected error's kind is left out: serened's errors do not carry it",
     "line 586: the expected error's kind is left out: serened's errors do not carry it",
@@ -80508,57 +80113,48 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_navigation.test"
     }
    ],
-   "why": "61 records fail on pg; 59 records fail on duck; no good split"
+   "why": "62 records fail on pg; 59 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_nulls.test": {
    "area": "*",
    "blob": "ce954a9330fc7da1dfe7672319a30fc69b80234f",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_nulls.test"
     }
    ],
-   "why": "10 records fail on pg; 10 records fail on duck; no good split"
+   "why": "11 records fail on pg; 10 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_oracle.test_slow": {
    "area": "*",
    "blob": "c37e3377aa5493db891c1b4acff55dd82f4634e3",
-   "edits": [
-    "line 14: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_oracle.test_slow"
     }
    ],
-   "why": "60 records fail on pg; 60 records fail on duck; no good split"
+   "why": "61 records fail on pg; 60 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_parallel.test": {
    "area": "*",
    "blob": "dff769d2659ff2646e6deb91b61322897f150fc5",
-   "edits": [
-    "line 27: `threads`: a DuckDB test configuration, dropped",
-    "line 55: `threads`: a DuckDB test configuration, dropped",
-    "line 88: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_parallel.test"
     }
    ],
-   "why": "7 records fail on pg; 6 records fail on duck; no good split"
+   "why": "10 records fail on pg; 6 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_pattern.test": {
    "area": "*",
    "blob": "ef8ced355092ae15b485ede4b0a94e3e0c2c804b",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 574: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
@@ -80567,21 +80163,19 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_pattern.test"
     }
    ],
-   "why": "65 records fail on pg; 64 records fail on duck; no good split"
+   "why": "66 records fail on pg; 64 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_permute.test": {
    "area": "*",
    "blob": "107d6be8171cce0b052fa17df8a2c85e1b503b7e",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_permute.test"
     }
    ],
-   "why": "11 records fail on pg; 11 records fail on duck; no good split"
+   "why": "12 records fail on pg; 11 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_scope.test": {
    "area": "*",
@@ -80612,23 +80206,20 @@
   "match_recognize/test_match_recognize_series.test": {
    "area": "*",
    "blob": "21ab6505712e97d39366f2d2ff4571e411fcb8d8",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_series.test"
     }
    ],
-   "why": "4 records fail on pg; 4 records fail on duck; no good split"
+   "why": "5 records fail on pg; 4 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_session_model.test": {
    "area": "*",
    "blob": "0b7d2804edb056e68f1b7d79bde6eb7e7e894b4d",
    "edits": [
-    "line 19: `require json`: serened links json, dropped",
-    "line 21: `threads`: a DuckDB test configuration, dropped"
+    "line 19: `require json`: serened links json, dropped"
    ],
    "parts": [
     {
@@ -80636,64 +80227,46 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_session_model.test"
     }
    ],
-   "why": "3 records fail on pg; 3 records fail on duck; no good split"
+   "why": "4 records fail on pg; 3 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_shapes.test": {
    "area": "*",
    "blob": "9f04e4ab686efd339e17a98a6d9908c22568fcde",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_shapes.test"
     }
    ],
-   "why": "18 records fail on pg; 18 records fail on duck; no good split"
+   "why": "19 records fail on pg; 18 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_spec.test": {
    "area": "*",
    "blob": "eda801210aa54f7f5f8a91f0f2f7ec402f8a470e",
-   "edits": [
-    "line 9: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_spec.test"
     }
    ],
-   "why": "11 records fail on pg; 11 records fail on duck; no good split"
+   "why": "12 records fail on pg; 11 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_standard.test": {
    "area": "*",
    "blob": "2e13b2d9f1210d295ef3f123881125358531c0ba",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 118: the expected error's kind is left out: serened's errors do not carry it",
     "line 219: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "lines": [
-      "1-15",
-      "131-135",
-      "218-225"
-     ],
-     "path": "any/pg/duckdb/match_recognize/test_match_recognize_standard.test"
-    },
-    {
      "dest": "sdb",
-     "lines": [
-      "1-129",
-      "137-216"
-     ],
      "path": "sdb/duck/match_recognize/test_match_recognize_standard.test"
     }
    ],
-   "why": "split: pg 4 records, sdb 21 records"
+   "why": "20 records fail on pg; 19 records fail on duck; no good split"
   },
   "match_recognize/test_match_recognize_stock.test": {
    "area": "*",
@@ -80702,8 +80275,7 @@
     "data/match_recognize/dax.parquet"
    ],
    "edits": [
-    "line 9: `require parquet`: serened links parquet, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `require parquet`: serened links parquet, dropped"
    ],
    "parts": [
     {
@@ -80722,21 +80294,19 @@
      "path": "sdb/duck/match_recognize/test_match_recognize_stock.test"
     }
    ],
-   "why": "split: duck 2 records, sdb 5 records"
+   "why": "split: duck 3 records, sdb 6 records"
   },
   "match_recognize/test_match_recognize_vectors.test": {
    "area": "*",
    "blob": "d9a7e8e131c3d4907a5f3689d45e6775c2be7f3b",
-   "edits": [
-    "line 10: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "sdb",
      "path": "sdb/duck/match_recognize/test_match_recognize_vectors.test"
     }
    ],
-   "why": "11 records fail on pg; 7 records fail on duck; no good split"
+   "why": "12 records fail on pg; 7 records fail on duck; no good split"
   },
   "merge/merge_into.test": {
    "area": "*",
@@ -80780,9 +80350,7 @@
   "merge/merge_into_actions_one_table.test": {
    "area": "*",
    "blob": "2cfa40e9269026a6d632023a9036b3f4213c9369",
-   "edits": [
-    "line 4: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -80866,7 +80434,6 @@
    "area": "*",
    "blob": "9bdeaee4f648df08a40031be67183210e0a83465",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -81393,7 +80960,6 @@
    "edits": [
     "line 5: `require json`: serened links json, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 24: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -81978,8 +81544,6 @@
    "blob": "3f564060da889fd7448acc39b88b50aadd9420ec",
    "edits": [
     "line 12: the expected error's kind is left out: serened's errors do not carry it",
-    "line 39: `threads`: a DuckDB test configuration, dropped",
-    "line 79: `threads`: a DuckDB test configuration, dropped",
     "line 151: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 160: `require parquet`: serened links parquet, dropped",
     "line 193: `require tpch`: serened links tpch, dropped",
@@ -82006,14 +81570,14 @@
      "lines": [
       "1-9",
       "17-19",
-      "31-37",
+      "31-40",
       "79-152",
       "159-235"
      ],
      "path": "sdb/duck/optimizer/compressed_materialization.test_slow"
     }
    ],
-   "why": "split: duck 26 records, sdb 29 records"
+   "why": "split: duck 28 records, sdb 31 records"
   },
   "optimizer/compressed_materialization_bucket_distinct.test": {
    "area": "optimizer/*",
@@ -83126,7 +82690,6 @@
    "area": "optimizer/*",
    "blob": "29632f37a95da9b2fd0693b6912d1b8087484e5e",
    "edits": [
-    "line 357: `threads`: a DuckDB test configuration, dropped",
     "line 366: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 374: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 382: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -83202,8 +82765,7 @@
    "edits": [
     "line 5: `require json`: serened links json, dropped",
     "line 7: `require no_force_storage`: a DuckDB test configuration, dropped",
-    "line 9: `require vector_size 2048`: holds for 2048, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `require vector_size 2048`: holds for 2048, dropped"
    ],
    "parts": [
     {
@@ -84223,11 +83785,7 @@
     "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 52: the expected rows are sorted as the runner sorts the rows it gets",
     "line 165: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 179: `threads`: a DuckDB test configuration, dropped",
-    "line 188: `threads`: a DuckDB test configuration, dropped",
-    "line 231: `threads`: a DuckDB test configuration, dropped",
     "line 242: a DML query's count is checked as `statement count`",
-    "line 255: `threads`: a DuckDB test configuration, dropped",
     "line 20: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -84257,8 +83815,6 @@
    "blob": "3e335bbf74a36902ff0486fef442781791b5e14a",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 172: `threads`: a DuckDB test configuration, dropped",
-    "line 239: `threads`: a DuckDB test configuration, dropped",
     "line 60: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session",
     "line 28: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -84990,7 +84546,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 44: `threads`: a DuckDB test configuration, dropped",
     "line 88: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 138: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 162: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -85003,6 +84558,7 @@
       "1-51",
       "72-72",
       "98-98",
+      "172-187",
       "306-321"
      ],
      "path": "any/duck/optimizer/partitioned_execution.test_slow"
@@ -85011,18 +84567,18 @@
      "dest": "sdb",
      "lines": [
       "1-19",
-      "38-304"
+      "38-170",
+      "189-304"
      ],
      "path": "sdb/duck/optimizer/partitioned_execution.test_slow"
     }
    ],
-   "why": "split: duck 12 records, sdb 26 records"
+   "why": "split: duck 15 records, sdb 25 records"
   },
   "optimizer/partitioned_execution_coverage.test": {
    "area": "optimizer/*",
    "blob": "eb22f4abc9610b4dcdad61c983ddadfae01a7bb0",
    "edits": [
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 28: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -86675,14 +86231,12 @@
     "line 79: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 87: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 214: `enable_optimizer` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 255: `threads`: a DuckDB test configuration, dropped",
     "line 342: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 384: `disable_verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 387: `threads`: a DuckDB test configuration, dropped",
     "line 226: ATTACH creates our database",
     "line 232: DETACH drops our database",
     "line 226: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 147: 39 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 147-378, are left out",
+    "line 147: 41 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 147-387, are left out",
     "line 44: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -87789,7 +87343,6 @@
    "area": "optimizer/*",
    "blob": "4c3d5e2d938349ab81c353b52bbe98e6b14a4506",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 56: `force_compression`: a DuckDB test configuration, dropped",
     "line 74: `force_compression`: a DuckDB test configuration, dropped",
     "line 146: `require parquet`: serened links parquet, dropped",
@@ -87837,7 +87390,7 @@
      "path": "sdb/duck/optimizer/table_filters.test"
     }
    ],
-   "why": "split: duck 54 records, sdb 77 records"
+   "why": "split: duck 55 records, sdb 78 records"
   },
   "optimizer/temporal_cast_dst.test": {
    "area": "optimizer/*",
@@ -89056,7 +88609,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 23: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -89091,7 +88643,6 @@
    "blob": "54b2996bc74f82170b58e58f8df7079e0b2dd6e1",
    "edits": [
     "line 5: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 33: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
@@ -89109,7 +88660,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 20: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -89125,7 +88675,6 @@
    "blob": "c6927490af69655410432b6178515e11fa354463",
    "edits": [
     "line 5: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 17: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 20: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
@@ -89599,7 +89148,6 @@
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 9: `debug_force_external`: a DuckDB test configuration, dropped",
-    "line 417: `threads`: a DuckDB test configuration, dropped",
     "line 513: `debug_force_external`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -89627,9 +89175,7 @@
   "order/top_n_limit_zero.test": {
    "area": "*",
    "blob": "e282685d3143313b8f8c122bd988a4bfbfd7c183",
-   "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -89724,7 +89270,6 @@
    "area": "outofcore/*",
    "blob": "09a5dabf56fb04a3dde70866c12b719c3e44546f",
    "edits": [
-    "line 35: `threads`: a DuckDB test configuration, dropped",
     "line 38: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 68: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -89806,8 +89351,7 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 25: `threads`: a DuckDB test configuration, dropped"
+    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -89824,7 +89368,6 @@
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 25: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 28: `threads`: a DuckDB test configuration, dropped",
     "line 55: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -89841,8 +89384,7 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 25: `threads`: a DuckDB test configuration, dropped"
+    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -89859,7 +89401,6 @@
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 25: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 28: `threads`: a DuckDB test configuration, dropped",
     "line 55: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -89877,7 +89418,6 @@
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 25: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 28: `threads`: a DuckDB test configuration, dropped",
     "line 46: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -89894,8 +89434,7 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 25: `threads`: a DuckDB test configuration, dropped"
+    "line 22: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -90260,7 +89799,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 9: `debug_physical_table_scan_execution_strategy` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*"
@@ -90859,7 +90397,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 8: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 34: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -90876,8 +90413,7 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped"
+    "line 10: `checkpoint_threshold`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -90966,7 +90502,6 @@
    "blob": "0acc4cc008e9cca093647e0eed928992ab2d03d6",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 11: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -91266,8 +90801,7 @@
    "blob": "3f3ba59675b2a53832d24abe95a488c7f22362e6",
    "edits": [
     "line 6: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 18: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -91295,7 +90829,6 @@
    "area": "*",
    "blob": "c32030d0ce9e9073fd3a8def93b46b8bb6fe7675",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 15: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
@@ -91310,7 +90843,6 @@
    "area": "*",
    "blob": "559fce47805064e4f8b6b9c9b66d94470bc5b211",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -91328,7 +90860,6 @@
    "area": "*",
    "blob": "0299c9eafc0505187326a79128b1f02dea55bce2",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -91343,7 +90874,6 @@
    "area": "*",
    "blob": "e84e136f26a1ea7ab9aaaa64baa5177a0baf4442",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 41: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -91368,7 +90898,6 @@
    "area": "*",
    "blob": "a392cd05fc35d43c110c987f5d951cbb49e19867",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -91383,7 +90912,6 @@
    "area": "*",
    "blob": "c665b5cb882e0d85b3fa9c9731e965d1b6ef5795",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 52: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 58: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -91404,7 +90932,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 35: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 37: `threads`: a DuckDB test configuration, dropped",
     "line 40: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -91419,7 +90946,6 @@
    "area": "*",
    "blob": "3ec01fa55d6be6211f153dff4dec51cdb9cee840",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 28: the expected rows are sorted as the runner sorts the rows it gets",
@@ -91438,7 +90964,6 @@
    "blob": "6144831d02d7b9800cf44a37e68b985e8b9c21a6",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
@@ -91453,7 +90978,6 @@
    "area": "*",
    "blob": "5822919bd480a3de8c577c38caca5dfd9df887dd",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -91693,7 +91217,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require vector_size 2048`: holds for 2048, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 23: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -91710,7 +91233,6 @@
    "edits": [
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require vector_size 2048`: holds for 2048, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 11: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -91852,7 +91374,6 @@
    "edits": [
     "line 8: `require parquet`: serened links parquet, dropped",
     "line 10: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 423: `threads`: a DuckDB test configuration, dropped",
     "line 438: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -91883,7 +91404,6 @@
    "blob": "6b3aa7cd49d3c8895d7b4f381849cf202d1ac360",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 11: `read_ahead_depth` is a server-wide setting in serened: the file runs on a server of its own",
     "line 31: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
     "line 43: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
@@ -96486,8 +96006,7 @@
    "edits": [
     "line 5: `require autocomplete`: serened links autocomplete, dropped",
     "line 7: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 9: `require no_extension_autoloading`: serened links its extensions, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `require no_extension_autoloading`: serened links its extensions, dropped"
    ],
    "parts": [
     {
@@ -96502,9 +96021,7 @@
    "blob": "6acfd553d1b06aab7704bbebc85369f49171b886",
    "edits": [
     "line 5: `require icu`: serened links icu, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 16: the expected error's kind is left out: serened's errors do not carry it",
-    "line 21: `threads`: a DuckDB test configuration, dropped"
+    "line 16: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
@@ -99056,9 +98573,7 @@
      }
     ]
    },
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -99086,7 +98601,6 @@
     ]
    },
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 12: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -99096,13 +98610,6 @@
     "line 74: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-198"
-     ],
-     "path": "sdb/duck/prepared/prepared_statistics_optimization.test"
-    },
     {
      "dest": "duck",
      "lines": [
@@ -99122,9 +98629,16 @@
       "200-232"
      ],
      "path": "any/duck/prepared/prepared_statistics_optimization.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-198"
+     ],
+     "path": "sdb/duck/prepared/prepared_statistics_optimization.test"
     }
    ],
-   "why": "split: sdb 48 records, duck 37 records"
+   "why": "split: duck 38 records, sdb 49 records"
   },
   "prepared/prepared_update.test": {
    "area": "*",
@@ -99508,8 +99022,7 @@
    "edits": [
     "line 5: `require json`: serened links json, dropped",
     "line 7: `require no_vector_verification`: a DuckDB test configuration, dropped",
-    "line 13: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 16: `threads`: a DuckDB test configuration, dropped"
+    "line 13: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -99526,11 +99039,8 @@
     "test/sql/table_function/files/*.txt"
    ],
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 58: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 63: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 83: `threads`: a DuckDB test configuration, dropped",
-    "line 91: `threads`: a DuckDB test configuration, dropped",
     "line 151: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 169: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 177: `debug_force_external`: a DuckDB test configuration, dropped",
@@ -99555,7 +99065,6 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require tpch`: serened links tpch, dropped",
-    "line 71: `threads`: a DuckDB test configuration, dropped",
     "line 74: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -100174,9 +99683,7 @@
   "sample/reservoir_testing_percentage.test_slow": {
    "area": "sample/*",
    "blob": "c737e4e39fff603c4563fdfb82fe8db83e563c71",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -100188,9 +99695,7 @@
   "sample/reservoir_testing_percentage_2.test_slow": {
    "area": "sample/*",
    "blob": "3298570f673e51462bba0731038c03523a4cdacd",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -100202,9 +99707,7 @@
   "sample/reservoir_testing_rows_value.test_slow": {
    "area": "sample/*",
    "blob": "ee304c1de7ba056270c10d00e8f37cbb6e5f95c0",
-   "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -100230,10 +99733,7 @@
   "sample/same_seed_same_sample.test_slow": {
    "area": "sample/*",
    "blob": "15909dcb2c0cac13e9ede2cc61e682225d7fdaf6",
-   "edits": [
-    "line 12: `threads`: a DuckDB test configuration, dropped",
-    "line 33: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -100268,7 +99768,6 @@
    "area": "sample/*",
    "blob": "080ae663dae85587d5bdefc34a665f418b4a9a19",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
    ],
    "parts": [
@@ -100300,9 +99799,7 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 20: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 28: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 33: `threads`: a DuckDB test configuration, dropped",
-    "line 39: `threads`: a DuckDB test configuration, dropped"
+    "line 28: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently"
    ],
    "parts": [
     {
@@ -101017,7 +100514,6 @@
    "area": "*",
    "blob": "9a6bc02580138ee8bc4fbe5738eac210ec0c017d",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -101313,7 +100809,6 @@
    "area": "*",
    "blob": "e5a7cd2c9d44fe00495da095b654da19e50a4557",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -102172,63 +101667,6 @@
    "area": "*",
    "blob": "33996e1b9e9ec7542cd6372c83d7e5756dbba9bc",
    "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 16,
-      "reference": [
-       "192"
-      ],
-      "source": [
-       "42"
-      ],
-      "sql": "SHOW threads"
-     },
-     {
-      "kind": "values",
-      "line": 22,
-      "reference": [
-       "192"
-      ],
-      "source": [
-       "42"
-      ],
-      "sql": "SHOW \"threads\""
-     },
-     {
-      "kind": "values",
-      "line": 27,
-      "reference": [
-       "192"
-      ],
-      "source": [
-       "42"
-      ],
-      "sql": "SHOW THREADS"
-     },
-     {
-      "kind": "values",
-      "line": 88,
-      "reference": [
-       "192"
-      ],
-      "source": [
-       "42"
-      ],
-      "sql": "SHOW threads"
-     },
-     {
-      "kind": "values",
-      "line": 159,
-      "reference": [
-       "192"
-      ],
-      "source": [
-       "42"
-      ],
-      "sql": "SHOW threads"
-     }
-    ],
     "pg": [
      {
       "kind": "error",
@@ -102272,13 +101710,23 @@
     ]
    },
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 33: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 68: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 75: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 117: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-37",
+      "45-59",
+      "67-91",
+      "109-121",
+      "129-165"
+     ],
+     "path": "any/duck/show_select/show_settings.test"
+    },
     {
      "dest": "pg",
      "lines": [
@@ -102290,20 +101738,9 @@
       "141-147"
      ],
      "path": "any/pg/duckdb/show_select/show_settings.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-37",
-      "45-59",
-      "67-91",
-      "109-121",
-      "129-165"
-     ],
-     "path": "any/duck/show_select/show_settings.test"
     }
    ],
-   "why": "split: pg 8 records, duck 22 records"
+   "why": "split: duck 23 records, pg 8 records"
   },
   "show_select/show_settings_extension.test": {
    "area": "*",
@@ -102322,10 +101759,7 @@
   "show_select/summarize_subquery.test": {
    "area": "*",
    "blob": "d02e9d83e0b44f7a85365fe4cc27de8ec404f825",
-   "edits": [
-    "line 18: `threads`: a DuckDB test configuration, dropped",
-    "line 32: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -102784,7 +102218,6 @@
    "blob": "f9e05cfbb2ed7e45c39caa2cf25ead79f8a5c06b",
    "edits": [
     "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 124: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -102799,12 +102232,13 @@
     {
      "dest": "sdb",
      "lines": [
+      "1-9",
       "82-152"
      ],
      "path": "sdb/duck/sql_export/correlated_metadata.test"
     }
    ],
-   "why": "split: duck 25 records, sdb 12 records"
+   "why": "split: duck 26 records, sdb 13 records"
   },
   "sql_export/correlated_sql_export.test": {
    "area": "sql_export/*",
@@ -102837,7 +102271,7 @@
    "area": "sql_export/*",
    "blob": "e6558f614c3aac1bf64d01ab721df4b0c9f2f2df",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
+    "line 5: `threads` is a server-wide setting in serened: the file runs on a server of its own",
     "line 200: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 217: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 248: `debug_verify_statement`: a DuckDB test configuration, dropped",
@@ -102851,11 +102285,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/sql_export/cte_result_matrices.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/sql_export/cte_result_matrices.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "sql_export/empty_aggregate_state.test": {
    "area": "sql_export/*",
@@ -103156,7 +102590,6 @@
    "blob": "c1c6fbbc124bdb3f4b1e55f59a9a63d47abc6858",
    "edits": [
     "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 22: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: `debug_verify_serializer`: a DuckDB test configuration, dropped",
@@ -103206,8 +102639,7 @@
     ]
    },
    "edits": [
-    "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -103220,12 +102652,13 @@
     {
      "dest": "duck",
      "lines": [
+      "1-9",
       "66-375"
      ],
      "path": "any/duck/sql_export/mark_results.test"
     }
    ],
-   "why": "split: sdb 11 records, duck 49 records"
+   "why": "split: sdb 12 records, duck 50 records"
   },
   "sql_export/mark_strategies.test": {
    "area": "sql_export/*",
@@ -103334,7 +102767,6 @@
    "area": "sql_export/*",
    "blob": "c1d1ae19b9253c998c6c727be00e6fc491150424",
    "edits": [
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 35: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 54: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 73: `debug_verify_statement`: a DuckDB test configuration, dropped",
@@ -103365,7 +102797,6 @@
    "blob": "bae283fbfa6f19b930b62941ca0391836b5c56ad",
    "edits": [
     "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 49: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 61: `default_collation` is a server-wide setting in serened: the file runs on a server of its own",
     "line 66: `debug_verify_serializer`: a DuckDB test configuration, dropped",
@@ -103533,7 +102964,6 @@
    "edits": [
     "line 6: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 8: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 19: `debug_verify_serializer`: a DuckDB test configuration, dropped",
     "line 24: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 38: `debug_verify_serializer`: a DuckDB test configuration, dropped",
@@ -103571,9 +103001,7 @@
   "sql_export/recursive_payload_types.test": {
    "area": "sql_export/*",
    "blob": "de1175b0f541080ca320b4fc0143a79a1744e6c0",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -103587,7 +103015,6 @@
    "blob": "9138b994fb6ece4c91c12a6840ca0cb8cdffba8f",
    "edits": [
     "line 6: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 14: the expected rows are sorted as the runner sorts the rows it gets",
     "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -103682,7 +103109,6 @@
    "blob": "83bb74e2d006ce7d95c530aaeb16e8cf40bece40",
    "edits": [
     "line 5: `debug_verify_statement`: a DuckDB test configuration, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 15: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -103755,7 +103181,6 @@
     "line 415: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 418: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 418: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 429: `threads`: a DuckDB test configuration, dropped",
     "line 434: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 437: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 445: `debug_verify_statement`: a DuckDB test configuration, dropped",
@@ -103801,7 +103226,7 @@
      "path": "sdb/duck/sql_export/sampling_values.test"
     }
    ],
-   "why": "split: recovery 150 records, sdb 134 records"
+   "why": "split: recovery 152 records, sdb 136 records"
   },
   "sql_export/scalar_limit.test": {
    "area": "sql_export/*",
@@ -103931,7 +103356,6 @@
    "area": "sql_export/*",
    "blob": "8e27a3c5d1b2c141e8b0ef0cbe0a0389c1b89370",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 87: the expected error's kind is left out: serened's errors do not carry it",
     "line 48: a LIMIT or OFFSET without ORDER BY reads a common table expression: the file keeps insertion order, DuckDB's default, in each session"
    ],
@@ -103975,7 +103399,6 @@
    "area": "sql_export/*",
    "blob": "b98f4d08800a32c8f37255e8d0223174447cc647",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `default_collation` is a server-wide setting in serened: the file runs on a server of its own",
     "line 13: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -104316,7 +103739,6 @@
    "area": "*",
    "blob": "aa838cec7ddfd1467d4d217b35d47c2ad4b4e3b6",
    "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 11: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -104353,7 +103775,6 @@
    ],
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 11: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -104707,8 +104128,7 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 12: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -104725,10 +104145,8 @@
     "line 6: `load`: serened keeps the test's database itself, dropped",
     "line 8: `force_compression`: a DuckDB test configuration, dropped",
     "line 11: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 14: `threads`: a DuckDB test configuration, dropped",
     "line 37: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 39: `force_compression`: a DuckDB test configuration, dropped",
-    "line 45: `threads`: a DuckDB test configuration, dropped"
+    "line 39: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
@@ -104745,9 +104163,7 @@
     "line 6: `load`: serened keeps the test's database itself, dropped",
     "line 8: `force_compression`: a DuckDB test configuration, dropped",
     "line 11: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 14: `threads`: a DuckDB test configuration, dropped",
-    "line 43: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 48: `threads`: a DuckDB test configuration, dropped"
+    "line 43: `restart` restarts serened: each connection opens a new session on its next record"
    ],
    "parts": [
     {
@@ -105369,7 +104785,6 @@
    "blob": "ac6615f16cad28f21d5b7683517bb52ec5660358",
    "edits": [
     "line 6: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 14: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
     "line 17: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
     "line 11: ATTACH creates our database",
@@ -105395,7 +104810,6 @@
    "blob": "26e6650e48c9129032b6b127606a0d8bda334aca",
    "edits": [
     "line 6: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 14: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
     "line 17: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
     "line 11: ATTACH creates our database",
@@ -106049,7 +105463,6 @@
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require httpfs`: serened links httpfs, dropped",
     "line 8: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 16: `force_compression`: a DuckDB test configuration, dropped",
     "line 35: `force_compression`: a DuckDB test configuration, dropped",
     "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -106291,7 +105704,6 @@
    "edits": [
     "line 4: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 13: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -106300,7 +105712,7 @@
      "path": "sdb/duck/storage/compression/alp/alp_tpch.test_slow"
     }
    ],
-   "why": "29 records fail on pg; 4 records fail on duck; no good split"
+   "why": "30 records fail on pg; 4 records fail on duck; no good split"
   },
   "storage/compression/alp/alp_uncompressed_mode_regression.test_slow": {
    "area": "storage/*",
@@ -106648,7 +106060,6 @@
     "line 4: `require parquet`: serened links parquet, dropped",
     "line 6: `require httpfs`: serened links httpfs, dropped",
     "line 8: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 16: `force_compression`: a DuckDB test configuration, dropped",
     "line 35: `force_compression`: a DuckDB test configuration, dropped",
     "line 44: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -106890,7 +106301,6 @@
    "edits": [
     "line 4: `require tpch`: serened links tpch, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 13: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -106899,7 +106309,7 @@
      "path": "sdb/duck/storage/compression/alprd/alprd_tpch.test_slow"
     }
    ],
-   "why": "29 records fail on pg; 4 records fail on duck; no good split"
+   "why": "30 records fail on pg; 4 records fail on duck; no good split"
   },
   "storage/compression/alprd/alprd_uncompressed_mode_regression.test_slow": {
    "area": "storage/*",
@@ -107983,7 +107393,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 36: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -108000,7 +107409,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 25: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -108499,7 +107907,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 36: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -108516,7 +107923,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 25: `force_compression`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -109550,7 +108956,6 @@
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 7: `require no_alternative_verify`: a DuckDB test configuration, dropped",
     "line 9: `load`: serened keeps the test's database itself, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 14: `checkpoint_threshold`: a DuckDB test configuration, dropped",
     "line 63: `restart` restarts serened: each connection opens a new session on its next record",
     "line 38: inspects DuckDB's storage, left out",
@@ -109738,7 +109143,6 @@
    "area": "storage/*",
    "blob": "22cab85eb3de9e74322782fc2dd31f9d5d7507f7",
    "edits": [
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 23: `force_compression`: a DuckDB test configuration, dropped",
     "line 50: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
@@ -110684,7 +110088,6 @@
     "line 9: `require no_alternative_verify`: a DuckDB test configuration, dropped",
     "line 11: `load`: serened keeps the test's database itself, dropped",
     "line 13: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 31: `restart` restarts serened: each connection opens a new session on its next record"
    ],
    "parts": [
@@ -111064,7 +110467,6 @@
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
     "line 7: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 9: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
     "line 22: the expected error's kind is left out: serened's errors do not carry it",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: inspects DuckDB's storage, left out"
@@ -111166,8 +110568,7 @@
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
-    "line 10: `cache_local_files` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 32: `threads`: a DuckDB test configuration, dropped"
+    "line 10: `cache_local_files` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -111365,7 +110766,6 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 9: `cache_local_files` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 41: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 51: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -112378,7 +111778,6 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 11: `load`: serened keeps the test's database itself, dropped",
     "line 13: `force_compression`: a DuckDB test configuration, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 19: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -112605,9 +112004,7 @@
     "line 6: `require block_size 262144`: DuckDB's default, dropped",
     "line 8: `load`: serened keeps the test's database itself, dropped",
     "line 10: `force_compression`: a DuckDB test configuration, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 36: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 38: `threads`: a DuckDB test configuration, dropped",
     "line 42: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 26: inspects DuckDB's storage, left out",
     "line 30: inspects DuckDB's storage, left out"
@@ -112968,7 +112365,6 @@
     "line 9: `require vector_size 512`: holds for 2048, dropped",
     "line 11: `require parquet`: serened links parquet, dropped",
     "line 13: `load`: serened keeps the test's database itself, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 41: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 71: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
@@ -112994,7 +112390,6 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 11: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
     "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 31: the expected rows are sorted as the runner sorts the rows it gets",
     "line 55: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -113547,7 +112942,6 @@
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 14: `restart` restarts serened: each connection opens a new session on its next record",
     "line 16: `debug_physical_table_scan_execution_strategy` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 19: `threads`: a DuckDB test configuration, dropped",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*"
@@ -113582,11 +112976,9 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 17: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 19: `threads`: a DuckDB test configuration, dropped",
     "line 25: `storage_block_prefetch` is a server-wide setting in serened: the file runs on a server of its own",
     "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 82: `threads`: a DuckDB test configuration, dropped",
     "line 99: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
    "parts": [
@@ -113621,7 +113013,6 @@
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 10: `force_compression`: a DuckDB test configuration, dropped",
     "line 20: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 22: `threads`: a DuckDB test configuration, dropped",
     "line 28: `storage_block_prefetch` is a server-wide setting in serened: the file runs on a server of its own",
     "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -113645,7 +113036,6 @@
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
     "line 7: `require block_size 262144`: DuckDB's default, dropped",
     "line 13: `force_compression`: a DuckDB test configuration, dropped",
-    "line 30: `threads`: a DuckDB test configuration, dropped",
     "line 36: `storage_block_prefetch` is a server-wide setting in serened: the file runs on a server of its own",
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -113654,7 +113044,7 @@
     "line 9: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 23: DETACH drops our database",
     "line 9: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 9: 17 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 9-81, are left out"
+    "line 9: 18 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 9-81, are left out"
    ],
    "parts": [
     {
@@ -114668,7 +114058,6 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -114690,7 +114079,6 @@
     "line 21: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 37: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 63: `threads`: a DuckDB test configuration, dropped",
     "line 80: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
    "parts": [
@@ -115724,8 +115112,7 @@
    "area": "storage/*",
    "blob": "c155bd6972ccd31907131236c5eb9d05de15343d",
    "edits": [
-    "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped"
+    "line 5: `load`: serened keeps the test's database itself, dropped"
    ],
    "parts": [
     {
@@ -116575,8 +115962,7 @@
    "edits": [
     "line 4: `require json`: serened links json, dropped",
     "line 6: `require parquet`: serened links parquet, dropped",
-    "line 8: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped"
+    "line 8: `load`: serened keeps the test's database itself, dropped"
    ],
    "parts": [
     {
@@ -116915,8 +116301,7 @@
    "blob": "f72aea5a8d858d62459427af2a87f4ba9d9e24b6",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
-    "line 14: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 10: `threads` is a server-wide setting in serened: the file runs on a server of its own",
     "line 22: a DML query's count is checked as `statement count`",
     "line 32: a DML query's count is checked as `statement count`",
     "line 45: a DML query's count is checked as `statement count`"
@@ -116934,8 +116319,7 @@
    "blob": "3cd54093af53ffde3fef6ab88b6b93574a222fab",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
-    "line 14: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 7: `threads` is a server-wide setting in serened: the file runs on a server of its own",
     "line 25: a DML query's count is checked as `statement count`",
     "line 40: a DML query's count is checked as `statement count`"
    ],
@@ -117990,7 +117374,6 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 16: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 18: `threads`: a DuckDB test configuration, dropped",
     "line 21: `debug_skip_checkpoint_on_commit`: a DuckDB test configuration, dropped",
     "line 24: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
     "line 45: `restart` restarts serened: each connection opens a new session on its next record",
@@ -119197,9 +118580,7 @@
   "subquery/lateral/lateral_domain_join_filter_semantics.test": {
    "area": "*",
    "blob": "f2de069806dc318fed08e88b66ac52ecceae0d90",
-   "edits": [
-    "line 8: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -120565,7 +119946,6 @@
    "blob": "832b3cf1df01cef53c3bac516bba582adfd91ed9",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
@@ -121244,7 +120624,6 @@
    "area": "table_function/*",
    "blob": "3ef7c70924aea5e2cea5c9b5b4a2fd07cbb56733",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 16: inspects DuckDB's storage, left out",
     "line 26: inspects DuckDB's storage, left out"
    ],
@@ -121293,7 +120672,6 @@
    "area": "table_function/*",
    "blob": "bf474301519b2f5a7a228858e2411f9c1e6279fb",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 31: inspects DuckDB's storage, left out"
    ],
    "parts": [
@@ -124003,7 +123381,6 @@
    "blob": "7996cc9078ad63d99066d6ee2c4d38d995f5429c",
    "edits": [
     "line 5: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: ATTACH creates our database",
     "line 10: creates databases, which are server-wide: the file runs on a server of its own"
    ],
@@ -124020,7 +123397,6 @@
    "blob": "38adb18f4a32509779517f8c74eb1a7b7c0812cb",
    "edits": [
     "line 8: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 13: `load`: serened keeps the test's database itself, dropped",
     "line 39: `restart` restarts serened: each connection opens a new session on its next record",
     "line 15: ATTACH creates our database",
@@ -124039,9 +123415,7 @@
   "topn/test_top_n_nulls_large.test_slow": {
    "area": "*",
    "blob": "8a6556ae16fb3b1bbf9d8e425bc58b3a495a7407",
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -124082,7 +123456,6 @@
    "blob": "e69b5e290ccd175f39044df7d519831e8aecfddc",
    "edits": [
     "line 9: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 14: `load`: serened keeps the test's database itself, dropped",
     "line 138: `restart` restarts serened: each connection opens a new session on its next record",
     "line 16: ATTACH creates our database",
@@ -124144,7 +123517,6 @@
    "area": "*",
    "blob": "b910fcc9915b7423388b5708e0505fb7a93c2bb3",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 11: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -124203,7 +123575,6 @@
    "blob": "2b9addfe7a9a53faa287a579e1caf8d0bd1a09ce",
    "edits": [
     "line 8: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 32: `threads`: a DuckDB test configuration, dropped",
     "line 10: ATTACH creates our database",
     "line 10: creates databases, which are server-wide: the file runs on a server of its own",
     "line 41: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
@@ -124219,9 +123590,7 @@
   "topn/top_n_parallel_bound.test": {
    "area": "*",
    "blob": "757cf3d1879b4fe726eb54a9825a75a804384f0e",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -124235,7 +123604,6 @@
    "blob": "285465d66f64d2325b083d8245c6c51e5fe47e64",
    "edits": [
     "line 9: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 70: `threads`: a DuckDB test configuration, dropped",
     "line 11: ATTACH creates our database",
     "line 52: ATTACH creates our database",
     "line 58: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
@@ -124257,7 +123625,6 @@
    "blob": "3adef869e7bba5a3ad81ac64c5715fd2d6a90070",
    "edits": [
     "line 16: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 18: `threads`: a DuckDB test configuration, dropped",
     "line 191: the expected error's kind is left out: serened's errors do not carry it",
     "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
@@ -124281,7 +123648,7 @@
      "path": "sdb/duck/topn/topn_dynamic_filter_cast.test"
     }
    ],
-   "why": "split: duck 9 records, sdb 31 records"
+   "why": "split: duck 10 records, sdb 32 records"
   },
   "topn/topn_nulls_first.test": {
    "area": "*",
@@ -124371,7 +123738,6 @@
    "edits": [
     "line 5: `require tpcds`: serened links tpcds, dropped",
     "line 7: `require tpch`: serened links tpch, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 44: ATTACH creates our database",
     "line 44: creates databases, which are server-wide: the file runs on a server of its own"
    ],
@@ -125094,7 +124460,6 @@
     "line 5: `set variable sf`: substituted with its value",
     "line 7: `include test/sql/tpch/tpch_setup.test_template` is inlined",
     "line 1: `require tpch`: serened links tpch, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 12: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 48: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 48: the expected rows are sorted as the runner sorts the rows it gets"
@@ -125156,7 +124521,6 @@
    "blob": "7715df18411b6ea617b0a1bcaba51684f1730bbd",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -125241,7 +124605,6 @@
    ],
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 10: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -126367,8 +125730,7 @@
     "line 9: `require no_force_storage`: a DuckDB test configuration, dropped",
     "line 11: `require vector_size 2048`: holds for 2048, dropped",
     "line 13: `debug_skip_checkpoint_on_commit`: a DuckDB test configuration, dropped",
-    "line 16: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 19: `threads`: a DuckDB test configuration, dropped"
+    "line 16: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -126387,8 +125749,7 @@
     "line 9: `require no_force_storage`: a DuckDB test configuration, dropped",
     "line 11: `require vector_size 2048`: holds for 2048, dropped",
     "line 13: `debug_skip_checkpoint_on_commit`: a DuckDB test configuration, dropped",
-    "line 16: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 19: `threads`: a DuckDB test configuration, dropped"
+    "line 16: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -131739,9 +131100,7 @@
   "types/hugeint/test_hugeint_aggregates.test": {
    "area": "*",
    "blob": "d4983fe3523648b9de4029e5fed4fd8b41884b15",
-   "edits": [
-    "line 26: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -134098,9 +133457,7 @@
   "types/nested/list/internal_issue_2457.test": {
    "area": "*",
    "blob": "40b35762d61e5be169ebae40090de4697fd540a2",
-   "edits": [
-    "line 6: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -134465,7 +133822,6 @@
    "blob": "851e4a590eb5ef7e104cd97ae3cba51a100e183e",
    "edits": [
     "line 5: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 29: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 41: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -135163,9 +134519,7 @@
   "types/nested/struct/struct_aggregates.test": {
    "area": "*",
    "blob": "eabc87ade79a5357a659f3a87e6e467433adf6de",
-   "edits": [
-    "line 40: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -138500,9 +137854,7 @@
   "types/uhugeint/test_uhugeint_aggregates.test": {
    "area": "*",
    "blob": "4af4406344032f01bf04e6282636d9a3e39110d4",
-   "edits": [
-    "line 26: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -139898,7 +139250,6 @@
    },
    "edits": [
     "line 6: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 33: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 21: inspects DuckDB's storage, left out",
@@ -139929,7 +139280,7 @@
     {
      "dest": "pg",
      "lines": [
-      "1-15",
+      "12-15",
       "24-27",
       "52-54",
       "59-60",
@@ -139948,7 +139299,7 @@
      "path": "any/pg/duckdb/update/compact_update_allocation.test"
     }
    ],
-   "why": "split: duck 54 records, sdb 6 records, pg 38 records"
+   "why": "split: duck 55 records, sdb 7 records, pg 38 records"
   },
   "update/force_update_to_del_and_insert.test": {
    "area": "*",
@@ -142163,8 +141514,7 @@
    "blob": "5ceea5af1d337d4dc3cd234f5b9656a7cd88fcf8",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 10: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 18: `threads`: a DuckDB test configuration, dropped"
+    "line 10: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -142501,7 +141851,6 @@
    "area": "*",
    "blob": "8ea6b22f63a1b9d24df6ebe3b62c8bcb0bc91561",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 30: `set seed` runs setseed()"
    ],
@@ -142517,7 +141866,6 @@
    "area": "*",
    "blob": "6a4d59c9e3fdf2a74fb8aefe7e10d79c98382427",
    "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped",
     "line 8: `verify_parallelism`: a DuckDB test configuration, dropped"
    ],
    "parts": [
@@ -142546,9 +141894,7 @@
    "data": [
     "test/sql/window/walmart.csv.gz"
    ],
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -143150,8 +142496,7 @@
    "area": "*",
    "blob": "6f7338e6e84da6b6dfe2bc3e2c6020db72501451",
    "edits": [
-    "line 135: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 202: `threads`: a DuckDB test configuration, dropped"
+    "line 135: `default_null_order` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -143235,8 +142580,7 @@
    "blob": "510df710aace35ea2a0454668d60685dde7f871b",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 10: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 26: `threads`: a DuckDB test configuration, dropped"
+    "line 10: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -143337,9 +142681,7 @@
   "window/test_window_finalize_race.test": {
    "area": "*",
    "blob": "309a7dcba220f084a11c71662069f14652600b02",
-   "edits": [
-    "line 16: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -143415,9 +142757,7 @@
   "window/test_window_repartition.test_slow": {
    "area": "*",
    "blob": "6222bd88be2583bd818fb0c88f2c7265411b04ae",
-   "edits": [
-    "line 5: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -143443,7 +142783,6 @@
    "blob": "5fdba686bdeb6ce5d1f4615bd770b4da1ed865e8",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 13: `verify_parallelism`: a DuckDB test configuration, dropped",
     "line 24: `debug_force_external`: a DuckDB test configuration, dropped",
     "line 86: `debug_force_external`: a DuckDB test configuration, dropped"
@@ -143526,9 +142865,7 @@
    "data": [
     "test/sql/window/walmart.csv.gz"
    ],
-   "edits": [
-    "line 11: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",
@@ -143572,7 +142909,6 @@
    "blob": "2ec5318f07621eb9b83d24125ac542fbd3e7b018",
    "edits": [
     "line 5: `require 64bit`: a DuckDB test configuration, dropped",
-    "line 7: `threads`: a DuckDB test configuration, dropped",
     "line 19: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -143638,9 +142974,7 @@
    "data": [
     "data/csv/issue_16098.csv"
    ],
-   "edits": [
-    "line 6: `threads`: a DuckDB test configuration, dropped"
-   ],
+   "edits": [],
    "parts": [
     {
      "dest": "duck",

@@ -2501,8 +2501,7 @@
    "area": "*",
    "blob": "fa3c593d2033c2179c95199c9c7c4de507a98d4c",
    "edits": [
-    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 10: `threads`: a DuckDB test configuration, dropped"
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
@@ -2616,8 +2615,7 @@
    "area": "*",
    "blob": "0eb55e6db64bedb693475250d92b85a2ca3eaeff",
    "edits": [
-    "line 9: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 11: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
@@ -2646,8 +2644,7 @@
    "area": "*",
    "blob": "f965d1746b6c6b23a5d60da21a7936e7b04003b9",
    "edits": [
-    "line 8: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 10: `threads`: a DuckDB test configuration, dropped"
+    "line 8: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
@@ -2691,16 +2688,27 @@
    "blob": "d1150752768bbf2a4db24d84430692d4ffb64d9a",
    "edits": [
     "line 13: `require spatial`: serened links spatial, DuckDB loads it",
-    "line 15: `threads`: a DuckDB test configuration, dropped",
     "line 50: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
+     "dest": "duck",
+     "lines": [
+      "1-48",
+      "67-71",
+      "79-104"
+     ],
+     "path": "any/duck/duckdb_spatial/join/spatial_join_outer_split_batch.test"
+    },
+    {
      "dest": "sdb",
+     "lines": [
+      "1-77"
+     ],
      "path": "sdb/duck/duckdb_spatial/join/spatial_join_outer_split_batch.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: duck 13 records, sdb 14 records"
   },
   "join/spatial_join_predicates.test": {
    "area": "*",

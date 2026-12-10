@@ -1226,7 +1226,6 @@
     "line 467: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 473: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 483: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 517: `threads`: a DuckDB test configuration, dropped",
     "line 520: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 526: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 536: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -4745,7 +4744,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 87: `threads`: a DuckDB test configuration, dropped",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
@@ -5479,7 +5477,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 13: `require icu`: serened links icu, dropped",
     "line 15: `require core_functions`: serened links core_functions, dropped",
-    "line 18: `threads`: a DuckDB test configuration, dropped",
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 85: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 117: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -5532,7 +5529,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 28: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 35: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 58: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -6507,7 +6503,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 32: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 62: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 68: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -7066,7 +7061,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 50: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 56: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -7142,8 +7136,7 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 15: `threads`: a DuckDB test configuration, dropped"
+    "line 9: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -7656,7 +7649,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
     "line 11: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 30: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 37: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 44: the expected error names only its kind, which serened's errors do not carry: any error",
@@ -7857,7 +7849,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
     "line 13: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 18: `threads`: a DuckDB test configuration, dropped",
     "line 28: the expected error's kind is left out: serened's errors do not carry it",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -7937,7 +7928,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 10: `require icu`: serened links icu, dropped",
     "line 12: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 53: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 59: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
@@ -8324,7 +8314,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 55: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 73: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 83: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -8763,7 +8752,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 34: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: a DML query's count is checked as `statement count`",
     "line 71: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -8791,7 +8779,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 35: a DML query's count is checked as `statement count`",
     "line 63: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 69: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -8818,7 +8805,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 33: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: a DML query's count is checked as `statement count`",
     "line 74: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -8846,7 +8832,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 10: `threads`: a DuckDB test configuration, dropped",
     "line 34: a DML query's count is checked as `statement count`",
     "line 62: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 68: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -8872,7 +8857,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 80: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 84: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -8896,7 +8880,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -8920,7 +8903,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 76: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 80: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -8944,7 +8926,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -8992,7 +8973,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 11: `preserve_insertion_order` is a server-wide setting in serened: the file runs on a server of its own",
     "line 25: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 40: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -9203,7 +9183,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 14: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 37: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 51: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -9242,7 +9221,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 13: `threads`: a DuckDB test configuration, dropped",
     "line 16: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 49: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 66: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -9357,10 +9335,8 @@
     "line 96: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 114: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 124: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 184: `threads`: a DuckDB test configuration, dropped",
     "line 206: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 216: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 259: `threads`: a DuckDB test configuration, dropped"
+    "line 216: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
    ],
    "parts": [
     {
@@ -10276,7 +10252,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 11: `require json`: serened links json, dropped",
-    "line 155: `threads`: a DuckDB test configuration, dropped",
     "line 402: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own",
     "line 402: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
@@ -10408,7 +10383,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10436,7 +10410,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `require icu`: serened links icu, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -10459,7 +10432,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10485,7 +10457,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 31: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 44: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10513,7 +10484,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `require icu`: serened links icu, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -10536,7 +10506,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 33: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 53: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 59: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10561,7 +10530,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10589,7 +10557,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `require icu`: serened links icu, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -10612,7 +10579,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 23: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 34: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 37: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10637,7 +10603,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 23: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10662,7 +10627,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 36: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10686,7 +10650,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 64: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10712,7 +10675,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10736,7 +10698,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10760,7 +10721,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10784,7 +10744,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10808,7 +10767,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 26: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10832,7 +10790,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 26: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10856,7 +10813,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 48: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -10882,7 +10838,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 43: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10906,7 +10861,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10930,7 +10884,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 8: `threads`: a DuckDB test configuration, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10955,7 +10908,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 35: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 38: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
@@ -10979,7 +10931,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -11007,7 +10958,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `require icu`: serened links icu, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -11030,7 +10980,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -11055,7 +11004,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 9: `threads`: a DuckDB test configuration, dropped",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -11081,7 +11029,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
-    "line 16: `threads`: a DuckDB test configuration, dropped",
     "line 31: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 44: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -11109,7 +11056,6 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `require icu`: serened links icu, dropped",
-    "line 20: `threads`: a DuckDB test configuration, dropped",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -11771,7 +11717,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 12: `threads`: a DuckDB test configuration, dropped",
     "line 59: the expected error names only its kind, which serened's errors do not carry: any error",
     "creates a secret, which is server-wide in serened: the file runs on a server of its own"
    ],
@@ -12130,7 +12075,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 34: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 72: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -12573,7 +12517,6 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 11: `threads`: a DuckDB test configuration, dropped",
     "line 32: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 60: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
@@ -12873,8 +12816,7 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
-    "line 11: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 20: `threads`: a DuckDB test configuration, dropped"
+    "line 11: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
@@ -12898,7 +12840,6 @@
     "line 8: `require icu`: serened links icu, dropped",
     "line 10: `require core_functions`: serened links core_functions, dropped",
     "line 13: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 22: `threads`: a DuckDB test configuration, dropped",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
    ],
    "parts": [
@@ -15669,10 +15610,6 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require json`: serened links json, dropped",
     "line 240: `verify_parallelism`: a DuckDB test configuration, dropped",
-    "line 245: `threads`: a DuckDB test configuration, dropped",
-    "line 292: `threads`: a DuckDB test configuration, dropped",
-    "line 305: `threads`: a DuckDB test configuration, dropped",
-    "line 382: `threads`: a DuckDB test configuration, dropped",
     "line 458: `iceberg_equality_delete_fast_filter` is a server-wide setting in serened: the file runs on a server of its own",
     "line 481: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 535: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -15681,9 +15618,7 @@
     "line 609: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 650: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 656: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 784: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 855: `threads`: a DuckDB test configuration, dropped",
-    "line 886: `threads`: a DuckDB test configuration, dropped"
+    "line 784: DuckDB's duckdb_* system functions are serened's sdb_*"
    ],
    "parts": [
     {
