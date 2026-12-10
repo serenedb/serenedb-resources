@@ -114,7 +114,8 @@
     "line 9: `require-env AZ_TEMP_DIR`: holds as in today's CI, dropped",
     "line 11: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
     "line 20: a DML query's count is checked as `statement count`",
-    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 20: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -132,7 +133,8 @@
     "line 7: `require parquet`: serened links parquet, dropped",
     "line 9: `require-env AZ_TEMP_DIR`: holds as in today's CI, dropped",
     "line 11: `require-env AZURE_STORAGE_CONNECTION_STRING`: holds as in today's CI, dropped",
-    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "line 13: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 26: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {

@@ -112,7 +112,8 @@
     "line 58: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 63: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 12: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 22: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -130,7 +131,8 @@
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 102: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 14: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -147,7 +149,8 @@
     "attaches the postgresscanner database without `require-env`: needs the postgres service",
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 15: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -164,7 +167,8 @@
     "attaches the postgresscanner database without `require-env`: needs the postgres service",
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 14: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -181,7 +185,8 @@
     "attaches the postgresscanner database without `require-env`: needs the postgres service",
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 17: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -199,7 +204,8 @@
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 14: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 20: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -216,7 +222,8 @@
     "attaches the postgresscanner database without `require-env`: needs the postgres service",
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 14: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1263,7 +1270,8 @@
     "line 109: the expected error's kind is left out: serened's errors do not carry it",
     "line 128: ATTACH creates our database",
     "line 128: creates databases, which are server-wide: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 47: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2413,7 +2421,8 @@
     "line 39: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 39: the expected rows are sorted as the runner sorts the rows it gets",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 22: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3634,7 +3643,8 @@
     "line 33: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 78: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3656,6 +3666,7 @@
     "line 56: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
     "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 15: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session",
     "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -3674,7 +3685,8 @@
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
     "line 54: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 27: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3698,6 +3710,7 @@
     "line 133: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 9: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
     "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 25: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session",
     "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [

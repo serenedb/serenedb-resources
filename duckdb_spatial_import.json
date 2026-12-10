@@ -2092,6 +2092,7 @@
    "edits": [
     "line 5: `require spatial`: serened links spatial, DuckDB loads it",
     "line 7: `require parquet`: serened links parquet, dropped",
+    "line 15: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session",
     "line 25: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -2100,7 +2101,7 @@
      "path": "sdb/duck/duckdb_spatial/geometry/st_predicate_filter_pushdown.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "checks query plans"
   },
   "geometry/st_removerepeatedlines.test": {
    "area": "*",

@@ -274,7 +274,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `require json`: serened links json, dropped"
+    "line 7: `require json`: serened links json, dropped",
+    "line 9: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -293,7 +294,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `require json`: serened links json, dropped"
+    "line 7: `require json`: serened links json, dropped",
+    "line 9: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -311,7 +313,8 @@
     "line 1: `require avro`: serened links avro, dropped",
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 7: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -697,7 +700,8 @@
     "line 319: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 335: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 361: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 370: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 370: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 195: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1122,7 +1126,8 @@
     "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 105: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 111: `debug_verification_mode`: a DuckDB test configuration, dropped",
-    "line 114: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+    "line 114: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 67: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1251,7 +1256,8 @@
     "line 1030: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 1033: the expected error's kind is left out: serened's errors do not carry it",
     "line 1038: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 1046: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 1046: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 470: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1671,7 +1677,8 @@
     "line 8: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
     "line 37: the expected error's kind is left out: serened's errors do not carry it",
     "line 43: the expected error's kind is left out: serened's errors do not carry it",
-    "line 49: the expected error's kind is left out: serened's errors do not carry it"
+    "line 49: the expected error's kind is left out: serened's errors do not carry it",
+    "line 59: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1725,7 +1732,8 @@
     "line 8: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 59: the expected error's kind is left out: serened's errors do not carry it"
+    "line 59: the expected error's kind is left out: serened's errors do not carry it",
+    "line 47: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1825,7 +1833,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 12: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
     "line 38: the expected error's kind is left out: serened's errors do not carry it",
-    "line 99: the expected error's kind is left out: serened's errors do not carry it"
+    "line 99: the expected error's kind is left out: serened's errors do not carry it",
+    "line 64: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1922,7 +1931,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 12: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 12: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 62: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2102,7 +2112,8 @@
     "line 49: the expected error's kind is left out: serened's errors do not carry it",
     "line 55: the expected error's kind is left out: serened's errors do not carry it",
     "line 61: the expected error's kind is left out: serened's errors do not carry it",
-    "line 98: the expected error's kind is left out: serened's errors do not carry it"
+    "line 98: the expected error's kind is left out: serened's errors do not carry it",
+    "line 69: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2216,7 +2227,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
     "line 46: the expected error's kind is left out: serened's errors do not carry it",
-    "line 52: the expected error's kind is left out: serened's errors do not carry it"
+    "line 52: the expected error's kind is left out: serened's errors do not carry it",
+    "line 60: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2334,7 +2346,8 @@
     "line 159: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 190: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 202: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 45: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2404,7 +2417,8 @@
     "line 104: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 116: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 128: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 174: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2507,7 +2521,8 @@
     "line 72: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 91: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 110: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 139: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+    "line 139: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 139: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2732,7 +2747,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 116: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3398,7 +3414,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 43: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3579,7 +3596,8 @@
     "line 26: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 79: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 85: `debug_verification_mode`: a DuckDB test configuration, dropped",
-    "line 88: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+    "line 88: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 41: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3796,7 +3814,8 @@
     "line 71: the expected error's kind is left out: serened's errors do not carry it",
     "line 81: the expected error's kind is left out: serened's errors do not carry it",
     "line 174: the expected error's kind is left out: serened's errors do not carry it",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 121: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -3916,7 +3935,8 @@
     "line 15: `require httpfs`: serened links httpfs, dropped",
     "line 102: `restart` of an in-memory database, dropped",
     "line 105: DuckDB's `memory` catalog is the file's database",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 74: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -4766,7 +4786,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `include test/sql/local/catalog_test_config_setup/catalog_agnostic/setup/partitioned_smoke.test_setup` is inlined",
-    "line 14: `logging_level` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 14: `logging_level` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 17: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -4789,7 +4810,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 29: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -5090,7 +5112,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 28: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 28: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -5114,7 +5137,8 @@
     "line 25: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 54: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 57: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 54: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -6510,7 +6534,8 @@
     "line 91: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 114: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 140: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 81: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -7066,7 +7091,8 @@
     "line 56: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 65: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 75: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 65: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -7115,7 +7141,8 @@
     "line 53: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 80: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 101: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 142: the expected error's kind is left out: serened's errors do not carry it"
+    "line 142: the expected error's kind is left out: serened's errors do not carry it",
+    "line 53: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -7578,7 +7605,8 @@
     "line 519: the expected error's kind is left out: serened's errors do not carry it",
     "line 543: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 543: the expected rows are sorted as the runner sorts the rows it gets",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 74: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -7724,7 +7752,8 @@
     "line 47: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 135: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 201: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 454: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+    "line 454: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 126: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8318,7 +8347,8 @@
     "line 73: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 83: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 93: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 83: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8602,7 +8632,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `require tpch`: serened links tpch, dropped",
     "line 12: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "line 14: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 14: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 26: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8758,7 +8789,8 @@
     "line 81: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 94: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 126: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 81: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8784,7 +8816,8 @@
     "line 69: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 79: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 99: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 69: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8811,7 +8844,8 @@
     "line 80: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 92: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 118: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 80: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8836,7 +8870,8 @@
     "line 62: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 68: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 78: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 68: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -8977,7 +9012,8 @@
     "line 25: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 40: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 69: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "line 84: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off"
+    "line 84: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
+    "line 40: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -9005,7 +9041,8 @@
     "line 83: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 94: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 101: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 112: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 112: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 26: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10149,7 +10186,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 11: `require json`: serened links json, dropped",
     "line 22: DuckDB's `memory` catalog is the file's database",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 133: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10386,7 +10424,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10435,7 +10474,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10460,7 +10500,8 @@
     "line 31: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 44: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 47: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10509,7 +10550,8 @@
     "line 33: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 53: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 59: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 59: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10533,7 +10575,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10582,7 +10625,8 @@
     "line 23: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 34: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 37: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 37: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10606,7 +10650,8 @@
     "line 23: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10629,7 +10674,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 36: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 39: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 39: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10654,7 +10700,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 64: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 67: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10677,7 +10724,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10700,7 +10748,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10723,7 +10772,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10746,7 +10796,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10769,7 +10820,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 26: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 29: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10792,7 +10844,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 26: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 29: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 29: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10817,7 +10870,8 @@
     "line 42: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 48: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 57: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 57: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10840,7 +10894,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 43: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 46: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10863,7 +10918,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10886,7 +10942,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 27: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 30: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10910,7 +10967,8 @@
     "line 8: `require icu`: serened links icu, dropped",
     "line 35: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 38: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 38: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10934,7 +10992,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -10983,7 +11042,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -11007,7 +11067,8 @@
     "line 30: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 46: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 52: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 52: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -11032,7 +11093,8 @@
     "line 31: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 44: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 47: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 47: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -11669,7 +11731,8 @@
     "line 1: `require avro`: serened links avro, dropped",
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 41: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -11813,7 +11876,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 13: `iceberg_use_metadata_log` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 13: `iceberg_use_metadata_log` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 51: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -11887,7 +11951,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 15: `iceberg_use_metadata_log` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 15: `iceberg_use_metadata_log` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 46: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -12084,7 +12149,8 @@
     "line 106: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 129: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 155: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 96: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -12524,7 +12590,8 @@
     "line 71: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 84: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
     "line 94: an unbound identifier as a table function's argument is the string DuckDB made of it: serened turns that deprecated conversion off",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 84: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -12546,7 +12613,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `include test/sql/local/catalog_test_config_setup/catalog_agnostic/setup/partitioned_smoke.test_setup` is inlined",
-    "line 14: `logging_level` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 14: `logging_level` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 17: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -12681,7 +12749,8 @@
     "line 12: `require core_functions`: serened links core_functions, dropped",
     "line 15: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
     "line 37: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 110: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 110: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 37: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -13183,7 +13252,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 8: `require icu`: serened links icu, dropped",
-    "line 10: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 10: `default_transaction_invalidation_policy` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 17: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -13262,7 +13332,8 @@
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 36: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -13498,7 +13569,8 @@
     "line 9: `require json`: serened links json, dropped",
     "line 55: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 29: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -13839,7 +13911,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 22: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 22: the expected rows are sorted as the runner sorts the rows it gets"
+    "line 22: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 15: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -14186,7 +14259,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 13: `require-env DUCKDB_ICEBERG_HAVE_GENERATED_DATA`: holds as in today's CI, dropped",
     "line 17: ATTACH creates our database",
-    "line 17: creates databases, which are server-wide: the file runs on a server of its own"
+    "line 17: creates databases, which are server-wide: the file runs on a server of its own",
+    "line 27: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -14343,7 +14417,8 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require json`: serened links json, dropped",
-    "line 15: the expected error's kind is left out: serened's errors do not carry it"
+    "line 15: the expected error's kind is left out: serened's errors do not carry it",
+    "line 9: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -14396,7 +14471,8 @@
     "line 7: `require json`: serened links json, dropped",
     "line 225: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 249: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 9: changes the logging, which is server-wide in serened: the file runs on a server of its own"
+    "line 9: changes the logging, which is server-wide in serened: the file runs on a server of its own",
+    "line 26: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -14418,7 +14494,8 @@
     "line 1: `require avro`: serened links avro, dropped",
     "line 3: `require parquet`: serened links parquet, dropped",
     "line 5: `require iceberg`: serened links iceberg, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 19: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -14436,7 +14513,7 @@
      "path": "sdb/duck/duckdb_iceberg/local/iceberg_scans/row_lineage_requires_v3.test"
     }
    ],
-   "why": "split: duck 2 records, sdb 1 records"
+   "why": "split: duck 3 records, sdb 2 records"
   },
   "local/iceberg_scans/scan_order_limit_pruning.test": {
    "area": "*",
@@ -14456,7 +14533,8 @@
     "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 163: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 170: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 50: changes the logging, which is server-wide in serened: the file runs on a server of its own"
+    "line 50: changes the logging, which is server-wide in serened: the file runs on a server of its own",
+    "line 73: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -15668,7 +15746,8 @@
     "line 609: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 650: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 656: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 784: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 784: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -15825,7 +15904,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 50: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 8: ATTACH creates our database",
-    "line 8: creates databases, which are server-wide: the file runs on a server of its own"
+    "line 8: creates databases, which are server-wide: the file runs on a server of its own",
+    "line 50: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {

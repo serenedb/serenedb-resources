@@ -157,7 +157,8 @@
     "`data/csv/glob/a2/a2.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/csv/glob/a3/b1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/csv/glob/i1/integer.csv` is DuckDB's own data, which the extension's tests read in today's CI",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -185,7 +186,8 @@
     "`data/csv/glob/i1/integer.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/csv/glob/a1/a1.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/csv/glob/a2/a2.csv` is DuckDB's own data, which the extension's tests read in today's CI",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -454,7 +456,8 @@
     "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 59: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 45: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -515,7 +518,8 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 17: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -548,7 +552,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 46: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 52: the expected error's kind is left out: serened's errors do not carry it",
-    "line 61: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 61: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 24: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -564,7 +569,8 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 28: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 28: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -595,6 +601,7 @@
     "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
     "`data/parquet-testing/glob/t1.parquet` is DuckDB's own data, which the extension's tests read in today's CI",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 33: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session",
     "line 157: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -620,7 +627,8 @@
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 26: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 35: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -642,7 +650,8 @@
     "line 17: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 28: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -773,7 +782,8 @@
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 23: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 20: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -796,7 +806,8 @@
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 25: `require no_vector_verification`: a DuckDB test configuration, dropped",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 34: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -827,7 +838,8 @@
     "line 97: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 105: the expected error's kind is left out: serened's errors do not carry it",
     "line 120: the expected error's kind is left out: serened's errors do not carry it",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 58: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -862,7 +874,8 @@
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 89: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 97: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 42: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -888,7 +901,8 @@
     "line 34: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 120: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 136: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 46: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -925,7 +939,8 @@
     "line 151: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 161: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 48: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 27: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -952,7 +967,8 @@
     "line 115: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 123: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 138: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 15: creates a secret, which is server-wide in serened: the file runs on a server of its own"
+    "line 15: creates a secret, which is server-wide in serened: the file runs on a server of its own",
+    "line 83: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -979,7 +995,8 @@
     "line 161: the expected error's kind is left out: serened's errors do not carry it",
     "line 180: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: creates a secret, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 45: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1006,7 +1023,8 @@
     "line 26: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "`extension/tpch/dbgen/answers/sf1/q0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`extension/tpch/dbgen/answers/sf1/q${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 37: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1031,7 +1049,8 @@
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 31: `logging_level` is a server-wide setting in serened: the file runs on a server of its own",
     "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1079,7 +1098,8 @@
     "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 30: creates a secret, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1104,6 +1124,7 @@
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 29: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 34: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session",
     "line 43: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -1133,7 +1154,8 @@
     "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`extension/tpcds/dsdgen/answers/sf0.01/${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 51: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1163,7 +1185,8 @@
     "line 28: `enable_http_metadata_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "`extension/tpch/dbgen/answers/sf0.01/q0${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
     "`extension/tpch/dbgen/answers/sf0.01/q${i}.csv` is DuckDB's own data, which the extension's tests read in today's CI",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 43: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1192,6 +1215,7 @@
     "line 23: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 35: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 30: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session",
     "line 90: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -1268,7 +1292,8 @@
     "line 22: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 34: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1296,7 +1321,8 @@
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 62: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 77: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 49: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1357,7 +1383,8 @@
     "line 21: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 23: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 59: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1383,7 +1410,8 @@
     "line 26: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 29: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 64: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1408,7 +1436,8 @@
     "line 23: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 25: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 28: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 54: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1440,7 +1469,8 @@
     "line 76: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 76: the expected rows are sorted as the runner sorts the rows it gets",
     "line 26: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 32: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1465,7 +1495,8 @@
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 118: the expected error's kind is left out: serened's errors do not carry it",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 34: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1610,7 +1641,8 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 9: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
-    "line 11: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped"
+    "line 11: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
+    "line 16: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1708,7 +1740,8 @@
     "line 67: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 75: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 86: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 89: the expected error's kind is left out: serened's errors do not carry it"
+    "line 89: the expected error's kind is left out: serened's errors do not carry it",
+    "line 20: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1764,7 +1797,8 @@
     "line 19: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 21: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 24: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 31: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1869,12 +1903,13 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require-env PYTHON_HTTP_SERVER_URL`: holds as in today's CI, dropped",
     "line 9: `require-env PYTHON_HTTP_SERVER_DIR`: holds as in today's CI, dropped",
+    "line 12: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 15: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 70: `reconnect` restarts serened: every session is new afterwards, and our tables stay",
-    "line 12: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 23: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1912,11 +1947,12 @@
     "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 17: `require-env DUCKDB_S3_ENDPOINT`: holds as in today's CI, dropped",
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
+    "line 21: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 24: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 31: changes the logging, which is server-wide in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
-    "line 21: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
-    "line 24: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 27: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1985,7 +2021,8 @@
     "line 36: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: `require httpfs`: serened links httpfs, dropped",
-    "line 51: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 51: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 14: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2147,7 +2184,8 @@
     "line 19: `require httpfs`: serened links httpfs, dropped",
     "line 21: `require parquet`: serened links parquet, dropped",
     "line 23: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 43: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2178,7 +2216,8 @@
     "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 128: the expected error's kind is left out: serened's errors do not carry it",
     "line 134: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 46: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2233,7 +2272,8 @@
     "line 72: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 77: `restart` of an in-memory database, dropped",
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 43: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2256,7 +2296,8 @@
     "line 17: `require httpfs`: serened links httpfs, dropped",
     "line 19: `require parquet`: serened links parquet, dropped",
     "line 21: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 42: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2432,9 +2473,10 @@
     "line 28: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 64: `restart` restarts serened: each connection opens a new session on its next record",
     "line 81: `restart` restarts serened: each connection opens a new session on its next record",
-    "the S3 settings DuckDB's CI took from its environment are set in each session",
     "line 83: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
-    "line 86: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 86: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 61: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2485,7 +2527,8 @@
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 14: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 32: `restart` restarts serened: each connection opens a new session on its next record"
+    "line 32: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 10: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2574,8 +2617,9 @@
     "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: `restart` restarts serened: each connection opens a new session on its next record",
     "line 32: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 38: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 38: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 13: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
