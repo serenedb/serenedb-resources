@@ -686,6 +686,7 @@
     "line 80: `threads`: a DuckDB test configuration, dropped",
     "line 83: `verify_parallelism`: a DuckDB test configuration, dropped",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 77: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session",
     "line 18: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -708,6 +709,7 @@
     "line 16: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 30: `enable_external_file_cache` is a server-wide setting in serened: the file runs on a server of its own",
     "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 33: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session",
     "line 33: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
@@ -729,7 +731,8 @@
     "line 46: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 46: the expected rows are sorted as the runner sorts the rows it gets",
     "line 61: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 61: the expected rows are sorted as the runner sorts the rows it gets"
+    "line 61: the expected rows are sorted as the runner sorts the rows it gets",
+    "line 30: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -755,7 +758,8 @@
     "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 59: the expected rows are sorted as the runner sorts the rows it gets",
     "line 77: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 84: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 31: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1331,7 +1335,8 @@
     "line 323: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 332: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 341: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 30: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1505,7 +1510,8 @@
     "line 148: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 157: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 157: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 85: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1546,7 +1552,8 @@
     "line 121: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 43: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 66: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1639,7 +1646,8 @@
    "edits": [
     "line 9: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 5: `require parquet`: serened links parquet, dropped",
-    "line 7: `require httpfs`: serened links httpfs, dropped"
+    "line 7: `require httpfs`: serened links httpfs, dropped",
+    "line 14: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -1886,15 +1894,16 @@
    "blob": "4aa11f76a92c997b62ce7b712678e94717c71914",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 9: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/httpfs/internal_issue_2490.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/httpfs/internal_issue_2490.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "json/table/internal_issue_6807.test_slow": {
    "area": "json/*",
@@ -2067,7 +2076,8 @@
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require parquet`: serened links parquet, dropped",
     "line 15: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 25: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2082,7 +2092,8 @@
    "blob": "4656bd01470deb594db97bc35402fd835a095ebd",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 7: `require parquet`: serened links parquet, dropped"
+    "line 7: `require parquet`: serened links parquet, dropped",
+    "line 26: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
@@ -2907,7 +2918,8 @@
     "line 15: `require-env AWS_SECRET_ACCESS_KEY`: holds as in today's CI, dropped",
     "line 18: `set ignore_error_messages`: a setting of DuckDB's runner, dropped",
     "line 30: the expected error's kind is left out: serened's errors do not carry it",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 30: a LIMIT or OFFSET without ORDER BY reads a file or feeds a COPY: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
