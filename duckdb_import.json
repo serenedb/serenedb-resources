@@ -5652,6 +5652,22 @@
   "alter/alter_type/test_alter_type_dependencies.test": {
    "area": "*",
    "blob": "76dc3ad4af8fa856ca3c53da6d696c29cccd5d4e",
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 48,
+      "reference": [
+       "statement error",
+       "Invalid Input Error: Values were not provided for the following parameters: 1"
+      ],
+      "source": [
+       "statement error wrong number of parameters for prepared statement"
+      ],
+      "sql": "EXECUTE v2"
+     }
+    ]
+   },
    "edits": [
     "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 38: rows without ORDER BY compare sorted: serened keeps no insertion order"
@@ -5659,10 +5675,23 @@
    "parts": [
     {
      "dest": "pg",
+     "lines": [
+      "1-45"
+     ],
      "path": "any/pg/duckdb/alter/alter_type/test_alter_type_dependencies.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "1-13",
+      "22-24",
+      "31-36",
+      "44-51"
+     ],
+     "path": "any/duck/alter/alter_type/test_alter_type_dependencies.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "split: pg 10 records, duck 8 records"
   },
   "alter/alter_type/test_alter_type_expression.test": {
    "area": "*",
@@ -11369,7 +11398,7 @@
        "statement error",
        "Invalid Input Error: Cannot read 4 bytes from memory buffer",
        "",
-       "LINE 1: FROM read_avro('<slt:ignore>/header_three_bytes.avro')"
+       "LINE 1: FROM read_avro('/home/mbkkt/interim/move-tests-work/pgref-tmp..."
       ],
       "source": [
        "statement error Incorrect Avro container file magic number"
@@ -11383,7 +11412,7 @@
        "statement error",
        "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long",
        "",
-       "LINE 1: FROM read_avro('<slt:ignore>/header_long_number.avro')"
+       "LINE 1: FROM read_avro('/home/mbkkt/interim/move-tests-work/pgref-tmp..."
       ],
       "source": [
        "statement error Avro file header has an invalid number"
@@ -11397,7 +11426,7 @@
        "statement error",
        "Invalid Input Error: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: Varint too long",
        "",
-       "LINE 1: FROM read_avro('<slt:ignore>/header_min_count.avro')"
+       "LINE 1: FROM read_avro('/home/mbkkt/interim/move-tests-work/pgref-tmp..."
       ],
       "source": [
        "statement error Avro file header has an invalid metadata count"
@@ -11411,7 +11440,7 @@
        "statement error",
        "Invalid Input Error: Cannot read file header: Cannot read map key: Cannot allocate buffer for string value",
        "",
-       "LINE 1: FROM read_avro('<slt:ignore>/header_negative_length.avro')"
+       "LINE 1: FROM read_avro('/home/mbkkt/interim/move-tests-work/pgref-tmp..."
       ],
       "source": [
        "statement error Avro file header has a negative length"
@@ -11425,7 +11454,7 @@
        "statement error",
        "<slt:ignore>Invalid Input Error: File header doesn't contain a schema",
        "",
-       "LINE 1: FROM read_avro('<slt:ignore>/header_no_schema.avro')"
+       "LINE 1: FROM read_avro('/home/mbkkt/interim/move-tests-work/pgref-tmp..."
       ],
       "source": [
        "statement error",
@@ -11438,7 +11467,7 @@
       "line": 50,
       "reference": [
        "statement error",
-       "<slt:ignore>header<slt:ignore>"
+       "<slt:ignore>header: Cannot read map block count: File header<slt:ignore>"
       ],
       "source": [
        "statement error",
@@ -11451,7 +11480,7 @@
       "line": 58,
       "reference": [
        "statement error",
-       "<slt:ignore>header<slt:ignore>"
+       "<slt:ignore>header: Cannot read map block size: Cannot read file header: Cannot read map block count: File header<slt:ignore>"
       ],
       "source": [
        "statement error",
@@ -11464,7 +11493,7 @@
       "line": 66,
       "reference": [
        "statement error",
-       "<slt:ignore>header<slt:ignore>"
+       "<slt:ignore>header: Cannot read map key: Cannot read string length: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: File header<slt:ignore>"
       ],
       "source": [
        "statement error",
@@ -11477,7 +11506,7 @@
       "line": 74,
       "reference": [
        "statement error",
-       "<slt:ignore>header<slt:ignore>"
+       "<slt:ignore>home/mbkkt/inter<slt:ignore>"
       ],
       "source": [
        "statement error",
@@ -15533,11 +15562,22 @@
    ],
    "parts": [
     {
+     "dest": "duck",
+     "lines": [
+      "1-26",
+      "38-84"
+     ],
+     "path": "any/duck/catalog/dependencies/test_prepare_dependencies_transactions.test"
+    },
+    {
      "dest": "sdb",
+     "lines": [
+      "1-36"
+     ],
      "path": "sdb/duck/catalog/dependencies/test_prepare_dependencies_transactions.test"
     }
    ],
-   "why": "3 records fail on pg; 2 records fail on duck; no good split"
+   "why": "split: duck 17 records, sdb 7 records"
   },
   "catalog/dependencies/test_prepared_dependency.test": {
    "area": "*",
@@ -18112,11 +18152,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/catalog/test_schema_conflict.test"
+     "dest": "duck",
+     "path": "any/duck/catalog/test_schema_conflict.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/test_set_schema.test": {
    "area": "*",
@@ -20171,11 +20211,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/constraints/foreignkey/test_fk_concurrency_conflicts.test"
+     "dest": "duck",
+     "path": "any/duck/constraints/foreignkey/test_fk_concurrency_conflicts.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/foreignkey/test_fk_create_or_replace.test": {
    "area": "*",
@@ -20943,11 +20983,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/constraints/primarykey/test_pk_concurrency_conflicts.test"
+     "dest": "duck",
+     "path": "any/duck/constraints/primarykey/test_pk_concurrency_conflicts.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/primarykey/test_pk_many_columns.test": {
    "area": "*",
@@ -62137,36 +62177,6 @@
   "index/art/create_drop/test_art_create_unique_deleted_in_use.test": {
    "area": "index/*",
    "blob": "a541ecd1ca6e645f1628204beea2c328a460f643",
-   "differences": {
-    "pg": [
-     {
-      "kind": "values",
-      "line": 28,
-      "reference": [
-       "first"
-      ],
-      "source": [
-       "duplicate",
-       "first"
-      ],
-      "sql": "SELECT payload FROM tbl WHERE id = 1 ORDER BY payload;"
-     },
-     {
-      "kind": "error",
-      "line": 39,
-      "reference": [
-       "statement error",
-       "db error: ERROR: duplicate key value violates unique constraint \"tbl_id\"",
-       "DETAIL: Key (id)=(1) already exists."
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*Duplicate key.*"
-      ],
-      "sql": "INSERT INTO tbl VALUES (1, 'again');"
-     }
-    ]
-   },
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
     "line 25: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -62175,19 +62185,17 @@
    ],
    "parts": [
     {
-     "dest": "pg",
+     "dest": "duck",
      "lines": [
-      "1-53"
+      "1-23"
      ],
-     "path": "any/pg/duckdb/index/art/create_drop/test_art_create_unique_deleted_in_use.test"
+     "path": "any/duck/index/art/create_drop/test_art_create_unique_deleted_in_use.test"
     },
     {
      "dest": "sdb",
      "lines": [
       "1-15",
-      "22-26",
-      "44-48",
-      "55-87"
+      "22-87"
      ],
      "path": "sdb/duck/index/art/create_drop/test_art_create_unique_deleted_in_use.test"
     }
@@ -62198,7 +62206,7 @@
      "sql": "INSERT INTO pk VALUES (1, 'again');"
     }
    ],
-   "why": "split: pg 12 records, sdb 16 records"
+   "why": "split: duck 5 records, sdb 20 records"
   },
   "index/art/create_drop/test_art_drop_index.test": {
    "area": "index/*",
@@ -81645,23 +81653,67 @@
   "optimizer/catalog_function_binding.test": {
    "area": "optimizer/*",
    "blob": "8b291afed9f33227885b0d75bd635c63b9433b8a",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 67,
+      "reference": [
+       "1"
+      ],
+      "source": [
+       "0"
+      ],
+      "sql": "SELECT count(*) FROM duckdb_extensions() WHERE loaded AND extension_name = 'icu'"
+     },
+     {
+      "kind": "values",
+      "line": 110,
+      "reference": [
+       "1"
+      ],
+      "source": [
+       "0"
+      ],
+      "sql": "SELECT count(*) FROM duckdb_extensions() WHERE loaded AND extension_name = 'icu'"
+     }
+    ]
+   },
    "edits": [
-    "line 61: `autoinstall_known_extensions` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 51: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
     "line 61: `autoinstall_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 64: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 67: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 110: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 115: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
-    "line 118: `autoinstall_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 118: `autoinstall_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 51: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb/optimizer/catalog_function_binding.test"
+     "dest": "duck",
+     "lines": [
+      "1-42",
+      "56-168",
+      "206-216",
+      "222-223",
+      "244-254"
+     ],
+     "path": "any/duck/optimizer/catalog_function_binding.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-15",
+      "39-65",
+      "115-147",
+      "170-204",
+      "213-242",
+      "256-266"
+     ],
+     "path": "sdb/duck/optimizer/catalog_function_binding.test"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "split: duck 36 records, sdb 35 records"
   },
   "optimizer/coalesce_zonemap_pruning.test": {
    "area": "optimizer/*",
@@ -91083,11 +91135,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/parallelism/interquery/scan_default_catalog.test_slow"
+     "dest": "duck",
+     "path": "any/duck/parallelism/interquery/scan_default_catalog.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parallelism/interquery/scan_default_macros.test_slow": {
    "area": "parallelism/interquery/*",
@@ -96564,11 +96616,21 @@
    ],
    "parts": [
     {
+     "dest": "sdb",
+     "lines": [
+      "1-9"
+     ],
+     "path": "sdb/duck/pg_catalog/pg_attribute.test"
+    },
+    {
      "dest": "pg",
+     "lines": [
+      "11-17"
+     ],
      "path": "any/pg/duckdb/pg_catalog/pg_attribute.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "split: sdb 2 records, pg 2 records"
   },
   "pg_catalog/pg_constraint.test": {
    "area": "pg_catalog/*",
@@ -96580,36 +96642,27 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "lines": [
-      "1-6"
-     ],
-     "path": "any/pg/duckdb/pg_catalog/pg_constraint.test"
-    },
-    {
      "dest": "sdb",
-     "lines": [
-      "8-25"
-     ],
      "path": "sdb/duck/pg_catalog/pg_constraint.test"
     }
    ],
-   "why": "split: pg 1 records, sdb 5 records"
+   "why": "2 records fail on pg; no good split"
   },
   "pg_catalog/pg_database.test": {
    "area": "pg_catalog/*",
    "blob": "b4367e979e759d8dc8f156d8baa62e7064dc818c",
    "edits": [
     "line 5: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/pg_catalog/pg_database.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/pg_catalog/pg_database.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "pg_catalog/pg_depend.test": {
    "area": "pg_catalog/*",
@@ -96650,11 +96703,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/pg_catalog/pg_index.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pg_catalog/pg_index.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "1 records fail on pg; no good split"
   },
   "pg_catalog/pg_namespace.test": {
    "area": "pg_catalog/*",
@@ -96669,10 +96722,22 @@
    "parts": [
     {
      "dest": "pg",
+     "lines": [
+      "1-18",
+      "27-41"
+     ],
      "path": "any/pg/duckdb/pg_catalog/pg_namespace.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "12-13",
+      "20-25"
+     ],
+     "path": "sdb/duck/pg_catalog/pg_namespace.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "split: pg 8 records, sdb 3 records"
   },
   "pg_catalog/pg_prepared_statements.test": {
    "area": "pg_catalog/*",
@@ -96759,15 +96824,16 @@
    "blob": "ef85bdc909b61fd313d5ac23fcafabb9469d4a50",
    "edits": [
     "line 5: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order"
+    "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order",
+    "line 5: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/pg_catalog/pg_tablespace.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/pg_catalog/pg_tablespace.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "pg_catalog/pg_type.test": {
    "area": "pg_catalog/*",
@@ -116810,11 +116876,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/storage/update/large_repeated_updates.test_slow"
+     "dest": "duck",
+     "path": "any/duck/storage/update/large_repeated_updates.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "storage/update/larger_than_memory_update.test_slow": {
    "area": "storage/*",
@@ -126562,11 +126628,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/transactions/test_index_pending_update.test"
+     "dest": "duck",
+     "path": "any/duck/transactions/test_index_pending_update.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/test_index_rollback_flushed_data.test": {
    "area": "transactions/*",
@@ -140620,11 +140686,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/update/test_update_same_value.test"
+     "dest": "duck",
+     "path": "any/duck/update/test_update_same_value.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "update/test_update_unchanged_index_columns.test": {
    "area": "*",

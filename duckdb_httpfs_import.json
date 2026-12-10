@@ -400,11 +400,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_url_with_plus.test": {
    "area": "copy/*",
@@ -414,11 +414,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/test_url_with_plus.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_url_with_plus.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/encryption/different_aes_engines.test": {
    "area": "copy/*",
@@ -662,11 +662,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/test_parquet_force_download.test": {
    "area": "copy/*",
@@ -1572,11 +1572,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/test_remote_head_forbidden.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/test_remote_head_forbidden.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "crypto/test_openssl_crypto.test": {
    "area": "*",
@@ -1634,11 +1634,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/delete/test_issue_1834.test_slow"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/delete/test_issue_1834.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "dotted_bucket_url.test": {
    "area": "*",
@@ -2884,11 +2884,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "test_headers_parsed.test": {
    "area": "*",
