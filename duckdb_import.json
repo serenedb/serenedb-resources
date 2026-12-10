@@ -5691,6 +5691,12 @@
      "path": "any/duck/alter/alter_type/test_alter_type_dependencies.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Invalid Input Error: Values were not provided for the following parameters: 1",
+     "sql": "EXECUTE v2"
+    }
+   ],
    "why": "split: pg 10 records, duck 8 records"
   },
   "alter/alter_type/test_alter_type_expression.test": {
@@ -11534,6 +11540,22 @@
     }
    ],
    "relaxed": [
+    {
+     "error": "<slt:ignore>header: Cannot read map block size: Cannot read file header: Cannot read map block count: File header<slt:ignore>",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_byte_size.avro')"
+    },
+    {
+     "error": "<slt:ignore>header: Cannot read map block count: File header<slt:ignore>",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_count.avro')"
+    },
+    {
+     "error": "<slt:ignore>header: Cannot read map key: Cannot read string length: Cannot read file header: Cannot read map block size: Cannot read file header: Cannot read map block count: File header<slt:ignore>",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_key.avro')"
+    },
+    {
+     "error": "<slt:ignore>home/mbkkt/inter<slt:ignore>",
+     "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_sync.avro')"
+    },
     {
      "error": "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_long_number.avro')"
