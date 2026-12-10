@@ -81556,7 +81556,13 @@
    "blob": "8b291afed9f33227885b0d75bd635c63b9433b8a",
    "edits": [
     "line 61: `autoinstall_known_extensions` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 51: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
+    "line 51: serened's EXPLAIN returns DuckDB's two columns, plan key and plan",
+    "line 61: `autoinstall_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 64: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 67: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 110: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 115: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 118: `autoinstall_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -95146,7 +95152,8 @@
    "blob": "0d01279d7e5c6538403ed96eb6817e8ce7099bf8",
    "edits": [
     "line 5: the expected error's kind is left out: serened's errors do not carry it",
-    "line 10: the expected error's kind is left out: serened's errors do not carry it"
+    "line 10: the expected error's kind is left out: serened's errors do not carry it",
+    "line 10: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -95306,7 +95313,8 @@
    "area": "peg_parser/*",
    "blob": "139bb32ad0bc6eea6f95190141772e357e4c4972",
    "edits": [
-    "line 4: the expected error's kind is left out: serened's errors do not carry it"
+    "line 4: the expected error's kind is left out: serened's errors do not carry it",
+    "line 4: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -95752,18 +95760,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "peg_parser/parser/load_extension.test": {
-   "area": "peg_parser/*",
+   "area": "peg_parser/parser/load_extension.test",
    "blob": "717a65fa7cac87d2f6e507bb1a1cb02aa7ef1b92",
-   "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/peg_parser/parser/load_extension.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "feature removed in #2983: extension framework",
+   "edits": []
   },
   "peg_parser/parser/map.test": {
    "area": "peg_parser/*",
@@ -96375,21 +96375,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "peg_parser/transformer/load_statement.test": {
-   "area": "peg_parser/*",
+   "area": "peg_parser/transformer/load_statement.test",
    "blob": "cbd775f0ba4d75bc4c8e769861089898de8f55d7",
-   "edits": [
-    "line 7: `require autocomplete`: serened links autocomplete, dropped",
-    "line 9: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 11: `require no_extension_autoloading`: serened links its extensions, dropped",
-    "line 13: `extension_directory` is a server-wide setting in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/peg_parser/transformer/load_statement.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "feature removed in #2983: extension framework",
+   "edits": []
   },
   "peg_parser/transformer/peg_transformer.test": {
    "area": "peg_parser/*",
@@ -96501,18 +96490,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "peg_parser/transformer/update_extensions.test": {
-   "area": "peg_parser/*",
+   "area": "peg_parser/transformer/update_extensions.test",
    "blob": "ca0f6ad22328df8e88f186b9030c313090cac194",
-   "edits": [
-    "line 5: `require autocomplete`: serened links autocomplete, dropped"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/peg_parser/transformer/update_extensions.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "feature removed in #2983: extension framework",
+   "edits": []
   },
   "peg_parser/transformer/use_statement.test": {
    "area": "peg_parser/*",
@@ -98271,7 +98252,8 @@
    "area": "pragma/*",
    "blob": "03289f3849802b8ad277b8cf7c911062ee42bc69",
    "edits": [
-    "line 5: `tags`: DuckDB's test selection, dropped"
+    "line 5: `tags`: DuckDB's test selection, dropped",
+    "line 30: `extension_versions`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -100705,18 +100687,13 @@
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 14: `restart` restarts serened: each connection opens a new session on its next record"
+    "line 14: `restart` restarts serened: each connection opens a new session on its next record",
+    "line 22: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
      "dest": "recovery",
      "path": "recovery/duckdb/secrets/create_secret_persistence_no_client_context.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "Failed to download extension",
-     "sql": "INSTALL bogus FROM 'http://example.com';"
     }
    ],
    "why": "persistence across a restart"
@@ -101994,18 +101971,13 @@
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 18: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
      "dest": "recovery",
      "path": "recovery/duckdb/settings/test_disabled_local_filesystem_metadata.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "File system LocalFileSystem has been disabled by configuration",
-     "sql": "SELECT * FROM duckdb_extensions();"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -102027,20 +101999,10 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "settings/test_external_access_metadata.test": {
-   "area": "settings/*",
+   "area": "settings/test_external_access_metadata.test",
    "blob": "7e7fde2b99dd77c0f84ead4d10994d8ce3cd2cee",
-   "edits": [
-    "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `enable_external_access` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 10: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/settings/test_external_access_metadata.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "feature removed in #2983: extension framework",
+   "edits": []
   },
   "settings/test_external_access_secrets.test": {
    "area": "settings/*",
@@ -120938,18 +120900,10 @@
    "why": "4 records fail on duck; no good split"
   },
   "table_function/duckdb_extensions.test": {
-   "area": "table_function/*",
+   "area": "table_function/duckdb_extensions.test",
    "blob": "98db5db0ea7f34b5f1c24787ca8939a4e6ba4b23",
-   "edits": [
-    "line 19: `require tpch`: serened links tpch, dropped"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/table_function/duckdb_extensions.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "feature removed in #2983: extension framework",
+   "edits": []
   },
   "table_function/duckdb_functions.test_slow": {
    "area": "table_function/*",

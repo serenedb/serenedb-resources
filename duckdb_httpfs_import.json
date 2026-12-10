@@ -110,7 +110,8 @@
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 21: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
     "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 40: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 9: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -1869,7 +1870,8 @@
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 56: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 70: `reconnect` restarts serened: every session is new afterwards, and our tables stay"
+    "line 70: `reconnect` restarts serened: every session is new afterwards, and our tables stay",
+    "line 12: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -1908,7 +1910,9 @@
     "line 19: `require-env DUCKDB_S3_USE_SSL`: holds as in today's CI, dropped",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 31: changes the logging, which is server-wide in serened: the file runs on a server of its own",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 21: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 24: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -2262,7 +2266,8 @@
    "blob": "c964731339793e0c2bd559f209c23f4506c41fa3",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 7: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -2422,7 +2427,9 @@
     "line 28: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 64: `restart` restarts serened: each connection opens a new session on its next record",
     "line 81: `restart` restarts serened: each connection opens a new session on its next record",
-    "the S3 settings DuckDB's CI took from its environment are set in each session"
+    "the S3 settings DuckDB's CI took from its environment are set in each session",
+    "line 83: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 86: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -2562,7 +2569,8 @@
     "line 20: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 24: `restart` restarts serened: each connection opens a new session on its next record",
     "line 32: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 38: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -2764,7 +2772,8 @@
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 11: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 117: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 117: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 8: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {

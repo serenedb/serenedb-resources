@@ -235,7 +235,8 @@
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 141: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 146: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 151: the expected error names only its kind, which serened's errors do not carry: any error"
+    "line 151: the expected error names only its kind, which serened's errors do not carry: any error",
+    "line 7: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -3147,7 +3148,9 @@
     "line 200: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 205: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
+    "line 48: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 51: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {

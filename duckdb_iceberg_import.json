@@ -15211,7 +15211,8 @@
     "line 8: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 55: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 69: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
@@ -15569,7 +15570,8 @@
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 6: `require-env CATALOG_TEST_CONFIG_SETUP`: holds as in today's CI, dropped",
     "line 8: `enable_logging` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 47: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 15: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
    ],
    "parts": [
     {
