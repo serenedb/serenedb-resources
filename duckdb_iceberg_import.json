@@ -3667,6 +3667,16 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/create/test_create_table_unsupported_column_modifiers_iceberg.test_slow"
     }
    ],
+   "relaxed": [
+    {
+     "error": "Column compression is not supported for Iceberg tables",
+     "sql": "CREATE TABLE unsupported_create (i INTEGER USING COMPRESSION rle);"
+    },
+    {
+     "error": "Column compression is not supported for Iceberg tables",
+     "sql": "CREATE TABLE unsupported_create (i INTEGER USING COMPRESSION uncompressed);"
+    }
+   ],
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "local/catalog_test_config_setup/catalog_agnostic/create/test_create_table_unsupported_constraints.test": {

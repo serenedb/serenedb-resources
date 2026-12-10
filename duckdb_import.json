@@ -124978,7 +124978,8 @@
     "line 5: `require tpch`: serened links tpch, dropped",
     "line 12: the expected error's kind is left out: serened's errors do not carry it",
     "line 17: `memory_limit` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 23: the expected error's kind is left out: serened's errors do not carry it"
+    "line 23: the expected error's kind is left out: serened's errors do not carry it",
+    "line 23: `CALL dbgen(sf=1)` spills DuckDB's tables to `temp_directory`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it"
    ],
    "parts": [
     {
