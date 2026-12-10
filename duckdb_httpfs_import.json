@@ -1580,9 +1580,9 @@
    ]
   },
   "curl_client/test_load_other_extensions.test": {
-   "area": "*",
+   "area": "curl_client/test_load_other_extensions.test",
    "blob": "1f91a0519932b622287fecb15d12b388b8a1b856",
-   "dropped": "never ran in CI, which skipped it: There is no runtime extension loader: SereneDB builds with DISABLE_EXTENSION_LOAD and links its extension set statically, so `INSTALL non_existent_extension` reports that instead of the HTTP download failure the file asserts",
+   "dropped": "feature removed in #2983: extension framework",
    "edits": []
   },
   "curl_client/test_option_errors.test": {

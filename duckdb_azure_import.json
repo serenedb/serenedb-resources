@@ -100,9 +100,9 @@
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "azure_vfs_ops.test": {
-   "area": "*",
+   "area": "azure_vfs_ops.test",
    "blob": "9e2f27cf6080b8a6e79d4c8453e02885431e72d4",
-   "dropped": "never ran in CI, which skipped it: There is no runtime extension loader: SereneDB builds with ENABLE_EXTENSION_LOAD off and links its extension set statically, so every `INSTALL 'az://...'` and `INSTALL 'abfss://...'` in this file reports that instead of the Azure error it asserts",
+   "dropped": "feature removed in #2983: extension framework",
    "edits": []
   },
   "azure_writes.test": {
