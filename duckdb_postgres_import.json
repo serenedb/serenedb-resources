@@ -2722,6 +2722,8 @@
     "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 44: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 48: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it",
+    "line 51: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 64: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 70: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 84: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -2738,9 +2740,7 @@
     "line 200: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 205: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
-    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own",
-    "line 48: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it",
-    "line 51: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
    ],
    "parts": [
     {
