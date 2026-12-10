@@ -120255,23 +120255,27 @@
   "table_function/create_external_resource.test": {
    "area": "table_function/*",
    "blob": "4d3a11cb7c908f4735165ef0120d6a28e7017ae3",
-   "edits": [],
+   "edits": [
+    "line 16: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/create_external_resource.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/create_external_resource.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/create_external_resource_timeout.test_slow": {
    "area": "table_function/*",
    "blob": "a2b03aa828f6e85c1123a9f4f3d1480026040bf5",
-   "edits": [],
+   "edits": [
+    "line 11: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/create_external_resource_timeout.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/create_external_resource_timeout.test_slow"
     }
    ],
    "relaxed": [
@@ -120280,7 +120284,7 @@
      "sql": "SELECT * FROM create_external_resource('stuck_timeout@local', timeout_seconds := 1, poll_interval_seconds := 1);"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/database_oid.test": {
    "area": "table_function/*",
@@ -120843,62 +120847,6 @@
   "table_function/external_resource_types.test": {
    "area": "table_function/*",
    "blob": "f96b6dc2b3012b19992ae7f7857594b3b2d4d7eb",
-   "differences": {
-    "duck": [
-     {
-      "kind": "error",
-      "line": 85,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)"
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*'create_function' has an empty catalog or schema component.*"
-      ],
-      "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'a..b');"
-     },
-     {
-      "kind": "error",
-      "line": 90,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)"
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*'create_function' has an empty catalog or schema component.*"
-      ],
-      "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := '.foo');"
-     },
-     {
-      "kind": "error",
-      "line": 101,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: external resource type \"q@x\": 'destroy_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)"
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*'destroy_function' has an empty catalog or schema component.*"
-      ],
-      "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', destroy_function := 'a..b');"
-     },
-     {
-      "kind": "error",
-      "line": 106,
-      "reference": [
-       "statement error",
-       "Invalid Input Error: external resource type \"q@x\": 'resolve_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)"
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*'resolve_function' has an empty catalog or schema component.*"
-      ],
-      "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', resolve_function := '.foo');"
-     }
-    ]
-   },
    "edits": [
     "line 6: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -120906,49 +120854,16 @@
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 112: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 121: DuckDB's duckdb_* system functions are serened's sdb_*"
+    "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
+    "line 6: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "lines": [
-      "1-37",
-      "45-49",
-      "111-124"
-     ],
-     "path": "sdb/duck/table_function/external_resource_types.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "11-13",
-      "20-23",
-      "30-32",
-      "39-43",
-      "51-109"
-     ],
-     "path": "any/duck/table_function/external_resource_types.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/table_function/external_resource_types.test"
     }
    ],
-   "relaxed": [
-    {
-     "error": "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)",
-     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := '.foo');"
-    },
-    {
-     "error": "Invalid Input Error: external resource type \"q@x\": 'create_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)",
-     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'a..b');"
-    },
-    {
-     "error": "Invalid Input Error: external resource type \"q@x\": 'destroy_function' is not a valid function name: Zero-length identifier in qualified name! (input: a..b)",
-     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', destroy_function := 'a..b');"
-    },
-    {
-     "error": "Invalid Input Error: external resource type \"q@x\": 'resolve_function' is not a valid function name: Zero-length identifier in qualified name! (input: .foo)",
-     "sql": "CALL register_external_resource_type('q@x', kind := 'catalog', create_function := 'c', resolve_function := '.foo');"
-    }
-   ],
-   "why": "split: sdb 11 records, duck 14 records"
+   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/generate_series_integer.test": {
    "area": "table_function/*",
