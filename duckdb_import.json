@@ -10667,6 +10667,12 @@
      "path": "sdb/duck/avro/copy/test_decimal_types.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Type \"DECIMAL\" does not accept type parameters.*",
+     "sql": "COPY (\n    from values (-1.3::DECIMAL(10000,1)), (NULL) t(decimal_col)\n) TO '${__TEST_DIR__}/decimal_type.avro';"
+    }
+   ],
    "why": "30 records fail on duck; no good split"
   },
   "avro/copy/test_temporal_types.test": {
@@ -134541,6 +134547,12 @@
      "path": "any/duck/types/nested/map/map_error.test"
     }
    ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Type \\\"MAP\\\" requires type parameters.*",
+     "sql": "SELECT MAP 'a'"
+    }
+   ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/nested/map/map_from_entries/column.test": {
@@ -138433,6 +138445,12 @@
       "81-100"
      ],
      "path": "recovery/duckdb/types/type_constructors.test"
+    }
+   ],
+   "relaxed": [
+    {
+     "error": "<REGEX>:.*Type \"MAP\" requires type parameters.*",
+     "sql": "SELECT NULL::MAP;"
     }
    ],
    "why": "split: sdb 4 records, pg 1 records, duck 8 records, recovery 4 records"
