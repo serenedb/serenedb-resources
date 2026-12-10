@@ -342,11 +342,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_iceberg/local/case_sensitive_names.test"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_iceberg/local/case_sensitive_names.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "3 records fail on pg; 2 records fail on duck; no good split"
   },
   "local/catalog_custom_setup/fixture/attach_options/horizon_compatible_writes.test": {
    "area": "*",
@@ -14289,10 +14289,22 @@
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-31",
+      "40-75"
+     ],
      "path": "sdb/duck/duckdb_iceberg/local/iceberg_scans/iceberg_v1_deprecated_metadata.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "33-38",
+      "77-82"
+     ],
+     "path": "any/duck/duckdb_iceberg/local/iceberg_scans/iceberg_v1_deprecated_metadata.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: sdb 7 records, duck 2 records"
   },
   "local/iceberg_scans/iceberg_v1_existing_manifest_entry.test": {
    "area": "*",
@@ -14473,10 +14485,20 @@
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-67"
+     ],
      "path": "sdb/duck/duckdb_iceberg/local/iceberg_scans/scan_plan_path.test"
+    },
+    {
+     "dest": "pg",
+     "lines": [
+      "69-73"
+     ],
+     "path": "any/pg/duckdb_iceberg/local/iceberg_scans/scan_plan_path.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: sdb 10 records, pg 1 records"
   },
   "local/iceberg_scans/test_read_empty_insert.test": {
    "area": "*",
@@ -14618,6 +14640,23 @@
    "data": [
     "data/persistent/legacy_bare_deletion_vector/warehouse/default/legacy_bare_deletion_vector"
    ],
+   "differences": {
+    "duck": [
+     {
+      "kind": "error",
+      "line": 20,
+      "reference": [
+       "statement error",
+       "IO Error: Cannot open file \"data/persistent/legacy_bare_deletion_vector/warehouse/default/legacy_bare_deletion_vector/metadata/snap-legacy-bare-deletion-vector.avro\": No such file or directory"
+      ],
+      "source": [
+       "statement error",
+       "<REGEX>:.*Older versions of DuckDB wrote deletion vector files as bare blobs.*SET iceberg_unsafe_skip_puffin_verification = true.*"
+      ],
+      "sql": "SELECT id, source"
+     }
+    ]
+   },
    "edits": [
     "line 5: `include test/sql/init_requires` is inlined",
     "line 1: `require avro`: serened links avro, dropped",
@@ -14628,10 +14667,21 @@
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-17",
+      "29-44"
+     ],
      "path": "sdb/duck/duckdb_iceberg/local/legacy_bare_deletion_vector.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "19-27"
+     ],
+     "path": "any/duck/duckdb_iceberg/local/legacy_bare_deletion_vector.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: sdb 4 records, duck 1 records"
   },
   "local/maintenance/rewrite_data_files_validation.test": {
    "area": "*",

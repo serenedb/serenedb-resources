@@ -918,16 +918,141 @@
   "geometry/st_collect.test": {
    "area": "*",
    "blob": "85a3fb9662dbcfc805ca1f513697e34c6f5b7567",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 4,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "NULL"
+      ],
+      "sql": "SElECT ST_Collect([]);"
+     },
+     {
+      "kind": "values",
+      "line": 10,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION EMPTY"
+      ],
+      "sql": "SELECT ST_Collect([ST_GeomFromText('POINT EMPTY')]);"
+     },
+     {
+      "kind": "values",
+      "line": 16,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2)]);"
+     },
+     {
+      "kind": "values",
+      "line": 22,
+      "reference": [
+       "0104000000020000000101000000000000000000F03F0000000000000040010100000000000000000008400000000000001040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2, 3 4)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_Point(3, 4)]);"
+     },
+     {
+      "kind": "values",
+      "line": 28,
+      "reference": [
+       "0107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6))"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('LINESTRING(3 4, 5 6)')]);"
+     },
+     {
+      "kind": "values",
+      "line": 34,
+      "reference": [
+       "0107000000030000000101000000000000000000F03F000000000000004001030000000100000005000000000000000000000000000000000000000000000000000000000000000000F03F000000000000F03F000000000000F03F000000000000F03F0000000000000000000000000000000000000000000000000107000000020000000101000000000000000000F03F00000000000000400102000000020000000000000000000840000000000000104000000000000014400000000000001840"
+      ],
+      "source": [
+       "GEOMETRYCOLLECTION (POINT (1 2), POLYGON ((0 0, 0 1, 1 1, 1 0, 0 0)), GEOMETRYCOLLECTION (POINT (1 2), LINESTRING (3 4, 5 6)))"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'), ST_GeomFromText('GEOMETRYCOLLE"
+     },
+     {
+      "kind": "values",
+      "line": 40,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL]);"
+     },
+     {
+      "kind": "values",
+      "line": 46,
+      "reference": [
+       "0104000000010000000101000000000000000000F03F0000000000000040"
+      ],
+      "source": [
+       "MULTIPOINT (1 2)"
+      ],
+      "sql": "SElECT ST_Collect([ST_Point(1, 2), NULL, ST_GeomFromText('GEOMETRYCOLLECTION EMPTY')]);"
+     },
+     {
+      "kind": "values",
+      "line": 52,
+      "reference": [
+       "010700000000000000"
+      ],
+      "source": [
+       "NULL"
+      ],
+      "sql": "SElECT ST_Collect([NULL, NULL]);"
+     },
+     {
+      "kind": "values",
+      "line": 59,
+      "reference": [
+       "01BC0B00000200000001B90B0000000000000000084000000000000010400000000000000000000000000000004001B90B00000000000000000000000000000000F03F00000000000000400000000000000000"
+      ],
+      "source": [
+       "MULTIPOINT ZM (3 4 0 2, 0 1 2 0)"
+      ],
+      "sql": "SELECT ST_Collect(['POINT M (3 4 2)'::GEOMETRY, 'POINT Z(0 1 2)'::GEOMETRY]) as merged;"
+     },
+     {
+      "kind": "values",
+      "line": 64,
+      "reference": [
+       "01BD0B00000100000001BA0B000002000000000000000000F03F0000000000000040000000000000000000000000000008400000000000001040000000000000144000000000000000000000000000001840"
+      ],
+      "source": [
+       "MULTILINESTRING ZM ((1 2 0 3, 4 5 0 6))"
+      ],
+      "sql": "SELECT ST_Collect(['LINESTRING M (1 2 3, 4 5 6)'::GEOMETRY, 'POINT Z EMPTY'::GEOMETRY]) as merged;"
+     }
+    ]
+   },
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_collect.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_collect.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_collectionextract.test": {
    "area": "*",
@@ -1553,11 +1678,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_has.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_has.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_hilbert.test": {
    "area": "*",
@@ -1567,11 +1692,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_hilbert.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_hilbert.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_interiorringn.test": {
    "area": "*",
@@ -1581,11 +1706,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_interiorringn.test"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_interiorringn.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "4 records fail on pg; 1 records fail on duck; no good split"
   },
   "geometry/st_intersects_extent.test": {
    "area": "*",
@@ -1910,11 +2035,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geometry/st_ninteriorrings.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_ninteriorrings.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_npoints.test": {
    "area": "*",
@@ -1955,11 +2080,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/duckdb_spatial/geometry/st_pointn.test"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_spatial/geometry/st_pointn.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "10 records fail on pg; 1 records fail on duck; no good split"
   },
   "geometry/st_predicate_filter_pushdown.test": {
    "area": "*",
@@ -2166,11 +2291,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/geos/predicates.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/predicates.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geos/st_buffer.test": {
    "area": "*",
@@ -2365,11 +2490,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/index/rtree_filter_pullup.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/index/rtree_filter_pullup.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/rtree_filter_pullup_2.test": {
    "area": "index/*",
@@ -2514,16 +2639,33 @@
   "join/spatial_join_cte.test": {
    "area": "*",
    "blob": "6f47936e8fd55c1a7621ce3ff87fb87ed08002b4",
+   "differences": {
+    "duck": [
+     {
+      "kind": "values",
+      "line": 6,
+      "reference": [
+       "1\t010300000001000000050000000000000000000040000000000000004000000000000000400000000000002040000000000000204000000000000020400000000000002040000000000000004000000000000000400000000000000040\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000",
+       "2\t010300000001000000050000000000000000000840000000000000084000000000000008400000000000001440000000000000144000000000000014400000000000001440000000000000084000000000000008400000000000000840\ta\t010300000001000000050000000000000000000000000000000000000000000000000000000000000000002440000000000000244000000000000024400000000000002440000000000000000000000000000000000000000000000000"
+      ],
+      "source": [
+       "1\tPOLYGON ((2 2, 2 8, 8 8, 8 2, 2 2))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))",
+       "2\tPOLYGON ((3 3, 3 5, 5 5, 5 3, 3 3))\ta\tPOLYGON ((0 0, 0 10, 10 10, 10 0, 0 0))"
+      ],
+      "sql": "with bigger as ("
+     }
+    ]
+   },
    "edits": [
     "line 4: `require spatial`: serened links spatial, DuckDB loads it"
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/join/spatial_join_cte.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/join/spatial_join_cte.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "join/spatial_join_empty.test": {
    "area": "*",
@@ -2634,11 +2776,32 @@
    ],
    "parts": [
     {
+     "dest": "duck",
+     "lines": [
+      "1-18",
+      "26-36"
+     ],
+     "path": "any/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
+    },
+    {
+     "dest": "pg",
+     "lines": [
+      "1-6",
+      "20-24"
+     ],
+     "path": "any/pg/duckdb_spatial/join/spatial_join_non_geometry_list.test"
+    },
+    {
      "dest": "sdb",
+     "lines": [
+      "1-12",
+      "26-31",
+      "38-55"
+     ],
      "path": "sdb/duck/duckdb_spatial/join/spatial_join_non_geometry_list.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: duck 7 records, pg 2 records, sdb 10 records"
   },
   "join/spatial_join_null_build.test": {
    "area": "*",
@@ -2784,11 +2947,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_spatial/mvt/st_asmvt_encoding.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/mvt/st_asmvt_encoding.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "mvt/st_asmvt_linestring.test": {
    "area": "*",

@@ -231,18 +231,30 @@
    "blob": "441615cbc5bb0b05a6e51e057e8381eea0191a51",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
+    "line 7: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 141: the expected error names only its kind, which serened's errors do not carry: any error",
     "line 146: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 151: the expected error names only its kind, which serened's errors do not carry: any error",
-    "line 7: `LOAD`: feature removed in #2983: extension framework, DuckDB alone runs it"
+    "line 151: the expected error names only its kind, which serened's errors do not carry: any error"
    ],
    "parts": [
     {
+     "dest": "pg",
+     "lines": [
+      "1-8",
+      "139-154"
+     ],
+     "path": "any/pg/duckdb_postgres/misc/postgres_hstore.test"
+    },
+    {
      "dest": "sdb",
+     "lines": [
+      "1-137",
+      "156-210"
+     ],
      "path": "sdb/duck/duckdb_postgres/misc/postgres_hstore.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: pg 4 records, sdb 30 records"
   },
   "scanner/arrays.test": {
    "area": "*",

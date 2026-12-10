@@ -156,11 +156,21 @@
    ],
    "parts": [
     {
+     "dest": "sdb",
+     "lines": [
+      "1-25"
+     ],
+     "path": "sdb/duck/duckdb_inet/inet/test_inet_nested.test"
+    },
+    {
      "dest": "pg",
+     "lines": [
+      "27-30"
+     ],
      "path": "any/pg/duckdb_inet/inet/test_inet_nested.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "split: sdb 4 records, pg 1 records"
   },
   "inet/test_inet_operations.test": {
    "area": "*",
@@ -328,10 +338,20 @@
    "parts": [
     {
      "dest": "sdb",
+     "lines": [
+      "1-25"
+     ],
      "path": "sdb/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
+    },
+    {
+     "dest": "duck",
+     "lines": [
+      "27-31"
+     ],
+     "path": "any/duck/duckdb_inet/inet/test_ipv6_inet_nested.test"
     }
    ],
-   "why": "a split part fails on its reference (pg): whole file in sdb"
+   "why": "split: sdb 4 records, duck 1 records"
   },
   "inet/test_ipv6_inet_operations.test": {
    "area": "*",
@@ -397,10 +417,21 @@
    "parts": [
     {
      "dest": "pg",
+     "lines": [
+      "1-77",
+      "86-188"
+     ],
      "path": "any/pg/duckdb_inet/inet/test_ipv6_inet_type.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "79-84"
+     ],
+     "path": "sdb/duck/duckdb_inet/inet/test_ipv6_inet_type.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "split: pg 29 records, sdb 1 records"
   }
  },
  "upstream": "a8d4627cbcc36ae5e6b35760483a0ef79426244d"
