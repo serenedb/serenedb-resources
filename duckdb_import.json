@@ -19373,40 +19373,16 @@
    "edits": []
   },
   "connect/connect_string_ephemeral.test": {
-   "area": "*",
+   "area": "connect/connect_string_ephemeral.test",
    "blob": "0e88784132e6398b937ee8e8454a9c7942c74058",
-   "edits": [
-    "line 7: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/connect/connect_string_ephemeral.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "feature removed in #2983: DuckDB in-memory databases",
+   "edits": []
   },
   "connect/connect_syntax.test": {
-   "area": "*",
+   "area": "connect/connect_syntax.test",
    "blob": "b8cefaaa7e9c44f3d5fe723605676f1da7b723ce",
-   "edits": [
-    "line 8: the expected error's kind is left out: serened's errors do not carry it",
-    "line 14: the expected error's kind is left out: serened's errors do not carry it",
-    "line 21: the expected error's kind is left out: serened's errors do not carry it",
-    "line 30: the expected error's kind is left out: serened's errors do not carry it",
-    "line 41: the expected error's kind is left out: serened's errors do not carry it",
-    "line 49: the expected error's kind is left out: serened's errors do not carry it",
-    "line 27: ATTACH creates our database",
-    "line 35: DETACH drops our database",
-    "line 27: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/connect/connect_syntax.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB in-memory databases",
+   "edits": []
   },
   "constraints/check/check_lambdas.test": {
    "area": "*",
