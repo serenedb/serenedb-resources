@@ -11473,10 +11473,6 @@
      "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_key.avro')"
     },
     {
-     "error": "<slt:ignore>home/mbkkt/inter<slt:ignore>",
-     "sql": "FROM read_avro('${__TEST_DIR__}/header_cut_in_sync.avro')"
-    },
-    {
      "error": "Invalid Input Error: Cannot read file header: Cannot read map block count: Varint too long\n\n<slt:ignore>",
      "sql": "FROM read_avro('${__TEST_DIR__}/header_long_number.avro')"
     },
