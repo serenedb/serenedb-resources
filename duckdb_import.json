@@ -61122,7 +61122,7 @@
      "path": "sdb/duck/generated_columns/virtual/group_by.test"
     }
    ],
-   "why": "`sqlite_master` lists every database of serened's server: our own test"
+   "why": "serened has no `sqlite_master`, and its `sdb_tables()` lists every database of the server, with the schema in each definition: our own test"
   },
   "generated_columns/virtual/implicit_type.test": {
    "area": "*",
