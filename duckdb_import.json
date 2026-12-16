@@ -81545,7 +81545,7 @@
    "why": "split: pg 30 records, duck 28 records"
   },
   "merge/trigger_merge_into.test": {
-   "area": "*",
+   "area": "merge/trigger_merge_into.test",
    "blob": "e4ee132d7bd6ef872a2d73ef232a3adb43a9794d",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -81557,11 +81557,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/merge/trigger_merge_into.test"
+     "dest": "sdb",
+     "path": "sdb/duck/merge/trigger_merge_into.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's statement trigger reads its table as it was before the statement (serenedb/serenedb#2196): our own test"
   },
   "multi_file/multi_file_file_row_number.test": {
    "area": "multi_file/*",
@@ -120048,7 +120048,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "subquery/scalar/test_correlated_side_effects.test": {
-   "area": "*",
+   "area": "subquery/scalar/test_correlated_side_effects.test",
    "blob": "601ca97000ad8abcc896281a886e940995fa63d3",
    "differences": {
     "pg": [
@@ -120068,11 +120068,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/subquery/scalar/test_correlated_side_effects.test"
+     "dest": "sdb",
+     "path": "sdb/duck/subquery/scalar/test_correlated_side_effects.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened runs a correlated subquery once per outer row, where PostgreSQL runs this one once: our own test"
   },
   "subquery/scalar/test_correlated_subquery.test": {
    "area": "*",
