@@ -43304,7 +43304,7 @@
    "why": "persistence across a restart"
   },
   "formats/number_text.test": {
-   "area": "formats/*",
+   "area": "formats/number_text.test",
    "blob": "4851cef70bed3c8a02bc726f7153ef52e72b807d",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
@@ -43322,14 +43322,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/formats/number_text.test"
+     "dest": "sdb",
+     "path": "sdb/duck/formats/number_text.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened prints an infinite DOUBLE, and a boolean in CSV, as PostgreSQL does: our own test"
   },
   "formats/number_text_batches.test": {
-   "area": "formats/*",
+   "area": "formats/number_text_batches.test",
    "blob": "33f402286888a4f231367fddd4e44fa39e889c59",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
@@ -43338,14 +43338,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/formats/number_text_batches.test"
+     "dest": "sdb",
+     "path": "sdb/duck/formats/number_text_batches.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `format()` is PostgreSQL's, which takes `%s` placeholders: our own test"
   },
   "formats/number_text_wide.test": {
-   "area": "formats/*",
+   "area": "formats/number_text_wide.test",
    "blob": "d9854aad60e2d182e47513e44d78b00c74e96ba7",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
@@ -43363,11 +43363,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/formats/number_text_wide.test"
+     "dest": "sdb",
+     "path": "sdb/duck/formats/number_text_wide.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened prints a zero before the point of a DECIMAL(38,38), as PostgreSQL does: our own test"
   },
   "formats/single_file_functions.test": {
    "area": "formats/*",
@@ -43451,7 +43451,7 @@
    "why": "11 records fail on duck; no good split"
   },
   "formats/value_text.test": {
-   "area": "formats/*",
+   "area": "formats/value_text.test",
    "blob": "335b7c20cf39fcbc9a706319f38c2eeed9737e3d",
    "differences": {
     "duck": [
@@ -43480,11 +43480,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/formats/value_text.test"
+     "dest": "sdb",
+     "path": "sdb/duck/formats/value_text.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened prints decimals and intervals as PostgreSQL does, and its CSV and Markdown differ from its casts (serenedb/serenedb#2684): our own test"
   },
   "formats/value_text_timestamp_units.test": {
    "area": "formats/*",
@@ -43519,7 +43519,7 @@
    "why": "1 records fail on duck; no good split"
   },
   "formats/value_text_timetz_tzns.test": {
-   "area": "formats/*",
+   "area": "formats/value_text_timetz_tzns.test",
    "blob": "906ac663b4788ced4715863ccfe9704d016be359",
    "edits": [
     "line 5: `require icu`: serened links icu, dropped",
@@ -43528,11 +43528,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/formats/value_text_timetz_tzns.test"
+     "dest": "sdb",
+     "path": "sdb/duck/formats/value_text_timetz_tzns.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's cast to VARCHAR drops the seconds of a historical zone offset, which its CSV keeps (serenedb/serenedb#1965): our own test"
   },
   "function/array/array_and_map.test": {
    "area": "*",
@@ -98841,7 +98841,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "prepared/prepare_catalog_table_functions.test": {
-   "area": "*",
+   "area": "prepared/prepare_catalog_table_functions.test",
    "blob": "ebc0851da6a315e8ce97f10e8e0d781e79a99132",
    "edits": [
     "line 19: the expected error's kind is left out: serened's errors do not carry it",
@@ -98850,11 +98850,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/prepared/prepare_catalog_table_functions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/prepared/prepare_catalog_table_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened has no table-sampling function and no `pragma_table_info`: our own test"
   },
   "prepared/prepare_copy.test": {
    "area": "*",
@@ -99132,7 +99132,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-64"
+      "1-54",
+      "63-64"
      ],
      "path": "any/duck/prepared/prepare_rebind_result_types.test"
     },
@@ -99140,13 +99141,12 @@
      "dest": "sdb",
      "lines": [
       "1-21",
-      "50-54",
-      "63-96"
+      "50-96"
      ],
      "path": "sdb/duck/prepared/prepare_rebind_result_types.test"
     }
    ],
-   "why": "split: duck 14 records, sdb 15 records"
+   "why": "split: duck 13 records, sdb 16 records"
   },
   "prepared/prepare_result_type_change.test": {
    "area": "*",
@@ -99233,16 +99233,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "prepared/prepared_null_binding.test": {
-   "area": "*",
+   "area": "prepared/prepared_null_binding.test",
    "blob": "7d8e1e86e227f9056de957b47536a470858d0acf",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/prepared/prepared_null_binding.test"
+     "dest": "sdb",
+     "path": "sdb/duck/prepared/prepared_null_binding.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `/` between two integers truncates, as PostgreSQL's does: our own test"
   },
   "prepared/prepared_select.test": {
    "area": "*",
@@ -99270,7 +99270,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "prepared/prepared_stale_statistics.test": {
-   "area": "*",
+   "area": "prepared/prepared_stale_statistics.test",
    "blob": "fcbecb81c31c1a89ec7dd7ff5d3eee523d7af978",
    "differences": {
     "duck": [
@@ -99396,11 +99396,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/prepared/prepared_stale_statistics.test"
+     "dest": "sdb",
+     "path": "sdb/duck/prepared/prepared_stale_statistics.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB 2.0.1 reuses stale statistics in a prepared plan, and serened answers with the current data: our own test"
   },
   "prepared/prepared_statistics_optimization.test": {
    "area": "*",
@@ -99446,20 +99446,19 @@
       "152-160",
       "167-168",
       "175-185",
-      "192-193",
-      "200-232"
+      "192-193"
      ],
      "path": "any/duck/prepared/prepared_statistics_optimization.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "1-198"
+      "1-232"
      ],
      "path": "sdb/duck/prepared/prepared_statistics_optimization.test"
     }
    ],
-   "why": "split: duck 39 records, sdb 50 records"
+   "why": "split: duck 30 records, sdb 59 records"
   },
   "prepared/prepared_update.test": {
    "area": "*",
