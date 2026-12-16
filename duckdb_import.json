@@ -3916,18 +3916,18 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/add_col/test_add_col_distinct_stats.test": {
-   "area": "*",
+   "area": "alter/add_col/test_add_col_distinct_stats.test",
    "blob": "80b470c13269efe37d94a98c353ae5b323d2ea2a",
    "edits": [
     "line 17: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/add_col/test_add_col_distinct_stats.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/add_col/test_add_col_distinct_stats.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's tables give stats() no distinct count, so approx_unique is NULL (serenedb/serenedb#1015): our own test"
   },
   "alter/add_col/test_add_col_if_not_exists_default.test": {
    "area": "*",
@@ -4230,7 +4230,7 @@
    "why": "1 records fail on pg; 1 records fail on duck; no good split"
   },
   "alter/add_col/test_add_col_transactions.test": {
-   "area": "*",
+   "area": "alter/add_col/test_add_col_transactions.test",
    "blob": "c15be3986b24a468f46e493e08c737152d811481",
    "edits": [
     "line 59: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -4240,11 +4240,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/add_col/test_add_col_transactions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/add_col/test_add_col_transactions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lets a DELETE through beside another transaction's uncommitted ALTER TABLE, where DuckDB refuses it: our own test"
   },
   "alter/add_col/test_add_col_unique.test": {
    "area": "*",
@@ -4700,7 +4700,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/add_pk/test_add_pk_invalid_type.test": {
-   "area": "*",
+   "area": "alter/add_pk/test_add_pk_invalid_type.test",
    "blob": "1ba8ac39beddfc0e7e5646e7246a2460ae97bd45",
    "edits": [
     "line 8: the expected error's kind is left out: serened's errors do not carry it",
@@ -4708,11 +4708,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/add_pk/test_add_pk_invalid_type.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/add_pk/test_add_pk_invalid_type.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened accepts a list column in a primary key, as PostgreSQL accepts an array: our own test"
   },
   "alter/add_pk/test_add_pk_local_null.test": {
    "area": "*",
@@ -4784,7 +4784,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/add_pk/test_add_pk_rollback.test": {
-   "area": "*",
+   "area": "alter/add_pk/test_add_pk_rollback.test",
    "blob": "caec78f6bb0d806248a7479f40873b5e634ec938",
    "edits": [
     "line 22: the expected error's kind is left out: serened's errors do not carry it",
@@ -4792,11 +4792,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/add_pk/test_add_pk_rollback.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/add_pk/test_add_pk_rollback.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened checks a key at the statement that breaks it, as PostgreSQL does, where DuckDB checks it at COMMIT: our own test"
   },
   "alter/add_pk/test_add_pk_storage.test": {
    "area": "*",
@@ -5517,18 +5517,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/alter_type/alter_type_distinct_stats.test": {
-   "area": "*",
+   "area": "alter/alter_type/alter_type_distinct_stats.test",
    "blob": "073379584ea3e6d28de1f6664f8b222bc9c21616",
    "edits": [
     "line 12: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/alter_type/alter_type_distinct_stats.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/alter_type/alter_type_distinct_stats.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's tables give stats() no distinct count, so approx_unique is NULL (serenedb/serenedb#1015): our own test"
   },
   "alter/alter_type/alter_type_failed_cast_keeps_table_usable.test": {
    "area": "*",
@@ -5795,7 +5795,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/alter_type/test_alter_type_transactions.test": {
-   "area": "*",
+   "area": "alter/alter_type/test_alter_type_transactions.test",
    "blob": "f5f07f29afc57006d91ebdffb9c19c8387ecbeab",
    "edits": [
     "line 20: the expected error's kind is left out: serened's errors do not carry it",
@@ -5813,8 +5813,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/alter_type/test_alter_type_transactions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/alter_type/test_alter_type_transactions.test"
     }
    ],
    "relaxed": [
@@ -5827,7 +5827,7 @@
      "sql": "INSERT INTO test (i, j) VALUES (3, 3)"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lets a DELETE through beside another transaction's uncommitted ALTER TABLE, where DuckDB refuses it: our own test"
   },
   "alter/alter_type/test_alter_type_unique.test": {
    "area": "*",
@@ -5948,7 +5948,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/drop_col/test_drop_col_check.test": {
-   "area": "*",
+   "area": "alter/drop_col/test_drop_col_check.test",
    "blob": "e566240dd7c19e74faaee9a2325d86983cd22389",
    "edits": [
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -5958,11 +5958,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/drop_col/test_drop_col_check.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/drop_col/test_drop_col_check.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DROP COLUMN drops the CHECK constraints that use the column, as PostgreSQL's does: our own test"
   },
   "alter/drop_col/test_drop_col_check_next.test": {
    "area": "*",
@@ -5980,7 +5980,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/drop_col/test_drop_col_concurrent_dml_conflict.test": {
-   "area": "*",
+   "area": "alter/drop_col/test_drop_col_concurrent_dml_conflict.test",
    "blob": "e21b3377e3dc9675879932ab9e10dd0803472b15",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -5990,11 +5990,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/drop_col/test_drop_col_concurrent_dml_conflict.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/drop_col/test_drop_col_concurrent_dml_conflict.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened commits a transaction that only deletes rows after another transaction's ALTER TABLE, where DuckDB refuses it (serenedb/serenedb#3650): our own test"
   },
   "alter/drop_col/test_drop_col_dotted_name.test": {
    "area": "*",
@@ -6026,7 +6026,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/drop_col/test_drop_col_failure.test": {
-   "area": "*",
+   "area": "alter/drop_col/test_drop_col_failure.test",
    "blob": "8b8723413db3f97da4ca218ed153bb219c095d1c",
    "edits": [
     "line 12: the expected error's kind is left out: serened's errors do not carry it",
@@ -6038,14 +6038,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/drop_col/test_drop_col_failure.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/drop_col/test_drop_col_failure.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened drops a table's last column, as PostgreSQL does: our own test"
   },
   "alter/drop_col/test_drop_col_index.test": {
-   "area": "*",
+   "area": "alter/drop_col/test_drop_col_index.test",
    "blob": "39e6e487f0b9a5b1d7a4537b44ac82b9806fb3e4",
    "edits": [
     "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -6054,11 +6054,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/drop_col/test_drop_col_index.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/drop_col/test_drop_col_index.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DROP COLUMN drops the indexes on the column, as PostgreSQL's does: our own test"
   },
   "alter/drop_col/test_drop_col_not_null.test": {
    "area": "*",
@@ -6132,7 +6132,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "alter/drop_col/test_drop_col_transactions.test": {
-   "area": "*",
+   "area": "alter/drop_col/test_drop_col_transactions.test",
    "blob": "efbacb110ad50aaf7f28f72552a1e7a00aa3e790",
    "edits": [
     "line 20: the expected error's kind is left out: serened's errors do not carry it",
@@ -6149,8 +6149,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/drop_col/test_drop_col_transactions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/drop_col/test_drop_col_transactions.test"
     }
    ],
    "relaxed": [
@@ -6163,7 +6163,7 @@
      "sql": "INSERT INTO test (i, j) VALUES (3, 3)"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lets a DELETE through beside another transaction's uncommitted ALTER TABLE, where DuckDB refuses it: our own test"
   },
   "alter/drop_col/test_drop_col_with_generated_cols.test": {
    "area": "*",
@@ -7078,7 +7078,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/struct/rename_col_nested_struct.test": {
-   "area": "*",
+   "area": "alter/struct/rename_col_nested_struct.test",
    "blob": "ad62652c85087e38a6bbb9785849323a360517bf",
    "edits": [
     "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -7088,14 +7088,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/struct/rename_col_nested_struct.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/struct/rename_col_nested_struct.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "renaming a struct field in serened leaves the column's default on the old name (serenedb/serenedb#3668): our own test"
   },
   "alter/struct/rename_col_struct.test": {
-   "area": "*",
+   "area": "alter/struct/rename_col_struct.test",
    "blob": "060ce1963a6775a194a534edca6948711967ed3c",
    "edits": [
     "line 15: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -7106,8 +7106,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/alter/struct/rename_col_struct.test"
+     "dest": "sdb",
+     "path": "sdb/duck/alter/struct/rename_col_struct.test"
     }
    ],
    "relaxed": [
@@ -7116,7 +7116,7 @@
      "sql": "ALTER TABLE test RENAME x.i TO v2"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "renaming a struct field in serened leaves the column's default on the old name (serenedb/serenedb#3668): our own test"
   },
   "alter/struct/rename_col_struct_case_insensitive.test": {
    "area": "*",
