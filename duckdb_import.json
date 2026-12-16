@@ -127939,7 +127939,7 @@
    "why": "split: duck 25 records, recovery 22 records, pg 20 records"
   },
   "trigger/trigger_before_after_mixed.test": {
-   "area": "*",
+   "area": "trigger/trigger_before_after_mixed.test",
    "blob": "5e6aa74be99cfdb1b4489e3f174ec1437029dbc4",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -127947,11 +127947,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_before_after_mixed.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_before_after_mixed.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AFTER statement trigger reads its table as it was before the statement (serenedb/serenedb#2196): our own test"
   },
   "trigger/trigger_before_delete.test": {
    "area": "*",
@@ -128097,7 +128097,7 @@
    "why": "6 records fail on pg; 7 records fail on duck; no good split"
   },
   "trigger/trigger_for_each_row.test": {
-   "area": "*",
+   "area": "trigger/trigger_for_each_row.test",
    "blob": "9e2889b661ba52be1395c32ab1b35063a3d251db",
    "edits": [
     "line 770: a record of several statements is one record each: the extended protocol takes one statement a message",
@@ -128126,11 +128126,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_for_each_row.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_for_each_row.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AFTER row trigger reads its table as it was before the statement (serenedb/serenedb#3636): our own test"
   },
   "trigger/trigger_macro_unused_argument.test": {
    "area": "*",
@@ -128162,18 +128162,18 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "trigger/trigger_multiple_per_event.test": {
-   "area": "*",
+   "area": "trigger/trigger_multiple_per_event.test",
    "blob": "1fd954b374211e6790f196a0b04062ed8f960362",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_multiple_per_event.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_multiple_per_event.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's triggers on one event read their tables as they were before the statement (serenedb/serenedb#3636): our own test"
   },
   "trigger/trigger_referencing_validation.test": {
    "area": "*",
@@ -128205,7 +128205,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "trigger/trigger_returning.test": {
-   "area": "*",
+   "area": "trigger/trigger_returning.test",
    "blob": "6bdcad458b9eefd3dfaa9c39e592acae9065ff62",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -128216,11 +128216,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_returning.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_returning.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's default schema is public, as in PostgreSQL: our own test"
   },
   "trigger/trigger_returning_binder_parity.test": {
    "area": "*",
@@ -128239,7 +128239,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "trigger/trigger_update_from_multi_match.test": {
-   "area": "*",
+   "area": "trigger/trigger_update_from_multi_match.test",
    "blob": "a29cb5e8096e159b246b5aa04032834e952635ea",
    "differences": {
     "duck": [
@@ -128272,11 +128272,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_update_from_multi_match.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_update_from_multi_match.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `UPDATE ... FROM` updates each row once, as PostgreSQL's does: our own test"
   },
   "trigger/trigger_update_unchanged_index_columns.test": {
    "area": "*",
@@ -143216,7 +143216,7 @@
       "1-446",
       "523-565",
       "592-598",
-      "620-651",
+      "620-668",
       "683-982"
      ],
      "path": "sdb/duck/window/test_streaming_window.test"
@@ -143226,12 +143226,13 @@
      "lines": [
       "11-15",
       "544-590",
-      "630-681"
+      "630-651",
+      "670-681"
      ],
      "path": "any/pg/duckdb/window/test_streaming_window.test"
     }
    ],
-   "why": "split: duck 18 records, sdb 101 records, pg 13 records"
+   "why": "split: duck 18 records, sdb 102 records, pg 12 records"
   },
   "window/test_streaming_window_distinct.test": {
    "area": "*",
@@ -143779,16 +143780,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "window/test_window_tpcds.test": {
-   "area": "*",
+   "area": "window/test_window_tpcds.test",
    "blob": "b742a5ab8e913372f7b17e734be87565875be395",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/window/test_window_tpcds.test"
+     "dest": "sdb",
+     "path": "sdb/duck/window/test_window_tpcds.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's avg returns double precision (serenedb/serenedb#1435) and its DECIMAL without a precision prints ten fractional digits: our own test"
   },
   "window/test_window_types.test": {
    "area": "*",
