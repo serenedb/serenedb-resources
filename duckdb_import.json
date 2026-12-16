@@ -95250,7 +95250,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/test_columns_unpacked.test": {
-   "area": "*",
+   "area": "parser/test_columns_unpacked.test",
    "blob": "f7bdbb19f9b5005c091afb72e0901dfea436c918",
    "differences": {
     "duck": [
@@ -95282,11 +95282,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parser/test_columns_unpacked.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parser/test_columns_unpacked.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened names a function call's column after the function, as PostgreSQL does: our own test"
   },
   "parser/test_columns_where.test": {
    "area": "*",
@@ -95335,7 +95335,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/test_value_functions.test": {
-   "area": "*",
+   "area": "parser/test_value_functions.test",
    "blob": "6a066d1b52ce184ae5db2edcbfd3c7fcdebf8472",
    "edits": [
     "line 5: `require no_extension_autoloading`: serened links its extensions, dropped",
@@ -95343,11 +95343,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parser/test_value_functions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parser/test_value_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `user` is the session's role, as PostgreSQL's is: our own test"
   },
   "parser/trailing_commas.test": {
    "area": "*",
@@ -95362,7 +95362,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/unreserved_keyword_casing.test": {
-   "area": "*",
+   "area": "parser/unreserved_keyword_casing.test",
    "blob": "3e6a794eaacac26aa5cf87acfc06550fc0e339fe",
    "edits": [
     "line 8: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -95370,11 +95370,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parser/unreserved_keyword_casing.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parser/unreserved_keyword_casing.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case, as PostgreSQL does: our own test"
   },
   "parser/values_list_error.test": {
    "area": "*",
@@ -97308,7 +97308,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "pivot/pivot_bigquery.test": {
-   "area": "pivot/*",
+   "area": "pivot/pivot_bigquery.test",
    "blob": "79a294c9a8ff30257689043d24e6349cff8d6653",
    "edits": [
     "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -97316,11 +97316,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pivot/pivot_bigquery.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pivot/pivot_bigquery.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case, as PostgreSQL does: our own test"
   },
   "pivot/pivot_case_insensitive.test": {
    "area": "pivot/*",
@@ -97657,7 +97657,7 @@
    "why": "split: duck 13 records, sdb 12 records"
   },
   "pivot/test_unpivot.test": {
-   "area": "pivot/*",
+   "area": "pivot/test_unpivot.test",
    "blob": "6b7028a39032ddbe9c1c3376c8b7f9f5c5ed529f",
    "edits": [
     "line 72: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -97668,11 +97668,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pivot/test_unpivot.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pivot/test_unpivot.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case, as PostgreSQL does: our own test"
   },
   "pivot/test_unpivot_stmt.test": {
    "area": "pivot/*",
@@ -100605,7 +100605,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "sample/system_sample_rows_across_files.test": {
-   "area": "sample/*",
+   "area": "sample/system_sample_rows_across_files.test",
    "blob": "7d6fb1989b3f5439dae8290c15691e5924feffd3",
    "differences": {
     "duck": [
@@ -100630,11 +100630,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sample/system_sample_rows_across_files.test"
+     "dest": "sdb",
+     "path": "sdb/duck/sample/system_sample_rows_across_files.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `SYSTEM` sample of skewed files returns all the rows asked for, where DuckDB's returns one: our own test"
   },
   "sample/table_samples/basic_sample_tests.test": {
    "area": "sample/*",
@@ -102603,16 +102603,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "show_select/test_describe_all.test": {
-   "area": "*",
+   "area": "show_select/test_describe_all.test",
    "blob": "4fb5c4a520d6529978144e5c82a2919d2694a263",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/show_select/test_describe_all.test"
+     "dest": "sdb",
+     "path": "sdb/duck/show_select/test_describe_all.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `DESCRIBE` lists every database of the server, and its tables are in `public`: our own test"
   },
   "show_select/test_describe_quoted.test": {
    "area": "*",
@@ -102646,7 +102646,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "show_select/test_summarize.test": {
-   "area": "*",
+   "area": "show_select/test_summarize.test",
    "blob": "726baee4e6be877903507003c74bda743caf5b62",
    "differences": {
     "duck": [
@@ -102674,11 +102674,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/show_select/test_summarize.test"
+     "dest": "sdb",
+     "path": "sdb/duck/show_select/test_summarize.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a BLOB in hex and a whole DOUBLE without `.0`, as PostgreSQL does, and its TIMETZ quantiles are wrong (serenedb/serenedb#3577): our own test"
   },
   "show_select/test_summarize_quoted.test": {
    "area": "*",
@@ -120799,16 +120799,16 @@
    "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/duckdb_constraints_issue12863.test": {
-   "area": "table_function/*",
+   "area": "table_function/duckdb_constraints_issue12863.test",
    "blob": "17eb9536bcd59c7c0f215d1fe7b35db29f90f05f",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/duckdb_constraints_issue12863.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/duckdb_constraints_issue12863.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened names constraints as PostgreSQL does: our own test"
   },
   "table_function/duckdb_databases.test": {
    "area": "table_function/*",
@@ -121261,7 +121261,7 @@
    "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
   },
   "table_function/generate_series_integer.test": {
-   "area": "table_function/*",
+   "area": "table_function/generate_series_integer.test",
    "blob": "c0d4e183768928007d0d881772ad0b69f25d4068",
    "differences": {
     "duck": [
@@ -121319,11 +121319,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/generate_series_integer.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/generate_series_integer.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `generate_series` of integers returns INTEGER, as PostgreSQL's does: our own test"
   },
   "table_function/icu_range_timestamptz.test": {
    "area": "table_function/*",
@@ -121360,16 +121360,16 @@
    "why": "serened's `information_schema` lists constraints and views as PostgreSQL 18's does: our own test"
   },
   "table_function/information_schema_fkey_constraint_names.test": {
-   "area": "table_function/*",
+   "area": "table_function/information_schema_fkey_constraint_names.test",
    "blob": "05a380415e0d25654ac1c1005e03ed94cc8ee196",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/information_schema_fkey_constraint_names.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/information_schema_fkey_constraint_names.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened names constraints as PostgreSQL does: our own test"
   },
   "table_function/information_schema_issue12867.test": {
    "area": "table_function/*",
@@ -121431,7 +121431,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "table_function/postgres_setof_compatibility.test": {
-   "area": "table_function/*",
+   "area": "table_function/postgres_setof_compatibility.test",
    "blob": "280418a8358035db52b4d4bad3f8b3e144d23e43",
    "differences": {
     "duck": [
@@ -121476,11 +121476,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/postgres_setof_compatibility.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/postgres_setof_compatibility.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `generate_series` of integers returns INTEGER, as PostgreSQL's does: our own test"
   },
   "table_function/range_function_different_iterators.test": {
    "area": "table_function/*",
