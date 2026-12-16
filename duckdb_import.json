@@ -585,7 +585,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "aggregate/aggregates/approx_quantile_nonpositive.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/approx_quantile_nonpositive.test",
    "blob": "8874bbfc4531c4059f18e4ba1e999be555ebc24c",
    "differences": {
     "duck": [
@@ -627,11 +627,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/approx_quantile_nonpositive.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/approx_quantile_nonpositive.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `approx_quantile` of values that are all zero or negative stays within them, as DuckDB's test expects: our own test"
   },
   "aggregate/aggregates/approx_quantile_parallel_finalize.test": {
    "area": "*",
@@ -699,7 +699,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "aggregate/aggregates/arg_min_max_n.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/arg_min_max_n.test",
    "blob": "6583e7534580408071b5a199fadb8d90af3583da",
    "differences": {
     "duck": [
@@ -728,11 +728,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/arg_min_max_n.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/arg_min_max_n.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lists the tied values of `arg_max` with n in the order of its `ORDER BY`, as DuckDB's test expects: our own test"
   },
   "aggregate/aggregates/arg_min_max_n_all_types.test_slow": {
    "area": "*",
@@ -982,7 +982,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "aggregate/aggregates/histogram_tpch.test_slow": {
-   "area": "*",
+   "area": "aggregate/aggregates/histogram_tpch.test_slow",
    "blob": "0b7517643734b2dafe060a729fbdeff953486ab5",
    "differences": {
     "duck": [
@@ -1033,11 +1033,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/histogram_tpch.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/histogram_tpch.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `range` of dates gives dates, as DuckDB's test expects, and serened writes a whole DOUBLE without `.0`, as PostgreSQL does: our own test"
   },
   "aggregate/aggregates/lttb.test": {
    "area": "*",
@@ -1524,7 +1524,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "aggregate/aggregates/test_corr.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_corr.test",
    "blob": "cfa0f3d9a065972bd318f7faed554660cf3f9970",
    "differences": {
     "duck": [
@@ -1566,14 +1566,14 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_corr.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_corr.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `corr` is NULL when a variance is zero, as PostgreSQL's is: our own test"
   },
   "aggregate/aggregates/test_corr_covar_batched.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_corr_covar_batched.test",
    "blob": "663ec95608d3c63d60e9a8fa1c3b0669501b660b",
    "differences": {
     "duck": [
@@ -1593,11 +1593,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_corr_covar_batched.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_corr_covar_batched.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `corr` is NULL when a variance is zero, as PostgreSQL's is: our own test"
   },
   "aggregate/aggregates/test_count.test": {
    "area": "*",
@@ -1616,7 +1616,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "aggregate/aggregates/test_count_all_types.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_count_all_types.test",
    "blob": "8340c96767e3dbd0091f18c0709eac0efe5a41fd",
    "edits": [
     "line 36: a record of several statements is one record each: the extended protocol takes one statement a message",
@@ -1628,11 +1628,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_count_all_types.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_count_all_types.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `rowid` numbers the rows of each storage segment, so the file merges the table into one segment first: our own test"
   },
   "aggregate/aggregates/test_count_qualified_star.test": {
    "area": "*",
@@ -1694,7 +1694,8 @@
       "63-65",
       "85-87",
       "100-123",
-      "142-171",
+      "142-160",
+      "168-171",
       "204-209",
       "217-230",
       "347-351",
@@ -1712,7 +1713,7 @@
       "85-87",
       "100-111",
       "118-123",
-      "142-160",
+      "142-166",
       "388-391",
       "400-401",
       "410-411",
@@ -1724,7 +1725,7 @@
      "path": "sdb/duck/aggregate/aggregates/test_count_qualified_star.test"
     }
    ],
-   "why": "split: pg 58 records, duck 54 records, sdb 34 records"
+   "why": "split: pg 58 records, duck 53 records, sdb 35 records"
   },
   "aggregate/aggregates/test_count_star.test": {
    "area": "*",
@@ -2018,7 +2019,7 @@
    "why": "split: duck 18 records, sdb 12 records"
   },
   "aggregate/aggregates/test_median.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_median.test",
    "blob": "bfcbad086db30939c7675350a4c1e140fca39d96",
    "differences": {
     "duck": [
@@ -2041,11 +2042,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_median.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_median.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's median of TIME WITH TIME ZONE values interpolates their offsets, as DuckDB's test expects: our own test"
   },
   "aggregate/aggregates/test_minmax.test": {
    "area": "*",
@@ -2062,7 +2063,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "aggregate/aggregates/test_minmax_14145.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_minmax_14145.test",
    "blob": "b754f46063b9d0bad7a3b8cd1a1f5c35b68401bf",
    "differences": {
     "duck": [
@@ -2084,11 +2085,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_minmax_14145.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_minmax_14145.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened names a function call's column after the function, as PostgreSQL does: our own test"
   },
   "aggregate/aggregates/test_mode.test": {
    "area": "*",
@@ -2289,7 +2290,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "aggregate/aggregates/test_regression.test": {
-   "area": "*",
+   "area": "aggregate/aggregates/test_regression.test",
    "blob": "7bd2cc5e400c237ae216a2393223f71f8c6da3c6",
    "differences": {
     "duck": [
@@ -2309,11 +2310,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/aggregate/aggregates/test_regression.test"
+     "dest": "sdb",
+     "path": "sdb/duck/aggregate/aggregates/test_regression.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `regr_slope` is NULL when the variance of x is zero, as PostgreSQL's is: our own test"
   },
   "aggregate/aggregates/test_reservoir_quantile_decimal.test": {
    "area": "*",
@@ -2919,9 +2920,8 @@
       "55-66",
       "87-99",
       "204-208",
-      "242-283",
-      "301-311",
-      "332-355",
+      "231-283",
+      "301-355",
       "370-371",
       "386-387",
       "401-402",
@@ -2935,8 +2935,8 @@
       "55-106",
       "115-191",
       "204-208",
-      "224-240",
-      "250-330",
+      "224-229",
+      "250-311",
       "351-355",
       "370-371",
       "386-387",
@@ -2945,7 +2945,7 @@
      "path": "any/pg/duckdb/aggregate/distinct/rewrite/distinct_aggregate_rewrite.test"
     }
    ],
-   "why": "split: duck 37 records, sdb 26 records, pg 33 records"
+   "why": "split: duck 37 records, sdb 28 records, pg 31 records"
   },
   "aggregate/distinct/rewrite/distinct_aggregate_rewrite_join_order.test": {
    "area": "*",
