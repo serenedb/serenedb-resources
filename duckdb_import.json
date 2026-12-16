@@ -13287,15 +13287,15 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/cast_error_location.test": {
-   "area": "*",
+   "area": "cast/cast_error_location.test",
    "blob": "d09d77425976fc629451720b0891d891a08c401f",
    "edits": [
     "line 137: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/cast_error_location.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/cast_error_location.test"
     }
    ],
    "relaxed": [
@@ -13360,7 +13360,7 @@
      "sql": "select nth_value(42, 'hello') over ()"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened sends an error's position apart from its message and reads `'\\x'` as an empty bytea, as PostgreSQL does: our own test"
   },
   "cast/cast_error_logical_types.test": {
    "area": "*",
@@ -13753,7 +13753,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/string_to_list_roundtrip.test": {
-   "area": "*",
+   "area": "cast/string_to_list_roundtrip.test",
    "blob": "94bd800e65a7b198a91892d7129d9eeb619f183a",
    "differences": {
     "duck": [
@@ -13775,11 +13775,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/string_to_list_roundtrip.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/string_to_list_roundtrip.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `COPY` writes a list in PostgreSQL's array format, and a CSV header only when asked, as PostgreSQL's does: our own test"
   },
   "cast/string_to_map_cast.test_slow": {
    "area": "*",
@@ -14510,7 +14510,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-231",
+      "1-145",
+      "164-231",
       "245-434"
      ],
      "path": "any/duck/cast/test_bit_cast.test"
@@ -14519,6 +14520,7 @@
      "dest": "sdb",
      "lines": [
       "1-9",
+      "147-162",
       "233-243"
      ],
      "path": "sdb/duck/cast/test_bit_cast.test"
@@ -14532,7 +14534,7 @@
      "path": "any/pg/duckdb/cast/test_bit_cast.test"
     }
    ],
-   "why": "split: duck 79 records, sdb 4 records, pg 3 records"
+   "why": "split: duck 76 records, sdb 7 records, pg 3 records"
   },
   "cast/test_boolean_cast.test": {
    "area": "*",
@@ -14573,16 +14575,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/test_float_to_varchar_shortest.test": {
-   "area": "*",
+   "area": "cast/test_float_to_varchar_shortest.test",
    "blob": "47f64b72bd0fac7c42b348aaacecfdb791fe5e47",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/test_float_to_varchar_shortest.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/test_float_to_varchar_shortest.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened prints doubles as PostgreSQL does, and its `/` between two integers truncates: our own test"
   },
   "cast/test_string_binary_cast.test": {
    "area": "*",
@@ -14604,7 +14606,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-61",
+      "1-38",
+      "54-61",
       "85-102",
       "145-213",
       "220-223",
@@ -14626,6 +14629,7 @@
     {
      "dest": "sdb",
      "lines": [
+      "40-52",
       "187-188",
       "200-203",
       "210-213",
@@ -14634,7 +14638,7 @@
      "path": "sdb/duck/cast/test_string_cast.test"
     }
    ],
-   "why": "split: duck 35 records, pg 20 records, sdb 9 records"
+   "why": "split: duck 33 records, pg 20 records, sdb 11 records"
   },
   "cast/test_try_cast.test": {
    "area": "*",
@@ -14649,13 +14653,13 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/timestamp_casts.test": {
-   "area": "*",
+   "area": "cast/timestamp_casts.test",
    "blob": "b6555fcb8ff7bc50e1a66539e8bf4ce72ff9e5e9",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/timestamp_casts.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/timestamp_casts.test"
     }
    ],
    "relaxed": [
@@ -14672,7 +14676,7 @@
      "sql": "SELECT CAST(TIMESTAMP_S '2262-04-12 00:00:00' AS TIMESTAMPTZ_NS);"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts an infinite TIMESTAMPTZ to a NULL TIMETZ, as PostgreSQL does: our own test"
   },
   "cast/timestamp_casts_icu.test": {
    "area": "*",
@@ -140668,16 +140672,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "update/test_update_delete_same_tuple.test": {
-   "area": "*",
+   "area": "update/test_update_delete_same_tuple.test",
    "blob": "5094e7c0eb82e50f0c310cd7644fa2abe698e828",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/test_update_delete_same_tuple.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/test_update_delete_same_tuple.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change the same rows, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "update/test_update_from.test": {
    "area": "*",
@@ -141035,7 +141039,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "update/test_update_same_value.test": {
-   "area": "*",
+   "area": "update/test_update_same_value.test",
    "blob": "c3403d7101c5cd9bfa09a40f25d2ec6d4f9df71a",
    "edits": [
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -141044,11 +141048,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/test_update_same_value.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/test_update_same_value.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change the same rows, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "update/test_update_unchanged_index_columns.test": {
    "area": "*",
@@ -141322,7 +141326,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "update/update_from_multi_match.test": {
-   "area": "*",
+   "area": "update/update_from_multi_match.test",
    "blob": "85725a3f8989794b268cab2ef097f532bb8840dc",
    "differences": {
     "duck": [
@@ -141384,11 +141388,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/update_from_multi_match.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/update_from_multi_match.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `UPDATE ... FROM` updates each row once, as PostgreSQL's does: our own test"
   },
   "update/update_join_nulls.test": {
    "area": "*",
