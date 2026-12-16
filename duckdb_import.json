@@ -13287,15 +13287,15 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/cast_error_location.test": {
-   "area": "*",
+   "area": "cast/cast_error_location.test",
    "blob": "d09d77425976fc629451720b0891d891a08c401f",
    "edits": [
     "line 137: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/cast_error_location.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/cast_error_location.test"
     }
    ],
    "relaxed": [
@@ -13360,7 +13360,7 @@
      "sql": "select nth_value(42, 'hello') over ()"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened sends an error's position apart from its message and reads `'\\x'` as an empty bytea, as PostgreSQL does: our own test"
   },
   "cast/cast_error_logical_types.test": {
    "area": "*",
@@ -13753,7 +13753,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/string_to_list_roundtrip.test": {
-   "area": "*",
+   "area": "cast/string_to_list_roundtrip.test",
    "blob": "94bd800e65a7b198a91892d7129d9eeb619f183a",
    "differences": {
     "duck": [
@@ -13775,11 +13775,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/string_to_list_roundtrip.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/string_to_list_roundtrip.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `COPY` writes a list in PostgreSQL's array format, and a CSV header only when asked, as PostgreSQL's does: our own test"
   },
   "cast/string_to_map_cast.test_slow": {
    "area": "*",
@@ -14510,7 +14510,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-231",
+      "1-145",
+      "164-231",
       "245-434"
      ],
      "path": "any/duck/cast/test_bit_cast.test"
@@ -14519,6 +14520,7 @@
      "dest": "sdb",
      "lines": [
       "1-9",
+      "147-162",
       "233-243"
      ],
      "path": "sdb/duck/cast/test_bit_cast.test"
@@ -14532,7 +14534,7 @@
      "path": "any/pg/duckdb/cast/test_bit_cast.test"
     }
    ],
-   "why": "split: duck 79 records, sdb 4 records, pg 3 records"
+   "why": "split: duck 76 records, sdb 7 records, pg 3 records"
   },
   "cast/test_boolean_cast.test": {
    "area": "*",
@@ -14573,16 +14575,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/test_float_to_varchar_shortest.test": {
-   "area": "*",
+   "area": "cast/test_float_to_varchar_shortest.test",
    "blob": "47f64b72bd0fac7c42b348aaacecfdb791fe5e47",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/test_float_to_varchar_shortest.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/test_float_to_varchar_shortest.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened prints doubles as PostgreSQL does, and its `/` between two integers truncates: our own test"
   },
   "cast/test_string_binary_cast.test": {
    "area": "*",
@@ -14604,7 +14606,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-61",
+      "1-38",
+      "54-61",
       "85-102",
       "145-213",
       "220-223",
@@ -14626,6 +14629,7 @@
     {
      "dest": "sdb",
      "lines": [
+      "40-52",
       "187-188",
       "200-203",
       "210-213",
@@ -14634,7 +14638,7 @@
      "path": "sdb/duck/cast/test_string_cast.test"
     }
    ],
-   "why": "split: duck 35 records, pg 20 records, sdb 9 records"
+   "why": "split: duck 33 records, pg 20 records, sdb 11 records"
   },
   "cast/test_try_cast.test": {
    "area": "*",
@@ -14649,13 +14653,13 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cast/timestamp_casts.test": {
-   "area": "*",
+   "area": "cast/timestamp_casts.test",
    "blob": "b6555fcb8ff7bc50e1a66539e8bf4ce72ff9e5e9",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cast/timestamp_casts.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cast/timestamp_casts.test"
     }
    ],
    "relaxed": [
@@ -14672,7 +14676,7 @@
      "sql": "SELECT CAST(TIMESTAMP_S '2262-04-12 00:00:00' AS TIMESTAMPTZ_NS);"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts an infinite TIMESTAMPTZ to a NULL TIMETZ, as PostgreSQL does: our own test"
   },
   "cast/timestamp_casts_icu.test": {
    "area": "*",
@@ -20144,7 +20148,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/foreignkey/test_fk_alter.test": {
-   "area": "*",
+   "area": "constraints/foreignkey/test_fk_alter.test",
    "blob": "b7d754853057af215330140c49df0efaa0e0dbb4",
    "edits": [
     "line 17: the expected error's kind is left out: serened's errors do not carry it",
@@ -20153,8 +20157,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/constraints/foreignkey/test_fk_alter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/constraints/foreignkey/test_fk_alter.test"
     }
    ],
    "relaxed": [
@@ -20163,7 +20167,7 @@
      "sql": "drop table departments"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened renames a table that a foreign key references, as PostgreSQL does: our own test"
   },
   "constraints/foreignkey/test_fk_chain.test": {
    "area": "*",
@@ -20268,16 +20272,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/foreignkey/test_fk_create_type.test": {
-   "area": "*",
+   "area": "constraints/foreignkey/test_fk_create_type.test",
    "blob": "ed7499c7f7f4477ab583ce74b8e91c8b74af11c0",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/constraints/foreignkey/test_fk_create_type.test"
+     "dest": "sdb",
+     "path": "sdb/duck/constraints/foreignkey/test_fk_create_type.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened refuses a foreign key between two aliases of INTEGER (serenedb/serenedb#2210): our own test"
   },
   "constraints/foreignkey/test_fk_cross_schema.test": {
    "area": "*",
@@ -20619,7 +20623,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "constraints/foreignkey/test_fk_self_referencing.test": {
-   "area": "*",
+   "area": "constraints/foreignkey/test_fk_self_referencing.test",
    "blob": "e45deec10360629b60869ceee2ccb014aed716fa",
    "edits": [
     "line 5: the expected error's kind is left out: serened's errors do not carry it",
@@ -20635,14 +20639,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/constraints/foreignkey/test_fk_self_referencing.test"
+     "dest": "sdb",
+     "path": "sdb/duck/constraints/foreignkey/test_fk_self_referencing.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lets a row reference itself and drops a foreign key with its column, as PostgreSQL does: our own test"
   },
   "constraints/foreignkey/test_fk_temporary.test": {
-   "area": "*",
+   "area": "constraints/foreignkey/test_fk_temporary.test",
    "blob": "8ae78aef47a4db22ebcd777edc0c5c5d348730c3",
    "edits": [
     "line 16: the expected error's kind is left out: serened's errors do not carry it",
@@ -20657,8 +20661,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/constraints/foreignkey/test_fk_temporary.test"
+     "dest": "sdb",
+     "path": "sdb/duck/constraints/foreignkey/test_fk_temporary.test"
     }
    ],
    "relaxed": [
@@ -20679,7 +20683,7 @@
      "sql": "UPDATE song SET songartist = 5, songalbum = 'A' WHERE songname = 'B_song';"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened renames a column that a foreign key references, as PostgreSQL does: our own test"
   },
   "constraints/foreignkey/test_fk_tpch.test_slow": {
    "area": "*",
@@ -20862,7 +20866,7 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "constraints/foreignkey/test_foreignkey.test": {
-   "area": "*",
+   "area": "constraints/foreignkey/test_foreignkey.test",
    "blob": "3662fd97bf7ab4db4edab6cd888d397d1fb4d198",
    "differences": {
     "pg": [
@@ -20950,7 +20954,7 @@
      "path": "any/pg/duckdb/constraints/foreignkey/test_foreignkey.test"
     },
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
       "1-9",
       "32-33",
@@ -20962,10 +20966,10 @@
       "125-135",
       "162-175"
      ],
-     "path": "any/duck/constraints/foreignkey/test_foreignkey.test"
+     "path": "sdb/duck/constraints/foreignkey/test_foreignkey.test"
     }
    ],
-   "why": "split: pg 76 records, duck 17 records"
+   "why": "split: pg 76 records, sdb 17 records"
   },
   "constraints/primarykey/test_pk_append_many_duplicates.test_slow": {
    "area": "*",
@@ -21004,16 +21008,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "constraints/primarykey/test_pk_concurrency_conflicts.test": {
-   "area": "*",
+   "area": "constraints/primarykey/test_pk_concurrency_conflicts.test",
    "blob": "bfab04a46b97cec3dce1f1a00a32e37aad78e165",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/constraints/primarykey/test_pk_concurrency_conflicts.test"
+     "dest": "sdb",
+     "path": "sdb/duck/constraints/primarykey/test_pk_concurrency_conflicts.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that update a row, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "constraints/primarykey/test_pk_many_columns.test": {
    "area": "*",
@@ -40946,16 +40950,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "cte/test_issue_5673.test": {
-   "area": "*",
+   "area": "cte/test_issue_5673.test",
    "blob": "b780ac90dadb536240be4529a8d6a2cb16cd766f",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cte/test_issue_5673.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cte/test_issue_5673.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's default schema is `public`, as PostgreSQL's is: our own test"
   },
   "cte/test_moderate_union_all.test": {
    "area": "*",
@@ -41083,16 +41087,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "cte/using_key_aggregate_qualification.test": {
-   "area": "*",
+   "area": "cte/using_key_aggregate_qualification.test",
    "blob": "fcaf32ddd120fec9b1e7dc6331b04d31e0d0f798",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cte/using_key_aggregate_qualification.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cte/using_key_aggregate_qualification.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's functions are in `pg_catalog`, as PostgreSQL's are, and it has no catalog `system`: our own test"
   },
   "db-benchmark/groupby.test_slow": {
    "area": "*",
@@ -70666,7 +70670,8 @@
     {
      "dest": "pg",
      "lines": [
-      "1-126",
+      "1-110",
+      "118-126",
       "251-258",
       "280-290"
      ],
@@ -70678,6 +70683,7 @@
       "1-16",
       "34-39",
       "57-77",
+      "112-116",
       "128-249"
      ],
      "path": "any/duck/join/natural/natural_join.test"
@@ -70694,7 +70700,7 @@
      "path": "sdb/duck/join/natural/natural_join.test"
     }
    ],
-   "why": "split: pg 30 records, duck 18 records, sdb 23 records"
+   "why": "split: pg 29 records, duck 19 records, sdb 23 records"
   },
   "join/nearest/nearest_basic.test": {
    "area": "*",
@@ -70925,7 +70931,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "join/pushdown/pushdown_generated_columns.test": {
-   "area": "*",
+   "area": "join/pushdown/pushdown_generated_columns.test",
    "blob": "66a734b797d1798f1b3c3c176b59f98151d2683e",
    "differences": {
     "duck": [
@@ -70945,11 +70951,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/join/pushdown/pushdown_generated_columns.test"
+     "dest": "sdb",
+     "path": "sdb/duck/join/pushdown/pushdown_generated_columns.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened lists a USING column first in `SELECT *`, as PostgreSQL does: our own test"
   },
   "join/pushdown/pushdown_join_subquery.test_slow": {
    "area": "*",
@@ -81545,7 +81551,7 @@
    "why": "split: pg 30 records, duck 28 records"
   },
   "merge/trigger_merge_into.test": {
-   "area": "*",
+   "area": "merge/trigger_merge_into.test",
    "blob": "e4ee132d7bd6ef872a2d73ef232a3adb43a9794d",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -81557,11 +81563,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/merge/trigger_merge_into.test"
+     "dest": "sdb",
+     "path": "sdb/duck/merge/trigger_merge_into.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's statement trigger reads its table as it was before the statement (serenedb/serenedb#2196): our own test"
   },
   "multi_file/multi_file_file_row_number.test": {
    "area": "multi_file/*",
@@ -102070,16 +102076,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "settings/set_schema_temp_main.test": {
-   "area": "settings/*",
+   "area": "settings/set_schema_temp_main.test",
    "blob": "0ca5e9c3eab235448d88ffcad668e0843829492c",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/settings/set_schema_temp_main.test"
+     "dest": "sdb",
+     "path": "sdb/duck/settings/set_schema_temp_main.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened has no `system` catalog, and it creates a schema in the temporary catalog (serenedb/serenedb#3647): our own test"
   },
   "settings/setting_alias.test": {
    "area": "settings/*",
@@ -102422,16 +102428,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "settings/user_agent.test": {
-   "area": "settings/*",
+   "area": "settings/user_agent.test",
    "blob": "faa88227d912fa3b0925b5d6399c816f69850124",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/settings/user_agent.test"
+     "dest": "sdb",
+     "path": "sdb/duck/settings/user_agent.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's user agent names SereneDB, and it has no `duckdb_api` setting: our own test"
   },
   "show_select/describe_rowid.test": {
    "area": "*",
@@ -120048,7 +120054,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "subquery/scalar/test_correlated_side_effects.test": {
-   "area": "*",
+   "area": "subquery/scalar/test_correlated_side_effects.test",
    "blob": "601ca97000ad8abcc896281a886e940995fa63d3",
    "differences": {
     "pg": [
@@ -120068,11 +120074,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/subquery/scalar/test_correlated_side_effects.test"
+     "dest": "sdb",
+     "path": "sdb/duck/subquery/scalar/test_correlated_side_effects.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened runs a correlated subquery once per outer row, where PostgreSQL runs this one once: our own test"
   },
   "subquery/scalar/test_correlated_subquery.test": {
    "area": "*",
@@ -122040,7 +122046,8 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-78"
+      "1-97",
+      "106-113"
      ],
      "path": "sdb/duck/timezone/test_icu_calendar.test"
     },
@@ -122049,7 +122056,8 @@
      "lines": [
       "1-12",
       "47-73",
-      "80-117"
+      "99-104",
+      "115-117"
      ],
      "path": "any/duck/timezone/test_icu_calendar.test"
     },
@@ -122063,7 +122071,7 @@
      "path": "any/pg/duckdb/timezone/test_icu_calendar.test"
     }
    ],
-   "why": "split: sdb 9 records, duck 11 records, pg 4 records"
+   "why": "split: sdb 12 records, duck 8 records, pg 4 records"
   },
   "timezone/test_icu_calendar_chinese.test": {
    "area": "*",
@@ -123543,7 +123551,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "timezone/test_icu_calendar_systems.test": {
-   "area": "*",
+   "area": "timezone/test_icu_calendar_systems.test",
    "blob": "ebbef3ed08d2a10f43a071a3c3774e92576de636",
    "differences": {
     "duck": [
@@ -123745,11 +123753,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/timezone/test_icu_calendar_systems.test"
+     "dest": "sdb",
+     "path": "sdb/duck/timezone/test_icu_calendar_systems.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's text drops the seconds of a local mean time offset (serenedb/serenedb#1965): our own test"
   },
   "timezone/test_icu_casts.test": {
    "area": "*",
@@ -123788,18 +123796,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "timezone/test_icu_datetime_sweep.test": {
-   "area": "*",
+   "area": "timezone/test_icu_datetime_sweep.test",
    "blob": "3906ecab07bbc686d82a0689c90ac4c2787cc9d5",
    "edits": [
     "line 5: `require icu`: serened links icu, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/timezone/test_icu_datetime_sweep.test"
+     "dest": "sdb",
+     "path": "sdb/duck/timezone/test_icu_datetime_sweep.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AT TIME ZONE reads 17 three-letter names as PostgreSQL's fixed-offset abbreviations, where DuckDB's ICU reads them as zones: our own test"
   },
   "timezone/test_icu_timezone.test": {
    "area": "*",
@@ -123916,7 +123924,8 @@
       "61-62",
       "84-84",
       "144-164",
-      "212-324"
+      "212-324",
+      "341-984"
      ],
      "path": "sdb/duck/timezone/test_icu_timezone.test"
     },
@@ -123933,7 +123942,7 @@
       "280-282",
       "302-307",
       "324-333",
-      "341-1147",
+      "986-1147",
       "1158-1197"
      ],
      "path": "any/pg/duckdb/timezone/test_icu_timezone.test"
@@ -123974,7 +123983,7 @@
      "sql": "SET TimeZone = 'Europe/Duck';"
     }
    ],
-   "why": "split: sdb 38 records, pg 72 records, duck 45 records"
+   "why": "split: sdb 39 records, pg 71 records, duck 45 records"
   },
   "timezone/test_icu_timezone_edge_cases.test": {
    "area": "*",
@@ -124124,18 +124133,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "timezone/test_icu_timezone_properties.test": {
-   "area": "*",
+   "area": "timezone/test_icu_timezone_properties.test",
    "blob": "1d3967835b12860e6b51095690446411ef0d2907",
    "edits": [
     "line 5: `require icu`: serened links icu, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/timezone/test_icu_timezone_properties.test"
+     "dest": "sdb",
+     "path": "sdb/duck/timezone/test_icu_timezone_properties.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AT TIME ZONE reads 17 three-letter names as PostgreSQL's fixed-offset abbreviations, where DuckDB's ICU reads them as zones: our own test"
   },
   "timezone/timestamptz_ns_to_date.test": {
    "area": "*",
@@ -124153,7 +124162,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "timezone/timestamptz_text_zones.test": {
-   "area": "*",
+   "area": "timezone/timestamptz_text_zones.test",
    "blob": "372a4b2047da12914478ed139d5b405534245fd2",
    "differences": {
     "duck": [
@@ -124186,11 +124195,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/timezone/timestamptz_text_zones.test"
+     "dest": "sdb",
+     "path": "sdb/duck/timezone/timestamptz_text_zones.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's text drops the seconds of a local mean time offset (serenedb/serenedb#1965): our own test"
   },
   "topn/concurrent_topn_insert.test_slow": {
    "area": "*",
@@ -126066,7 +126075,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/conflict_drop_then_delete.test": {
-   "area": "transactions/*",
+   "area": "transactions/conflict_drop_then_delete.test",
    "blob": "cb0d3ed30e249598ee2109a5f548fe85356206a8",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -126074,11 +126083,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/conflict_drop_then_delete.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/conflict_drop_then_delete.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened fails a write to a table that another transaction dropped when the write runs, where DuckDB fails the COMMIT: our own test"
   },
   "transactions/conflict_rename_append.test": {
    "area": "transactions/*",
@@ -126569,7 +126578,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "transactions/test_alter_sequence_ownership_conflict.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_alter_sequence_ownership_conflict*.test",
    "blob": "081ba3408ae3b06bad5a7cdc727c20fe75b54059",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -126577,14 +126586,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_alter_sequence_ownership_conflict.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_alter_sequence_ownership_conflict.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `OWNED BY` names a table's column, as PostgreSQL's does: our own test"
   },
   "transactions/test_alter_sequence_ownership_conflict2.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_alter_sequence_ownership_conflict*.test",
    "blob": "9a47ea4ca02ff754913da8bfde6a01c763fa0a79",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -126592,25 +126601,25 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_alter_sequence_ownership_conflict2.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_alter_sequence_ownership_conflict2.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `OWNED BY` names a table's column, as PostgreSQL's does: our own test"
   },
   "transactions/test_alter_sequence_ownership_conflict3.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_alter_sequence_ownership_conflict*.test",
    "blob": "7e8bdbbba46df8024188ca47a393544e919e4e74",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_alter_sequence_ownership_conflict3.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_alter_sequence_ownership_conflict3.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `OWNED BY` names a table's column, as PostgreSQL's does: our own test"
   },
   "transactions/test_basic_transactions.test": {
    "area": "transactions/*",
@@ -126764,7 +126773,7 @@
    "why": "persistence across a restart"
   },
   "transactions/test_from_update_conflict.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_from_update_conflict.test",
    "blob": "1b74a9dd361269d1be0e8f79af52cd83da306498",
    "edits": [
     "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -126773,11 +126782,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_from_update_conflict.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_from_update_conflict.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that update a row, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "transactions/test_index_abort.test": {
    "area": "transactions/*",
@@ -126941,7 +126950,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/test_index_pending_update.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_index_pending_update.test",
    "blob": "ceb8fdb135772164cc7ac87601e3bc1c5e0913f9",
    "edits": [
     "line 20: an ART index is created as serened's own index",
@@ -126950,11 +126959,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_index_pending_update.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_index_pending_update.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened creates an index beside another transaction's pending update, whose COMMIT then fails: our own test"
   },
   "transactions/test_index_rollback_flushed_data.test": {
    "area": "transactions/*",
@@ -127214,16 +127223,16 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "transactions/test_transaction_functionality.test": {
-   "area": "transactions/*",
+   "area": "transactions/test_transaction_functionality.test",
    "blob": "fe05e5d583babd0bcc23a7e05e6b18556977a039",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/test_transaction_functionality.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/test_transaction_functionality.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened warns on COMMIT or ROLLBACK outside a transaction and on BEGIN inside one, as PostgreSQL does: our own test"
   },
   "transactions/test_transaction_local_add.test": {
    "area": "transactions/*",
@@ -127324,16 +127333,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "transactions/transaction_errors.test": {
-   "area": "transactions/*",
+   "area": "transactions/transaction_errors.test",
    "blob": "74db90be2a42075e85742a03c1788bc792aea3ec",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/transactions/transaction_errors.test"
+     "dest": "sdb",
+     "path": "sdb/duck/transactions/transaction_errors.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened warns on COMMIT or ROLLBACK outside a transaction and on BEGIN inside one, as PostgreSQL does: our own test"
   },
   "transactions/transaction_insert_delete_chunks.test": {
    "area": "transactions/*",
@@ -127939,7 +127948,7 @@
    "why": "split: duck 25 records, recovery 22 records, pg 20 records"
   },
   "trigger/trigger_before_after_mixed.test": {
-   "area": "*",
+   "area": "trigger/trigger_before_after_mixed.test",
    "blob": "5e6aa74be99cfdb1b4489e3f174ec1437029dbc4",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -127947,11 +127956,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_before_after_mixed.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_before_after_mixed.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AFTER statement trigger reads its table as it was before the statement (serenedb/serenedb#2196): our own test"
   },
   "trigger/trigger_before_delete.test": {
    "area": "*",
@@ -128097,7 +128106,7 @@
    "why": "6 records fail on pg; 7 records fail on duck; no good split"
   },
   "trigger/trigger_for_each_row.test": {
-   "area": "*",
+   "area": "trigger/trigger_for_each_row.test",
    "blob": "9e2889b661ba52be1395c32ab1b35063a3d251db",
    "edits": [
     "line 770: a record of several statements is one record each: the extended protocol takes one statement a message",
@@ -128126,11 +128135,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_for_each_row.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_for_each_row.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's AFTER row trigger reads its table as it was before the statement (serenedb/serenedb#3636): our own test"
   },
   "trigger/trigger_macro_unused_argument.test": {
    "area": "*",
@@ -128162,18 +128171,18 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "trigger/trigger_multiple_per_event.test": {
-   "area": "*",
+   "area": "trigger/trigger_multiple_per_event.test",
    "blob": "1fd954b374211e6790f196a0b04062ed8f960362",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_multiple_per_event.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_multiple_per_event.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's triggers on one event read their tables as they were before the statement (serenedb/serenedb#3636): our own test"
   },
   "trigger/trigger_referencing_validation.test": {
    "area": "*",
@@ -128205,7 +128214,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "trigger/trigger_returning.test": {
-   "area": "*",
+   "area": "trigger/trigger_returning.test",
    "blob": "6bdcad458b9eefd3dfaa9c39e592acae9065ff62",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
@@ -128216,11 +128225,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_returning.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_returning.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's default schema is public, as in PostgreSQL: our own test"
   },
   "trigger/trigger_returning_binder_parity.test": {
    "area": "*",
@@ -128239,7 +128248,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "trigger/trigger_update_from_multi_match.test": {
-   "area": "*",
+   "area": "trigger/trigger_update_from_multi_match.test",
    "blob": "a29cb5e8096e159b246b5aa04032834e952635ea",
    "differences": {
     "duck": [
@@ -128272,11 +128281,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/trigger/trigger_update_from_multi_match.test"
+     "dest": "sdb",
+     "path": "sdb/duck/trigger/trigger_update_from_multi_match.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `UPDATE ... FROM` updates each row once, as PostgreSQL's does: our own test"
   },
   "trigger/trigger_update_unchanged_index_columns.test": {
    "area": "*",
@@ -140668,16 +140677,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "update/test_update_delete_same_tuple.test": {
-   "area": "*",
+   "area": "update/test_update_delete_same_tuple.test",
    "blob": "5094e7c0eb82e50f0c310cd7644fa2abe698e828",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/test_update_delete_same_tuple.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/test_update_delete_same_tuple.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change the same rows, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "update/test_update_from.test": {
    "area": "*",
@@ -141035,7 +141044,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "update/test_update_same_value.test": {
-   "area": "*",
+   "area": "update/test_update_same_value.test",
    "blob": "c3403d7101c5cd9bfa09a40f25d2ec6d4f9df71a",
    "edits": [
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -141044,11 +141053,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/test_update_same_value.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/test_update_same_value.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change the same rows, the first to commit wins in serened, where DuckDB reports a conflict: our own test"
   },
   "update/test_update_unchanged_index_columns.test": {
    "area": "*",
@@ -141322,7 +141331,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "update/update_from_multi_match.test": {
-   "area": "*",
+   "area": "update/update_from_multi_match.test",
    "blob": "85725a3f8989794b268cab2ef097f532bb8840dc",
    "differences": {
     "duck": [
@@ -141384,11 +141393,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/update_from_multi_match.test"
+     "dest": "sdb",
+     "path": "sdb/duck/update/update_from_multi_match.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `UPDATE ... FROM` updates each row once, as PostgreSQL's does: our own test"
   },
   "update/update_join_nulls.test": {
    "area": "*",
@@ -143216,7 +143225,7 @@
       "1-446",
       "523-565",
       "592-598",
-      "620-651",
+      "620-668",
       "683-982"
      ],
      "path": "sdb/duck/window/test_streaming_window.test"
@@ -143226,12 +143235,13 @@
      "lines": [
       "11-15",
       "544-590",
-      "630-681"
+      "630-651",
+      "670-681"
      ],
      "path": "any/pg/duckdb/window/test_streaming_window.test"
     }
    ],
-   "why": "split: duck 18 records, sdb 101 records, pg 13 records"
+   "why": "split: duck 18 records, sdb 102 records, pg 12 records"
   },
   "window/test_streaming_window_distinct.test": {
    "area": "*",
@@ -143779,16 +143789,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "window/test_window_tpcds.test": {
-   "area": "*",
+   "area": "window/test_window_tpcds.test",
    "blob": "b742a5ab8e913372f7b17e734be87565875be395",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/window/test_window_tpcds.test"
+     "dest": "sdb",
+     "path": "sdb/duck/window/test_window_tpcds.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's avg returns double precision (serenedb/serenedb#1435) and its DECIMAL without a precision prints ten fractional digits: our own test"
   },
   "window/test_window_types.test": {
    "area": "*",
