@@ -110546,26 +110546,10 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "storage/concurrent_wal/concurrent_checkpoint_abort.test_slow": {
-   "area": "storage/*",
+   "area": "storage/concurrent_wal/concurrent_checkpoint_abort.test_slow",
    "blob": "76a0b39689e9294c25790725b4c97735a7ad1ae6",
-   "edits": [
-    "line 9: `load`: serened keeps the test's database itself, dropped",
-    "line 11: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 14: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 17: `debug_checkpoint_abort`: a DuckDB test configuration, dropped",
-    "line 61: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 73: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 23: ATTACH creates our database",
-    "line 63: ATTACH of a database after a restart: ours stays, nothing to attach",
-    "line 23: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/concurrent_wal/concurrent_checkpoint_abort.test_slow"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/concurrent_wal/concurrent_checkpoint_abort_autocheckpoint.test_slow": {
    "area": "storage/*",
@@ -111024,21 +111008,10 @@
    ]
   },
   "storage/encryption/temp_files/temp_directory_enable_external_access.test": {
-   "area": "storage/*",
+   "area": "storage/encryption/temp_files/temp_directory_enable_external_access.test",
    "blob": "383d08c7c3edd569e4c68683887bf4de4390b9de",
-   "edits": [
-    "line 5: `require httpfs`: serened links httpfs, dropped",
-    "line 13: `require block_size 262144`: DuckDB's default, dropped",
-    "line 15: `temp_directory` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 7: 5 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 7-21, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/encryption/temp_files/temp_directory_enable_external_access.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/encryption/wal/encrypted_wal_blob_storage.test": {
    "area": "storage/*",
@@ -113704,29 +113677,10 @@
    "why": "persistence across a restart"
   },
   "storage/prefetch/prefetch_run_size_cap.test": {
-   "area": "storage/*",
+   "area": "storage/prefetch/prefetch_run_size_cap.test",
    "blob": "936a048aeb15c50bc754529afb129de277bb2dd4",
-   "edits": [
-    "line 5: `require vector_size 2048`: holds for 2048, dropped",
-    "line 7: `require block_size 262144`: DuckDB's default, dropped",
-    "line 13: `force_compression`: a DuckDB test configuration, dropped",
-    "line 36: `storage_block_prefetch` is a server-wide setting in serened: the file runs on a server of its own",
-    "line 48: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 53: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 73: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 78: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 9: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 23: DETACH drops our database",
-    "line 9: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 9: 18 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 9-81, are left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/prefetch/prefetch_run_size_cap.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/read_duckdb/concurrent_duckdb_read.test_slow": {
    "area": "storage/*",
