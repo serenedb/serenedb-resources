@@ -83084,7 +83084,9 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-108"
+      "1-108",
+      "119-120",
+      "128-132"
      ],
      "path": "sdb/duck/optimizer/expression/test_float_identity.test"
     },
@@ -83095,12 +83097,13 @@
       "24-27",
       "45-58",
       "93-98",
-      "108-149"
+      "108-126",
+      "134-149"
      ],
      "path": "any/duck/optimizer/expression/test_float_identity.test"
     }
    ],
-   "why": "split: sdb 30 records, duck 26 records"
+   "why": "split: sdb 32 records, duck 25 records"
   },
   "optimizer/expression/test_in_clause_simplification.test": {
    "area": "optimizer/*",
@@ -83219,7 +83222,9 @@
     {
      "dest": "duck",
      "lines": [
-      "1-72",
+      "1-17",
+      "43-45",
+      "64-72",
       "91-108"
      ],
      "path": "any/duck/optimizer/expression/test_row_comparison_simplification.test"
@@ -83227,14 +83232,12 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-17",
-      "43-45",
-      "64-89"
+      "1-89"
      ],
      "path": "sdb/duck/optimizer/expression/test_row_comparison_simplification.test"
     }
    ],
-   "why": "split: duck 12 records, sdb 8 records"
+   "why": "split: duck 7 records, sdb 13 records"
   },
   "optimizer/expression/test_timestamp_offset.test": {
    "area": "optimizer/*",
@@ -83972,7 +83975,7 @@
    "why": "checks query plans"
   },
   "optimizer/joins/join_on_doubles.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/joins/join_on_doubles.test",
    "blob": "55379042bb5183f305c4d8002f956ac1da9cc04a",
    "edits": [
     "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -83982,14 +83985,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/joins/join_on_doubles.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/joins/join_on_doubles.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a DOUBLE as text as PostgreSQL does, and every NaN as `NaN`: our own test"
   },
   "optimizer/joins/join_on_floats.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/joins/join_on_floats.test",
    "blob": "ee600ac57df07f087755bea6dd95cb7999b27844",
    "edits": [
     "line 17: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -83999,23 +84002,23 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/joins/join_on_floats.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/joins/join_on_floats.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a FLOAT as text as PostgreSQL does, and every NaN as `NaN`: our own test"
   },
   "optimizer/joins/joins_with_correlated_subqueries.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/joins/joins_with_correlated_subqueries.test",
    "blob": "afa4c90094b915e11f94badc454cb345083ecceb",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/joins/joins_with_correlated_subqueries.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/joins/joins_with_correlated_subqueries.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened computes a correlated subquery that COALESCE doesn't need, and its division by zero fails (serenedb/serenedb#1899): our own test"
   },
   "optimizer/joins/lateral_cross_join.test": {
    "area": "optimizer/*",
@@ -84354,18 +84357,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "optimizer/joins/updating_the_join_node_hash_map_has_no_errors.test_slow": {
-   "area": "optimizer/*",
+   "area": "optimizer/joins/updating_the_join_node_hash_map_has_no_errors.test_slow",
    "blob": "93e58518efe432f0e46770a1cd9ea99048759099",
    "edits": [
     "line 5: `require tpch`: serened links tpch, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/joins/updating_the_join_node_hash_map_has_no_errors.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/joins/updating_the_join_node_hash_map_has_no_errors.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened has no `scalar_subquery_error_on_multiple_rows`, so a scalar subquery that returns more than one row always fails, as in PostgreSQL: our own test"
   },
   "optimizer/joins/wide_build_skinny_probe.test": {
    "area": "optimizer/*",
@@ -85539,7 +85542,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "optimizer/projection_placement/lift_through_left_join_filter.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/projection_placement/lift_through_left_join_filter.test",
    "blob": "a22390a81ef110729bfdb78f4e56dba762ae1cad",
    "differences": {
     "duck": [
@@ -85561,14 +85564,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/projection_placement/lift_through_left_join_filter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/projection_placement/lift_through_left_join_filter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a whole DOUBLE without `.0`, as PostgreSQL does and DuckDB's own test expects: our own test"
   },
   "optimizer/projection_placement/lift_through_nested_joins.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/projection_placement/lift_through_nested_joins.test",
    "blob": "2454638e031d675f8aec00b3c64d67b846b76674",
    "differences": {
     "duck": [
@@ -85592,11 +85595,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/projection_placement/lift_through_nested_joins.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/projection_placement/lift_through_nested_joins.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a whole DOUBLE without `.0`, as PostgreSQL does and DuckDB's own test expects: our own test"
   },
   "optimizer/projection_placement_results.test": {
    "area": "optimizer/*",
@@ -85727,7 +85730,9 @@
     {
      "dest": "duck",
      "lines": [
-      "1-177",
+      "1-77",
+      "84-95",
+      "107-177",
       "191-215"
      ],
      "path": "any/duck/optimizer/pushdown/cte_domain_join_filter.test"
@@ -85735,11 +85740,7 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-69",
-      "76-77",
-      "84-87",
-      "94-95",
-      "107-110",
+      "1-110",
       "117-118",
       "130-140",
       "148-149",
@@ -85750,7 +85751,7 @@
      "path": "sdb/duck/optimizer/pushdown/cte_domain_join_filter.test"
     }
    ],
-   "why": "split: duck 39 records, sdb 22 records"
+   "why": "split: duck 36 records, sdb 27 records"
   },
   "optimizer/pushdown/distinct_from_pushdown.test": {
    "area": "optimizer/*",
@@ -87522,8 +87523,10 @@
       "119-124",
       "131-133",
       "140-157",
-      "171-188",
-      "195-218",
+      "171-175",
+      "183-188",
+      "195-200",
+      "213-218",
       "250-257",
       "277-282",
       "299-333"
@@ -87535,13 +87538,12 @@
      "lines": [
       "1-145",
       "152-169",
-      "183-200",
-      "213-297"
+      "177-297"
      ],
      "path": "sdb/duck/optimizer/statistics/statistics_numeric.test"
     }
    ],
-   "why": "split: duck 38 records, sdb 58 records"
+   "why": "split: duck 35 records, sdb 61 records"
   },
   "optimizer/statistics/statistics_numeric_comparison_pruning.test": {
    "area": "optimizer/*",
