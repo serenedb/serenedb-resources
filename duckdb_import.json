@@ -7268,7 +7268,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "arrow/arrow_testing.test": {
-   "area": "arrow/*",
+   "area": "arrow/arrow_testing.test",
    "blob": "97cdc2d9fa2ab0e50e2106051d5114a214873db8",
    "data": [
     "data/arrow/arrow-testing/arrow-ipc-stream/integration/"
@@ -7298,11 +7298,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/arrow/arrow_testing.test"
+     "dest": "sdb",
+     "path": "sdb/duck/arrow/arrow_testing.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened numbers a repeated Arrow field name as DuckDB's own test expects: our own test"
   },
   "arrow/batch_parts.test": {
    "area": "arrow/*",
@@ -8275,7 +8275,9 @@
    "blob": "7336712c5d57f53f7a1c2cea82a964b4aaf97076",
    "data": [
     "data/arrow/views/polars_long_views.arrow",
-    "data/arrow/views/views_ranges.arrow"
+    "data/arrow/views/views.arrow",
+    "data/arrow/views/views_ranges.arrow",
+    "data/arrow/views/views_zstd.arrows"
    ],
    "edits": [
     "line 5: `require arrow`: serened links arrow, DuckDB loads it"
