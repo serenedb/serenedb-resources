@@ -130263,16 +130263,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "types/enum/test_3641.test": {
-   "area": "*",
+   "area": "types/enum/test_3641.test",
    "blob": "3c765d0277e4c50584620929dd2bb53e71a1db54",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_3641.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_3641.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened converts a text compared with an enum to the enum type, so a text that isn't one of its values compares as NULL: our own test"
   },
   "types/enum/test_5983.test": {
    "area": "*",
@@ -130290,7 +130290,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/enum/test_6356.test": {
-   "area": "*",
+   "area": "types/enum/test_6356.test",
    "blob": "6f08271d69040cb8ab5b1d263f52a1d379b026f4",
    "edits": [
     "line 26: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -130300,14 +130300,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_6356.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_6356.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened gives COALESCE of a text and an enum the enum's type (serenedb/serenedb#3761), and its IN fails on a text that isn't one of the enum's values (serenedb/serenedb#3746): our own test"
   },
   "types/enum/test_alter_enum.test": {
-   "area": "*",
+   "area": "types/enum/test_alter_enum.test",
    "blob": "8a86c5679db3cbb45ef1cab258729e58b63885d6",
    "edits": [
     "line 17: the expected error's kind is left out: serened's errors do not carry it",
@@ -130321,11 +130321,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_alter_enum.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_alter_enum.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's typeof names an enum by its type, and a column keeps its enum type from being dropped, as in PostgreSQL: our own test"
   },
   "types/enum/test_enum.test": {
    "area": "*",
@@ -130342,16 +130342,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/enum/test_enum_case.test": {
-   "area": "*",
+   "area": "types/enum/test_enum_case.test",
    "blob": "07aa5a7cc794ec0cf030275de7312e423925d27f",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_enum_case.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_enum_case.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's typeof names an enum by its type, as pg_typeof does in PostgreSQL: our own test"
   },
   "types/enum/test_enum_cast.test": {
    "area": "*",
@@ -130378,7 +130378,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/enum/test_enum_comparisons.test": {
-   "area": "*",
+   "area": "types/enum/test_enum_comparisons.test",
    "blob": "db32466d8ee76c92dabdb6f5b54f6e2a84ab5660",
    "edits": [
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -130407,11 +130407,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_enum_comparisons.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_enum_comparisons.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened compares and combines two enum types through the first one's type (serenedb/serenedb#3761): our own test"
   },
   "types/enum/test_enum_constraints.test": {
    "area": "*",
@@ -130498,7 +130498,7 @@
    "why": "persistence across a restart"
   },
   "types/enum/test_enum_table.test": {
-   "area": "*",
+   "area": "types/enum/test_enum_table.test",
    "blob": "311609c1b0e0ed13697986574acbe2bf8c8cde2c",
    "edits": [
     "line 49: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -130516,23 +130516,23 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_enum_table.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_enum_table.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened compares an enum with a text in the enum's order, as PostgreSQL does: our own test"
   },
   "types/enum/test_enum_temp_tbl.test": {
-   "area": "*",
+   "area": "types/enum/test_enum_temp_tbl.test",
    "blob": "0dcaa1b1ed60814500801198f2424aa856de4447",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_enum_temp_tbl.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_enum_temp_tbl.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened refuses to drop a type that a column uses, as PostgreSQL does: our own test"
   },
   "types/enum/test_enum_to_numbers.test": {
    "area": "*",
@@ -130555,20 +130555,24 @@
     {
      "dest": "duck",
      "lines": [
-      "1-95",
-      "105-233",
-      "253-275"
+      "1-15",
+      "31-32",
+      "44-95",
+      "105-121",
+      "130-139",
+      "196-203",
+      "253-270"
      ],
      "path": "any/duck/types/enum/test_enum_to_numbers.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "1-15",
-      "31-32",
-      "44-49",
+      "1-49",
       "75-76",
-      "94-103"
+      "94-128",
+      "135-233",
+      "257-275"
      ],
      "path": "sdb/duck/types/enum/test_enum_to_numbers.test"
     },
@@ -130591,10 +130595,10 @@
      "path": "any/pg/duckdb/types/enum/test_enum_to_numbers.test"
     }
    ],
-   "why": "split: duck 52 records, sdb 11 records, pg 21 records"
+   "why": "split: duck 29 records, sdb 50 records, pg 21 records"
   },
   "types/enum/test_enums_and_built_in_types.test": {
-   "area": "*",
+   "area": "types/enum/test_enums_and_built_in_types.test",
    "blob": "79cc603912812475a3ce37f07c340edc6b16beac",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -130609,11 +130613,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/enum/test_enums_and_built_in_types.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/enum/test_enums_and_built_in_types.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened creates a type named integer in schema public, as PostgreSQL does: our own test"
   },
   "types/float/ieee_floating_points.test": {
    "area": "*",
@@ -130940,69 +130944,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/geo/geometry_compatability.test": {
-   "area": "*",
+   "area": "types/geo/geometry_compatability.test",
    "blob": "0187c55e5eaba20e8b2cb390f490ea8d311b10da",
-   "differences": {
-    "pg": [
-     {
-      "kind": "error",
-      "line": 84,
-      "reference": [
-       "statement error",
-       "<slt:ignore>db error: ERROR: relation \"t_all_types\"<slt:ignore>"
-      ],
-      "source": [
-       "statement error",
-       "<slt:ignore>Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"POINT (1 2)\"<slt:ignore>"
-      ],
-      "sql": "INSERT INTO t_all_types VALUES (29, 'POINT (1 2)');"
-     },
-     {
-      "kind": "error",
-      "line": 125,
-      "reference": [
-       "statement error",
-       "<slt:ignore>db error: ERROR: relation \"t_all_types\"<slt:ignore>"
-      ],
-      "source": [
-       "statement error",
-       "<slt:ignore>Failed to commit: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"POINT (1 2)\"<slt:ignore>"
-      ],
-      "sql": "INSERT INTO t_all_types VALUES (29, 'POINT (1 2)');"
-     }
-    ]
-   },
-   "edits": [
-    "line 10: `require vector_size 2048`: holds for 2048, dropped",
-    "line 23: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 72: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 84: the expected error's kind is left out: serened's errors do not carry it",
-    "line 102: DuckDB's `memory` catalog is the file's database",
-    "line 114: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 125: the expected error's kind is left out: serened's errors do not carry it",
-    "line 13: 10 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 13-119, are left out",
-    "line 62: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "lines": [
-      "28-81",
-      "89-99",
-      "130-142"
-     ],
-     "path": "sdb/duck/types/geo/geometry_compatability.test"
-    },
-    {
-     "dest": "pg",
-     "lines": [
-      "83-87",
-      "98-128"
-     ],
-     "path": "any/pg/duckdb/types/geo/geometry_compatability.test"
-    }
-   ],
-   "why": "split: sdb 10 records, pg 4 records"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "types/geo/geometry_crs.test": {
    "area": "*",
@@ -139472,6 +139417,7 @@
      "dest": "sdb",
      "lines": [
       "1-7",
+      "81-85",
       "99-112",
       "123-136",
       "147-263"
@@ -139481,12 +139427,13 @@
     {
      "dest": "duck",
      "lines": [
-      "9-145"
+      "9-79",
+      "87-145"
      ],
      "path": "any/duck/types/variant/implicit_cast_from_variant.test"
     }
    ],
-   "why": "split: sdb 25 records, duck 27 records"
+   "why": "split: sdb 26 records, duck 26 records"
   },
   "types/variant/json_cast.test": {
    "area": "*",
@@ -139511,6 +139458,7 @@
      "dest": "sdb",
      "lines": [
       "1-82",
+      "121-127",
       "146-232"
      ],
      "path": "sdb/duck/types/variant/json_cast.test"
@@ -139518,12 +139466,13 @@
     {
      "dest": "duck",
      "lines": [
-      "84-144"
+      "84-119",
+      "129-144"
      ],
      "path": "any/duck/types/variant/json_cast.test"
     }
    ],
-   "why": "split: sdb 24 records, duck 9 records"
+   "why": "split: sdb 25 records, duck 8 records"
   },
   "types/variant/json_cast_depth.test": {
    "area": "*",
@@ -139826,7 +139775,7 @@
    "why": "3 records fail on pg; 1 records fail on duck; no good split"
   },
   "types/variant/variant_json_scalars.test": {
-   "area": "*",
+   "area": "types/variant/variant_json_scalars.test",
    "blob": "72215709700c924f01e6d98b8f9c83a8de228341",
    "differences": {
     "duck": [
@@ -139871,11 +139820,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/variant/variant_json_scalars.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/variant/variant_json_scalars.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes the TIMESTAMPTZ and DECIMAL values of a VARIANT to JSON as to_json does, as DuckDB's test expects: our own test"
   },
   "types/variant/variant_map_to_variant_filter.test": {
    "area": "*",
