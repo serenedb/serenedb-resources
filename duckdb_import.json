@@ -35900,6 +35900,26 @@
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
   },
+  "copy/parquet/required_dictionary_page_boundary.test": {
+   "area": "copy/parquet/required_dictionary_page_boundary.test",
+   "blob": "0b1cb1ccce993d4b5a430c12afbaaa3f19da919e",
+   "data": [
+    "data/parquet-testing/nullable_dictionary_page_boundary.parquet",
+    "data/parquet-testing/required_dictionary_page_boundary.parquet",
+    "data/parquet-testing/required_dictionary_single_page.parquet",
+    "data/parquet-testing/required_plain_page_boundary.parquet"
+   ],
+   "edits": [
+    "line 5: `require parquet`: serened links parquet, dropped"
+   ],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/required_dictionary_page_boundary.test"
+    }
+   ],
+   "why": "serened's Parquet reader reads no page index and has no parquet_use_page_index setting: our own test"
+  },
   "copy/parquet/rle_bool.test": {
    "area": "copy/*",
    "blob": "1b527a7a9f9de82e5ddf6fd15861c9d0e3df1b8a",
