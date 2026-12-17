@@ -92354,7 +92354,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parquet/test_filename_column.test": {
-   "area": "parquet/*",
+   "area": "parquet/test_filename_column.test",
    "blob": "bf6700ed1a07abe67f037b895a13ba96bea51585",
    "data": [
     "data/parquet-testing/enum.parquet",
@@ -92370,11 +92370,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parquet/test_filename_column.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parquet/test_filename_column.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a bare name in a table function's arguments as a column: our own test"
   },
   "parquet/test_internal_5021.test": {
    "area": "parquet/*",
@@ -93004,7 +93004,8 @@
      "lines": [
       "1-24",
       "36-63",
-      "84-686"
+      "84-113",
+      "125-686"
      ],
      "path": "any/duck/parquet/test_parquet_schema.test"
     },
@@ -93013,7 +93014,8 @@
      "lines": [
       "1-8",
       "26-40",
-      "65-82"
+      "65-82",
+      "115-123"
      ],
      "path": "sdb/duck/parquet/test_parquet_schema.test"
     }
@@ -93024,7 +93026,7 @@
      "sql": "SELECT *\nFROM read_parquet('${__TEST_DIR__}/integers.parquet', schema=map {\n                    0: {name: 'renamed_i', type: 'BIGINT', default_value: NULL},\n                    1: {name: 'new_column', type: 'UTINYINT', default_value: 43}\n                  }, union_by_name=true)"
     }
    ],
-   "why": "split: duck 51 records, sdb 6 records"
+   "why": "split: duck 50 records, sdb 7 records"
   },
   "parquet/test_parquet_schema_incompatible_nested_types.test": {
    "area": "parquet/*",
@@ -93410,7 +93412,7 @@
    "why": "5 records fail on duck; no good split"
   },
   "parquet/variant/variant_blob_roundtrip.test": {
-   "area": "parquet/*",
+   "area": "parquet/variant/variant_blob_roundtrip.test",
    "blob": "c655f6ea09d8f749038cfa821672205a4f8d9cb2",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
@@ -93420,11 +93422,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parquet/variant/variant_blob_roundtrip.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parquet/variant/variant_blob_roundtrip.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a BLOB to VARCHAR in hex, as PostgreSQL does: our own test"
   },
   "parquet/variant/variant_bytes_to_json.test": {
    "area": "parquet/*",
@@ -93462,20 +93464,19 @@
      "dest": "sdb",
      "lines": [
       "1-87",
-      "106-119"
+      "106-139"
      ],
      "path": "sdb/duck/parquet/variant/variant_bytes_to_variant.test"
     },
     {
      "dest": "duck",
      "lines": [
-      "89-104",
-      "121-139"
+      "89-104"
      ],
      "path": "any/duck/parquet/variant/variant_bytes_to_variant.test"
     }
    ],
-   "why": "split: sdb 10 records, duck 5 records"
+   "why": "split: sdb 13 records, duck 2 records"
   },
   "parquet/variant/variant_comparison.test": {
    "area": "parquet/*",
@@ -93665,19 +93666,20 @@
     {
      "dest": "duck",
      "lines": [
-      "1-21"
+      "13-21"
      ],
      "path": "any/duck/parquet/variant/variant_legacy_encoding.test"
     },
     {
      "dest": "sdb",
      "lines": [
+      "1-11",
       "23-35"
      ],
      "path": "sdb/duck/parquet/variant/variant_legacy_encoding.test"
     }
    ],
-   "why": "split: duck 4 records, sdb 5 records"
+   "why": "split: duck 3 records, sdb 6 records"
   },
   "parquet/variant/variant_list_of_struct_partial_shredding.test": {
    "area": "parquet/*",
