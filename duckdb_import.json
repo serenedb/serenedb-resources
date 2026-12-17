@@ -32709,7 +32709,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/kv_metadata.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/kv_metadata.test",
    "blob": "87974d2ec6607a7c7192de6f67b3e9e4a36f7f34",
    "edits": [
     "line 4: `require parquet`: serened links parquet, dropped",
@@ -32720,11 +32720,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/kv_metadata.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/kv_metadata.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a BLOB to text in hex, as PostgreSQL casts a bytea: our own test"
   },
   "copy/parquet/lineitem_arrow.test": {
    "area": "copy/*",
@@ -32783,7 +32783,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/metadata_full.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/metadata_full.test",
    "blob": "257ca33e81f4eef0ddf9cee0b07bf72f38de9763",
    "data": [
     "data/parquet-testing/arrow/alltypes_dictionary.parquet",
@@ -32819,11 +32819,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/metadata_full.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/metadata_full.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a BLOB to text in hex, as PostgreSQL casts a bytea: our own test"
   },
   "copy/parquet/multi_file/adaptive_filter_carryover.test": {
    "area": "copy/*",
@@ -33074,7 +33074,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/parquet_13053_duplicate_column_names.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/parquet_13053_duplicate_column_names.test",
    "blob": "30a76803067a899a8620e80228ca1d3f31266d86",
    "data": [
     "data/parquet-testing/bug13053-2.parquet",
@@ -33112,11 +33112,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_13053_duplicate_column_names.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/parquet_13053_duplicate_column_names.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened gives a repeated column name the lowest number no column has, as its JSON reader does: our own test"
   },
   "copy/parquet/parquet_1554.test": {
    "area": "copy/*",
@@ -33945,7 +33945,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "copy/parquet/parquet_file_index_pruned_files.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/parquet_file_index_pruned_files.test",
    "blob": "c5f1b958d1ee40a89582af4bb7a037eeb1609356",
    "differences": {
     "duck": [
@@ -34050,14 +34050,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_file_index_pruned_files.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/parquet_file_index_pruned_files.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened keeps a file's position in the list the scan was bound with when filters prune files, as DuckDB's own test expects: our own test"
   },
   "copy/parquet/parquet_filename.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/parquet_filename.test",
    "blob": "23ed5dd72be12b1396eadbc6ec5be41f1aba5594",
    "data": [
     "data/parquet-testing/glob*/t?.parquet",
@@ -34088,11 +34088,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_filename.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/parquet_filename.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a BLOB to text in hex, as PostgreSQL casts a bytea: our own test"
   },
   "copy/parquet/parquet_filename_filter.test": {
    "area": "copy/*",
@@ -34284,11 +34284,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/copy/parquet/parquet_glob_cache.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/parquet/parquet_glob_cache.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "reads the Parquet metadata cache, which is server-wide: a server of its own"
   },
   "copy/parquet/parquet_glob_cache_list.test": {
    "area": "copy/*",
@@ -34318,13 +34318,12 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-11",
-      "19-45"
+      "1-45"
      ],
      "path": "sdb/duck/copy/parquet/parquet_glob_cache_list.test"
     }
    ],
-   "why": "split: duck 10 records, sdb 9 records"
+   "why": "split: duck 10 records, sdb 10 records"
   },
   "copy/parquet/parquet_go.test": {
    "area": "copy/*",
@@ -34599,7 +34598,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/parquet_metadata_blob.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/parquet_metadata_blob.test",
    "blob": "9ce2a3a6ea0b96dc22d8f1513ebdfddbf6181299",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
@@ -34608,11 +34607,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_metadata_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/parquet_metadata_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts text to a BLOB as PostgreSQL casts text to bytea, reading hex digits after a leading `\\x`: our own test"
   },
   "copy/parquet/parquet_metadata_cache.test": {
    "area": "copy/*",
@@ -34696,7 +34695,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/parquet_nan_count.test": {
-   "area": "copy/*",
+   "area": "copy/parquet/parquet_nan_count.test",
    "blob": "bfaff125d2509f61f52ea611bd4f01f2b8bdbe3a",
    "data": [
     "data/parquet-testing/arrow_nan.parquet",
@@ -34708,11 +34707,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_nan_count.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/parquet_nan_count.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a whole FLOAT or DOUBLE without `.0`, as PostgreSQL does and DuckDB's own test expects: our own test"
   },
   "copy/parquet/parquet_no_stats.test": {
    "area": "copy/*",
@@ -34923,7 +34922,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/copy/parquet/parquet_prefetch_cost_model_remote.test"
+     "path": "recovery/duckdb/copy/parquet/parquet_prefetch_cost_model_remote_internet.test_slow"
     }
    ],
    "why": "changes a server-wide setting: a server of its own"
@@ -35308,7 +35307,8 @@
      "dest": "duck",
      "lines": [
       "1-189",
-      "194-229"
+      "194-208",
+      "215-229"
      ],
      "path": "any/duck/copy/parquet/parquet_stats.test"
     },
@@ -35316,13 +35316,14 @@
      "dest": "sdb",
      "lines": [
       "188-198",
+      "210-213",
       "221-223",
       "231-249"
      ],
      "path": "sdb/duck/copy/parquet/parquet_stats.test"
     }
    ],
-   "why": "split: duck 28 records, sdb 10 records"
+   "why": "split: duck 27 records, sdb 11 records"
   },
   "copy/parquet/parquet_string_stats.test": {
    "area": "copy/*",
@@ -37658,7 +37659,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/writer/write_stats_min_max.test_slow": {
-   "area": "copy/*",
+   "area": "copy/parquet/writer/write_stats_min_max.test_slow",
    "blob": "48fad0d578f527068502438ecca91902f908eae7",
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
@@ -37667,11 +37668,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/writer/write_stats_min_max.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/parquet/writer/write_stats_min_max.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts text to a BLOB as PostgreSQL casts text to bytea, reading hex digits after a leading `\\x`: our own test"
   },
   "copy/parquet/writer/write_stats_null_count.test": {
    "area": "copy/*",
