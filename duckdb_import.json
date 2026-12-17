@@ -128815,10 +128815,9 @@
     {
      "dest": "pg",
      "lines": [
-      "1-8",
       "16-21",
       "53-54",
-      "100-114",
+      "100-109",
       "179-181"
      ],
      "path": "any/pg/duckdb/types/bit/test_bit.test"
@@ -128829,19 +128828,23 @@
       "10-21",
       "53-54",
       "71-98",
-      "116-195"
+      "116-120",
+      "142-195"
      ],
      "path": "any/duck/types/bit/test_bit.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "16-69"
+      "1-8",
+      "16-69",
+      "111-114",
+      "122-140"
      ],
      "path": "sdb/duck/types/bit/test_bit.test"
     }
    ],
-   "why": "split: pg 8 records, duck 26 records, sdb 12 records"
+   "why": "split: pg 6 records, duck 21 records, sdb 19 records"
   },
   "types/bit/test_bit_bitwise_operations.test": {
    "area": "*",
@@ -128885,7 +128888,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/bit/test_bit_functions.test": {
-   "area": "*",
+   "area": "types/bit/test_bit_functions.test",
    "blob": "66b98334bb64f1e17483ce6e67b4410d541471a2",
    "differences": {
     "duck": [
@@ -128922,40 +128925,15 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/bit/test_bit_functions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/bit/test_bit_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads '' as an empty BIT, as DuckDB's test expects, where DuckDB 2.0.1 reads it as the bit 0: our own test"
   },
   "types/bit/test_hex_to_bit.test": {
-   "area": "*",
+   "area": "types/bit/test_hex_to_bit.test",
    "blob": "44c431166efe117d22cd17b52cc80cade45d065b",
-   "differences": {
-    "pg": [
-     {
-      "kind": "values",
-      "line": 11,
-      "reference": [
-       "0",
-       "0",
-       "0",
-       "1",
-       "1",
-       "1"
-      ],
-      "source": [
-       "0000",
-       "00000100",
-       "000011110000",
-       "1111111111111111",
-       "10101011110011011110",
-       "101010111100110111101111"
-      ],
-      "sql": "SELECT v::BIT FROM valid;"
-     }
-    ]
-   },
    "edits": [
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 11: the expected rows are sorted as the runner sorts the rows it gets",
@@ -128965,25 +128943,14 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "lines": [
-      "1-19"
-     ],
-     "path": "any/pg/duckdb/types/bit/test_hex_to_bit.test"
-    },
-    {
      "dest": "sdb",
-     "lines": [
-      "1-9",
-      "21-60"
-     ],
      "path": "sdb/duck/types/bit/test_hex_to_bit.test"
     }
    ],
-   "why": "split: pg 3 records, sdb 10 records"
+   "why": "serened ignores the length of a BIT, as DuckDB does, where PostgreSQL's BIT holds one bit (serenedb/serenedb#1434): our own test"
   },
   "types/blob/test_blob.test": {
-   "area": "*",
+   "area": "types/blob/test_blob.test",
    "blob": "b377c7de33073c0990e27f6cfbd5ba361e8d234e",
    "differences": {
     "duck": [
@@ -129026,14 +128993,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/blob/test_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/blob/test_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string as PostgreSQL does, with one `\\x` before all its hex digits: our own test"
   },
   "types/blob/test_blob_cast.test": {
-   "area": "*",
+   "area": "types/blob/test_blob_cast.test",
    "blob": "aebeebcad7750a207b363ebaacaa94475a54663b",
    "edits": [
     "line 18: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
@@ -129050,14 +129017,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/blob/test_blob_cast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/blob/test_blob_cast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string and writes a BYTEA as text as PostgreSQL does, in its hex format: our own test"
   },
   "types/blob/test_blob_function.test": {
-   "area": "*",
+   "area": "types/blob/test_blob_function.test",
    "blob": "3646c23eac752792037c76f0dc03e5c94d62c263",
    "edits": [
     "line 17: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
@@ -129072,23 +129039,23 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/blob/test_blob_function.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/blob/test_blob_function.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a BYTEA as text in PostgreSQL's hex format: our own test"
   },
   "types/blob/test_blob_invalid_utf8.test": {
-   "area": "*",
+   "area": "types/blob/test_blob_invalid_utf8.test",
    "blob": "623876eeb475426dfc5f397fce2e1731f80f1389",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/blob/test_blob_invalid_utf8.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/blob/test_blob_invalid_utf8.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string as PostgreSQL does, with one `\\x` before all its hex digits: our own test"
   },
   "types/blob/test_blob_operator.test": {
    "area": "*",
@@ -129117,16 +129084,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "types/blob/test_blob_try_cast.test": {
-   "area": "*",
+   "area": "types/blob/test_blob_try_cast.test",
    "blob": "ac4a1d8c3a8ecee585ac71aaafb30ce65ca76dc4",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/blob/test_blob_try_cast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/blob/test_blob_try_cast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string without a leading `\\x` in PostgreSQL's escape format: our own test"
   },
   "types/cast_expression_storage_version.test": {
    "area": "*",
@@ -129530,7 +129497,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/decimal/decimal_arithmetic.test": {
-   "area": "*",
+   "area": "types/decimal/decimal_arithmetic.test",
    "blob": "fb30566ace7fc11d372c4e17c5c819cb097a15b9",
    "edits": [
     "line 58: the expected error's kind is left out: serened's errors do not carry it",
@@ -129540,11 +129507,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/decimal/decimal_arithmetic.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/decimal_arithmetic.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/decimal/decimal_automatic_cast.test": {
    "area": "*",
@@ -129792,7 +129759,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/decimal/decimal_exponent.test": {
-   "area": "*",
+   "area": "types/decimal/decimal_exponent.test",
    "blob": "a37142fbc598ce8d22802d72ae09abbb279ff532",
    "edits": [
     "line 56: the expected error's kind is left out: serened's errors do not carry it",
@@ -129810,11 +129777,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/decimal/decimal_exponent.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/decimal_exponent.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/decimal/decimal_overflow.test": {
    "area": "*",
@@ -129869,16 +129836,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/decimal/decimal_text_scales.test": {
-   "area": "*",
+   "area": "types/decimal/decimal_text_scales.test",
    "blob": "b3bca6c617b5eae45ff2d9054c9128d57dcdc9cc",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/types/decimal/decimal_text_scales.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/decimal_text_scales.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's VARCHAR is text, so a cast to VARCHAR names its column text: our own test"
   },
   "types/decimal/decimal_try_cast.test": {
    "area": "*",
@@ -129938,7 +129905,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/decimal/test_decimal.test": {
-   "area": "*",
+   "area": "types/decimal/test_decimal.test",
    "blob": "796eb0e2603b3d316016030b5be9c9ac42d3ad21",
    "differences": {
     "pg": [
@@ -130081,25 +130048,25 @@
    ],
    "parts": [
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
-      "1-9",
-      "35-39",
+      "1-57",
+      "70-115",
       "152-166"
      ],
-     "path": "any/duck/types/decimal/test_decimal.test"
+     "path": "sdb/duck/types/decimal/test_decimal.test"
     },
     {
      "dest": "pg",
      "lines": [
-      "11-33",
-      "41-150",
+      "59-68",
+      "117-150",
       "168-197"
      ],
      "path": "any/pg/duckdb/types/decimal/test_decimal.test"
     }
    ],
-   "why": "split: duck 5 records, pg 30 records"
+   "why": "split: sdb 21 records, pg 14 records"
   },
   "types/decimal/test_decimal_2411.test": {
    "area": "*",
@@ -130172,7 +130139,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/decimal/test_decimal_ops.test": {
-   "area": "*",
+   "area": "types/decimal/test_decimal_ops.test",
    "blob": "46a02cc36355d0a8382a9c766a241fc81eb7d119",
    "edits": [
     "line 12: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -130184,11 +130151,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/decimal/test_decimal_ops.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/test_decimal_ops.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/decimal/test_decimal_small_precision_behavior.test": {
    "area": "*",
@@ -130203,28 +130170,28 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "types/decimal/test_empty_dec.test": {
-   "area": "*",
+   "area": "types/decimal/test_empty_dec.test",
    "blob": "cb9193230d995fa3b6240ee2f3b3c66d1e1e63c3",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/decimal/test_empty_dec.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/test_empty_dec.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/decimal/test_empty_decimal.test": {
-   "area": "*",
+   "area": "types/decimal/test_empty_decimal.test",
    "blob": "a868505dca69f86e776fc8178438cbba644d1262",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/decimal/test_empty_decimal.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/decimal/test_empty_decimal.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/enum/standalone_enum.test": {
    "area": "*",
@@ -135800,28 +135767,28 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/numeric/combinations/usmallint_combinations.test": {
-   "area": "*",
+   "area": "types/numeric/combinations/usmallint_combinations.test",
    "blob": "6f3f1029c254c075b9625dc7c092a8cae44fe4c9",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/numeric/combinations/usmallint_combinations.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/numeric/combinations/usmallint_combinations.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/numeric/combinations/utinyint_combinations.test": {
-   "area": "*",
+   "area": "types/numeric/combinations/utinyint_combinations.test",
    "blob": "f65ca8a8bd61ad2fafa2fdc16583811361cc7bdf",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/numeric/combinations/utinyint_combinations.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/numeric/combinations/utinyint_combinations.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/numeric/float_precision.test": {
    "area": "*",
@@ -135908,16 +135875,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/numeric/test_empty_numeric.test": {
-   "area": "*",
+   "area": "types/numeric/test_empty_numeric.test",
    "blob": "d9e4d39dcff6d7f0955843464e714b0c43b42077",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/numeric/test_empty_numeric.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/numeric/test_empty_numeric.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "types/numeric/tinyint_try_cast.test": {
    "area": "*",
