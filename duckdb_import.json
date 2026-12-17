@@ -81883,10 +81883,9 @@
      "dest": "duck",
      "lines": [
       "1-42",
-      "56-168",
-      "206-216",
-      "222-223",
-      "244-254"
+      "59-147",
+      "213-216",
+      "222-223"
      ],
      "path": "any/duck/optimizer/catalog_function_binding.test"
     },
@@ -81895,15 +81894,12 @@
      "lines": [
       "1-15",
       "39-65",
-      "115-147",
-      "170-204",
-      "213-242",
-      "256-266"
+      "115-266"
      ],
      "path": "sdb/duck/optimizer/catalog_function_binding.test"
     }
    ],
-   "why": "split: duck 36 records, sdb 35 records"
+   "why": "split: duck 29 records, sdb 41 records"
   },
   "optimizer/coalesce_zonemap_pruning.test": {
    "area": "optimizer/*",
@@ -82280,7 +82276,8 @@
      "lines": [
       "1-226",
       "241-242",
-      "250-274"
+      "250-274",
+      "283-308"
      ],
      "path": "sdb/duck/optimizer/compressed_materialization_inline.test"
     },
@@ -82289,12 +82286,13 @@
      "lines": [
       "1-6",
       "224-251",
-      "276-308"
+      "276-285",
+      "297-298"
      ],
      "path": "any/duck/optimizer/compressed_materialization_inline.test"
     }
    ],
-   "why": "split: sdb 39 records, duck 15 records"
+   "why": "split: sdb 45 records, duck 11 records"
   },
   "optimizer/compressed_materialization_variant.test": {
    "area": "optimizer/*",
@@ -84878,7 +84876,7 @@
    "why": "checks query plans"
   },
   "optimizer/nested_null_segment_pruning.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/nested_null_segment_pruning.test",
    "blob": "99a1e89effa05fdd6bee3ca9f72b7809a30cc1fe",
    "edits": [
     "line 5: `require json`: serened links json, dropped",
@@ -84887,11 +84885,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/nested_null_segment_pruning.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/nested_null_segment_pruning.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's scan reads only the rows its index finds for IS NULL: our own test"
   },
   "optimizer/not_conjunction_simplification.test": {
    "area": "optimizer/*",
@@ -86646,16 +86644,16 @@
    "why": "split: duck 16 records, sdb 45 records"
   },
   "optimizer/regex_optimizer_anchors.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/regex_optimizer_anchors.test",
    "blob": "001d9d88877d9836d98c69093991376db1466576",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/regex_optimizer_anchors.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/regex_optimizer_anchors.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `regexp_replace` reads the backslashes of a replacement as PostgreSQL's does: our own test"
   },
   "optimizer/regex_optimizer_coverage.test": {
    "area": "optimizer/*",
@@ -86973,7 +86971,7 @@
    "why": "persistence across a restart"
   },
   "optimizer/secure_view_pushed_filter_statistics.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/secure_view_pushed_filter_statistics.test",
    "blob": "07ed50a19201adfe03a43a3a8a4ea8526b1784be",
    "differences": {
     "duck": [
@@ -87004,11 +87002,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/secure_view_pushed_filter_statistics.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/secure_view_pushed_filter_statistics.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's secure views hide the statistics of the rows they filter, as DuckDB's own test expects: our own test"
   },
   "optimizer/secure_view_statistics.test": {
    "area": "optimizer/*",
@@ -87021,7 +87019,11 @@
     {
      "dest": "duck",
      "lines": [
-      "1-146",
+      "1-15",
+      "37-42",
+      "49-51",
+      "58-133",
+      "140-141",
       "187-194",
       "211-230"
      ],
@@ -87030,10 +87032,7 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-15",
-      "37-42",
-      "49-51",
-      "58-61",
+      "1-61",
       "73-75",
       "82-83",
       "90-91",
@@ -87041,14 +87040,12 @@
       "106-107",
       "114-116",
       "123-124",
-      "131-133",
-      "140-141",
-      "148-209"
+      "131-209"
      ],
      "path": "sdb/duck/optimizer/secure_view_statistics.test"
     }
    ],
-   "why": "split: duck 40 records, sdb 31 records"
+   "why": "split: duck 33 records, sdb 38 records"
   },
   "optimizer/sign_row_group_pruning.test": {
    "area": "optimizer/*",
@@ -88177,21 +88174,21 @@
     {
      "dest": "duck",
      "lines": [
-      "1-55"
+      "1-23",
+      "35-55"
      ],
      "path": "any/duck/optimizer/test_common_subplan_repeated_input.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "1-23",
-      "35-36",
+      "1-36",
       "48-228"
      ],
      "path": "sdb/duck/optimizer/test_common_subplan_repeated_input.test"
     }
    ],
-   "why": "split: duck 12 records, sdb 36 records"
+   "why": "split: duck 11 records, sdb 37 records"
   },
   "optimizer/test_common_subplan_table_filters.test": {
    "area": "optimizer/*",
@@ -88395,7 +88392,7 @@
    "why": "split: duck 9 records, sdb 11 records"
   },
   "optimizer/test_rowid_pruning.test": {
-   "area": "optimizer/*",
+   "area": "optimizer/test_rowid_pruning.test",
    "blob": "ab050ddb1d23bacc61919d5f8efc862429485abe",
    "edits": [
     "line 9: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
@@ -88410,11 +88407,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/test_rowid_pruning.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/test_rowid_pruning.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `rowid` numbers the rows of each storage segment, so the file merges each table into one segment first: our own test"
   },
   "optimizer/test_rowid_pushdown.test": {
    "area": "optimizer/*",
@@ -88520,7 +88517,7 @@
       "90-105",
       "255-255",
       "266-285",
-      "317-395"
+      "317-387"
      ],
      "path": "any/duck/optimizer/test_window_self_join.test"
     },
@@ -88528,12 +88525,13 @@
      "dest": "sdb",
      "lines": [
       "1-97",
-      "107-315"
+      "107-315",
+      "375-395"
      ],
      "path": "sdb/duck/optimizer/test_window_self_join.test"
     }
    ],
-   "why": "split: duck 22 records, sdb 40 records"
+   "why": "split: duck 21 records, sdb 42 records"
   },
   "optimizer/tests_no_pushdown_under_samples.test": {
    "area": "optimizer/*",
