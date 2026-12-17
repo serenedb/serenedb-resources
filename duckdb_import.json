@@ -38126,7 +38126,7 @@
       "1-234",
       "253-470"
      ],
-     "path": "any/duck/copy/partitioned/partition_path.test_slow"
+     "path": "any/duck/copy/partitioned/partition_path.test"
     },
     {
      "dest": "sdb",
@@ -41090,7 +41090,7 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/db-benchmark/groupby.test_slow"
+     "path": "any/duck/db-benchmark/groupby_internet.test_slow"
     }
    ],
    "why": "the whole file runs on DuckDB 2.0.1"
@@ -41103,11 +41103,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb/db-benchmark/join.test_slow"
+     "dest": "duck",
+     "path": "any/duck/db-benchmark/join_internet.test_slow"
     }
    ],
-   "why": "its answers match DuckDB 2.0.1's, and it runs on serened alone, on a server of its own, since its heavy query can starve on a shared one (serenedb/serenedb#3702)"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "delete/bulk_delete_version_info_memory.test": {
    "area": "*",
@@ -134542,10 +134542,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/types/nested/map/test_map_concat.test_slow"
+     "path": "any/duck/types/nested/map/test_map_concat.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1, as a slow test, since DuckDB 2.0.1 takes about 90 s for one of its records"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/nested/map/test_map_constant.test": {
    "area": "*",
