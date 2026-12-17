@@ -45786,7 +45786,7 @@
    "why": "persistence across a restart"
   },
   "function/generic/least_greatest_collated.test": {
-   "area": "*",
+   "area": "function/generic/least_greatest_collated.test",
    "blob": "14e404c9c39bef8e2fbeb7a1d401c946ab465cc0",
    "differences": {
     "duck": [
@@ -45876,14 +45876,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/generic/least_greatest_collated.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/generic/least_greatest_collated.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's least and greatest keep the first of equal intervals and order TIMETZ values by their UTC time, as DuckDB's test expects: our own test"
   },
   "function/generic/least_greatest_dense.test": {
-   "area": "*",
+   "area": "function/generic/least_greatest_dense.test",
    "blob": "00f555d95e98ed8939ed127eb92063fe996ccd3f",
    "differences": {
     "duck": [
@@ -45911,11 +45911,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/generic/least_greatest_dense.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/generic/least_greatest_dense.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's greatest keeps the sign of a FLOAT zero and orders TIMETZ values by their UTC time, as DuckDB's test expects: our own test"
   },
   "function/generic/least_greatest_enum.test": {
    "area": "*",
@@ -45974,25 +45974,13 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/generic/test_approx_database_count.test": {
-   "area": "*",
+   "area": "function/generic/test_approx_database_count.test",
    "blob": "12be1e2956676651f1e6a9c20803f561b2befb52",
-   "edits": [
-    "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
-    "line 5: ATTACH creates our database",
-    "line 8: ATTACH creates our database",
-    "line 11: ATTACH creates our database",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/function/generic/test_approx_database_count.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's `duckdb_approx_database_count()`, which serened doesn't have: `sdb_databases()` lists the databases",
+   "edits": []
   },
   "function/generic/test_barrier.test": {
-   "area": "*",
+   "area": "function/generic/test_barrier.test",
    "blob": "3a80852d3e98c5a1bfef013c97474840980b5a75",
    "edits": [
     "line 48: the expected error's kind is left out: serened's errors do not carry it",
@@ -46010,25 +45998,16 @@
      "path": "any/duck/function/generic/test_barrier.test"
     },
     {
-     "dest": "pg",
-     "lines": [
-      "32-42",
-      "47-51"
-     ],
-     "path": "any/pg/duckdb/function/generic/test_barrier.test"
-    },
-    {
      "dest": "sdb",
      "lines": [
       "1-6",
-      "32-45",
-      "53-88",
+      "32-88",
       "101-110"
      ],
      "path": "sdb/duck/function/generic/test_barrier.test"
     }
    ],
-   "why": "split: duck 16 records, pg 6 records, sdb 18 records"
+   "why": "split: duck 16 records, sdb 19 records"
   },
   "function/generic/test_between.test": {
    "area": "*",
@@ -46087,18 +46066,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/generic/test_connection_count.test": {
-   "area": "*",
+   "area": "function/generic/test_connection_count.test",
    "blob": "744774c30d2faf87f734db1e356d114e3f3f548d",
-   "edits": [
-    "line 11: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/function/generic/test_connection_count.test"
-    }
-   ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "dropped": "DuckDB's `duckdb_connection_count()`, which serened doesn't have: `pg_stat_activity` lists the connections",
+   "edits": []
   },
   "function/generic/test_if.test": {
    "area": "*",
@@ -46244,7 +46215,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "function/generic/test_table_param.test": {
-   "area": "*",
+   "area": "function/generic/test_table_param.test",
    "blob": "1d36379dee0180e63848be7f2c73533a8849a7e1",
    "differences": {
     "duck": [
@@ -46283,11 +46254,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/generic/test_table_param.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/generic/test_table_param.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a whole DOUBLE without `.0`, as PostgreSQL does: our own test"
   },
   "function/index/index_key.test": {
    "area": "function/index/index_key.test",
@@ -49970,7 +49941,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/numeric/test_gcd_lcm.test": {
-   "area": "*",
+   "area": "function/numeric/test_gcd_lcm.test",
    "blob": "4a3eda01efd29131e7eebcdcb3e1e9cd1646a2ae",
    "edits": [
     "line 5: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -49980,11 +49951,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/numeric/test_gcd_lcm.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/numeric/test_gcd_lcm.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's gcd fails on the smallest BIGINT (serenedb/serenedb#3739): our own test"
   },
   "function/numeric/test_geomean.test": {
    "area": "*",
@@ -50103,7 +50074,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/numeric/test_round.test": {
-   "area": "*",
+   "area": "function/numeric/test_round.test",
    "blob": "23a09297534111bd63b2f3ab1cf7a2fb21f6f40c",
    "differences": {
     "duck": [
@@ -50131,14 +50102,14 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/numeric/test_round.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/numeric/test_round.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened rounds a DOUBLE by its product with a power of ten (serenedb/serenedb#3247) and an infinity to 0 at a negative precision (serenedb/serenedb#3738): our own test"
   },
   "function/numeric/test_round_constant_precision.test": {
-   "area": "*",
+   "area": "function/numeric/test_round_constant_precision.test",
    "blob": "b233ed3fbf9fe653ca27780e2fb2b74a93f91dc5",
    "differences": {
     "duck": [
@@ -50160,14 +50131,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/numeric/test_round_constant_precision.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/numeric/test_round_constant_precision.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened rounds an infinity to 0 at a negative precision (serenedb/serenedb#3738): our own test"
   },
   "function/numeric/test_round_even.test": {
-   "area": "*",
+   "area": "function/numeric/test_round_even.test",
    "blob": "a4475198300932dd77e9a2b91e6e6ace0a432495",
    "edits": [
     "line 10: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -50179,11 +50150,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/numeric/test_round_even.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/numeric/test_round_even.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened rounds a DOUBLE by its product with a power of ten, where DuckDB 2.0.1 rounds its stored value (serenedb/serenedb#3247): our own test"
   },
   "function/numeric/test_round_integers.test": {
    "area": "*",
@@ -51400,9 +51371,10 @@
      "dest": "pg",
      "lines": [
       "1-31",
-      "44-83",
+      "61-83",
       "90-100",
-      "119-161",
+      "119-145",
+      "156-161",
       "192-212",
       "241-246",
       "253-267"
@@ -51418,34 +51390,36 @@
       "102-117",
       "163-168",
       "184-190",
-      "214-251",
-      "269-302"
+      "281-302"
      ],
      "path": "any/duck/function/string/regex_replace.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "61-66",
+      "44-66",
       "102-107",
-      "163-182"
+      "147-154",
+      "163-182",
+      "214-251",
+      "269-279"
      ],
      "path": "sdb/duck/function/string/regex_replace.test"
     }
    ],
-   "why": "split: pg 26 records, duck 25 records, sdb 9 records"
+   "why": "split: pg 23 records, duck 15 records, sdb 22 records"
   },
   "function/string/regex_replace_constant.test": {
-   "area": "*",
+   "area": "function/string/regex_replace_constant.test",
    "blob": "851514b4c186e3879dc424814dc38a43c7e58e12",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/regex_replace_constant.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/regex_replace_constant.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `regexp_replace` reads its replacement as PostgreSQL's does: our own test"
   },
   "function/string/regex_search.test": {
    "area": "*",
@@ -51742,7 +51716,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_caseconvert_codepoints.test": {
-   "area": "*",
+   "area": "function/string/test_caseconvert_codepoints.test",
    "blob": "76c38659979499ded7fa4f3ad3dea75dd4557fec",
    "differences": {
     "duck": [
@@ -51784,11 +51758,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_caseconvert_codepoints.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_caseconvert_codepoints.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `lower` and `upper` map the letters Unicode 16 added, as DuckDB's test expects: our own test"
   },
   "function/string/test_complex_unicode.test": {
    "area": "*",
@@ -51966,30 +51940,30 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "function/string/test_format.test": {
-   "area": "*",
+   "area": "function/string/test_format.test",
    "blob": "2863750bb508aad34fa905d60d59e2a375bf1534",
    "edits": [
     "line 43: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_format.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_format.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `format` is PostgreSQL's, which leaves `{}` as written: our own test"
   },
   "function/string/test_format_extensions.test": {
-   "area": "*",
+   "area": "function/string/test_format_extensions.test",
    "blob": "c0476cd279f5e94b20bb339d70423fd37a2b55ef",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_format_extensions.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_format_extensions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `format` is PostgreSQL's, which leaves `{}` as written: our own test"
   },
   "function/string/test_glob.test": {
    "area": "*",
@@ -52009,7 +51983,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_hex_integral_pairs.test": {
-   "area": "*",
+   "area": "function/string/test_hex_integral_pairs.test",
    "blob": "fb22829856a8971b657406624184b53e4ba53f56",
    "differences": {
     "duck": [
@@ -52051,11 +52025,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_hex_integral_pairs.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_hex_integral_pairs.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `to_hex` of an integer is lowercase, as PostgreSQL's is: our own test"
   },
   "function/string/test_ilike.test": {
    "area": "*",
@@ -52077,7 +52051,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_ilike_ascii_column.test": {
-   "area": "*",
+   "area": "function/string/test_ilike_ascii_column.test",
    "blob": "cb1b456a41179ee584a8b9b67018166c7ed2bb27",
    "differences": {
     "duck": [
@@ -52114,11 +52088,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_ilike_ascii_column.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_ilike_ascii_column.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's ILIKE lowercases a non-ASCII pattern on an ASCII column as on any other, as DuckDB's test expects: our own test"
   },
   "function/string/test_ilike_ascii_rows.test": {
    "area": "*",
@@ -52484,7 +52458,7 @@
    "why": "split: pg 20 records, duck 8 records, sdb 9 records"
   },
   "function/string/test_like_escape_patterns.test": {
-   "area": "*",
+   "area": "function/string/test_like_escape_patterns.test",
    "blob": "1502556b09b4ffb4f8d7463327d9efcb41bbb36c",
    "differences": {
     "duck": [
@@ -52515,11 +52489,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_like_escape_patterns.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_like_escape_patterns.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's LIKE takes a backslash as its escape character when there is no ESCAPE clause, as PostgreSQL's does: our own test"
   },
   "function/string/test_like_many_wildcards.test": {
    "area": "*",
@@ -52634,7 +52608,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "function/string/test_printf.test": {
-   "area": "*",
+   "area": "function/string/test_printf.test",
    "blob": "efabfb2ce9330f9d3c291f51c55fabf0ebf4ebbb",
    "edits": [
     "line 67: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
@@ -52645,23 +52619,23 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_printf.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_printf.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a BLOB in PostgreSQL's hex format: our own test"
   },
   "function/string/test_printf_simple.test": {
-   "area": "*",
+   "area": "function/string/test_printf_simple.test",
    "blob": "8683033bc1c3d39d55d5b061bd41b6a6396fb53e",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_printf_simple.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_printf_simple.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `format` is PostgreSQL's, which leaves `{}` as written: our own test"
   },
   "function/string/test_regex_match_positions.test": {
    "area": "*",
@@ -52770,7 +52744,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_reverse_mixed.test": {
-   "area": "*",
+   "area": "function/string/test_reverse_mixed.test",
    "blob": "025269033da562452318faf4f94813fc1ce0a958",
    "differences": {
     "pg": [
@@ -52845,11 +52819,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/string/test_reverse_mixed.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_reverse_mixed.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's reverse keeps each grapheme cluster whole, as DuckDB's does, where PostgreSQL reverses code points: our own test"
   },
   "function/string/test_right.test": {
    "area": "*",
@@ -52876,7 +52850,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_similar_to.test": {
-   "area": "*",
+   "area": "function/string/test_similar_to.test",
    "blob": "a4f5cc8d52b1661203a1a1535d9e143707f1b275",
    "differences": {
     "duck": [
@@ -52951,17 +52925,17 @@
      "path": "any/pg/duckdb/function/string/test_similar_to.test"
     },
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
       "107-137"
      ],
-     "path": "any/duck/function/string/test_similar_to.test"
+     "path": "sdb/duck/function/string/test_similar_to.test"
     }
    ],
-   "why": "split: pg 24 records, duck 6 records"
+   "why": "split: pg 24 records, sdb 6 records"
   },
   "function/string/test_split_part.test": {
-   "area": "*",
+   "area": "function/string/test_split_part.test",
    "blob": "999abda054a02a4a1fbf487ed762803023c040a0",
    "differences": {
     "duck": [
@@ -53032,11 +53006,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_split_part.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_split_part.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `split_part` returns the whole string for an empty separator, as PostgreSQL's does: our own test"
   },
   "function/string/test_starts_with_function.test": {
    "area": "*",
@@ -53245,7 +53219,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/string/test_string_split.test": {
-   "area": "*",
+   "area": "function/string/test_string_split.test",
    "blob": "dcf40ddc25c54a7434568872faa1e41d0a006174",
    "differences": {
     "duck": [
@@ -53428,11 +53402,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/string/test_string_split.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/string/test_string_split.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `string_split` splits as PostgreSQL's `string_to_array` does: our own test"
   },
   "function/string/test_string_split_large.test_slow": {
    "area": "*",
@@ -53657,11 +53631,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/string/test_translate_large.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/function/string/test_translate_large.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "PostgreSQL 18 also refuses it, and it runs on serened alone, on a server of its own, since its query builds a string of 1.1 GB and takes about a minute"
   },
   "function/string/test_trim.test": {
    "area": "*",
