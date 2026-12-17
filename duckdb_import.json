@@ -114022,94 +114022,28 @@
    "edits": []
   },
   "storage/rowid_gaps/alter_preserves_rowid_gaps.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/alter_preserves_rowid_gaps.test",
    "blob": "3d06b86cfa99ead523c1c4e3eafc42a0f2f91b56",
-   "edits": [
-    "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 7: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 15: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 9: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 27: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 30: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 73: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 76: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 9: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/alter_preserves_rowid_gaps.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/append_after_gap_checkpoint.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/append_after_gap_checkpoint.test",
    "blob": "56fa6447985abf17231962a66a9b207b8cdd42ec",
-   "edits": [
-    "line 11: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 35: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 60: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 23: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 26: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 49: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 52: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 69: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 72: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 85: DETACH drops our database",
-    "line 88: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 103: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 106: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/append_after_gap_checkpoint.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/bulk_append_after_gap_checkpoint.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/bulk_append_after_gap_checkpoint.test",
    "blob": "3360725fe4d2bbbe7e8cc50c8776cc958f7b06fc",
-   "edits": [
-    "line 13: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 37: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 7: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 25: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 28: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 51: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 54: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/bulk_append_after_gap_checkpoint.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_checkpoint_drop_row_group.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_checkpoint_drop_row_group.test",
    "blob": "b21491183c6d418587bc9626d631af6aa58a149e",
-   "edits": [
-    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 9: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 27: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 30: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 9: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 43: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_checkpoint_drop_row_group.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_dense_vacuum_merge.test": {
    "area": "storage/*",
@@ -114135,75 +114069,22 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "storage/rowid_gaps/indexed_geometry_legacy_no_remap.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_geometry_legacy_no_remap.test",
    "blob": "ff4ed8ba21d1c6a7974611b3c227bc6f5995d44c",
-   "edits": [
-    "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 11: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 31: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 99: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 8: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 41: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 44: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 115: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 118: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 8: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 56: inspects DuckDB's storage, left out",
-    "line 59: inspects DuckDB's storage, left out",
-    "line 84: inspects DuckDB's storage, left out",
-    "line 87: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_geometry_legacy_no_remap.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_geometry_vacuum_remap.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_geometry_vacuum_remap.test",
    "blob": "f946ef209198c5d0456a920f5ce8733fc3fe84cf",
-   "edits": [
-    "line 8: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 28: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 66: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 48: inspects DuckDB's storage, left out",
-    "line 51: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_geometry_vacuum_remap.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_incremental_vacuum_remap.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_incremental_vacuum_remap.test",
    "blob": "164d09b67c1ddd9c3c9b4777f36829a248e40bd6",
-   "edits": [
-    "line 8: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 32: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 69: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 74: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 108: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 96: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 99: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 53: inspects DuckDB's storage, left out",
-    "line 56: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_incremental_vacuum_remap.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_live_vacuum_no_rebuild.test": {
    "area": "storage/*",
@@ -114214,26 +114095,10 @@
    ]
   },
   "storage/rowid_gaps/indexed_old_storage_keeps_deleted_row_group.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_old_storage_keeps_deleted_row_group.test",
    "blob": "d81de53352798e709c1931436c5253e4534f57d7",
-   "edits": [
-    "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 14: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 23: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 53: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 11: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 32: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 35: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 11: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 38: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_old_storage_keeps_deleted_row_group.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_rebuild_fallback_then_remap.test": {
    "area": "storage/*",
@@ -114256,90 +114121,28 @@
    ]
   },
   "storage/rowid_gaps/indexed_remap_duplicate_key_across_tasks.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_remap_duplicate_key_across_tasks.test",
    "blob": "d6eecd9c735b3de6cbb35029d6bdd849a2cb8a79",
-   "edits": [
-    "line 10: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 66: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 76: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 7: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 39: inspects DuckDB's storage, left out",
-    "line 42: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_remap_duplicate_key_across_tasks.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_remap_merges_across_gap.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_remap_merges_across_gap.test",
    "blob": "01fab551a0f2955d8bda3a3b4d103cb6f0755427",
-   "edits": [
-    "line 13: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 42: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 48: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 82: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 7: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 10: inspects DuckDB's storage, left out",
-    "line 37: inspects DuckDB's storage, left out",
-    "line 58: inspects DuckDB's storage, left out",
-    "line 61: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_remap_merges_across_gap.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_remap_partial_chunk.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_remap_partial_chunk.test",
    "blob": "3462c4e5f771a61829050f1c4f6bac3204c5da0d",
-   "edits": [
-    "line 10: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 30: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 80: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 92: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 7: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 56: inspects DuckDB's storage, left out",
-    "line 59: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_remap_partial_chunk.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexed_remap_same_key_rowid_collision.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/indexed_remap_same_key_rowid_collision.test",
    "blob": "482b46b46f50ec2e992cec76dc0d6c5a69446b22",
-   "edits": [
-    "line 10: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 73: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 78: a plan checked for DuckDB's ART index scans or row-group counts is left out: our tables have no ART index and lay out their segments differently",
-    "line 7: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 7: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 49: inspects DuckDB's storage, left out",
-    "line 52: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/indexed_remap_same_key_rowid_collision.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/indexes_geometry_legacy_no_merge_across_gap.test": {
    "area": "storage/*",
@@ -114372,82 +114175,28 @@
    "why": "persistence across a restart"
   },
   "storage/rowid_gaps/leading_gap_lookup.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/leading_gap_lookup.test",
    "blob": "7f8778fd7bf5138c1f9327554d7d18f99cca18f3",
-   "edits": [
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/leading_gap_lookup.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/old_storage_dense_rewrite.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/old_storage_dense_rewrite.test",
    "blob": "cac4bb96e62184a6e3f8206cf7133bd2ceee2177",
-   "edits": [
-    "line 8: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 5: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 23: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
-    "line 26: ATTACH of a database DETACH closed: a restart, after which our database is there again",
-    "line 5: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 29: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/old_storage_dense_rewrite.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/rowid_gaps/wal_replay_after_gap_checkpoint.test": {
-   "area": "storage/*",
+   "area": "storage/rowid_gaps/wal_replay_after_gap_checkpoint.test",
    "blob": "1943b6b78955c39a0628b31b1265cd2a2827b7b1",
-   "edits": [
-    "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 7: `load`: serened keeps the test's database itself, dropped",
-    "line 9: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 12: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 30: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 32: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 35: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 51: `restart` restarts serened: each connection opens a new session on its next record"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/rowid_gaps/wal_replay_after_gap_checkpoint.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's rowids, which keep their gaps across checkpoints and vacuums: serened's rowid is a row's position in the snapshot a statement reads (docs/reference/sql/select/index.md)",
+   "edits": []
   },
   "storage/serenedb_state_in_duckdb_file.test": {
-   "area": "storage/*",
+   "area": "storage/serenedb_state_in_duckdb_file.test",
    "blob": "6a9a32ac466767df3e79a2788cf8070579e1d1b9",
-   "edits": [
-    "line 4: `load`: serened keeps the test's database itself, dropped",
-    "line 6: `disable_checkpoint_on_shutdown`: a DuckDB test configuration, dropped",
-    "line 9: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
-    "line 21: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 108: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 135: ATTACH creates our database",
-    "line 150: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 155: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 135: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/serenedb_state_in_duckdb_file.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/shutdown_create_index.test": {
    "area": "storage/*",
