@@ -66732,18 +66732,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/general/test_4612.test": {
-   "area": "*",
+   "area": "issues/general/test_4612.test",
    "blob": "e9e8c801d06171129309bde8b0bd0a4738910c29",
    "edits": [
     "line 11: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/issues/general/test_4612.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/general/test_4612.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string as PostgreSQL does, with one `\\x` before all its hex digits: our own test"
   },
   "issues/general/test_4615.test": {
    "area": "*",
@@ -67201,19 +67201,19 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/monetdb/analytics12.test": {
-   "area": "*",
+   "area": "issues/monetdb/analytics12.test",
    "blob": "0a35220c21093274aee5016c06967af95e55cbca",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/monetdb/analytics12.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/monetdb/analytics12.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names a `GROUPING()` column `?column?` (serenedb/serenedb#3677): our own test"
   },
   "issues/monetdb/analytics13.test_slow": {
-   "area": "*",
+   "area": "issues/monetdb/analytics13.test_slow",
    "blob": "767c6e22b098666048374e7a4e07e7f51bf493ba",
    "differences": {
     "pg": [
@@ -67244,11 +67244,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/monetdb/analytics13.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/monetdb/analytics13.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names a `GROUPING()` column `?column?` (serenedb/serenedb#3677), and its avg returns double precision (serenedb/serenedb#1435): our own test"
   },
   "issues/monetdb/groupings.test": {
    "area": "*",
@@ -67332,16 +67332,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "issues/monetdb/test_round_bug.test": {
-   "area": "*",
+   "area": "issues/monetdb/test_round_bug.test",
    "blob": "6ef533bacaa34800acd0abe26a7652f728a40138",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/monetdb/test_round_bug.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/monetdb/test_round_bug.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's round keeps the value's scale where PostgreSQL pads it (serenedb/serenedb#3694): our own test"
   },
   "issues/monetdb/test_simple_round.test": {
    "area": "*",
@@ -67743,7 +67743,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "issues/rigger/test_507.test": {
-   "area": "*",
+   "area": "issues/rigger/test_507.test",
    "blob": "0c86dd44685fa2eb68202faa30da2bd81ccc962e",
    "differences": {
     "duck": [
@@ -67767,11 +67767,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/issues/rigger/test_507.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/test_507.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened creates a table without columns, as PostgreSQL does: our own test"
   },
   "issues/rigger/test_508.test": {
    "area": "*",
@@ -67912,16 +67912,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/test_521.test": {
-   "area": "*",
+   "area": "issues/rigger/test_521.test",
    "blob": "d8b13fcf7d80d815d0317588e5a458799e3b87c4",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/rigger/test_521.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/test_521.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's round keeps the value's scale where PostgreSQL pads it (serenedb/serenedb#3694): our own test"
   },
   "issues/rigger/test_522.test": {
    "area": "*",
@@ -68323,7 +68323,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/test_567.test": {
-   "area": "*",
+   "area": "issues/rigger/test_567.test",
    "blob": "5dccdc978ecd7001a9968bd8d6ec1a318b01fd1d",
    "differences": {
     "pg": [
@@ -68343,11 +68343,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/issues/rigger/test_567.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/test_567.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's reverse keeps each grapheme cluster whole, as DuckDB's does, where PostgreSQL reverses code points: our own test"
   },
   "issues/rigger/test_571.test": {
    "area": "*",
@@ -68581,18 +68581,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/test_609.test": {
-   "area": "*",
+   "area": "issues/rigger/test_609.test",
    "blob": "f5b961df35b2519d16a2b10dae310f9948e8b8b7",
    "edits": [
     "line 18: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/issues/rigger/test_609.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/test_609.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in its storage segment: our own test"
   },
   "issues/rigger/test_618.test": {
    "area": "*",
@@ -68663,7 +68663,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/test_625.test": {
-   "area": "*",
+   "area": "issues/rigger/test_625.test",
    "blob": "ce9790779d1bb885a6cfeb5d303408c74e86faf4",
    "edits": [
     "line 10: the expected error's kind is left out: serened's errors do not carry it",
@@ -68671,11 +68671,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/issues/rigger/test_625.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/test_625.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened drops a column beside a UNIQUE constraint on another column, as PostgreSQL does: our own test"
   },
   "issues/rigger/test_628.test": {
    "area": "*",
@@ -68804,16 +68804,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "issues/rigger/zonemap_column_out_of_range.test": {
-   "area": "*",
+   "area": "issues/rigger/zonemap_column_out_of_range.test",
    "blob": "6a589d732b1de493576d2d60a4b077fb81f76197",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/issues/rigger/zonemap_column_out_of_range.test"
+     "dest": "sdb",
+     "path": "sdb/duck/issues/rigger/zonemap_column_out_of_range.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid holds the row's storage segment in its upper 32 bits: our own test"
   },
   "join/asof/test_asof_empty_right.test": {
    "area": "*",
