@@ -74772,7 +74772,7 @@
       "388-392",
       "399-414"
      ],
-     "path": "sdb/duck/json/table/read_json.test"
+     "path": "sdb/duck/json/table/read_json_internet.test_slow"
     }
    ],
    "why": "split: duck 46 records, sdb 7 records"
