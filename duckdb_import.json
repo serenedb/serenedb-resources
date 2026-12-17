@@ -40216,11 +40216,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cte/recursive_cte_aoc2022.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/cte/recursive_cte_aoc2022.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "its answers match DuckDB 2.0.1's, and it runs on serened alone, on a server of its own, since its heavy query can starve on a shared one (serenedb/serenedb#3702)"
   },
   "cte/recursive_cte_aoc2024_using_key.test_slow": {
    "area": "*",
@@ -98084,11 +98084,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/pragma/profiling/test_custom_profiling_optimizer_settings.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/pragma/profiling/test_custom_profiling_optimizer_settings.test"
     }
    ],
-   "why": "profiler output is serened's own: our own test"
+   "why": "profiler output is serened's own: our own test, on a server of its own, where it runs on the simple protocol alone, since over the extended protocol a query's profile has no optimizer metrics (serenedb/serenedb#3718)"
   },
   "pragma/profiling/test_custom_profiling_peak_streaming_buffer_size.test": {
    "area": "pragma/profiling/*",
@@ -98218,11 +98218,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/pragma/profiling/test_custom_profiling_using_groups.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/pragma/profiling/test_custom_profiling_using_groups.test"
     }
    ],
-   "why": "profiler output is serened's own: our own test"
+   "why": "profiler output is serened's own: our own test, on a server of its own, where it runs on the simple protocol alone, since over the extended protocol a query's profile has no optimizer metrics (serenedb/serenedb#3718)"
   },
   "pragma/profiling/test_default_profiling_settings.test": {
    "area": "pragma/profiling/*",
@@ -98474,20 +98474,8 @@
   "pragma/test_pragma_database_list.test": {
    "area": "pragma/test_pragma_database_list.test",
    "blob": "cd56bc728b08f2cc27431e5614ea81668bdd0035",
-   "edits": [
-    "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
-    "line 8: `load`: serened keeps the test's database itself, dropped",
-    "line 10: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 13: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 21: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/pragma/test_pragma_database_list.test"
-    }
-   ],
-   "why": "serened has no PRAGMA database_list or `pragma_database_list`, and `sdb_databases()` lists the databases: our own test"
+   "dropped": "DuckDB's PRAGMA database_list and `pragma_database_list`, which serened doesn't have: `sdb_databases()` lists its databases",
+   "edits": []
   },
   "pragma/test_pragma_database_size.test": {
    "area": "pragma/*",
@@ -98700,27 +98688,8 @@
   "pragma/test_table_info.test": {
    "area": "pragma/test_table_info.test",
    "blob": "841ae529df02fa30236b60c9e1783a494a214d7c",
-   "edits": [
-    "line 9: a labelled query's rows, which DuckDB never checks, are left out",
-    "line 9: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 16: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 20: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 24: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 32: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 42: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 51: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 78: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 88: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 107: rows without ORDER BY compare sorted: serened keeps no insertion order"
-   ],
-   "parts": [
-    {
-     "dest": "sdb",
-     "path": "sdb/duck/pragma/test_table_info.test"
-    }
-   ],
-   "why": "serened has no PRAGMA table_info, and `DESCRIBE` describes a table: our own test"
+   "dropped": "DuckDB's PRAGMA table_info and `pragma_table_info`, which serened doesn't have: DESCRIBE describes a table",
+   "edits": []
   },
   "pragma/test_table_info_many_columns.test_slow": {
    "area": "pragma/*",
