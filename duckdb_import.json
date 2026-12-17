@@ -41103,11 +41103,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/db-benchmark/join.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/db-benchmark/join.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "its answers match DuckDB 2.0.1's, and it runs on serened alone, on a server of its own, since its heavy query can starve on a shared one (serenedb/serenedb#3702)"
   },
   "delete/bulk_delete_version_info_memory.test": {
    "area": "*",
