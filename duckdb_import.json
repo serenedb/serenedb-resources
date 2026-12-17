@@ -10231,15 +10231,15 @@
     {
      "dest": "duck",
      "lines": [
-      "1-73"
+      "1-17",
+      "24-73"
      ],
      "path": "any/duck/avro/copy/codec.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "1-17",
-      "24-27",
+      "1-27",
       "49-49",
       "56-58",
       "75-237"
@@ -10247,7 +10247,7 @@
      "path": "sdb/duck/avro/copy/codec.test"
     }
    ],
-   "why": "split: duck 16 records, sdb 49 records"
+   "why": "split: duck 15 records, sdb 50 records"
   },
   "avro/copy/copy_from.test": {
    "area": "avro/*",
@@ -10662,7 +10662,7 @@
    "why": "30 records fail on duck; no good split"
   },
   "avro/copy/test_temporal_types.test": {
-   "area": "avro/*",
+   "area": "avro/copy/test_temporal_types.test",
    "blob": "f792547c642c11aee808ab3c08a0ca4fae062e01",
    "differences": {
     "duck": [
@@ -10692,11 +10692,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/avro/copy/test_temporal_types.test"
+     "dest": "sdb",
+     "path": "sdb/duck/avro/copy/test_temporal_types.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes a TIMESTAMP_MS to Avro in microseconds, as DuckDB's own test expects: our own test"
   },
   "avro/copy/test_uuid_type.test": {
    "area": "avro/*",
@@ -10731,7 +10731,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "avro/copy/written_statistics.test": {
-   "area": "avro/*",
+   "area": "avro/copy/written_statistics.test",
    "blob": "fde0bdb6d4f9b873001311c510bcebbbb79e9959",
    "differences": {
     "duck": [
@@ -10831,11 +10831,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/avro/copy/written_statistics.test"
+     "dest": "sdb",
+     "path": "sdb/duck/avro/copy/written_statistics.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes Avro files of the sizes DuckDB's own test expects, smaller than DuckDB 2.0.1's: our own test"
   },
   "avro/external_file_cache.test": {
    "area": "avro/*",
@@ -11776,7 +11776,7 @@
    "why": "2 records fail on duck; no good split"
   },
   "avro/reader/logical_uuid.test": {
-   "area": "avro/*",
+   "area": "avro/reader/logical_uuid.test",
    "blob": "d521db73663109977053f72fc873fd70ec366905",
    "data": [
     "data/avro/reader/logical_uuid.avro"
@@ -11828,11 +11828,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/avro/reader/logical_uuid.test"
+     "dest": "sdb",
+     "path": "sdb/duck/avro/reader/logical_uuid.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads an Avro uuid on a string as UUID, as DuckDB's own test expects: our own test"
   },
   "avro/reader/malformed_records.test": {
    "area": "avro/*",
@@ -78077,7 +78077,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "markdown/markdown.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown.test",
    "blob": "191d1035c3fc74ede0f1f0faa5f879bc22429ff0",
    "edits": [
     "line 6: the expected error's kind is left out: serened's errors do not carry it",
@@ -78085,11 +78085,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened links the markdown extension, so its functions exist before any LOAD: our own test"
   },
   "markdown/markdown_api.test": {
    "area": "markdown/*",
@@ -78116,20 +78116,20 @@
     {
      "dest": "duck",
      "lines": [
-      "1-60"
+      "11-60"
      ],
      "path": "any/duck/markdown/markdown_basic.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "11-12",
+      "1-12",
       "62-87"
      ],
      "path": "sdb/duck/markdown/markdown_basic.test"
     }
    ],
-   "why": "split: duck 11 records, sdb 3 records"
+   "why": "split: duck 10 records, sdb 4 records"
   },
   "markdown/markdown_blocks.test": {
    "area": "markdown/*",
@@ -78173,7 +78173,7 @@
    "why": "split: duck 50 records, sdb 5 records"
   },
   "markdown/markdown_blocks_metadata.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_blocks_metadata.test",
    "blob": "392f47825be8fd36f9846c15e92949345bdf29c8",
    "data": [
     "data/markdown/data/sections_frontmatter.md"
@@ -78220,11 +78220,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_blocks_metadata.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_blocks_metadata.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened leaves the frontmatter block out for extract_metadata false, as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_content_modes.test": {
    "area": "markdown/*",
@@ -78300,8 +78300,10 @@
      "dest": "duck",
      "lines": [
       "1-98",
-      "121-311",
-      "320-334"
+      "121-203",
+      "216-235",
+      "260-311",
+      "320-327"
      ],
      "path": "any/duck/markdown/markdown_content_modes.test"
     },
@@ -78310,12 +78312,15 @@
      "lines": [
       "1-5",
       "100-119",
-      "313-318"
+      "205-214",
+      "237-258",
+      "313-318",
+      "329-334"
      ],
      "path": "sdb/duck/markdown/markdown_content_modes.test"
     }
    ],
-   "why": "split: duck 32 records, sdb 6 records"
+   "why": "split: duck 29 records, sdb 9 records"
   },
   "markdown/markdown_copy.test": {
    "area": "markdown/*",
@@ -78369,9 +78374,11 @@
     {
      "dest": "duck",
      "lines": [
-      "1-1053",
+      "1-212",
+      "219-1053",
       "1060-1072",
-      "1079-1203"
+      "1079-1189",
+      "1196-1198"
      ],
      "path": "any/duck/markdown/markdown_copy.test"
     },
@@ -78387,8 +78394,7 @@
       "132-146",
       "165-171",
       "185-197",
-      "209-212",
-      "219-232",
+      "209-232",
       "242-250",
       "258-263",
       "275-290",
@@ -78420,12 +78426,13 @@
       "947-992",
       "999-1013",
       "1020-1032",
-      "1039-1077"
+      "1039-1077",
+      "1187-1203"
      ],
      "path": "sdb/duck/markdown/markdown_copy.test"
     }
    ],
-   "why": "split: duck 227 records, sdb 131 records"
+   "why": "split: duck 224 records, sdb 136 records"
   },
   "markdown/markdown_copy_blocks_chunks.test": {
    "area": "markdown/*",
@@ -78443,7 +78450,7 @@
    "why": "3 records fail on duck; no good split"
   },
   "markdown/markdown_copy_cell_types.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_copy_cell_types.test",
    "blob": "9a1b0ea489ef9d6923ede3bd8f65c09f427acfad",
    "differences": {
     "duck": [
@@ -78466,14 +78473,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_copy_cell_types.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_copy_cell_types.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes the table cells of every type as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_copy_cells.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_copy_cells.test",
    "blob": "d5e149f3fb4acc321c2e2ff1c91cb612fcfe11ff",
    "differences": {
     "duck": [
@@ -78496,11 +78503,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_copy_cells.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_copy_cells.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened escapes every pipe and line break of a table cell as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_copy_compression.test": {
    "area": "markdown/*",
@@ -78535,7 +78542,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "markdown/markdown_empty_sections.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_empty_sections.test",
    "blob": "a2487a1011a9020153a14f403ffa232a7def7f27",
    "data": [
     "data/markdown/data/sections_frontmatter.md"
@@ -78594,11 +78601,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_empty_sections.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_empty_sections.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened leaves an empty section out for include_empty_sections false, as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_error_reporting.test": {
    "area": "markdown/*",
@@ -78795,7 +78802,7 @@
    "why": "13 records fail on duck; no good split"
   },
   "markdown/markdown_large_documents.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_large_documents.test",
    "blob": "fbae6f4e91dc531457dac1b4478ac1469e56a045",
    "differences": {
     "duck": [
@@ -78818,11 +78825,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_large_documents.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_large_documents.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's sections hold the content DuckDB's own test expects, one character less each than DuckDB 2.0.1's: our own test"
   },
   "markdown/markdown_list_input.test": {
    "area": "markdown/*",
@@ -78875,7 +78882,8 @@
       "1-100",
       "111-234",
       "244-259",
-      "291-351"
+      "291-299",
+      "310-351"
      ],
      "path": "any/duck/markdown/markdown_malformed_inputs.test"
     },
@@ -78885,12 +78893,13 @@
       "1-11",
       "102-109",
       "236-242",
-      "261-289"
+      "261-289",
+      "301-308"
      ],
      "path": "sdb/duck/markdown/markdown_malformed_inputs.test"
     }
    ],
-   "why": "split: duck 36 records, sdb 6 records"
+   "why": "split: duck 35 records, sdb 7 records"
   },
   "markdown/markdown_newline_test.test": {
    "area": "markdown/*",
@@ -78966,7 +78975,7 @@
    "why": "5 records fail on duck; no good split"
   },
   "markdown/markdown_section_lines.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_section_lines.test",
    "blob": "f0fb37d3f146b8215441e45ee9727f9698bf7c27",
    "data": [
     "data/markdown/data/sections_frontmatter.md"
@@ -79034,11 +79043,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_section_lines.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_section_lines.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened counts section lines from a file's first line, frontmatter included, as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_section_stats.test": {
    "area": "markdown/*",
@@ -79059,7 +79068,7 @@
    "why": "3 records fail on duck; no good split"
   },
   "markdown/markdown_sections_ast.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_sections_ast.test",
    "blob": "3cc59f4ce867b93157d28587f8e61260b32f0cae",
    "differences": {
     "duck": [
@@ -79119,14 +79128,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_sections_ast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_sections_ast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened makes a hyphen of a dot in a section id and numbers repeated ids as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_sections_features.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_sections_features.test",
    "blob": "1a5ccb6a30bc3bab710bcde5e32be204bdf4f9fa",
    "data": [
     "data/markdown/markdown/metadata.md",
@@ -79212,11 +79221,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_sections_features.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_sections_features.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened writes punctuation in a heading as a hyphen in its section id, as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_sections_varchar.test": {
    "area": "markdown/*",
@@ -79336,7 +79345,7 @@
    "why": "split: duck 35 records, sdb 6 records"
   },
   "markdown/markdown_typed_results.test": {
-   "area": "markdown/*",
+   "area": "markdown/markdown_typed_results.test",
    "blob": "54042cfe1d5e21d8772f4e5a569dffa5276bb34e",
    "differences": {
     "duck": [
@@ -79394,11 +79403,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/markdown_typed_results.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/markdown_typed_results.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's extractors return NULL for a NULL document and count section lines from the first line, as DuckDB's own test expects: our own test"
   },
   "markdown/markdown_utf8_trim.test": {
    "area": "markdown/*",
@@ -79997,7 +80006,7 @@
    "why": "split: duck 21 records, sdb 17 records"
   },
   "markdown/read_markdown_line_endings.test": {
-   "area": "markdown/*",
+   "area": "markdown/read_markdown_line_endings.test",
    "blob": "0c5b386e820169c3f3fe4da7b41a1b761721fd43",
    "differences": {
     "duck": [
@@ -80055,11 +80064,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/read_markdown_line_endings.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/read_markdown_line_endings.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened turns each lone CR into a line feed, as DuckDB's own test expects: our own test"
   },
   "markdown/read_markdown_listed_files.test": {
    "area": "markdown/*",
@@ -80077,7 +80086,7 @@
    "why": "1 records fail on duck; no good split"
   },
   "markdown/read_markdown_mapped_file.test": {
-   "area": "markdown/*",
+   "area": "markdown/read_markdown_mapped_file.test",
    "blob": "31f4824cc51a1dbfaefedf32516e02fc3fee546d",
    "differences": {
     "duck": [
@@ -80113,11 +80122,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/read_markdown_mapped_file.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/read_markdown_mapped_file.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened turns the CRLFs of a large file into line feeds and numbers repeated section ids as DuckDB's own test expects: our own test"
   },
   "markdown/read_markdown_projection.test": {
    "area": "markdown/*",
@@ -80287,7 +80296,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "markdown/wikilinks_tags.test": {
-   "area": "markdown/*",
+   "area": "markdown/wikilinks_tags.test",
    "blob": "99dff3bd07e871f11f8bb81f008297177328a0f3",
    "data": [
     "data/markdown/data/wikilinks_tags_sample.md"
@@ -80324,11 +80333,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/markdown/wikilinks_tags.test"
+     "dest": "sdb",
+     "path": "sdb/duck/markdown/wikilinks_tags.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened finds tags outside fenced code only, as DuckDB's own test expects: our own test"
   },
   "match_recognize/test_match_recognize.test": {
    "area": "*",
