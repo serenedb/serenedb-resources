@@ -56501,16 +56501,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/afl/decimal_string_roundtrip.test": {
-   "area": "*",
+   "area": "fuzzer/afl/decimal_string_roundtrip.test",
    "blob": "bbbbdcf5c975da8b59ff61a733aa4216fa1ed90c",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/fuzzer/afl/decimal_string_roundtrip.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/afl/decimal_string_roundtrip.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's VARCHAR is text, so a cast to VARCHAR names its column text: our own test"
   },
   "fuzzer/afl/generate_series_null.test": {
    "area": "*",
@@ -56527,16 +56527,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/afl/grouping_empty_table.test": {
-   "area": "*",
+   "area": "fuzzer/afl/grouping_empty_table.test",
    "blob": "0931d9bc39e62ecc3d22da59f1bd1aa7867df623",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/fuzzer/afl/grouping_empty_table.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/afl/grouping_empty_table.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names a `GROUPING()` column `?column?` (serenedb/serenedb#3677): our own test"
   },
   "fuzzer/afl/invalid_foreign_key.test": {
    "area": "*",
@@ -57063,16 +57063,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/duckfuzz/enum_const_cast.test": {
-   "area": "*",
+   "area": "fuzzer/duckfuzz/enum_const_cast.test",
    "blob": "62d5e828f8244655800c942aea71f340bb2bb6ac",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/duckfuzz/enum_const_cast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/duckfuzz/enum_const_cast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `shobj_description` takes an oid and a catalog name, as PostgreSQL's does: our own test"
   },
   "fuzzer/duckfuzz/filter_combiner_assert.test": {
    "area": "*",
@@ -57972,18 +57972,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/alter_dependencies.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/alter_dependencies.test",
    "blob": "be12f742c204393d387d9d7bf1d794dc465a7ae0",
    "edits": [
     "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/alter_dependencies.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/alter_dependencies.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `ALTER TABLE` changes a column that no index covers, where DuckDB refuses to alter a table with an index: our own test"
   },
   "fuzzer/pedro/alter_dependency_conflict.test": {
    "area": "*",
@@ -58068,7 +58068,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "fuzzer/pedro/art_concatenate_prefix.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/art_concatenate_prefix.test",
    "blob": "a841797667bad2db229b09a372f727c54fcf88ab",
    "edits": [
     "line 8: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
@@ -58076,11 +58076,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/art_concatenate_prefix.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/art_concatenate_prefix.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's index expression must read a column of the table: our own test"
   },
   "fuzzer/pedro/art_prefix_error.test": {
    "area": "*",
@@ -58166,7 +58166,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/blob_wrong_optimization.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/blob_wrong_optimization.test",
    "blob": "6114bce708270611d3aaa8438fbbeb36aa6399f4",
    "edits": [
     "line 16: the expected error's kind is left out: serened's errors do not carry it",
@@ -58184,11 +58184,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/blob_wrong_optimization.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/blob_wrong_optimization.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `CREATE OR REPLACE VIEW` can't drop a view's columns, as PostgreSQL's can't: our own test"
   },
   "fuzzer/pedro/buffer_manager_out_of_memory.test": {
    "area": "*",
@@ -58484,7 +58484,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/currval_sequence_dependency.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/currval_sequence_dependency.test",
    "blob": "4218b1c038550ad3c9f0fe86d9217cb842ba7172",
    "edits": [
     "line 6: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -58493,11 +58493,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/currval_sequence_dependency.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/currval_sequence_dependency.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `DROP SEQUENCE ... CASCADE` drops the CHECK constraint that uses the sequence and keeps the table, as PostgreSQL's does: our own test"
   },
   "fuzzer/pedro/date_int_optimizer_error.test": {
    "area": "*",
@@ -59432,18 +59432,18 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "fuzzer/pedro/rename_column_assertion.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/rename_column_assertion.test",
    "blob": "024defa8ef53f2b1f0cf0ef6c40b5593a58e9d8d",
    "edits": [
     "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/rename_column_assertion.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/rename_column_assertion.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `ALTER TABLE` drops NOT NULL of an indexed column, as PostgreSQL's does: our own test"
   },
   "fuzzer/pedro/rename_restart.test": {
    "area": "*",
@@ -59676,16 +59676,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "fuzzer/pedro/subquery_assertion_error.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/subquery_assertion_error.test",
    "blob": "46018f2207deed7668b529390ffaad5c218ce3a9",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/fuzzer/pedro/subquery_assertion_error.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/subquery_assertion_error.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names a scalar `VALUES` subquery `?column?`, where PostgreSQL names it `column1` (serenedb/serenedb#3697): our own test"
   },
   "fuzzer/pedro/temp_sequence_durability.test": {
    "area": "*",
@@ -59960,7 +59960,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "fuzzer/pedro/view_not_rebound_error_no_view_dependencies.test": {
-   "area": "*",
+   "area": "fuzzer/pedro/view_not_rebound_error_no_view_dependencies.test",
    "blob": "29006da6a116c2ca803a263268109d726676cc82",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -59968,11 +59968,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/pedro/view_not_rebound_error_no_view_dependencies.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/pedro/view_not_rebound_error_no_view_dependencies.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened keeps a view's dependency on its table, as PostgreSQL does: our own test"
   },
   "fuzzer/pedro/wal_rename_table.test": {
    "area": "*",
@@ -60342,7 +60342,7 @@
    "why": "6 records fail on pg; 1 records fail on duck; no good split"
   },
   "fuzzer/sqlsmith/current_schemas_null.test": {
-   "area": "*",
+   "area": "fuzzer/sqlsmith/current_schemas_null.test",
    "blob": "b2e21b4d0808753deac2c5a75b1509f3480ca134",
    "differences": {
     "duck": [
@@ -60364,11 +60364,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/fuzzer/sqlsmith/current_schemas_null.test"
+     "dest": "sdb",
+     "path": "sdb/duck/fuzzer/sqlsmith/current_schemas_null.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's search path lists `public`, as PostgreSQL's does: our own test"
   },
   "fuzzer/sqlsmith/dayofweek_overflow.test": {
    "area": "*",
