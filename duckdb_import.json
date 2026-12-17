@@ -44618,7 +44618,7 @@
    "why": "11 records fail on pg; 11 records fail on duck; no good split"
   },
   "function/blob/test_concat_blob.test": {
-   "area": "*",
+   "area": "function/blob/test_concat_blob.test",
    "blob": "dba6dc01c5560fd401896273f336d9327ad391e3",
    "edits": [
     "line 6: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string",
@@ -44628,11 +44628,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/blob/test_concat_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/blob/test_concat_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a BLOB to text in hex, as PostgreSQL casts a bytea: our own test"
   },
   "function/comparison/between_physical_types.test": {
    "area": "*",
@@ -45039,16 +45039,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/date/test_extract_edge_cases.test": {
-   "area": "*",
+   "area": "function/date/test_extract_edge_cases.test",
    "blob": "1db31792b5f42c5578205edde1f9bdef2dbc225b",
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/date/test_extract_edge_cases.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/date/test_extract_edge_cases.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names an EXTRACT column date_part, as its docs say, where PostgreSQL names it extract: our own test"
   },
   "function/date/test_extract_month.test": {
    "area": "*",
@@ -46300,95 +46300,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/index/index_key.test": {
-   "area": "*",
+   "area": "function/index/index_key.test",
    "blob": "cc22c33dfd31376f42c750a6a9f63b679ddcedcd",
-   "edits": [
-    "line 22: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 68: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 74: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 80: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 86: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 92: the expected error's kind is left out: serened's errors do not carry it",
-    "line 92: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 98: the expected error's kind is left out: serened's errors do not carry it",
-    "line 98: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 104: the expected error's kind is left out: serened's errors do not carry it",
-    "line 104: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 115: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 120: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 125: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 136: the expected error's kind is left out: serened's errors do not carry it",
-    "line 136: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 148: the expected error's kind is left out: serened's errors do not carry it",
-    "line 148: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 154: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 165: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 175: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 175: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 192: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 192: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 210: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 232: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 243: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 253: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 273: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 293: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 307: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 312: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 317: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 322: the expected error's kind is left out: serened's errors do not carry it",
-    "line 322: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 333: the expected error's kind is left out: serened's errors do not carry it",
-    "line 333: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 338: the expected error's kind is left out: serened's errors do not carry it",
-    "line 338: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 343: the expected error's kind is left out: serened's errors do not carry it",
-    "line 343: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 348: the expected error's kind is left out: serened's errors do not carry it",
-    "line 348: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 354: the expected error's kind is left out: serened's errors do not carry it",
-    "line 354: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 359: the expected error's kind is left out: serened's errors do not carry it",
-    "line 359: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 364: the expected error's kind is left out: serened's errors do not carry it",
-    "line 364: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 375: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 380: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 385: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 391: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 391: the expected rows are sorted as the runner sorts the rows it gets",
-    "line 391: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 402: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 402: the expected rows are sorted as the runner sorts the rows it gets",
-    "line 402: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 418: the expected error's kind is left out: serened's errors do not carry it",
-    "line 418: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 423: the expected error's kind is left out: serened's errors do not carry it",
-    "line 423: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 434: the expected error's kind is left out: serened's errors do not carry it",
-    "line 434: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 439: the expected error's kind is left out: serened's errors do not carry it",
-    "line 439: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 444: the expected error's kind is left out: serened's errors do not carry it",
-    "line 444: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 452: the expected error's kind is left out: serened's errors do not carry it",
-    "line 452: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 457: the expected error's kind is left out: serened's errors do not carry it",
-    "line 457: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 462: the expected error's kind is left out: serened's errors do not carry it",
-    "line 462: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 471: the expected error's kind is left out: serened's errors do not carry it",
-    "line 471: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 266: ATTACH creates our database",
-    "line 266: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/function/index/index_key.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's index_key function, the key of its ART index, which serened doesn't have",
+   "edits": []
   },
   "function/interval/date_part_monotonicity.test": {
    "area": "*",
@@ -46695,7 +46610,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/list/aggregates/histogram.test": {
-   "area": "*",
+   "area": "function/list/aggregates/histogram.test",
    "blob": "b193aa9dac39c4f1d57934f62e5f777fd7c9e504",
    "differences": {
     "duck": [
@@ -46795,11 +46710,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/list/aggregates/histogram.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/list/aggregates/histogram.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened casts a double to text as PostgreSQL does: our own test"
   },
   "function/list/aggregates/histogram_decimal.test": {
    "area": "*",
@@ -47290,18 +47205,18 @@
    "why": "split: duck 7 records, sdb 6 records"
   },
   "function/list/array_to_string.test": {
-   "area": "*",
+   "area": "function/list/array_to_string.test",
    "blob": "1a6c20e3fd848f5b0b95d190472727afa1ad00df",
    "edits": [
     "line 31: rows without ORDER BY compare sorted: serened keeps no insertion order"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/list/array_to_string.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/list/array_to_string.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's array_to_string returns NULL for a NULL delimiter and takes a delimiter that changes from row to row, as PostgreSQL's does: our own test"
   },
   "function/list/array_to_string_comma_default.test": {
    "area": "*",
@@ -48306,7 +48221,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/list/list_concat.test": {
-   "area": "*",
+   "area": "function/list/list_concat.test",
    "blob": "341ef026d46c3ee8784ab0022ac86874c350ec0a",
    "differences": {
     "duck": [
@@ -48351,14 +48266,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/list/list_concat.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/list/list_concat.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `||` takes a NULL list as an empty list, as PostgreSQL's does: our own test"
   },
   "function/list/list_contains.test": {
-   "area": "*",
+   "area": "function/list/list_contains.test",
    "blob": "e1eb93be49c31957c3ba7e23c549e8fa3f55dfb8",
    "differences": {
     "duck": [
@@ -48405,11 +48320,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/list/list_contains.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/list/list_contains.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's list_contains returns NULL for a NULL needle, as DuckDB's test expects, where DuckDB 2.0.1 returns false: our own test"
   },
   "function/list/list_cosine_similarity.test": {
    "area": "*",
@@ -48702,7 +48617,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/list/list_position_null_needle.test": {
-   "area": "*",
+   "area": "function/list/list_position_null_needle.test",
    "blob": "04fa4438e66028104302dd6713f2559cda5fd207",
    "differences": {
     "duck": [
@@ -48742,11 +48657,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/list/list_position_null_needle.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/list/list_position_null_needle.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's list_contains returns NULL for a NULL needle, as DuckDB's test expects, where DuckDB 2.0.1 returns false: our own test"
   },
   "function/list/list_resize.test": {
    "area": "*",
@@ -48863,7 +48778,8 @@
     {
      "dest": "duck",
      "lines": [
-      "1-170",
+      "1-140",
+      "155-170",
       "187-244",
       "266-279"
      ],
@@ -48890,15 +48806,14 @@
       "74-81",
       "90-91",
       "103-107",
-      "136-140",
-      "155-156",
+      "136-156",
       "211-217",
       "247-264"
      ],
      "path": "sdb/duck/function/list/list_reverse.test"
     }
    ],
-   "why": "split: duck 45 records, pg 10 records, sdb 17 records"
+   "why": "split: duck 44 records, pg 10 records, sdb 18 records"
   },
   "function/list/list_reverse.test_slow": {
    "area": "*",
@@ -50562,10 +50477,9 @@
      "lines": [
       "1-56",
       "69-71",
-      "78-79",
-      "92-96",
+      "78-96",
       "118-121",
-      "139-168"
+      "176-194"
      ],
      "path": "sdb/duck/function/operator/test_division_by_zero.test"
     },
@@ -50574,10 +50488,12 @@
      "lines": [
       "1-11",
       "18-20",
-      "56-121",
+      "56-79",
+      "92-121",
       "139-143",
       "158-158",
-      "170-202"
+      "170-179",
+      "194-202"
      ],
      "path": "any/duck/function/operator/test_division_by_zero.test"
     },
@@ -50594,7 +50510,7 @@
      "path": "any/pg/duckdb/function/operator/test_division_by_zero.test"
     }
    ],
-   "why": "split: sdb 26 records, duck 32 records, pg 11 records"
+   "why": "split: sdb 26 records, duck 28 records, pg 11 records"
   },
   "function/operator/test_division_overflow.test": {
    "area": "*",
@@ -53904,7 +53820,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/time/test_extract.test": {
-   "area": "*",
+   "area": "function/time/test_extract.test",
    "blob": "5319daee758d78f8073432ede6a652e003aca19d",
    "differences": {
     "pg": [
@@ -53943,11 +53859,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/time/test_extract.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/time/test_extract.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's EXTRACT returns date_part's types in a column named date_part, where PostgreSQL returns a numeric named extract (serenedb/serenedb#1966): our own test"
   },
   "function/time/test_extract_stats.test": {
    "area": "*",
@@ -55724,7 +55640,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/tokenize/operator_tokenize.test": {
-   "area": "*",
+   "area": "function/tokenize/operator_tokenize.test",
    "blob": "d6f9a52ce5e6e8c6bd355805311b2e21ad86d3f3",
    "differences": {
     "duck": [
@@ -55764,14 +55680,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/tokenize/operator_tokenize.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/tokenize/operator_tokenize.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's sql_tokenize classifies some tokens as DuckDB's test expects, where DuckDB 2.0.1 classifies them otherwise: our own test"
   },
   "function/tokenize/simple_tokenize.test": {
-   "area": "*",
+   "area": "function/tokenize/simple_tokenize.test",
    "blob": "383272b3e8a682bf94120b11345cbe149aad4634",
    "differences": {
     "duck": [
@@ -55845,11 +55761,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/tokenize/simple_tokenize.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/tokenize/simple_tokenize.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's sql_tokenize classifies some tokens as DuckDB's test expects, where DuckDB 2.0.1 classifies them otherwise: our own test"
   },
   "function/uuid/test_uuid.test": {
    "area": "*",
