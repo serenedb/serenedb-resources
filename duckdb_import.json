@@ -16013,20 +16013,21 @@
     {
      "dest": "duck",
      "lines": [
-      "1-16",
-      "24-36"
+      "1-7",
+      "12-16",
+      "33-36"
      ],
      "path": "any/duck/catalog/function/test_drop_macro.test"
     },
     {
      "dest": "sdb",
      "lines": [
-      "1-22"
+      "1-31"
      ],
      "path": "sdb/duck/catalog/function/test_drop_macro.test"
     }
    ],
-   "why": "split: duck 6 records, sdb 4 records"
+   "why": "split: duck 3 records, sdb 6 records"
   },
   "catalog/function/test_macro_aggregate_modifiers.test": {
    "area": "*",
@@ -16054,18 +16055,18 @@
    "why": "split: sdb 9 records, duck 5 records"
   },
   "catalog/function/test_macro_argument_aliased_type.test": {
-   "area": "*",
+   "area": "catalog/function/test_macro_argument_aliased_type.test",
    "blob": "5e2b77a169818a1126957cc1a4466b6a912ffd36",
    "edits": [
     "line 5: `require inet`: serened links inet, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/function/test_macro_argument_aliased_type.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/test_macro_argument_aliased_type.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's array_to_string prints a host address with its netmask (serenedb/serenedb#1720): our own test"
   },
   "catalog/function/test_macro_correlated_cte.test": {
    "area": "*",
@@ -16159,7 +16160,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/function/test_macro_issue_18927.test": {
-   "area": "*",
+   "area": "catalog/function/test_macro_issue_18927.test",
    "blob": "60b3f5e938ed4b8bfb1040ff012d2ba506447613",
    "differences": {
     "duck": [
@@ -16179,11 +16180,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/function/test_macro_issue_18927.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/test_macro_issue_18927.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB 2.0.1 counts one element where DuckDB's own test and serened count two: our own test"
   },
   "catalog/function/test_macro_issue_19119.test": {
    "area": "*",
@@ -16227,7 +16228,7 @@
    "why": "split: duck 11 records, recovery 4 records"
   },
   "catalog/function/test_macro_positional_reference.test": {
-   "area": "*",
+   "area": "catalog/function/test_macro_positional_reference.test",
    "blob": "4f6adde4e595aeedb30412f35504705630dcb514",
    "differences": {
     "duck": [
@@ -16251,11 +16252,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/function/test_macro_positional_reference.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/test_macro_positional_reference.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB 2.0.1 reads a positional reference in a macro's subquery as the subquery's column, and serened reads the caller's, as DuckDB's own test expects: our own test"
   },
   "catalog/function/test_macro_relpersistence_conflict.test": {
    "area": "*",
@@ -16360,7 +16361,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "catalog/function/test_recursive_macro_no_dependency.test": {
-   "area": "*",
+   "area": "catalog/function/test_recursive_macro_no_dependency.test",
    "blob": "45ecc872d86d15f88eb7dd4aebf06bf1be278886",
    "differences": {
     "duck": [
@@ -16393,11 +16394,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/function/test_recursive_macro_no_dependency.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/test_recursive_macro_no_dependency.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened finds the built-in sum in `pg_catalog` before a macro of that name: our own test"
   },
   "catalog/function/test_sequence_macro.test": {
    "area": "*",
@@ -16414,7 +16415,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/function/test_simple_macro.test": {
-   "area": "*",
+   "area": "catalog/function/test_simple_macro.test",
    "blob": "cc0bfe180f180765e97a05135173a102bac2815e",
    "edits": [
     "line 275: the expected error's kind is left out: serened's errors do not carry it",
@@ -16423,13 +16424,13 @@
    ],
    "parts": [
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
       "1-205",
       "212-234",
       "241-367"
      ],
-     "path": "any/duck/catalog/function/test_simple_macro.test"
+     "path": "sdb/duck/catalog/function/test_simple_macro.test"
     },
     {
      "dest": "pg",
@@ -16469,7 +16470,7 @@
      "path": "recovery/duckdb/catalog/function/test_simple_macro.test"
     }
    ],
-   "why": "split: duck 78 records, pg 8 records, recovery 26 records"
+   "why": "split: sdb 78 records, pg 8 records, recovery 26 records"
   },
   "catalog/function/test_sql_function_having_parameter.test": {
    "area": "*",
@@ -16484,16 +16485,16 @@
    "why": "2 records fail on pg; 3 records fail on duck; no good split"
   },
   "catalog/function/test_sql_function_literal_arguments.test": {
-   "area": "*",
+   "area": "catalog/function/test_sql_function_literal_arguments.test",
    "blob": "bbb2e4be9274f97e3468ccd9edacbcc74e2b62c6",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/function/test_sql_function_literal_arguments.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/test_sql_function_literal_arguments.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened gives a string literal the type of the parameter it is passed to, as PostgreSQL does: our own test"
   },
   "catalog/function/test_sql_function_out_parameters.test": {
    "area": "*",
@@ -16600,9 +16601,8 @@
       "21-22",
       "29-68",
       "75-92",
-      "99-116",
-      "123-124",
-      "131-145"
+      "99-145",
+      "155-161"
      ],
      "path": "sdb/duck/catalog/function/test_sql_function_returns_type.test"
     },
@@ -16616,8 +16616,9 @@
       "64-73",
       "91-97",
       "107-108",
-      "115-129",
-      "147-161"
+      "115-116",
+      "123-124",
+      "147-156"
      ],
      "path": "any/pg/duckdb/catalog/function/test_sql_function_returns_type.test"
     },
@@ -16647,7 +16648,7 @@
      "path": "recovery/duckdb/catalog/function/test_sql_function_returns_type.test"
     }
    ],
-   "why": "split: sdb 29 records, pg 21 records, recovery 25 records"
+   "why": "split: sdb 33 records, pg 18 records, recovery 25 records"
   },
   "catalog/function/test_sql_function_set_returning_body.test": {
    "area": "*",
@@ -16688,7 +16689,7 @@
    "why": "split: duck 12 records, sdb 8 records"
   },
   "catalog/function/test_table_macro.test": {
-   "area": "*",
+   "area": "catalog/function/test_table_macro.test",
    "blob": "d6ed7b83e617a484a935d00c9238f9c9dbd5e401",
    "edits": [
     "line 47: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -16697,11 +16698,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
       "1-110"
      ],
-     "path": "any/duck/catalog/function/test_table_macro.test"
+     "path": "sdb/duck/catalog/function/test_table_macro.test"
     },
     {
      "dest": "recovery",
@@ -16714,7 +16715,7 @@
      "path": "recovery/duckdb/catalog/function/test_table_macro.test"
     }
    ],
-   "why": "split: duck 27 records, recovery 21 records"
+   "why": "split: sdb 27 records, recovery 21 records"
   },
   "catalog/function/test_table_macro_args.test": {
    "area": "*",
@@ -18371,16 +18372,10 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/view/deferred_binding.test": {
-   "area": "*",
+   "area": "catalog/view/deferred_binding.test",
    "blob": "6a948b10e0af04d9f0da90a8b6a6752d165aa995",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/catalog/view/deferred_binding.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "DuckDB's DEFER_BINDING option of CREATE VIEW, which serened doesn't have",
+   "edits": []
   },
   "catalog/view/nested_view_search_path.test": {
    "area": "*",
@@ -18398,7 +18393,7 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "catalog/view/recursive_view.test": {
-   "area": "*",
+   "area": "catalog/view/recursive_view.test",
    "blob": "df6b4de26c081aa80547bad5fba309f1385687ba",
    "edits": [
     "line 5: `storage_compatibility_version`: a DuckDB test configuration, dropped",
@@ -18407,11 +18402,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/catalog/view/recursive_view.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/view/recursive_view.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened names a scalar subquery of `SELECT *` `?column?` (serenedb/serenedb#3641): our own test"
   },
   "catalog/view/recursive_view_with_dependencies.test": {
    "area": "*",
@@ -18603,7 +18598,7 @@
    "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "catalog/view/test_view_schema_change.test": {
-   "area": "*",
+   "area": "catalog/view/test_view_schema_change.test",
    "blob": "e8e897c6561701a8c1efe035295f45016867e1fa",
    "edits": [
     "line 5: `storage_compatibility_version`: a DuckDB test configuration, dropped",
@@ -18611,11 +18606,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/view/test_view_schema_change.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/view/test_view_schema_change.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened keeps a table that a view reads, as PostgreSQL does: our own test"
   },
   "catalog/view/test_view_schema_change_with_dependencies.test": {
    "area": "*",
