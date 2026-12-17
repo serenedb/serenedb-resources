@@ -98472,7 +98472,7 @@
    "edits": []
   },
   "pragma/test_pragma_database_list.test": {
-   "area": "pragma/*",
+   "area": "pragma/test_pragma_database_list.test",
    "blob": "cd56bc728b08f2cc27431e5614ea81668bdd0035",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -98483,11 +98483,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pragma/test_pragma_database_list.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pragma/test_pragma_database_list.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened has no PRAGMA database_list or `pragma_database_list`, and `sdb_databases()` lists the databases: our own test"
   },
   "pragma/test_pragma_database_size.test": {
    "area": "pragma/*",
@@ -98572,7 +98572,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "pragma/test_pragma_version.test": {
-   "area": "pragma/*",
+   "area": "pragma/test_pragma_version.test",
    "blob": "03289f3849802b8ad277b8cf7c911062ee42bc69",
    "edits": [
     "line 5: `tags`: DuckDB's test selection, dropped",
@@ -98580,14 +98580,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pragma/test_pragma_version.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pragma/test_pragma_version.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `pragma_version()` gives its own release without a leading v and no codename, and it has no `extension_versions`: our own test"
   },
   "pragma/test_query_log.test": {
-   "area": "pragma/*",
+   "area": "pragma/test_query_log.test",
    "blob": "c3546d9eb369e77f2ea0ca1a12dbd038ea4c16b5",
    "differences": {
     "duck": [
@@ -98620,11 +98620,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pragma/test_query_log.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/pragma/test_query_log.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened logs queries through its server-wide logger in place of DuckDB's removed `log_query_path`: our own test, on a server of its own, since its logging is server-wide"
   },
   "pragma/test_show_tables.test": {
    "area": "pragma/*",
@@ -98669,7 +98669,7 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "pragma/test_show_tables_temp_views.test": {
-   "area": "pragma/*",
+   "area": "pragma/test_show_tables_temp_views.test",
    "blob": "3182f139eade0985a4342a62ef626e7ef909f718",
    "edits": [
     "line 27: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -98678,11 +98678,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pragma/test_show_tables_temp_views.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pragma/test_show_tables_temp_views.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's default schema is `public` and its temporary schema `pg_temp`, and `SET schema` sets the search path, as in PostgreSQL: our own test"
   },
   "pragma/test_storage_info.test": {
    "area": "pragma/*",
@@ -98698,7 +98698,7 @@
    ]
   },
   "pragma/test_table_info.test": {
-   "area": "pragma/*",
+   "area": "pragma/test_table_info.test",
    "blob": "841ae529df02fa30236b60c9e1783a494a214d7c",
    "edits": [
     "line 9: a labelled query's rows, which DuckDB never checks, are left out",
@@ -98716,11 +98716,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/pragma/test_table_info.test"
+     "dest": "sdb",
+     "path": "sdb/duck/pragma/test_table_info.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened has no PRAGMA table_info, and `DESCRIBE` describes a table: our own test"
   },
   "pragma/test_table_info_many_columns.test_slow": {
    "area": "pragma/*",
@@ -102771,7 +102771,7 @@
    "why": "split: sdb 44 records, duck 19 records"
   },
   "sql_export/alias.test": {
-   "area": "sql_export/*",
+   "area": "sql_export/alias.test",
    "blob": "a5299d620f6399ca6906d6137b64a161a0617eca",
    "edits": [
     "line 42: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -102780,11 +102780,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sql_export/alias.test"
+     "dest": "sdb",
+     "path": "sdb/duck/sql_export/alias.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case, as PostgreSQL does: our own test"
   },
   "sql_export/basic_plan_shapes.test": {
    "area": "sql_export/*",
@@ -103041,7 +103041,7 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-133"
+      "1-148"
      ],
      "path": "sdb/duck/sql_export/constant_values.test"
     },
@@ -103050,12 +103050,13 @@
      "lines": [
       "98-98",
       "121-121",
-      "131-164"
+      "131-133",
+      "150-164"
      ],
      "path": "any/duck/sql_export/constant_values.test"
     }
    ],
-   "why": "split: sdb 18 records, duck 9 records"
+   "why": "split: sdb 21 records, duck 6 records"
   },
   "sql_export/correlated_metadata.test": {
    "area": "sql_export/*",
@@ -103578,7 +103579,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "sql_export/nested_values.test": {
-   "area": "sql_export/*",
+   "area": "sql_export/nested_values.test",
    "blob": "5623ca0880d9db68a0c1a4a226fc26e590d69dad",
    "differences": {
     "duck": [
@@ -103604,11 +103605,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sql_export/nested_values.test"
+     "dest": "sdb",
+     "path": "sdb/duck/sql_export/nested_values.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened compares rows as PostgreSQL does, so a NULL field makes an equality of rows NULL: our own test"
   },
   "sql_export/numbered_scan_results.test": {
    "area": "sql_export/*",
@@ -103677,18 +103678,18 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "sql_export/pivot_sql_export.test": {
-   "area": "sql_export/*",
+   "area": "sql_export/pivot_sql_export.test",
    "blob": "e9c1c0be7cf12d77f0d8fb3db9fe9b6a0c1a9e28",
    "edits": [
     "line 56: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sql_export/pivot_sql_export.test"
+     "dest": "sdb",
+     "path": "sdb/duck/sql_export/pivot_sql_export.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's PIVOT on two columns gives the rows DuckDB's own test expects, where DuckDB 2.0.1 gives others: our own test"
   },
   "sql_export/plain_scope_results.test": {
    "area": "sql_export/*",
@@ -103851,16 +103852,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "sql_export/recursive_payload_types.test": {
-   "area": "sql_export/*",
+   "area": "sql_export/recursive_payload_types.test",
    "blob": "de1175b0f541080ca320b4fc0143a79a1744e6c0",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/sql_export/recursive_payload_types.test"
+     "dest": "sdb",
+     "path": "sdb/duck/sql_export/recursive_payload_types.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's functions are in `pg_catalog`, as PostgreSQL's are, and it has no catalog `system`: our own test"
   },
   "sql_export/recursive_state.test": {
    "area": "sql_export/*",
@@ -104055,30 +104056,49 @@
      "dest": "sdb",
      "lines": [
       "1-22",
-      "30-45",
-      "53-68",
-      "76-91",
-      "99-114",
-      "122-137",
-      "145-160",
-      "168-183",
-      "191-206",
-      "214-229",
-      "237-252",
-      "260-275",
-      "283-298",
-      "306-321",
-      "329-344",
-      "352-367",
-      "375-390",
-      "398-413",
-      "421-432",
-      "440-591"
+      "30-30",
+      "36-45",
+      "53-53",
+      "59-68",
+      "76-76",
+      "82-91",
+      "99-99",
+      "105-114",
+      "122-122",
+      "128-137",
+      "145-145",
+      "151-160",
+      "168-168",
+      "174-183",
+      "191-191",
+      "197-206",
+      "214-214",
+      "220-229",
+      "237-237",
+      "243-252",
+      "260-260",
+      "266-275",
+      "283-283",
+      "289-298",
+      "306-306",
+      "312-321",
+      "329-329",
+      "335-344",
+      "352-352",
+      "358-367",
+      "375-375",
+      "381-390",
+      "398-398",
+      "404-413",
+      "421-421",
+      "427-432",
+      "440-440",
+      "444-591"
      ],
      "path": "sdb/duck/sql_export/sampling_values.test"
     }
    ],
-   "why": "split: recovery 152 records, sdb 136 records"
+   "why": "split: recovery 152 records, sdb 99 records"
   },
   "sql_export/scalar_limit.test": {
    "area": "sql_export/*",
@@ -104187,8 +104207,7 @@
      "dest": "recovery",
      "lines": [
       "1-42",
-      "142-164",
-      "171-175"
+      "142-175"
      ],
      "path": "recovery/duckdb/sql_export/secure_view_sql_export.test"
     },
@@ -104204,7 +104223,7 @@
      "path": "sdb/duck/sql_export/secure_view_sql_export.test"
     }
    ],
-   "why": "split: duck 34 records, recovery 20 records, sdb 25 records"
+   "why": "split: duck 34 records, recovery 21 records, sdb 25 records"
   },
   "sql_export/single_child_union.test": {
    "area": "sql_export/*",
