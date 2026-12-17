@@ -23453,18 +23453,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/comment_quoting.test": {
-   "area": "copy/*",
+   "area": "copy/csv/comment_quoting.test",
    "blob": "ea4ce4a06633538e417b063d67c4b4e0ea436f73",
    "edits": [
     "line 6: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/comment_quoting.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/comment_quoting.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY TO writes the CSV of PostgreSQL, which has no comment character to quote: our own test"
   },
   "copy/csv/copy_disable_parallelism.test": {
    "area": "copy/*",
@@ -23842,7 +23842,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/csv_line_too_long.test": {
-   "area": "copy/*",
+   "area": "copy/csv/csv_line_too_long.test",
    "blob": "bf7817aec180f4d761a4deb9d3f4c473166e6fba",
    "data": [
     "data/csv/line_too_long.csv.gz",
@@ -23894,11 +23894,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy/csv/csv_line_too_long.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/csv_line_too_long.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's COPY takes COMPRESSION and the options of read_csv, which PostgreSQL's COPY refuses: our own test"
   },
   "copy/csv/csv_memory_management.test_slow": {
    "area": "copy/*",
@@ -24043,7 +24043,7 @@
    "why": "8 records fail on pg; 10 records fail on duck; no good split"
   },
   "copy/csv/csv_nullstr_list.test": {
-   "area": "copy/*",
+   "area": "copy/csv/csv_nullstr_list.test",
    "blob": "e8ee4f3f6bcd26499c472be529146f1a46acc2ed",
    "data": [
     "data/csv/null/multiple_nulls.csv",
@@ -24076,11 +24076,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/csv_nullstr_list.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/csv_nullstr_list.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY TO takes a list for NULL as the list's text (serenedb/serenedb#3778): our own test"
   },
   "copy/csv/csv_projection_pushdown.test": {
    "area": "copy/*",
@@ -24263,7 +24263,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/empty_string_quote.test": {
-   "area": "copy/*",
+   "area": "copy/csv/empty_string_quote.test",
    "blob": "e75eace626a7d31d75a6fd69366eb68157c444ef",
    "data": [
     "data/csv/customer.csv"
@@ -24274,11 +24274,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/empty_string_quote.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/empty_string_quote.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY in the csv format reads a quoted empty value as an empty string, as PostgreSQL does: our own test"
   },
   "copy/csv/except.test": {
    "area": "copy/*",
@@ -27230,7 +27230,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_blob.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_blob.test",
    "blob": "1a701cb26b475e7870c76208314e56459f295e59",
    "data": [
     "data/csv/test/blob.csv"
@@ -27245,11 +27245,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string as PostgreSQL does, with one `\\x` before all its hex digits: our own test"
   },
   "copy/csv/test_bug_10273.test": {
    "area": "copy/*",
@@ -27434,7 +27434,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_copy.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_copy.test",
    "blob": "4855c019444d8fd3627dc45c10c3990cbfa275e8",
    "data": [
     "data/csv/test/empty.csv",
@@ -27467,8 +27467,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_copy.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_copy.test"
     }
    ],
    "relaxed": [
@@ -27485,7 +27485,7 @@
      "sql": "COPY test4 (a,c) FROM '${__TEST_DIR__}/test4.csv' (SEP);"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY reads its options as PostgreSQL's does, a number as text, and words their errors the same way: our own test"
   },
   "copy/csv/test_copy_compressed_pieces.test": {
    "area": "copy/*",
@@ -27571,7 +27571,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_copy_null.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_copy_null.test",
    "blob": "eb1b6a6e9ba9c191f26fcc303c53570100eb63cc",
    "data": [
     "data/csv/test/test_null_option.csv"
@@ -27591,11 +27591,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_copy_null.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_copy_null.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY reads NULL in the csv format as PostgreSQL does, where a quoted value is never NULL: our own test"
   },
   "copy/csv/test_cranlogs.test_slow": {
    "area": "copy/*",
@@ -28134,7 +28134,9 @@
       "1-44",
       "52-53",
       "60-61",
-      "75-520"
+      "75-84",
+      "91-278",
+      "306-520"
      ],
      "path": "any/duck/copy/csv/test_csv_scan_paths.test"
     },
@@ -28142,12 +28144,15 @@
      "dest": "sdb",
      "lines": [
       "27-28",
-      "42-73"
+      "42-79",
+      "86-89",
+      "248-249",
+      "280-304"
      ],
      "path": "sdb/duck/copy/csv/test_csv_scan_paths.test"
     }
    ],
-   "why": "split: duck 112 records, sdb 9 records"
+   "why": "split: duck 106 records, sdb 18 records"
   },
   "copy/csv/test_csv_sniff_rows_per_file.test": {
    "area": "copy/*",
