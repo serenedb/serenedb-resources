@@ -54171,7 +54171,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/timestamp/test_extract_ms.test": {
-   "area": "*",
+   "area": "function/timestamp/test_extract_ms.test",
    "blob": "7e0ac9ba3812d9d5844e4e3e9ff77188cc851cdd",
    "differences": {
     "pg": [
@@ -54198,11 +54198,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/timestamp/test_extract_ms.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/timestamp/test_extract_ms.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's EXTRACT returns the BIGINT of date_part in a column named date_part (serenedb/serenedb#1966): our own test"
   },
   "function/timestamp/test_icu_age.test": {
    "area": "*",
@@ -54276,8 +54276,7 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-106",
-      "123-127",
+      "1-127",
       "134-161"
      ],
      "path": "sdb/duck/function/timestamp/test_icu_cast_naive_fixed_offset.test"
@@ -54287,12 +54286,13 @@
      "lines": [
       "1-34",
       "61-64",
-      "90-132"
+      "90-106",
+      "123-132"
      ],
      "path": "any/duck/function/timestamp/test_icu_cast_naive_fixed_offset.test"
     }
    ],
-   "why": "split: sdb 37 records, duck 25 records"
+   "why": "split: sdb 40 records, duck 22 records"
   },
   "function/timestamp/test_icu_dateadd.test": {
    "area": "*",
@@ -54604,7 +54604,8 @@
       "96-116",
       "159-200",
       "248-263",
-      "542-576"
+      "542-557",
+      "564-576"
      ],
      "path": "any/pg/duckdb/function/timestamp/test_icu_dateadd.test"
     },
@@ -54613,7 +54614,9 @@
      "lines": [
       "1-12",
       "20-53",
-      "300-329"
+      "300-329",
+      "542-552",
+      "559-562"
      ],
      "path": "sdb/duck/function/timestamp/test_icu_dateadd.test"
     }
@@ -54672,7 +54675,7 @@
      "sql": "select 'epoch'::timestamptz - '9223372022400001001 microseconds'::interval"
     }
    ],
-   "why": "split: duck 56 records, pg 23 records, sdb 5 records"
+   "why": "split: duck 56 records, pg 22 records, sdb 8 records"
   },
   "function/timestamp/test_icu_datediff.test": {
    "area": "*",
@@ -55011,7 +55014,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/timestamp/test_icu_strftime.test": {
-   "area": "*",
+   "area": "function/timestamp/test_icu_strftime.test",
    "blob": "3706c6f9c2262ef184d63a76877f99724b520898",
    "differences": {
     "duck": [
@@ -55188,14 +55191,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/timestamp/test_icu_strftime.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/timestamp/test_icu_strftime.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's text drops the seconds of a local mean time offset (serenedb/serenedb#1965): our own test"
   },
   "function/timestamp/test_icu_strptime.test": {
-   "area": "*",
+   "area": "function/timestamp/test_icu_strptime.test",
    "blob": "efbe8c79e3d71de558aac9af3a8e9ea9a57b4ad0",
    "differences": {
     "duck": [
@@ -55251,11 +55254,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/function/timestamp/test_icu_strptime.test"
+     "dest": "sdb",
+     "path": "sdb/duck/function/timestamp/test_icu_strptime.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads the abbreviation IST as Israel's +02:00, as PostgreSQL does: our own test"
   },
   "function/timestamp/test_icu_time_bucket_dst_gap.test": {
    "area": "*",
@@ -56038,7 +56041,7 @@
      "dest": "duck",
      "lines": [
       "1-105",
-      "118-305"
+      "134-305"
      ],
      "path": "any/duck/function/variant/variant_extract_string.test"
     },
@@ -56046,12 +56049,12 @@
      "dest": "sdb",
      "lines": [
       "1-32",
-      "107-116"
+      "107-132"
      ],
      "path": "sdb/duck/function/variant/variant_extract_string.test"
     }
    ],
-   "why": "split: duck 41 records, sdb 2 records"
+   "why": "split: duck 40 records, sdb 3 records"
   },
   "function/variant/variant_extract_string_shredded.test": {
    "area": "*",
