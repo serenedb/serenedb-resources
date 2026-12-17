@@ -61889,35 +61889,35 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_simple_update.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_simple_update.test",
    "blob": "05085a7288d3e068518d6b4cd6bf1e8dcfcf9186",
    "edits": [
     "line 6: `max_vacuum_tasks`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_simple_update.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_simple_update.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in storage, which an UPDATE changes: our own test"
   },
   "index/art/constraints/test_art_tx_conflict_revert.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_conflict_revert.test",
    "blob": "70d7fb42a1f036774e34bf3a60cf397473ccfcd2",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_conflict_revert.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_conflict_revert.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened commits a DELETE whose table another transaction altered meanwhile (serenedb/serenedb#3650): our own test"
   },
   "index/art/constraints/test_art_tx_delete_with_global_nested.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_delete_with_global_nested.test",
    "blob": "4c4e74a7d691a07da7be5127baa6435231e0013d",
    "differences": {
     "duck": [
@@ -61940,14 +61940,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_delete_with_global_nested.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_delete_with_global_nested.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_deletes_list.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_deletes_list.test",
    "blob": "30538518761c34d4bf70f4369c8fd58be893b615",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
@@ -61955,11 +61955,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_deletes_list.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_deletes_list.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that delete a row, the first to commit wins in serened, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_deletes_rollback.test": {
    "area": "index/*",
@@ -62005,7 +62005,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_tx_deletes_varchar.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_deletes_varchar.test",
    "blob": "9740ae28b9bc3abe3e7be7e11826386e1946122c",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
@@ -62013,14 +62013,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_deletes_varchar.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_deletes_varchar.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that delete a row, the first to commit wins in serened, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_over_eager.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_over_eager.test",
    "blob": "25f26809ea0022cbb181df8738d1f7ef1b7b08bc",
    "differences": {
     "pg": [
@@ -62051,14 +62051,14 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/index/art/constraints/test_art_tx_over_eager.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_over_eager.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's transactions default to REPEATABLE READ: our own test"
   },
   "index/art/constraints/test_art_tx_returning.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_returning.test",
    "blob": "c7d9d267fc5dc722cd23112acafb11c82237db3c",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
@@ -62067,11 +62067,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_returning.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_returning.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened checks a primary key when the statement ends: our own test"
   },
   "index/art/constraints/test_art_tx_same_row_id.test": {
    "area": "index/*",
@@ -62089,7 +62089,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "index/art/constraints/test_art_tx_update_with_global_nested.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_update_with_global_nested.test",
    "blob": "8a999f25792f65d2b74c5d4e83ae416ecd38ed0a",
    "differences": {
     "duck": [
@@ -62112,14 +62112,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_update_with_global_nested.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_update_with_global_nested.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_updates_list.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_updates_list.test",
    "blob": "a363bb725553b46501d53a79e28b1fe1ccdef444",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
@@ -62127,25 +62127,25 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_updates_list.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_updates_list.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change a row, the first to commit wins in serened, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_updates_pk_col.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_updates_pk_col.test",
    "blob": "867016a8a919ce865d37f799df1acd47eff69cda",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_updates_pk_col.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_updates_pk_col.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change a row, the first to commit wins in serened, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_updates_rollback.test": {
    "area": "index/*",
@@ -62191,7 +62191,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_tx_upsert_with_global_nested.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_upsert_with_global_nested.test",
    "blob": "07a448ce605b715b4d4dcc7c3f2d120f75834f80",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -62199,14 +62199,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_upsert_with_global_nested.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_upsert_with_global_nested.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_upserts_list.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_upserts_list.test",
    "blob": "091a8334f92376fd4cf4ea8b2b0f29ebe1abaf14",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped",
@@ -62214,25 +62214,25 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_upserts_list.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_upserts_list.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "of two transactions that change a row, the first to commit wins in serened, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_upserts_local.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_tx_upserts_local.test",
    "blob": "413187918fe32653e833eb516c02deeb6ceccb17",
    "edits": [
     "line 5: `immediate_transaction_mode`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_tx_upserts_local.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_tx_upserts_local.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened refuses a statement that proposes a key twice, as PostgreSQL does, and its rowid is the row's position in storage: our own test"
   },
   "index/art/constraints/test_art_tx_upserts_rollback.test": {
    "area": "index/*",
@@ -62278,18 +62278,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/constraints/test_art_upsert_duplicate.test": {
-   "area": "index/*",
+   "area": "index/art/constraints/test_art_upsert_duplicate.test",
    "blob": "497fe5b00a0c2e0ed72279d608d6167a406aed06",
    "edits": [
     "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/constraints/test_art_upsert_duplicate.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/constraints/test_art_upsert_duplicate.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened refuses a statement that proposes a key twice, as PostgreSQL does: our own test"
   },
   "index/art/constraints/test_art_upsert_other_index.test": {
    "area": "index/*",
@@ -62526,7 +62526,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "index/art/create_drop/test_art_invalid_create_index.test": {
-   "area": "index/*",
+   "area": "index/art/create_drop/test_art_invalid_create_index.test",
    "blob": "4563ac8e859636a23094685dc1a2bf52773e2b0a",
    "edits": [
     "line 8: the expected error's kind is left out: serened's errors do not carry it",
@@ -62541,8 +62541,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/create_drop/test_art_invalid_create_index.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/create_drop/test_art_invalid_create_index.test"
     }
    ],
    "relaxed": [
@@ -62551,7 +62551,7 @@
      "sql": "CREATE INDEX i_index ON integers using blabla(i)"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened indexes a list column element by element: our own test"
   },
   "index/art/create_drop/test_art_long_keys.test_slow": {
    "area": "index/*",
@@ -62890,7 +62890,7 @@
    "why": "persistence across a restart"
   },
   "index/art/issues/test_art_fuzzer.test": {
-   "area": "index/*",
+   "area": "index/art/issues/test_art_fuzzer.test",
    "blob": "ad5c727aa252db07c567f3522d294d3f9b970de7",
    "edits": [
     "line 12: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -62900,8 +62900,8 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/issues/test_art_fuzzer.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/issues/test_art_fuzzer.test"
     }
    ],
    "relaxed": [
@@ -62910,7 +62910,7 @@
      "sql": "CREATE UNIQUE INDEX i_leak ON t_leak (c1);"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened refuses an indexed expression that reads no column: our own test"
   },
   "index/art/issues/test_art_fuzzer_persisted.test": {
    "area": "index/*",
@@ -63506,7 +63506,7 @@
    "edits": []
   },
   "index/art/scan/test_art_null_bytes.test": {
-   "area": "index/*",
+   "area": "index/art/scan/test_art_null_bytes.test",
    "blob": "487efd5fe34d29d9b3a09651ad32c359e77611b5",
    "differences": {
     "duck": [
@@ -63559,8 +63559,8 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/scan/test_art_null_bytes.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/scan/test_art_null_bytes.test"
     }
    ],
    "relaxed": [
@@ -63569,7 +63569,7 @@
      "sql": "INSERT INTO varchars VALUES ('hello' || chr(0) || chr(0) || chr(0));"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BLOB literal as PostgreSQL reads a bytea: our own test"
   },
   "index/art/scan/test_art_prepared_scan.test": {
    "area": "index/*",
@@ -64343,38 +64343,24 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "index/art/test_art_tx_update_key.test": {
-   "area": "index/*",
+   "area": "index/art/test_art_tx_update_key.test",
    "blob": "56b5b74605ed0daabb36e82f7c8ded63828d02d0",
    "edits": [
     "line 13: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/index/art/test_art_tx_update_key.test"
+     "dest": "sdb",
+     "path": "sdb/duck/index/art/test_art_tx_update_key.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's rowid is the row's position in storage: our own test"
   },
   "index/art/test_index_key_rebind.test": {
-   "area": "index/*",
+   "area": "index/art/test_index_key_rebind.test",
    "blob": "8f2e3a5493af0c9d719e04ef87ff48530bcf9ae9",
-   "edits": [
-    "line 8: an ART index is created as serened's own index",
-    "line 8: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
-    "line 14: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 43: `index_key`: feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...), DuckDB alone runs it",
-    "line 28: ATTACH creates our database",
-    "line 47: DETACH drops our database",
-    "line 28: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/index/art/test_index_key_rebind.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB tables (storage settings, metadata, WAL, ART, ...)",
+   "edits": []
   },
   "index/art/types/test_art_bigint.test_slow": {
    "area": "index/*",
@@ -64874,7 +64860,7 @@
     {
      "dest": "duck",
      "lines": [
-      "1-35",
+      "1-15",
       "53-77"
      ],
      "path": "any/duck/index/create_index_options.test"
@@ -64902,7 +64888,7 @@
      "sql": "CREATE INDEX i3 ON t1 USING random_index_method (foo) WITH (my_option = 2, is_cool);"
     }
    ],
-   "why": "split: duck 14 records, recovery 8 records, pg 2 records"
+   "why": "split: duck 8 records, recovery 8 records, pg 2 records"
   },
   "insert/big_insert_rollback.test_slow": {
    "area": "*",
