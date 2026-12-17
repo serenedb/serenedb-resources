@@ -21454,7 +21454,7 @@
    "edits": []
   },
   "copy/copy_blob.test": {
-   "area": "copy/*",
+   "area": "copy/copy_blob.test",
    "blob": "6d3327adffc7c8084eb949778c62ad36ffab9bda",
    "differences": {
     "duck": [
@@ -21489,11 +21489,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/copy_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/copy_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's gzip file of a three-byte blob is 29 bytes, as DuckDB's own test expects, where DuckDB 2.0.1 writes 26: our own test"
   },
   "copy/copy_blob_options.test": {
    "area": "copy/*",
@@ -21526,7 +21526,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "copy/copy_cte.test": {
-   "area": "copy/*",
+   "area": "copy/copy_cte.test",
    "blob": "99782095a489ff848f6c9418d28b8770e5ecc528",
    "differences": {
     "duck": [
@@ -21593,11 +21593,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/copy_cte.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/copy_cte.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened returns the rows of a query over a COPY CTE, as DuckDB's own test expects, where DuckDB 2.0.1 returns none: our own test"
   },
   "copy/copy_per_thread_interrupt.test_slow": {
    "area": "copy/*",
@@ -31479,7 +31479,7 @@
    ]
   },
   "copy/file_size_bytes.test": {
-   "area": "copy/*",
+   "area": "copy/file_size_bytes.test",
    "blob": "b8217a4668f857eb9ee2d1fa7c0ad0fc959f66bd",
    "edits": [
     "line 6: `require no_vector_verification`: a DuckDB test configuration, dropped",
@@ -31492,11 +31492,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/file_size_bytes.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/file_size_bytes.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's CSV COPY checks FILE_SIZE_BYTES only every 131072 rows (serenedb/serenedb#3795) and its scan reads a small table on one thread: our own test"
   },
   "copy/file_size_bytes_below_header.test": {
    "area": "copy/*",
@@ -31591,18 +31591,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/file_size_bytes_large.test_slow": {
-   "area": "copy/*",
+   "area": "copy/file_size_bytes_large.test_slow",
    "blob": "9ecbf08308e7cdb5902eeeab78a3a5e83fa0a301",
    "edits": [
     "line 11: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/file_size_bytes_large.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/file_size_bytes_large.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's CSV COPY checks FILE_SIZE_BYTES only every 131072 rows (serenedb/serenedb#3795): our own test"
   },
   "copy/format_uuid.test": {
    "area": "copy/*",
@@ -38126,7 +38126,7 @@
       "1-234",
       "253-470"
      ],
-     "path": "any/duck/copy/partitioned/partition_path.test"
+     "path": "any/duck/copy/partitioned/partition_path.test_slow"
     },
     {
      "dest": "sdb",
