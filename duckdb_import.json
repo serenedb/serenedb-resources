@@ -137371,7 +137371,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/test_qualified_type_cast.test": {
-   "area": "*",
+   "area": "types/test_qualified_type_cast.test",
    "blob": "8546d6990f25413088dfc80ba0edab3f8c52e2f7",
    "edits": [
     "line 10: the expected error's kind is left out: serened's errors do not carry it",
@@ -137379,14 +137379,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/test_qualified_type_cast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/test_qualified_type_cast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's types are in `pg_catalog`, as PostgreSQL's are, and it has no schema `main`: our own test"
   },
   "types/test_quotes.test": {
-   "area": "*",
+   "area": "types/test_quotes.test",
    "blob": "69a9dd348451f2d223379dc0cb7a9c62e8953185",
    "differences": {
     "pg": [
@@ -137413,11 +137413,13 @@
    ],
    "parts": [
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
-      "1-39"
+      "1-39",
+      "69-73",
+      "114-145"
      ],
-     "path": "any/duck/types/test_quotes.test"
+     "path": "sdb/duck/types/test_quotes.test"
     },
     {
      "dest": "recovery",
@@ -137426,17 +137428,9 @@
       "41-112"
      ],
      "path": "recovery/duckdb/types/test_quotes.test"
-    },
-    {
-     "dest": "pg",
-     "lines": [
-      "69-73",
-      "114-145"
-     ],
-     "path": "any/pg/duckdb/types/test_quotes.test"
     }
    ],
-   "why": "split: duck 2 records, recovery 16 records, pg 7 records"
+   "why": "split: sdb 9 records, recovery 16 records"
   },
   "types/test_typeof.test": {
    "area": "*",
@@ -137777,7 +137771,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/time/time_cast_trailing_text.test": {
-   "area": "*",
+   "area": "types/time/time_cast_trailing_text.test",
    "blob": "7cf7be1921eeff31c38cf7896a42f5dded2abf76",
    "differences": {
     "duck": [
@@ -137890,14 +137884,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/time/time_cast_trailing_text.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/time/time_cast_trailing_text.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's TIME and TIMESTAMP casts take a word after the time only when it names a time zone, where DuckDB 2.0.1 rejects some zone names there and takes other words: our own test"
   },
   "types/time/time_cast_trailing_text_icu.test": {
-   "area": "*",
+   "area": "types/time/time_cast_trailing_text_icu.test",
    "blob": "e1ba4c51eb90d9694f6fe82e50012c27274f0432",
    "differences": {
     "duck": [
@@ -137920,11 +137914,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/time/time_cast_trailing_text_icu.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/time/time_cast_trailing_text_icu.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's casts take a word after the time only when it names a time zone, as DuckDB's test expects, where DuckDB 2.0.1 rejects some zone names there and takes other words: our own test"
   },
   "types/time/time_limits.test": {
    "area": "*",
@@ -137984,13 +137978,15 @@
     {
      "dest": "pg",
      "lines": [
-      "1-69"
+      "1-20",
+      "28-69"
      ],
      "path": "any/pg/duckdb/types/time/time_parsing.test"
     },
     {
      "dest": "sdb",
      "lines": [
+      "22-26",
       "71-86"
      ],
      "path": "sdb/duck/types/time/time_parsing.test"
@@ -138003,7 +137999,7 @@
      "path": "any/duck/types/time/time_parsing.test"
     }
    ],
-   "why": "split: pg 12 records, sdb 3 records, duck 2 records"
+   "why": "split: pg 11 records, sdb 4 records, duck 2 records"
   },
   "types/time/time_try_cast.test": {
    "area": "*",
@@ -138084,7 +138080,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/timestamp/test_infinite_time.test": {
-   "area": "*",
+   "area": "types/timestamp/test_infinite_time.test",
    "blob": "522bf0995b2f943481ad3bc0947ac9bea4c61a7b",
    "differences": {
     "duck": [
@@ -138129,11 +138125,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/timestamp/test_infinite_time.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/timestamp/test_infinite_time.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's QUANTILE_CONT of timestamps gives what DuckDB's test expects, where DuckDB 2.0.1 gives one microsecond more: our own test"
   },
   "types/timestamp/test_timestamp.test": {
    "area": "*",
@@ -138361,7 +138357,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/timestamp/timestamp_precision.test": {
-   "area": "*",
+   "area": "types/timestamp/timestamp_precision.test",
    "blob": "97e7773d834515444902ee2b87ac5f05be24cb87",
    "differences": {
     "duck": [
@@ -138384,11 +138380,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/timestamp/timestamp_precision.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/timestamp/timestamp_precision.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened rounds a TIMESTAMP(9) to microseconds for EXTRACT, as DuckDB's test expects, where DuckDB 2.0.1 cuts the nanoseconds off: our own test"
   },
   "types/timestamp/timestamp_time_of_day_overflow.test": {
    "area": "*",
@@ -138626,8 +138622,7 @@
     {
      "dest": "duck",
      "lines": [
-      "1-62",
-      "70-84"
+      "1-62"
      ],
      "path": "any/duck/types/type_expression_roundtrip.test"
     },
@@ -138635,12 +138630,12 @@
      "dest": "sdb",
      "lines": [
       "1-42",
-      "64-68"
+      "64-84"
      ],
      "path": "sdb/duck/types/type_expression_roundtrip.test"
     }
    ],
-   "why": "split: duck 12 records, sdb 5 records"
+   "why": "split: duck 8 records, sdb 9 records"
   },
   "types/type_literal.test": {
    "area": "*",
