@@ -135032,10 +135032,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/types/nested/map/test_map_concat.test"
+     "path": "any/duck/types/nested/map/test_map_concat.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the whole file runs on DuckDB 2.0.1, as a slow test, since DuckDB 2.0.1 takes about 90 s for one of its records"
   },
   "types/nested/map/test_map_constant.test": {
    "area": "*",
@@ -136389,16 +136389,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "types/struct/struct_case_insensitivity.test": {
-   "area": "*",
+   "area": "types/struct/struct_case_insensitivity.test",
    "blob": "2c6ff979df5d68db2ca97b1141aefa1b3efc2b59",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/types/struct/struct_case_insensitivity.test"
+     "dest": "sdb",
+     "path": "sdb/duck/types/struct/struct_case_insensitivity.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened matches a quoted name only in its own case, as PostgreSQL does: our own test"
   },
   "types/struct/struct_cast.test": {
    "area": "*",
