@@ -106438,35 +106438,10 @@
    "why": "30 records fail on pg; 4 records fail on duck; no good split"
   },
   "storage/compression/alp/alp_uncompressed_mode_regression.test_slow": {
-   "area": "storage/*",
+   "area": "storage/compression/alp/alp_uncompressed_mode_regression.test_slow",
    "blob": "15d4b6bc2d4603300f98117389d034dd8c3026a4",
-   "data": [
-    "data/parquet-testing/alp_exceptions.parquet"
-   ],
-   "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 11: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `force_compression`: a DuckDB test configuration, dropped",
-    "line 26: `force_compression`: a DuckDB test configuration, dropped",
-    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 59: `load`: serened keeps the test's database itself, dropped",
-    "line 61: `force_compression`: a DuckDB test configuration, dropped",
-    "line 71: `force_compression`: a DuckDB test configuration, dropped",
-    "line 81: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 106: ATTACH creates our database",
-    "line 106: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 45: inspects DuckDB's storage, left out",
-    "line 90: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/compression/alp/alp_uncompressed_mode_regression.test_slow"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/compression/alp/alp_uncompressed_mode_v1_4_0.test_slow": {
    "area": "storage/*",
@@ -107035,35 +107010,10 @@
    "why": "30 records fail on pg; 4 records fail on duck; no good split"
   },
   "storage/compression/alprd/alprd_uncompressed_mode_regression.test_slow": {
-   "area": "storage/*",
+   "area": "storage/compression/alprd/alprd_uncompressed_mode_regression.test_slow",
    "blob": "76f512303b2c7b24ccdaba60012bfca86558e392",
-   "data": [
-    "data/parquet-testing/alp_exceptions.parquet"
-   ],
-   "edits": [
-    "line 5: `require parquet`: serened links parquet, dropped",
-    "line 11: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `force_compression`: a DuckDB test configuration, dropped",
-    "line 26: `force_compression`: a DuckDB test configuration, dropped",
-    "line 36: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 40: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 59: `load`: serened keeps the test's database itself, dropped",
-    "line 61: `force_compression`: a DuckDB test configuration, dropped",
-    "line 71: `force_compression`: a DuckDB test configuration, dropped",
-    "line 81: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 85: rows without ORDER BY compare sorted: serened keeps no insertion order",
-    "line 106: ATTACH creates our database",
-    "line 106: creates databases, which are server-wide: the file runs on a server of its own",
-    "line 45: inspects DuckDB's storage, left out",
-    "line 90: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/compression/alprd/alprd_uncompressed_mode_regression.test_slow"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "storage/compression/alprd/alprd_uncompressed_mode_v1_4_0.test_slow": {
    "area": "storage/*",
@@ -108779,7 +108729,7 @@
    ]
   },
   "storage/compression/rle/rle_constant.test": {
-   "area": "storage/*",
+   "area": "storage/compression/rle/rle_constant.test",
    "blob": "a259046229b5340c5004a5b5e7277a7d8a5e3577",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -108790,11 +108740,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/storage/compression/rle/rle_constant.test"
+     "dest": "sdb",
+     "path": "sdb/duck/storage/compression/rle/rle_constant.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the file writes its rows out with serened's VACUUM (FLUSH_TABLE) and counts kinds of vectors, since serened's scan keeps no insertion order (serenedb/serenedb#2105): our own test"
   },
   "storage/compression/rle/rle_corrupt_run_undercount.test": {
    "area": "storage/*",
@@ -109680,64 +109630,16 @@
    "why": "persistence across a restart"
   },
   "storage/compression/skip_explicit_compression_analyze.test": {
-   "area": "storage/*",
+   "area": "storage/compression/skip_explicit_compression_analyze.test",
    "blob": "41cba36e51a19c3a237e15c59ca8d432d15039a5",
-   "edits": [
-    "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
-    "line 7: `require no_alternative_verify`: a DuckDB test configuration, dropped",
-    "line 9: `load`: serened keeps the test's database itself, dropped",
-    "line 14: `checkpoint_threshold`: a DuckDB test configuration, dropped",
-    "line 63: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 38: inspects DuckDB's storage, left out",
-    "line 42: inspects DuckDB's storage, left out",
-    "line 60: inspects DuckDB's storage, left out"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/compression/skip_explicit_compression_analyze.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "DuckDB's Dictionary codec and the compression analysis it skips, which serened doesn't have",
+   "edits": []
   },
   "storage/compression/storage_version_compatibility.test_slow": {
-   "area": "storage/*",
+   "area": "storage/compression/storage_version_compatibility.test_slow",
    "blob": "ab4483b6dffa8c5b19ea60155a965e263e3423eb",
-   "edits": [
-    "line 34: `<alltypes>` expands to DuckDB's list",
-    "line 49: the expected error's kind is left out: serened's errors do not carry it",
-    "line 57: the expected error's kind is left out: serened's errors do not carry it",
-    "line 83: the expected error's kind is left out: serened's errors do not carry it",
-    "line 94: the expected error's kind is left out: serened's errors do not carry it",
-    "line 106: the expected error's kind is left out: serened's errors do not carry it",
-    "line 129: the expected error's kind is left out: serened's errors do not carry it",
-    "line 154: the expected error's kind is left out: serened's errors do not carry it",
-    "line 165: the expected error's kind is left out: serened's errors do not carry it",
-    "line 177: the expected error's kind is left out: serened's errors do not carry it",
-    "line 189: the expected error's kind is left out: serened's errors do not carry it",
-    "line 215: the expected error's kind is left out: serened's errors do not carry it",
-    "line 241: the expected error's kind is left out: serened's errors do not carry it",
-    "line 257: the expected error's kind is left out: serened's errors do not carry it",
-    "line 282: the expected error's kind is left out: serened's errors do not carry it",
-    "line 303: the expected error's kind is left out: serened's errors do not carry it",
-    "line 318: the expected error's kind is left out: serened's errors do not carry it",
-    "line 341: the expected error's kind is left out: serened's errors do not carry it",
-    "line 8: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 11: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 14: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 17: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 20: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 23: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 26: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 8: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/compression/storage_version_compatibility.test_slow"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's storage versions, the format of its database files",
+   "edits": []
   },
   "storage/compression/string/big_strings.test": {
    "area": "storage/*",
@@ -116651,7 +116553,7 @@
    "why": "persistence across a restart"
   },
   "storage/types/variant/variant_index.test": {
-   "area": "storage/*",
+   "area": "storage/types/variant/variant_index.test",
    "blob": "878b6f214791cb5ab3ca685a1e1c77493143f68a",
    "edits": [
     "line 4: `load`: serened keeps the test's database itself, dropped",
@@ -116659,11 +116561,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/storage/types/variant/variant_index.test"
+     "dest": "sdb",
+     "path": "sdb/duck/storage/types/variant/variant_index.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened takes a UNIQUE constraint on a VARIANT column: our own test"
   },
   "storage/types/variant/variant_null_missing.test": {
    "area": "storage/*",
@@ -116681,11 +116583,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/storage/types/variant/variant_null_missing.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/storage/types/variant/variant_null_missing.test"
     }
    ],
-   "why": "9 records fail on pg; 3 records fail on duck; no good split"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/types/variant/variant_null_shredding_inconsistency_issue.test": {
    "area": "storage/*",
@@ -116822,15 +116724,15 @@
      "path": "any/duck/storage/types/variant/variant_shredded_slice.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-24",
       "32-41"
      ],
-     "path": "sdb/duck/storage/types/variant/variant_shredded_slice.test"
+     "path": "recovery/duckdb/storage/types/variant/variant_shredded_slice.test"
     }
    ],
-   "why": "split: duck 4 records, sdb 4 records"
+   "why": "split: duck 4 records, recovery 4 records"
   },
   "storage/types/variant/variant_shredded_top_level_array_cast.test": {
    "area": "storage/*",
@@ -116939,11 +116841,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/storage/types/variant/variant_shredding_small.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/storage/types/variant/variant_shredding_small.test"
     }
    ],
-   "why": "10 records fail on pg; 5 records fail on duck; no good split"
+   "why": "changes a server-wide setting: a server of its own"
   },
   "storage/types/variant/variant_stats_case_sensitive_merge.test": {
    "area": "storage/*",
@@ -116991,24 +116893,10 @@
    "why": "persistence across a restart"
   },
   "storage/types/variant/variant_storage_version.test": {
-   "area": "storage/*",
+   "area": "storage/types/variant/variant_storage_version.test",
    "blob": "159dd1f0062c76065b2df268b03954dfc6476e63",
-   "edits": [
-    "line 10: the expected error's kind is left out: serened's errors do not carry it",
-    "line 15: the expected error's kind is left out: serened's errors do not carry it",
-    "line 20: the expected error's kind is left out: serened's errors do not carry it",
-    "line 28: the expected error's kind is left out: serened's errors do not carry it",
-    "line 33: the expected error's kind is left out: serened's errors do not carry it",
-    "line 4: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
-    "line 4: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/storage/types/variant/variant_storage_version.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "dropped": "DuckDB's storage versions, the format of its database files",
+   "edits": []
   },
   "storage/types/variant/variant_validity_stats.test": {
    "area": "storage/*",
