@@ -28213,7 +28213,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_csv_typed_decode.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_csv_typed_decode.test",
    "blob": "7000cc0865065a79a91430f0763d4110125604d0",
    "differences": {
     "duck": [
@@ -28246,27 +28246,17 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_csv_typed_decode.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_csv_typed_decode.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV conversion error as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_csv_wrong_file.test_slow": {
-   "area": "copy/*",
+   "area": "copy/csv/test_csv_wrong_file.test_slow",
    "blob": "58b0030a69e755a43dcf341b52b29c1cba93874a",
-   "edits": [
-    "line 5: `require tpch`: serened links tpch, dropped",
-    "line 8: `load`: serened keeps the test's database itself, dropped",
-    "line 13: `restart` restarts serened: each connection opens a new session on its next record"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/copy/csv/test_csv_wrong_file.test_slow"
-    }
-   ],
-   "why": "persistence across a restart"
+   "dropped": "feature removed in #2983: DuckDB database files",
+   "edits": []
   },
   "copy/csv/test_date.test": {
    "area": "copy/*",
@@ -28329,7 +28319,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_dateformat.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_dateformat.test",
    "blob": "53ef43fb5098ec9eb15837d53b37bd52fbff1698",
    "data": [
     "data/csv/dateformat/not_working.csv",
@@ -28391,14 +28381,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_dateformat.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_dateformat.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened applies a timestamp format to every timestamp type and takes 'iso' for the ISO format, as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_decimal.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_decimal.test",
    "blob": "c3de803aca857ab9ee94184854032e74c3b49d43",
    "data": [
     "data/csv/decimal.csv"
@@ -28406,11 +28396,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_decimal.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_decimal.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DECIMAL without a width is DECIMAL(38,10): our own test"
   },
   "copy/csv/test_dialect_newline_characters.test": {
    "area": "copy/*",
@@ -28499,7 +28489,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_empty_quote.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_empty_quote.test",
    "blob": "617de23040d57d1824cdffcfb521f6141f02444f",
    "data": [
     "data/csv/no_quote.csv"
@@ -28513,11 +28503,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_empty_quote.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_empty_quote.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY refuses an empty quote or escape, as PostgreSQL's does: our own test"
   },
   "copy/csv/test_encoding_straddle_compressed.test": {
    "area": "copy/*",
@@ -28654,7 +28644,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_escape_long_value.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_escape_long_value.test",
    "blob": "a0976c12e9580f3e2a1fdfd1ac0188269e2937a0",
    "data": [
     "data/csv/big_escape.csv",
@@ -28667,11 +28657,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_escape_long_value.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_escape_long_value.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY takes a one-byte delimiter, as PostgreSQL's does (serenedb/serenedb#2959): our own test"
   },
   "copy/csv/test_export_force_quotes.test": {
    "area": "copy/*",
@@ -28789,7 +28779,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_force_not_null_projection.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_force_not_null_projection.test",
    "blob": "418bf271fae901657ae888f08b7c8ad3471ef841",
    "differences": {
     "duck": [
@@ -28845,11 +28835,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_force_not_null_projection.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_force_not_null_projection.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's force_not_null reads an empty value as an empty string, as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_force_quote.test": {
    "area": "copy/*",
@@ -29503,7 +29493,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "copy/csv/test_ncvoter.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_ncvoter.test",
    "blob": "c3055042b0fedf85e16475f13b69160b2e8daa98",
    "data": [
     "data/csv/real/ncvoter.csv"
@@ -29520,11 +29510,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_ncvoter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_ncvoter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY in the csv format reads a quoted empty value as an empty string, as PostgreSQL does: our own test"
   },
   "copy/csv/test_nfc.test": {
    "area": "copy/*",
@@ -29563,7 +29553,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_non_unicode_header.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_non_unicode_header.test",
    "blob": "90f19287684bc2350fd6bad8a9681debed017f18",
    "data": [
     "data/csv/error/banklist.csv"
@@ -29596,11 +29586,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_non_unicode_header.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_non_unicode_header.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV conversion error as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_null_padding_projection.test": {
    "area": "copy/*",
@@ -29674,7 +29664,7 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "copy/csv/test_ontime.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_ontime.test",
    "blob": "fb32273a6f9b3b1d43e8591b024c48810c48d930",
    "data": [
     "data/csv/real/ontime_sample.csv"
@@ -29689,11 +29679,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_ontime.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_ontime.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY in the csv format reads a quoted empty value as an empty string, as PostgreSQL does, so an empty number fails to load: our own test"
   },
   "copy/csv/test_parallel_nullpadding.test": {
    "area": "copy/*",
@@ -30004,7 +29994,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_skip_comment_after_invalid.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_skip_comment_after_invalid.test",
    "blob": "9ea7d852f1fb5984c4698f2fcac8d687c210236d",
    "differences": {
     "duck": [
@@ -30025,11 +30015,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_skip_comment_after_invalid.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_skip_comment_after_invalid.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a line whose comment follows an invalid byte as a comment line, as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_skip_header.test": {
    "area": "copy/*",
@@ -30517,7 +30507,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/test_sniff_type_runs.test": {
-   "area": "copy/*",
+   "area": "copy/csv/test_sniff_type_runs.test",
    "blob": "29dcc5f16733fe687d9d5968c13f7cbeb895ca4a",
    "differences": {
     "duck": [
@@ -30551,11 +30541,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/test_sniff_type_runs.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_sniff_type_runs.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened sniffs numbers with thousands separators as BIGINT, as DuckDB's own test expects: our own test"
   },
   "copy/csv/test_sniff_value_parsers.test": {
    "area": "copy/*",
@@ -30696,19 +30686,21 @@
     {
      "dest": "duck",
      "lines": [
-      "1-21"
+      "1-8",
+      "18-21"
      ],
      "path": "any/duck/copy/csv/test_thijs_unquoted_file.test"
     },
     {
      "dest": "sdb",
      "lines": [
+      "10-16",
       "23-34"
      ],
      "path": "sdb/duck/copy/csv/test_thijs_unquoted_file.test"
     }
    ],
-   "why": "split: duck 4 records, sdb 4 records"
+   "why": "split: duck 3 records, sdb 5 records"
   },
   "copy/csv/test_thousands_separator.test": {
    "area": "copy/*",
@@ -30960,7 +30952,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/timestamp_with_tz.test": {
-   "area": "copy/*",
+   "area": "copy/csv/timestamp_with_tz.test",
    "blob": "998eab7d3df366cfb4e1d681d2e1b0762a624cd6",
    "data": [
     "data/csv/17705.csv",
@@ -31004,11 +30996,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/timestamp_with_tz.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/timestamp_with_tz.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a timestamp with AM or PM as PostgreSQL does and as DuckDB's own test expects: our own test"
   },
   "copy/csv/tpch_csv_sf01.test_slow": {
    "area": "copy/*",
@@ -31239,7 +31231,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/write_header_default.test": {
-   "area": "copy/*",
+   "area": "copy/csv/write_header_default.test",
    "blob": "2f37e1520aeeea0af28cde30365132a450ed5a22",
    "edits": [
     "line 14: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -31251,11 +31243,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/write_header_default.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/write_header_default.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY TO writes a CSV file without a header unless asked, as PostgreSQL does: our own test"
   },
   "copy/csv/zstd_crash.test": {
    "area": "copy/*",
@@ -31264,7 +31256,7 @@
    "edits": []
   },
   "copy/csv/zstd_fs.test": {
-   "area": "copy/*",
+   "area": "copy/csv/zstd_fs.test",
    "blob": "732e79fe6a6b1a23c6730c737e26045ac42b20d7",
    "data": [
     "data/csv/zstd/lineitem1k.tbl.zst",
@@ -31280,11 +31272,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/zstd_fs.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/zstd_fs.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY in the csv format reads a quoted empty value as an empty string, as PostgreSQL does: our own test"
   },
   "copy/encryption/concurrent_encrypted_attach.test": {
    "area": "copy/*",
