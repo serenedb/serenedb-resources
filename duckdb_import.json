@@ -14746,40 +14746,40 @@
    "why": "10 records fail on pg; 7 records fail on duck; no good split"
   },
   "catalog/case_insensitive_alter.test": {
-   "area": "*",
+   "area": "catalog/case_insensitive_alter.test",
    "blob": "83182370903dd7b3913c3b0b1656effea0c43289",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/case_insensitive_alter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/case_insensitive_alter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case and matches a quoted one only in its own case, as PostgreSQL does: our own test"
   },
   "catalog/case_insensitive_binder.test": {
-   "area": "*",
+   "area": "catalog/case_insensitive_binder.test",
    "blob": "5bdad1b1990a692c282204dae3609ab88e8055d1",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/case_insensitive_binder.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/case_insensitive_binder.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case and matches a quoted one only in its own case, as PostgreSQL does: our own test"
   },
   "catalog/case_insensitive_caps.test": {
-   "area": "*",
+   "area": "catalog/case_insensitive_caps.test",
    "blob": "3dbf138d4bf5584f787f6ae0304b168258622460",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/case_insensitive_caps.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/case_insensitive_caps.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case and matches a quoted one only in its own case, as PostgreSQL does: our own test"
   },
   "catalog/case_insensitive_cte.test": {
    "area": "*",
@@ -14811,18 +14811,18 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "catalog/case_insensitive_using.test": {
-   "area": "*",
+   "area": "catalog/case_insensitive_using.test",
    "blob": "c1fe6e680daf88e16fd26db7a6161b569b99c4fd",
    "edits": [
     "line 202: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/case_insensitive_using.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/case_insensitive_using.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened folds an unquoted name to lower case and matches a quoted one only in its own case, as PostgreSQL does: our own test"
   },
   "catalog/comment_on.test": {
    "area": "*",
@@ -15089,7 +15089,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/dependencies/add_column_to_table_referenced_by_view.test": {
-   "area": "*",
+   "area": "catalog/dependencies/add_column_to_table_referenced_by_view.test",
    "blob": "246c9ce9ef832f57cdb8b3f3703564bf90c8c393",
    "differences": {
     "pg": [
@@ -15109,11 +15109,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/catalog/dependencies/add_column_to_table_referenced_by_view.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/add_column_to_table_referenced_by_view.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "serened's view over `SELECT *` also returns the columns its table gets later: our own test"
   },
   "catalog/dependencies/alter_table_keeps_schema_dependency.test": {
    "area": "*",
@@ -15174,7 +15174,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/dependencies/remove_table_column_referenced_by_index.test": {
-   "area": "*",
+   "area": "catalog/dependencies/remove_table_column_referenced_by_index.test",
    "blob": "f9f57322cedf3cd2dc0c7054056045153572aa9a",
    "edits": [
     "line 7: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -15182,11 +15182,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/remove_table_column_referenced_by_index.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/remove_table_column_referenced_by_index.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DROP COLUMN drops the indexes on the column, as PostgreSQL's does: our own test"
   },
   "catalog/dependencies/rename_table_column_referenced_by_index.test": {
    "area": "*",
@@ -15209,18 +15209,18 @@
    "why": "persistence across a restart"
   },
   "catalog/dependencies/rename_view_referenced_by_table_macro.test": {
-   "area": "*",
+   "area": "catalog/dependencies/rename_view_referenced_by_table_macro.test",
    "blob": "730d4c1d74ffb4a744d794fb863074445cbff4be",
    "edits": [
     "line 21: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/rename_view_referenced_by_table_macro.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/rename_view_referenced_by_table_macro.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's macro follows a view it reads to the view's new name: our own test"
   },
   "catalog/dependencies/set_default_of_table_column_referenced_by_index.test": {
    "area": "*",
@@ -15237,7 +15237,7 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "catalog/dependencies/test_alter_dependency_ownership.test": {
-   "area": "*",
+   "area": "catalog/dependencies/test_alter_dependency_ownership.test",
    "blob": "da98616dedfa970860bf329b58be35a0efdd2bc4",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -15263,14 +15263,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/test_alter_dependency_ownership.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/test_alter_dependency_ownership.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's OWNED BY takes a table's column, as PostgreSQL's does: our own test"
   },
   "catalog/dependencies/test_alter_owned_by.test": {
-   "area": "*",
+   "area": "catalog/dependencies/test_alter_owned_by.test",
    "blob": "c92da4d5484ad2ffa0fe5b69d6c8bbd8865eeef1",
    "differences": {
     "pg": [
@@ -15328,15 +15328,6 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "lines": [
-      "1-27",
-      "41-42",
-      "49-55"
-     ],
-     "path": "any/duck/catalog/dependencies/test_alter_owned_by.test"
-    },
-    {
      "dest": "pg",
      "lines": [
       "1-24",
@@ -15349,30 +15340,29 @@
      "lines": [
       "1-27",
       "41-42",
-      "49-50",
-      "57-82"
+      "49-82"
      ],
      "path": "sdb/duck/catalog/dependencies/test_alter_owned_by.test"
     }
    ],
-   "why": "split: duck 8 records, pg 8 records, sdb 14 records"
+   "why": "split: pg 8 records, sdb 15 records"
   },
   "catalog/dependencies/test_alter_owning_table.test": {
-   "area": "*",
+   "area": "catalog/dependencies/test_alter_owning_table.test",
    "blob": "c2c5d020780cb2f0cc4ac21834cbe0456ac40a51",
    "edits": [
     "line 6: `require skip_reload`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/test_alter_owning_table.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/test_alter_owning_table.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's OWNED BY takes a table's column, as PostgreSQL's does: our own test"
   },
   "catalog/dependencies/test_concurrent_alter.test": {
-   "area": "*",
+   "area": "catalog/dependencies/test_concurrent_alter.test",
    "blob": "451c8c3f3cd2ba1113ff501045c00d82b4bd3f4c",
    "edits": [
     "line 4: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -15381,11 +15371,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/test_concurrent_alter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/test_concurrent_alter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's OWNED BY takes a table's column, as PostgreSQL's does: our own test"
   },
   "catalog/dependencies/test_concurrent_drop.test": {
    "area": "*",
@@ -15466,18 +15456,18 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/dependencies/test_default_value_dependency.test": {
-   "area": "*",
+   "area": "catalog/dependencies/test_default_value_dependency.test",
    "blob": "436dcab8397e1ad666cfde3da48618248cd9a575",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped"
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/dependencies/test_default_value_dependency.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/dependencies/test_default_value_dependency.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's DROP SEQUENCE CASCADE drops the column defaults that use the sequence and keeps their tables, as PostgreSQL's does: our own test"
   },
   "catalog/dependencies/test_drop_column_sequence_dependency.test": {
    "area": "*",
@@ -17395,16 +17385,16 @@
    "why": "persistence across a restart"
   },
   "catalog/quoted_search_path.test": {
-   "area": "*",
+   "area": "catalog/quoted_search_path.test",
    "blob": "9e26ef6dd4c4be7d79083b528817bc9c2c484858",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/quoted_search_path.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/quoted_search_path.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a quoted search path as one schema name, as PostgreSQL does: our own test"
   },
   "catalog/sequence/sequence_currval_before_nextval_not_supported.test": {
    "area": "*",
@@ -18189,7 +18179,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/test_set_schema.test": {
-   "area": "*",
+   "area": "catalog/test_set_schema.test",
    "blob": "fa53cfe1a8f501d3365a36fbb841c994123b2c77",
    "edits": [
     "line 147: DuckDB's `memory` catalog is the file's database",
@@ -18197,14 +18187,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/test_set_schema.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/test_set_schema.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's default schema is public, and its SET schema leaves only that schema on the search path, as in PostgreSQL: our own test"
   },
   "catalog/test_set_search_path.test": {
-   "area": "*",
+   "area": "catalog/test_set_search_path.test",
    "blob": "97e18e5779e9d0be78b64533bb33b795af2abd8f",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -18218,11 +18208,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/test_set_search_path.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/test_set_search_path.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a quoted search path as one schema name and searches pg_catalog first, as PostgreSQL does: our own test"
   },
   "catalog/test_standard_schema.test": {
    "area": "*",
@@ -18292,7 +18282,7 @@
    "why": "2 records fail on pg; 2 records fail on duck; no good split"
   },
   "catalog/test_temporary.test": {
-   "area": "*",
+   "area": "catalog/test_temporary.test",
    "blob": "c63516c3657709f6fb6e4d16563aa61524f4b6cf",
    "edits": [
     "line 36: the expected error's kind is left out: serened's errors do not carry it",
@@ -18306,11 +18296,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/catalog/test_temporary.test"
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/test_temporary.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's temporary tables are in pg_temp, and a schema named temp is an ordinary schema, as in PostgreSQL: our own test"
   },
   "catalog/test_temporary_index.test": {
    "area": "*",
