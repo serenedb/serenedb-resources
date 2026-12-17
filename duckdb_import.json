@@ -22453,7 +22453,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/auto/test_auto_greek_ncvoter.test": {
-   "area": "copy/*",
+   "area": "copy/csv/auto/test_auto_greek_ncvoter.test",
    "blob": "d5b9cda96620e2ef8a3dd6b7312f9168ac4c894e",
    "data": [
     "data/csv/real/ncvoter.csv"
@@ -22467,11 +22467,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/auto/test_auto_greek_ncvoter.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/auto/test_auto_greek_ncvoter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY reads a quoted empty value as an empty string, as PostgreSQL does: our own test"
   },
   "copy/csv/auto/test_auto_greek_utf8.test": {
    "area": "copy/*",
@@ -22527,7 +22527,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/auto/test_auto_ontime.test": {
-   "area": "copy/*",
+   "area": "copy/csv/auto/test_auto_ontime.test",
    "blob": "7c23bff59d2efadeb655ffe8f2189da5ec2d75ea",
    "data": [
     "data/csv/real/ontime_sample.csv"
@@ -22540,11 +22540,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/auto/test_auto_ontime.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/auto/test_auto_ontime.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY reads a quoted empty value as an empty string, as PostgreSQL does: our own test"
   },
   "copy/csv/auto/test_auto_voter.test_slow": {
    "area": "copy/*",
@@ -22796,7 +22796,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/auto/test_header_completion.test": {
-   "area": "copy/*",
+   "area": "copy/csv/auto/test_header_completion.test",
    "blob": "2faef145486fd61dd5255cf13a32c4cf4a82e379",
    "data": [
     "data/csv/auto/duplicate_header_col.csv",
@@ -22839,11 +22839,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/auto/test_header_completion.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/auto/test_header_completion.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened names a duplicate header that meets another column's name a_2, as DuckDB's test expects: our own test"
   },
   "copy/csv/auto/test_header_detection.test": {
    "area": "copy/*",
@@ -22931,7 +22931,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/auto/test_sniffer_blob.test": {
-   "area": "copy/*",
+   "area": "copy/csv/auto/test_sniffer_blob.test",
    "blob": "968e14d81c07b97991cf1d279dcbd20e57671897",
    "data": [
     "data/csv/test/blob.csv"
@@ -22939,11 +22939,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/auto/test_sniffer_blob.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/auto/test_sniffer_blob.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened reads a BYTEA string as PostgreSQL does, with one `\\x` before all its hex digits: our own test"
   },
   "copy/csv/auto/test_sniffer_empty_start_value.test": {
    "area": "copy/*",
@@ -24638,7 +24638,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/multidelimiter/test_abac.test": {
-   "area": "copy/*",
+   "area": "copy/csv/multidelimiter/test_abac.test",
    "blob": "e34f3fe85ef7e1fe77434521080c7c119c3cb9c9",
    "data": [
     "data/csv/multidelimiter/aaab_delim.csv",
@@ -24671,11 +24671,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/multidelimiter/test_abac.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/multidelimiter/test_abac.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's COPY takes a one-byte delimiter, as PostgreSQL does (serenedb/serenedb#2959): our own test"
   },
   "copy/csv/multidelimiter/test_options_inconsistencies.test": {
    "area": "copy/*",
@@ -25210,7 +25210,7 @@
    "why": "20 records fail on pg; 3 records fail on duck; no good split"
   },
   "copy/csv/parallel/test_parallel_cast_errors.test": {
-   "area": "copy/*",
+   "area": "copy/csv/parallel/test_parallel_cast_errors.test",
    "blob": "a1bf38f8f887f6bab9a1a79ed8749c248fab7b22",
    "differences": {
     "duck": [
@@ -25234,11 +25234,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/parallel/test_parallel_cast_errors.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/parallel/test_parallel_cast_errors.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/parallel/test_parallel_column_count_errors.test": {
    "area": "copy/*",
@@ -25374,7 +25374,7 @@
    "why": "23 records fail on pg; 13 records fail on duck; no good split"
   },
   "copy/csv/parallel/test_parallel_row_shapes.test": {
-   "area": "copy/*",
+   "area": "copy/csv/parallel/test_parallel_row_shapes.test",
    "blob": "6e2ee9098fd0596b73dcce790b7669739bb1feb5",
    "differences": {
     "duck": [
@@ -25397,11 +25397,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/parallel/test_parallel_row_shapes.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/parallel/test_parallel_row_shapes.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened applies `force_not_null` to its own column in any column order, as DuckDB's test expects: our own test"
   },
   "copy/csv/parallel/test_parallel_single_column.test": {
    "area": "copy/*",
@@ -25818,7 +25818,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/csv_buffer_size_rejects.test_slow": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_buffer_size_rejects.test_slow",
    "blob": "6a95bcf76154164f8bf748ffe0d7faeb9b5a01b0",
    "data": [
     "data/csv/error/mismatch/big_bad*.csv",
@@ -25875,11 +25875,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_buffer_size_rejects.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_buffer_size_rejects.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/rejects/csv_incorrect_columns_amount_rejects.test": {
    "area": "copy/*",
@@ -25918,7 +25918,7 @@
    "why": "2 records fail on pg; 1 records fail on duck; no good split"
   },
   "copy/csv/rejects/csv_rejects_auto.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_auto.test",
    "blob": "ae68ae1f135481b6e7da86d8e9a94eb00bc2ba9b",
    "data": [
     "data/csv/error/mismatch/big_bad*.csv",
@@ -25952,11 +25952,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_auto.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_rejects_auto.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/rejects/csv_rejects_batches.test": {
    "area": "copy/*",
@@ -25974,7 +25974,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/csv_rejects_cache_key_collision.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_cache_key_collision.test",
    "blob": "a080536cd8faef50941330eaef7734f09e67af7a",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
@@ -25982,11 +25982,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_cache_key_collision.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_rejects_cache_key_collision.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened's `information_schema` lists no temporary table (serenedb/serenedb#998): our own test"
   },
   "copy/csv/rejects/csv_rejects_empty_first_row.test": {
    "area": "copy/*",
@@ -26018,7 +26018,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/csv_rejects_flush_cast.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_flush_cast.test",
    "blob": "4cb5c40bce397a56073f300b8e7e7602e5b840e8",
    "data": [
     "data/csv/error/flush_cast.csv"
@@ -26046,14 +26046,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_flush_cast.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_rejects_flush_cast.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/rejects/csv_rejects_flush_message.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_flush_message.test",
    "blob": "1f29fb75c8b945e217f34e12a8b74ae9de4b60be",
    "data": [
     "data/csv/rejects/flush.csv"
@@ -26114,11 +26114,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_flush_message.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_rejects_flush_message.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error and names its column as DuckDB's test expects, and its DECIMAL is DECIMAL(38,10): our own test"
   },
   "copy/csv/rejects/csv_rejects_maximum_line.test": {
    "area": "copy/*",
@@ -26141,7 +26141,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/csv_rejects_read.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_read.test",
    "blob": "494b5b5c2c28026d8ce7de3cc00f7156af35854e",
    "data": [
     "data/csv/comments/error.csv",
@@ -26329,11 +26329,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_read.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/csv_rejects_read.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/rejects/csv_rejects_truncate_line_invalid_utf8.test": {
    "area": "copy/*",
@@ -26355,7 +26355,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/csv_rejects_two_tables.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/csv_rejects_two_tables.test",
    "blob": "4df38a9f02db6774e5706ddf62a4ba8422470fd7",
    "data": [
     "data/csv/error/mismatch/big_bad*.csv"
@@ -26490,11 +26490,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/csv_rejects_two_tables.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/csv/rejects/csv_rejects_two_tables.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "read_csv shares the reject tables' names between sessions (serenedb/serenedb#3785): a server of its own"
   },
   "copy/csv/rejects/csv_unquoted_rejects.test": {
    "area": "copy/*",
@@ -26562,7 +26562,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/csv/rejects/test_mixed.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/test_mixed.test",
    "blob": "866dafe5fb6020bd2ccc4dbae9b4deda4c5449b4",
    "data": [
     "data/csv/rejects/frankstein/nightmare.csv"
@@ -26599,14 +26599,14 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/test_mixed.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/test_mixed.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/rejects/test_multiple_errors_same_line.test": {
-   "area": "copy/*",
+   "area": "copy/csv/rejects/test_multiple_errors_same_line.test",
    "blob": "a4d7fdafe27544ed6c8ed856c2ba5939fd12c0ef",
    "data": [
     "data/csv/rejects/multiple_errors/cast_and_less_col.csv",
@@ -26818,11 +26818,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/csv/rejects/test_multiple_errors_same_line.test"
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/rejects/test_multiple_errors_same_line.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "serened words a CSV cast error as DuckDB's test expects: our own test"
   },
   "copy/csv/relaxed_quotes.test": {
    "area": "copy/*",
