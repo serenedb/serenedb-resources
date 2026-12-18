@@ -427,12 +427,13 @@
    "blob": "60bd4ff1c82e48efd1b802126980252c174452a6",
    "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
-    "line 6: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 6: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
     "line 21: `restart` of an in-memory database, dropped",
     "line 23: `require httpfs`: serened links httpfs, dropped",
     "line 28: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 28: the expected rows are sorted as the runner sorts the rows it gets",
     "line 35: `restart` of an in-memory database, dropped",
+    "line 37: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
     "line 45: `require httpfs`: serened links httpfs, dropped",
     "line 59: `restart` of an in-memory database, dropped",
     "line 64: rows without ORDER BY compare sorted: serened keeps no insertion order",
@@ -569,16 +570,17 @@
    "edits": [
     "line 5: `require parquet`: serened links parquet, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
-    "line 28: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 28: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
+    "line 41: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
     "line 25: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/parquet/parquet_encryption_mbedtls_openssl.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_encryption_mbedtls_openssl.test"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "copy/parquet/parquet_glob_s3.test": {
    "area": "copy/*",

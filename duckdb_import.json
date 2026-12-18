@@ -31368,7 +31368,8 @@
    "dropped": "reads DuckDB database files: attached from DuckDB's data, by an expression or with DuckDB's file options (READ_ONLY, encryption, ...), or read_duckdb",
    "edits": [
     "line 4: `require httpfs`: serened links httpfs, dropped",
-    "line 6: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own"
+    "line 6: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
+    "line 21: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped"
    ]
   },
   "copy/encryption/multiple_encrypted_databases.test_slow": {
@@ -107858,9 +107859,10 @@
     "line 5: `require vector_size 2048`: holds for 2048, dropped",
     "line 7: `load`: serened keeps the test's database itself, dropped",
     "line 22: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 84: `force_mbedtls_unsafe` is a server-wide setting in serened: the file runs on a server of its own",
+    "line 84: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
     "line 105: `restart` restarts serened: each connection opens a new session on its next record",
-    "line 84: 14 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 84-124, are left out",
+    "line 107: `force_mbedtls_unsafe`: a DuckDB test configuration, dropped",
+    "line 87: 12 records that read DuckDB database files (ATTACH, read_duckdb), from source lines 87-124, are left out",
     "line 24: inspects DuckDB's storage, left out",
     "line 32: inspects DuckDB's storage, left out"
    ],
