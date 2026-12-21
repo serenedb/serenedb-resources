@@ -95,10 +95,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/connection_caching.test"
+     "path": "recovery/duckdb_httpfs/connection_caching_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "checks HTTP connection reuse against the MinIO service"
   },
   "connection_caching_default.test": {
    "area": "*",
@@ -116,10 +116,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/connection_caching_default.test"
+     "path": "recovery/duckdb_httpfs/connection_caching_default_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "checks HTTP connection reuse against the MinIO service"
   },
   "connection_caching_disable.test": {
    "area": "*",
@@ -1649,10 +1649,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/curl_client/test_relative_path_parsing.test"
+     "path": "sdb/duck/duckdb_httpfs/curl_client/test_relative_path_parsing_azure.test_slow"
     }
    ],
-   "why": "needs http, which the references lack: serened's test"
+   "why": "checks HTTP path resolution against the Azurite service"
   },
   "delete/test_issue_1834.test_slow": {
    "area": "*",
@@ -1916,10 +1916,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/httpfs/http_extra_headers_setting.test"
+     "path": "recovery/duckdb_httpfs/httpfs/http_extra_headers_setting_s3.test_slow"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "checks HTTP requests against the MinIO service"
   },
   "httpfs/internal_issue_2490.test": {
    "area": "*",
@@ -2029,10 +2029,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/logging/file_system_logging.test"
+     "path": "recovery/duckdb_httpfs/logging/file_system_logging_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "checks HTTP requests against the MinIO service"
   },
   "logging/http_logging.test": {
    "area": "logging/*",
@@ -2049,10 +2049,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/logging/http_logging.test"
+     "path": "recovery/duckdb_httpfs/logging/http_logging_s3.test_slow"
     }
    ],
-   "why": "changes the logging, which is server-wide in serened: a server of its own"
+   "why": "checks HTTP requests against the MinIO service"
   },
   "metadata_stats.test": {
    "area": "*",
@@ -2065,11 +2065,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/metadata_stats.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/metadata_stats_internet_s3.test_slow"
     }
    ],
-   "why": "checks query plans"
+   "why": "checks public HTTP metadata and counts requests against the MinIO service"
   },
   "s3/connection_caching_s3.test": {
    "area": "*",
@@ -2115,10 +2115,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/s3/incorrect_s3_region.test_slow"
+     "path": "recovery/duckdb_httpfs/s3/incorrect_s3_region_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "checks the region reported by a public S3 endpoint"
   },
   "s3/incorrect_s3_region_force_download.test_slow": {
    "area": "*",
@@ -2131,10 +2131,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/s3/incorrect_s3_region_force_download.test_slow"
+     "path": "any/duck/duckdb_httpfs/s3/incorrect_s3_region_force_download_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "checks the region reported by a public S3 endpoint"
   },
   "secret/gcs_generation.test": {
    "area": "*",
@@ -2909,10 +2909,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_read_blob.test_slow"
+     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_read_blob_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "checks HTTP requests against the MinIO service"
   },
   "storage/invalid_unicode_scrambled.test_slow": {
    "area": "storage/*",
@@ -2962,11 +2962,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "needs an isolated server for S3 credentials and public bucket access"
   }
  },
  "upstream": "24ccb6b9a37b0929d159a9841db601bf329341ad"

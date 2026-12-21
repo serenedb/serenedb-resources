@@ -12361,10 +12361,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/avro/remote_lookup.test"
+     "path": "sdb/duck/avro/remote_lookup_s3.test_slow"
     }
    ],
-   "why": "needs http, which the references lack: serened's test"
+   "why": "reads Avro files over HTTP from the MinIO service"
   },
   "avro/remote_lookup_edge.test": {
    "area": "avro/*",
@@ -12387,10 +12387,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/avro/remote_lookup_edge.test"
+     "path": "sdb/duck/avro/remote_lookup_edge_s3.test_slow"
     }
    ],
-   "why": "needs http, which the references lack: serened's test"
+   "why": "reads Avro files over HTTP from the MinIO service"
   },
   "avro/replacement_scan.test": {
    "area": "avro/*",
@@ -80177,7 +80177,7 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/markdown/read_markdown_remote_globs.test"
+     "path": "sdb/duck/markdown/read_markdown_remote_globs_s3.test_slow"
     }
    ],
    "relaxed": [
@@ -80186,7 +80186,7 @@
      "sql": "SELECT count(*) FROM read_markdown('${PYTHON_HTTP_SERVER_URL}/missing_*.md');"
     }
    ],
-   "why": "needs http, which the references lack: serened's test"
+   "why": "checks direct HTTP paths and access errors against the MinIO service"
   },
   "markdown/read_markdown_s3_globs.test": {
    "area": "markdown/*",
