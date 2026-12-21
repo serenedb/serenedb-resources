@@ -225,11 +225,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/parallel/test_parallel_csv.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/parallel/test_parallel_csv.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "compressed HTTP input needs a local server for the two CSV readers"
   },
   "copy/csv/recursive_query_csv.test_slow": {
    "area": "copy/*",
@@ -239,11 +239,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/recursive_query_csv.test_slow"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/recursive_query_csv_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB in the internet suite"
   },
   "copy/csv/test_12314.test_slow": {
    "area": "copy/*",
@@ -275,10 +275,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/csv/test_csv_httpfs.test"
+     "path": "recovery/duckdb_httpfs/copy/csv/test_csv_httpfs_internet.test_slow"
     }
    ],
-   "why": "changes the logging, which is server-wide in serened: a server of its own"
+   "why": "the HTTP log is global and the test loads a remote CSV"
   },
   "copy/csv/test_csv_httpfs.test_slow": {
    "area": "copy/*",
@@ -290,11 +290,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/test_csv_httpfs.test_slow"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB in the internet suite"
   },
   "copy/csv/test_csv_httpfs_main.test": {
    "area": "copy/*",
@@ -306,11 +306,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/copy/csv/test_csv_httpfs_main.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_main_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB in the internet suite"
   },
   "copy/csv/test_csv_httpfs_prepared.test": {
    "area": "copy/*",
@@ -341,7 +341,7 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_prepared.test"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_prepared_internet.test_slow"
     }
    ],
    "relaxed": [
@@ -350,7 +350,7 @@
      "sql": "EXECUTE boaz_bug"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB in the internet suite"
   },
   "copy/csv/test_csv_remote.test": {
    "area": "copy/*",
@@ -2940,11 +2940,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_httpfs/test_headers_parsed.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/test_headers_parsed_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "parsed response headers need an isolated SereneDB HTTP log"
   },
   "test_read_public_bucket.test": {
    "area": "*",

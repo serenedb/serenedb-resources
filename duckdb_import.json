@@ -678,11 +678,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/aggregate/aggregates/arg_max_overflow.test_slow"
+     "dest": "duck",
+     "path": "any/duck/aggregate/aggregates/arg_max_overflow.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "aggregate/aggregates/arg_min_max_all_types.test_slow": {
    "area": "*",
@@ -7725,10 +7725,14 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/arrow/parallel_file_scan.test"
+     "path": "duck/arrow/parallel_file_scan.test"
+    },
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/arrow/parallel_file_scan.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB loads Arrow before including the same scan assertions that run directly on SereneDB"
   },
   "arrow/parallel_stream_scan.test": {
    "area": "arrow/*",
@@ -7756,10 +7760,18 @@
       "1-19",
       "41-57"
      ],
-     "path": "any/duck/arrow/parallel_stream_scan.test"
+     "path": "duck/arrow/parallel_stream_scan.test"
+    },
+    {
+     "dest": "sdb",
+     "lines": [
+      "1-19",
+      "41-57"
+     ],
+     "path": "sdb/duck/arrow/parallel_stream_scan_zstd.test"
     }
    ],
-   "why": "split: sdb 12 records, duck 10 records"
+   "why": "DuckDB loads Arrow before including the same scan assertions that run directly on SereneDB"
   },
   "arrow/projection_io.test": {
    "area": "arrow/*",
@@ -21642,11 +21654,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy/csv/14874.test"
+     "dest": "duck",
+     "path": "any/duck/copy/csv/14874.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "copy/csv/17738.test": {
    "area": "copy/*",
@@ -24867,11 +24879,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy/csv/parallel/csv_parallel_clickbench.test_slow"
+     "dest": "duck",
+     "path": "any/duck/copy/csv/parallel/csv_parallel_clickbench.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "DuckDB and SereneDB support parallel compressed CSV input with the ClickBench schema"
   },
   "copy/csv/parallel/csv_parallel_new_line.test_slow": {
    "area": "copy/*",
@@ -31687,7 +31699,10 @@
     "data/parquet-testing/afl/1.parquet",
     "data/parquet-testing/afl/2.parquet",
     "data/parquet-testing/afl/3.parquet",
-    "data/parquet-testing/afl/6.parquet"
+    "data/parquet-testing/afl/4.parquet",
+    "data/parquet-testing/afl/5.parquet",
+    "data/parquet-testing/afl/6.parquet",
+    "data/parquet-testing/afl/7.parquet"
    ],
    "edits": [
     "line 7: `require parquet`: serened links parquet, dropped",
@@ -31695,11 +31710,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy/parquet/afl.test"
+     "dest": "duck",
+     "path": "any/duck/copy/parquet/afl.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the seven invalid Parquet files need the Parquet reader in DuckDB and SereneDB"
   },
   "copy/parquet/allow_empty.test": {
    "area": "copy/*",
@@ -32147,11 +32162,15 @@
    ],
    "parts": [
     {
+     "dest": "duck",
+     "path": "any/duck/copy/parquet/broken_parquet.test"
+    },
+    {
      "dest": "pg",
      "path": "any/pg/duckdb/copy/parquet/broken_parquet.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "keep the PostgreSQL rejections and check actual Parquet decoding errors on both readers"
   },
   "copy/parquet/byte_stream_split.test": {
    "area": "copy/*",
@@ -33015,11 +33034,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/copy/parquet/parquet2strings.test"
+     "dest": "duck",
+     "path": "any/duck/copy/parquet/parquet2strings.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "copy/parquet/parquet_10148.test": {
    "area": "copy/*",
@@ -39724,11 +39743,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/cte/materialized/materialized_cte_limit_early_batch.test"
+     "dest": "sdb",
+     "path": "sdb/duck/cte/materialized/materialized_cte_limit_early_batch.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB 2.0.1 returns values from a later batch while the upstream regression requires the first 5000 rows"
   },
   "cte/materialized/materialized_cte_mixed_fanout.test_slow": {
    "area": "*",
@@ -42462,11 +42481,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/export/export_types.test"
+     "dest": "duck",
+     "path": "any/duck/export/export_types.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "export/parquet/export_parquet_bit.test": {
    "area": "*",
@@ -43291,11 +43310,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/filter/test_zonemap.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/filter/test_zonemap.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the plan assertions check SereneDB search-table filters"
   },
   "filter/test_zonemap_segment.test": {
    "area": "*",
@@ -51593,11 +51612,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/function/string/suffix_large_string.test_slow"
+     "dest": "duck",
+     "path": "any/duck/function/string/suffix_large_string.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "function/string/test_array_extract.test": {
    "area": "*",
@@ -57960,11 +57979,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/fuzzer/pedro/another_binder_error.test"
+     "dest": "duck",
+     "path": "any/duck/fuzzer/pedro/another_binder_error.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "fuzzer/pedro/art_concatenate_prefix.test": {
    "area": "fuzzer/pedro/art_concatenate_prefix.test",
@@ -61981,11 +62000,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/index/art/constraints/test_art_tx_same_row_id.test"
+     "dest": "duck",
+     "path": "any/duck/index/art/constraints/test_art_tx_same_row_id.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "index/art/constraints/test_art_tx_update_with_global_nested.test": {
    "area": "index/art/constraints/test_art_tx_update_with_global_nested.test",
@@ -64223,11 +64242,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/index/art/storage/test_upsert_reclaim_space.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/index/art/storage/test_upsert_reclaim_space.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "a checkpoint and a database-wide space comparison require an isolated SereneDB database"
   },
   "index/art/test_art_empty_close_range.test": {
    "area": "index/*",
@@ -69752,11 +69771,15 @@
    "edits": [],
    "parts": [
     {
+     "dest": "duck",
+     "path": "any/duck/join/inner/join_cross_product.test"
+    },
+    {
      "dest": "pg",
      "path": "any/pg/duckdb/join/inner/join_cross_product.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "PostgreSQL covers explicit LATERAL and DuckDB also supports the implicit correlation"
   },
   "join/inner/list_join.test": {
    "area": "*",
@@ -91328,11 +91351,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/parallelism/interquery/parallel_dependencies_catalog_operations.test_slow"
+     "dest": "duck",
+     "path": "any/duck/parallelism/interquery/parallel_dependencies_catalog_operations.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "parallelism/interquery/parallel_dependencies_prepared_statement.test_slow": {
    "area": "parallelism/interquery/*",
@@ -109479,11 +109502,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/storage/compression/roaring/roaring_bool_various_distributions.test_slow"
+     "dest": "duck",
+     "path": "any/duck/storage/compression/roaring/roaring_bool_various_distributions.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "storage/compression/roaring/roaring_compression_ratio.test_slow": {
    "area": "storage/*",
@@ -110565,11 +110588,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/storage/concurrent_table_insertion.test_slow"
+     "dest": "duck",
+     "path": "any/duck/storage/concurrent_table_insertion.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "storage/concurrent_wal/concurrent_checkpoint_abort.test_slow": {
    "area": "storage/concurrent_wal/concurrent_checkpoint_abort.test_slow",
@@ -128259,11 +128282,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb/types/bignum/test_int_varchar_bignum_compatibility.test_slow"
+     "dest": "duck",
+     "path": "any/duck/types/bignum/test_int_varchar_bignum_compatibility.test_slow"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "the DuckDB SQL in the previously skipped cases runs on DuckDB and SereneDB"
   },
   "types/bignum/test_varchar_bignum_conversion.test": {
    "area": "*",
