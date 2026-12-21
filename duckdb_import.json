@@ -29297,10 +29297,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/copy/csv/test_limit_spinlock.test_slow"
+     "path": "any/duck/copy/csv/test_limit_spinlock_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/test_lineitem.test": {
    "area": "copy/*",
@@ -31210,10 +31210,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/copy/csv/unquoted_escape/human_eval.test"
+     "path": "any/duck/copy/csv/unquoted_escape/human_eval_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/unquoted_escape/identical.test": {
    "area": "copy/*",
@@ -32425,10 +32425,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/copy/parquet/delta_byte_array_fixed_variable.test_slow"
+     "path": "any/duck/copy/parquet/delta_byte_array_fixed_variable_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/describe_parquet.test": {
    "area": "copy/*",
@@ -88496,11 +88496,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/optimizer/test_rowid_pushdown_deletes.test"
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/test_rowid_pushdown_deletes.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "SereneDB checks which rows are visible to each delete in its own suite."
   },
   "optimizer/test_rowid_pushdown_plan.test": {
    "area": "optimizer/*",
@@ -90392,11 +90392,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/overflow/expression_tree_depth.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/overflow/expression_tree_depth.test"
     }
    ],
-   "why": "11 records fail on pg; 1 records fail on duck; no good split"
+   "why": "The small-stack failure point needs a recovery server of its own."
   },
   "overflow/integer_overflow.test": {
    "area": "*",
@@ -92082,10 +92082,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/parquet/parquet_long_string_stats.test"
+     "path": "recovery/duckdb/parquet/parquet_long_string_stats_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "parquet/parquet_null_compressed_materialization.test_slow": {
    "area": "parquet/*",
@@ -95777,11 +95777,11 @@
    "edits": [],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/peg_parser/nesting_bounds.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/peg_parser/nesting_bounds.test"
     }
    ],
-   "why": "duck run incomplete (-6); no good split"
+   "why": "The small-stack failure point needs a recovery server of its own."
   },
   "peg_parser/parser/alter.test": {
    "area": "peg_parser/*",
@@ -106259,10 +106259,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/storage/compression/alp/alp_read.test_slow"
+     "path": "any/duck/storage/compression/alp/alp_read_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/compression/alp/alp_simple.test": {
    "area": "storage/*",
@@ -106831,10 +106831,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/storage/compression/alprd/alprd_read.test_slow"
+     "path": "any/duck/storage/compression/alprd/alprd_read_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/compression/alprd/alprd_simple.test": {
    "area": "storage/*",
@@ -107525,10 +107525,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/storage/compression/bitpacking/bitpacking_size_calculation.test"
+     "path": "any/duck/storage/compression/bitpacking/bitpacking_size_calculation_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/compression/bitpacking/bitpacking_storage_info.test": {
    "area": "storage/compression/bitpacking/bitpacking_storage_info.test",
@@ -111458,10 +111458,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/storage/external_file_cache/external_file_cache_spill.test_slow"
+     "path": "recovery/duckdb/storage/external_file_cache/external_file_cache_spill_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/external_file_cache/external_file_cache_validate.test": {
    "area": "storage/*",
@@ -111492,10 +111492,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/storage/external_file_cache/internal_issue_10700.test"
+     "path": "recovery/duckdb/storage/external_file_cache/internal_issue_10700_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/external_file_cache/local_file_rewrite_same_second.test": {
    "area": "storage/*",

@@ -136,10 +136,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/connection_caching_disable.test"
+     "path": "recovery/duckdb_httpfs/connection_caching_disable_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/glob/copy_csv_glob_s3.test": {
    "area": "copy/*",
@@ -210,10 +210,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/parallel/csv_parallel_httpfs.test"
+     "path": "any/duck/duckdb_httpfs/copy/csv/parallel/csv_parallel_httpfs_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/parallel/test_parallel_csv.test": {
    "area": "copy/*",
@@ -255,10 +255,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_12314.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_12314_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/test_csv_httpfs.test": {
    "area": "copy/*",
@@ -361,10 +361,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote.test"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The CSV sniffing queries use public URLs, so they run in the internet suite separately from the compressed sequence download."
   },
   "copy/csv/test_csv_remote.test_slow": {
    "area": "copy/*",
@@ -375,10 +375,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_remote_slow_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The compressed sequence download runs in the internet suite. Its slow suffix distinguishes it from the CSV sniffing case."
   },
   "copy/csv/test_mixed_lines.test_slow": {
    "area": "copy/*",
@@ -389,10 +389,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_mixed_lines.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_mixed_lines_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/test_sniff_httpfs.test": {
    "area": "copy/*",
@@ -403,10 +403,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_sniff_httpfs.test"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_sniff_httpfs_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/csv/test_url_with_plus.test": {
    "area": "copy/*",
@@ -417,10 +417,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_url_with_plus.test"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_url_with_plus_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/encryption/different_aes_engines.test": {
    "area": "copy/*",
@@ -478,10 +478,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_length_mismatch.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_length_mismatch_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/delta_byte_array_multiple_pages.test": {
    "area": "copy/*",
@@ -493,10 +493,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_multiple_pages.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/delta_byte_array_multiple_pages_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/parquet_2102.test_slow": {
    "area": "copy/*",
@@ -508,10 +508,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_2102.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_2102_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/parquet_5968.test": {
    "area": "copy/*",
@@ -540,10 +540,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_boolean_page.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_boolean_page_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/parquet_encryption_httpfs.test": {
    "area": "copy/*",
@@ -673,10 +673,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/snowflake_lineitem.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/snowflake_lineitem_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/test_parquet_force_download.test": {
    "area": "copy/*",
@@ -700,10 +700,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/parquet/test_parquet_force_download_s3.test_slow"
+     "path": "recovery/duckdb_httpfs/copy/parquet/test_parquet_force_download_internet_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/test_parquet_force_download_threshold.test": {
    "area": "copy/*",
@@ -745,10 +745,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/test_parquet_remote_foreign_files.test": {
    "area": "copy/*",
@@ -772,10 +772,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote_foreign_files.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_parquet_remote_foreign_files_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "copy/parquet/test_yellow_cab.test_slow": {
    "area": "copy/*",
@@ -1601,10 +1601,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/test_remote_head_forbidden.test"
+     "path": "any/duck/duckdb_httpfs/copy/test_remote_head_forbidden_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "crypto/test_openssl_crypto.test": {
    "area": "*",
@@ -1664,10 +1664,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/delete/test_issue_1834.test_slow"
+     "path": "any/duck/duckdb_httpfs/delete/test_issue_1834_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "dotted_bucket_url.test": {
    "area": "*",
@@ -1822,10 +1822,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/httpfs/globbing.test"
+     "path": "any/duck/duckdb_httpfs/httpfs/globbing_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "httpfs/hffs.test": {
    "area": "*",
@@ -1932,10 +1932,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/httpfs/internal_issue_2490.test"
+     "path": "any/duck/duckdb_httpfs/httpfs/internal_issue_2490_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "json/table/internal_issue_6807.test_slow": {
    "area": "json/*",
@@ -1975,10 +1975,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/json/table/read_json.test"
+     "path": "any/duck/duckdb_httpfs/json/table/read_json_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "json/table/read_json_auto.test_slow": {
    "area": "json/*",
@@ -1990,10 +1990,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/json/table/read_json_auto.test_slow"
+     "path": "any/duck/duckdb_httpfs/json/table/read_json_auto_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "json/table/read_json_objects.test": {
    "area": "json/*",
@@ -2007,10 +2007,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/json/table/read_json_objects.test"
+     "path": "any/duck/duckdb_httpfs/json/table/read_json_objects_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "logging/file_system_logging.test": {
    "area": "logging/*",
@@ -2892,10 +2892,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_httpfs.test"
+     "path": "recovery/duckdb_httpfs/storage/external_file_cache/external_file_cache_httpfs_internet.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "storage/external_file_cache/external_file_cache_read_blob.test_slow": {
    "area": "storage/*",
@@ -2924,10 +2924,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/storage/invalid_unicode_scrambled.test_slow"
+     "path": "any/duck/duckdb_httpfs/storage/invalid_unicode_scrambled_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "This case reads from a public URL. Use its internet suite path so the import record follows the remote data check."
   },
   "test_headers_parsed.test": {
    "area": "*",
