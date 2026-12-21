@@ -9588,10 +9588,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/attach/attach_storage_version.test"
+     "path": "recovery/duckdb/attach/attach_storage_compatibility.test"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "The native storage type and block size must survive reopen. Check both ZSTD reads after checkpoint and restart."
   },
   "attach/attach_table_constraints.test": {
    "area": "attach/*",
@@ -31386,10 +31386,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/copy/encryption/encryption_storage_versions.test"
+     "path": "recovery/duckdb/copy/encryption/encrypted_parquet_database_copy.test"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "Database encryption and DuckDB storage versions are unavailable. Exercise encrypted Parquet with both writer versions and verify the database copies survive reopening."
   },
   "copy/encryption/force_mbedtls.test": {
    "area": "copy/*",
@@ -32479,10 +32479,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/copy/parquet/dictionary_compression_ratio_threshold.test"
+     "path": "any/duck/copy/parquet/dictionary_page_limits.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The dictionary entry limit controls encoding now. Check both original inputs on each side of the ten-entry threshold."
   },
   "copy/parquet/encryption/arrow_compatibility.test": {
    "area": "copy/*",
@@ -33698,11 +33698,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/copy/parquet/parquet_debug_use_openssl.test"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/parquet_unknown_options.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The native reader and writer reject debug_use_openssl. The shared unknown-options case also reads the original value 42."
   },
   "copy/parquet/parquet_dictionary_zero_sum_aggregate.test": {
    "area": "copy/*",
@@ -47408,7 +47408,7 @@
       "1-119",
       "126-155"
      ],
-     "path": "any/duck/function/list/lambdas/arrow/expression_iterator_cases_deprecated.test"
+     "path": "any/duck/function/list/lambdas/expression_iterator_cases.test"
     },
     {
      "dest": "sdb",
@@ -47416,10 +47416,10 @@
       "1-8",
       "118-124"
      ],
-     "path": "sdb/duck/function/list/lambdas/arrow/expression_iterator_cases_deprecated.test"
+     "path": "sdb/duck/function/list/lambdas/expression_iterator_cases.test"
     }
    ],
-   "why": "split: duck 25 records, sdb 3 records"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/filter_deprecated.test": {
    "area": "*",
@@ -47441,10 +47441,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/filter_deprecated.test"
+     "path": "any/duck/function/list/lambdas/filter.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/lambda_scope_deprecated.test": {
    "area": "*",
@@ -47456,10 +47456,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/lambda_scope_deprecated.test"
+     "path": "any/duck/function/list/lambdas/lambda_scope.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/lambdas_and_functions_deprecated.test": {
    "area": "*",
@@ -47470,10 +47470,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/lambdas_and_functions_deprecated.test"
+     "path": "any/duck/function/list/lambdas/lambdas_and_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/lambdas_and_group_by_deprecated.test": {
    "area": "*",
@@ -47482,10 +47482,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/lambdas_and_group_by_deprecated.test"
+     "path": "any/duck/function/list/lambdas/lambdas_and_group_by.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/lambdas_and_macros_deprecated.test": {
    "area": "*",
@@ -47495,26 +47495,12 @@
     {
      "dest": "sdb",
      "lines": [
-      "1-20",
-      "27-28",
-      "35-37",
-      "43-44",
-      "51-52",
-      "58-63"
+      "1-69"
      ],
-     "path": "sdb/duck/function/list/lambdas/arrow/lambdas_and_macros_deprecated.test"
-    },
-    {
-     "dest": "duck",
-     "lines": [
-      "1-9",
-      "19-56",
-      "65-69"
-     ],
-     "path": "any/duck/function/list/lambdas/arrow/lambdas_and_macros_deprecated.test"
+     "path": "sdb/duck/function/list/lambdas/lambdas_and_macros.test"
     }
    ],
-   "why": "split: sdb 10 records, duck 14 records"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/list_comprehension_deprecated.test": {
    "area": "*",
@@ -47525,10 +47511,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/list_comprehension_deprecated.test"
+     "path": "any/duck/function/list/lambdas/list_comprehension.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/reduce_deprecated.test": {
    "area": "*",
@@ -47561,10 +47547,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/reduce_deprecated.test"
+     "path": "any/duck/function/list/lambdas/reduce.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA cases retain the exact INTEGER and VARCHAR type error without the retired syntax switch."
   },
   "function/list/lambdas/arrow/reduce_initial_deprecated.test": {
    "area": "*",
@@ -47605,10 +47591,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/reduce_initial_deprecated.test"
+     "path": "any/duck/function/list/lambdas/reduce_initial.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/rhs_parameters_deprecated.test": {
    "area": "*",
@@ -47648,10 +47634,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/rhs_parameters_deprecated.test"
+     "path": "any/duck/function/list/lambdas/rhs_parameters.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/storage_deprecated.test": {
    "area": "*",
@@ -47663,10 +47649,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/function/list/lambdas/arrow/storage_deprecated.test"
+     "path": "recovery/duckdb/function/list/lambdas/storage.test"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/table_functions_deprecated.test": {
    "area": "*",
@@ -47682,10 +47668,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/table_functions_deprecated.test"
+     "path": "any/duck/function/list/lambdas/table_functions.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/test_deprecated_lambda.test": {
    "area": "*",
@@ -47713,10 +47699,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/function/list/lambdas/arrow/test_lambda_arrow_storage_deprecated.test"
+     "path": "recovery/duckdb/function/list/lambdas/storage.test"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "The nested transpose in a second database shares the restart check with the current LAMBDA syntax."
   },
   "function/list/lambdas/arrow/transform_deprecated.test": {
    "area": "*",
@@ -47735,10 +47721,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/transform_deprecated.test"
+     "path": "any/duck/function/list/lambdas/transform.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/transform_with_index_deprecated.test": {
    "area": "*",
@@ -47754,10 +47740,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/function/list/lambdas/arrow/transform_with_index_deprecated.test"
+     "path": "any/duck/function/list/lambdas/transform_with_index.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The current LAMBDA suite covers the same expressions without the retired single-arrow syntax switch."
   },
   "function/list/lambdas/arrow/warn_deprecated_arrow.test": {
    "area": "*",
@@ -101800,10 +101786,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/settings/deprecated_settings.test"
+     "path": "recovery/duckdb/settings/setting_validation_warnings.test"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Check live settings, bad values and resets with warnings promoted to errors after deprecated names were removed."
   },
   "settings/dialect_compatibility_mode.test": {
    "area": "settings/*",
@@ -102056,10 +102042,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/settings/setting_alias.test"
+     "path": "recovery/duckdb/settings/setting_validation_warnings.test"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Check default_null_order in both settings interfaces. The remaining alias is covered by recovery/memory_limit_alias.test."
   },
   "settings/setting_async_threads_scope.test": {
    "area": "settings/*",
@@ -102222,11 +102208,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/settings/setting_profiling_mode.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/settings/setting_exhaustive.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The old modes all enabled profiling. Check valid and invalid profiling values here and group selection in recovery/duckdb/pragma/profiling/test_custom_profiling_using_groups.test."
   },
   "settings/setting_threads.test": {
    "area": "settings/*",
@@ -114485,10 +114471,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/storage/storage_version_65.test"
+     "path": "recovery/duckdb/attach/attach_storage_compatibility.test"
     }
    ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   "why": "SereneDB cannot open DuckDB format versions. Check rejection with the retained legacy fixture and verify the database name remains available."
   },
   "storage/storage_versions.test": {
    "area": "storage/storage_versions.test",

@@ -121,7 +121,7 @@
      "path": "recovery/duckdb_postgres/misc/postgres_binary_pgscan.test_slow"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "PostgreSQL consumes native binary COPY output and checks the aggregate, mixed types and array element types."
   },
   "misc/postgres_binary_read_basic.test": {
    "area": "*",
@@ -136,11 +136,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_basic_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the basic checks in lines 57 to 186."
   },
   "misc/postgres_binary_read_buffer.test": {
    "area": "*",
@@ -154,11 +154,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_buffer_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the buffer checks in lines 189 to 269. Larger rows crossing buffer boundaries also run in sdb/pg/simple/copy_binary_parallel.test."
   },
   "misc/postgres_binary_read_complex.test": {
    "area": "*",
@@ -172,11 +172,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_complex_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the complex checks in lines 272 to 313."
   },
   "misc/postgres_binary_read_copy_from.test": {
    "area": "*",
@@ -190,11 +190,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_copy_from_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the copy from checks in lines 316 to 380."
   },
   "misc/postgres_binary_read_errors.test": {
    "area": "*",
@@ -209,11 +209,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_errors_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the errors checks in lines 383 to 402."
   },
   "misc/postgres_binary_read_temporal.test": {
    "area": "*",
@@ -227,11 +227,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/misc/postgres_binary_read_temporal_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/pg/simple/read_binary_compat.test"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "The native binary reader covers the temporal checks in lines 405 to 468."
   },
   "misc/postgres_hstore.test": {
    "area": "*",
@@ -2430,7 +2430,7 @@
      "path": "recovery/duckdb_postgres/storage/attach_numeric_as_varchar_pgscan.test_slow"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "Use PostgreSQL text projections for exact numeric values beyond the local decimal precision. Check the default type binding independently."
   },
   "storage/attach_oauth_token.test": {
    "area": "storage/*",

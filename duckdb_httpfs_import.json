@@ -1631,10 +1631,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/curl_client/test_option_errors.test"
+     "path": "recovery/duckdb_httpfs/http_proxy_option_errors.test"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The native client accepts a large proxy username. Reject an invalid port before any network request."
   },
   "curl_client/test_relative_path_parsing.test": {
    "area": "*",
