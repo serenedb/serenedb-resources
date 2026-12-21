@@ -7725,10 +7725,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-60"
+     ],
      "path": "duck/arrow/parallel_file_scan.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-60"
+     ],
      "path": "sdb/duck/arrow/parallel_file_scan.test"
     }
    ],
@@ -32163,10 +32169,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-40"
+     ],
      "path": "any/duck/copy/parquet/broken_parquet.test"
     },
     {
      "dest": "pg",
+     "lines": [
+      "1-34"
+     ],
      "path": "any/pg/duckdb/copy/parquet/broken_parquet.test"
     }
    ],
@@ -69772,10 +69784,18 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-28",
+      "35-43"
+     ],
      "path": "any/duck/join/inner/join_cross_product.test"
     },
     {
      "dest": "pg",
+     "lines": [
+      "1-34",
+      "44-49"
+     ],
      "path": "any/pg/duckdb/join/inner/join_cross_product.test"
     }
    ],
