@@ -15955,10 +15955,17 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-25"
+     ],
      "path": "any/duck/catalog/function/struct_extract_macro.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-3",
+      "13-25"
+     ],
      "path": "sdb/duck/catalog/function/struct_extract_macro.test"
     }
    ],
@@ -86153,10 +86160,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-66"
+     ],
      "path": "any/duck/optimizer/pushdown/parquet_or_pushdown.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-66"
+     ],
      "path": "sdb/duck/optimizer/pushdown/parquet_or_pushdown.test"
     }
    ],
@@ -100782,10 +100795,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-21"
+     ],
      "path": "any/duck/sample/table_samples/test_table_sample_errors.test"
     },
     {
      "dest": "duck",
+     "lines": [
+      "1-21"
+     ],
      "path": "duck/sample/table_samples/test_table_sample_errors.test"
     }
    ],
