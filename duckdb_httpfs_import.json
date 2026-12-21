@@ -845,11 +845,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/s3/download_config_s3.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/download_config_s3.test_slow"
     }
    ],
-   "why": "needs a private server to disable the external file cache for credential changes"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/fully_qualified_s3_url.test": {
    "area": "copy/*",
@@ -881,11 +881,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide S3 URL setting"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/glob_s3_paging.test_slow": {
    "area": "copy/*",
@@ -1502,11 +1502,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
     }
    ],
-   "why": "changes a server-wide S3 URL setting"
+   "why": "needs s3, which the references lack: serened's test"
   },
   "copy/s3/version_id_pinning.test": {
    "area": "copy/*",
@@ -2065,8 +2065,8 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/metadata_stats_internet_s3.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/metadata_stats_internet_s3.test_slow"
     }
    ],
    "why": "checks public HTTP metadata and counts requests against the MinIO service"
@@ -2962,11 +2962,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_httpfs/test_read_public_bucket_s3.test_slow"
     }
    ],
-   "why": "needs an isolated server for S3 credentials and public bucket access"
+   "why": "needs s3, which the references lack: serened's test"
   }
  },
  "upstream": "24ccb6b9a37b0929d159a9841db601bf329341ad"

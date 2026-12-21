@@ -245,12 +245,12 @@
    ],
    "parts": [
     {
-     "dest": "pg",
+     "dest": "sdb",
      "lines": [
       "1-8",
       "139-154"
      ],
-     "path": "any/pg/duckdb_postgres/misc/postgres_hstore.test"
+     "path": "sdb/duck/duckdb_postgres/misc/postgres_hstore_errors.test"
     },
     {
      "dest": "sdb",
@@ -261,7 +261,7 @@
      "path": "sdb/duck/duckdb_postgres/misc/postgres_hstore.test"
     }
    ],
-   "why": "split: pg 4 records, sdb 30 records"
+   "why": "the three error cases check the hstore parser in a separate SereneDB test"
   },
   "scanner/arrays.test": {
    "area": "*",
