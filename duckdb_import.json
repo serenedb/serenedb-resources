@@ -7725,10 +7725,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-60"
+     ],
      "path": "duck/arrow/parallel_file_scan.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-60"
+     ],
      "path": "sdb/duck/arrow/parallel_file_scan.test"
     }
    ],
@@ -15949,10 +15955,17 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-25"
+     ],
      "path": "any/duck/catalog/function/struct_extract_macro.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-3",
+      "13-25"
+     ],
      "path": "sdb/duck/catalog/function/struct_extract_macro.test"
     }
    ],
@@ -32167,10 +32180,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-40"
+     ],
      "path": "any/duck/copy/parquet/broken_parquet.test"
     },
     {
      "dest": "pg",
+     "lines": [
+      "1-34"
+     ],
      "path": "any/pg/duckdb/copy/parquet/broken_parquet.test"
     }
    ],
@@ -69776,10 +69795,18 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-28",
+      "35-43"
+     ],
      "path": "any/duck/join/inner/join_cross_product.test"
     },
     {
      "dest": "pg",
+     "lines": [
+      "1-34",
+      "44-49"
+     ],
      "path": "any/pg/duckdb/join/inner/join_cross_product.test"
     }
    ],
@@ -86133,10 +86160,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-66"
+     ],
      "path": "any/duck/optimizer/pushdown/parquet_or_pushdown.test"
     },
     {
      "dest": "sdb",
+     "lines": [
+      "1-66"
+     ],
      "path": "sdb/duck/optimizer/pushdown/parquet_or_pushdown.test"
     }
    ],
@@ -100762,10 +100795,16 @@
    "parts": [
     {
      "dest": "duck",
+     "lines": [
+      "1-21"
+     ],
      "path": "any/duck/sample/table_samples/test_table_sample_errors.test"
     },
     {
      "dest": "duck",
+     "lines": [
+      "1-21"
+     ],
      "path": "duck/sample/table_samples/test_table_sample_errors.test"
     }
    ],
