@@ -15950,9 +15950,13 @@
     {
      "dest": "duck",
      "path": "any/duck/catalog/function/struct_extract_macro.test"
+    },
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/function/struct_extract_macro.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB needs parentheses around the nested field expression. Keep the original unparenthesized form on SereneDB too."
   },
   "catalog/function/test_complex_macro.test": {
    "area": "*",
@@ -77349,7 +77353,7 @@
      "path": "any/duck/limit/parallel_limit_transaction_local.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/streaming_limit_pipeline_flush.test": {
    "area": "*",
@@ -77445,7 +77449,7 @@
      "path": "any/duck/limit/test_parallel_limit.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/test_parallel_limit_nested.test_slow": {
    "area": "*",
@@ -77466,7 +77470,7 @@
      "path": "any/duck/limit/test_parallel_limit_nested.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/test_parallel_limit_nested_null.test_slow": {
    "area": "*",
@@ -77492,7 +77496,7 @@
      "path": "any/duck/limit/test_parallel_limit_nested_null.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/test_parallel_limit_nulls.test_slow": {
    "area": "*",
@@ -77520,7 +77524,7 @@
      "path": "any/duck/limit/test_parallel_limit_nulls.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/test_parallel_limit_strings.test_slow": {
    "area": "*",
@@ -77542,7 +77546,7 @@
      "path": "any/duck/limit/test_parallel_limit_strings.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks order-independent table results. DuckDB also runs the original table offsets through duck/limit/parallel_limit_tables.test_slow while SereneDB tracks search-table order in #2105."
   },
   "limit/test_preserve_insertion_order.test": {
    "area": "*",
@@ -86130,9 +86134,13 @@
     {
      "dest": "duck",
      "path": "any/duck/optimizer/pushdown/parquet_or_pushdown.test"
+    },
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/optimizer/pushdown/parquet_or_pushdown.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The two readers show different Parquet scan filters in EXPLAIN. Check both plans and the shared result rows."
   },
   "optimizer/pushdown/pushdown_after_statistics.test": {
    "area": "optimizer/*",
@@ -100755,9 +100763,13 @@
     {
      "dest": "duck",
      "path": "any/duck/sample/table_samples/test_table_sample_errors.test"
+    },
+    {
+     "dest": "duck",
+     "path": "duck/sample/table_samples/test_table_sample_errors.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "DuckDB still exposes the stored table sample lookup. Check its catalog errors separately from the shared SQL sampling cases."
   },
   "sample/test_sample.test_slow": {
    "area": "sample/*",
@@ -112846,7 +112858,7 @@
      "path": "any/duck/storage/parallel/batch_insert_small_batches.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks the parallel inserts. DuckDB runs the table-order assertions through duck/storage/parallel/ordered_batch_inserts.test_slow while SereneDB tracks search-table order in #2105."
   },
   "storage/parallel/batch_row_group_size_plus_one.test_slow": {
    "area": "storage/*",
@@ -113044,7 +113056,7 @@
      "path": "any/duck/storage/parallel/insert_order_preserving.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "The shared case checks the parallel inserts. DuckDB runs the table-order assertions through duck/storage/parallel/ordered_batch_inserts.test_slow while SereneDB tracks search-table order in #2105."
   },
   "storage/parallel/insert_order_preserving_odd_sized_batches.test_slow": {
    "area": "storage/*",
