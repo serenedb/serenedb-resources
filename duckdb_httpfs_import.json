@@ -1681,10 +1681,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/dotted_bucket_url.test"
+     "path": "any/duck/duckdb_httpfs/dotted_bucket_url_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "the public dotted bucket needs real HTTPS and the internet suite"
   },
   "extension/autoloading_base.test": {
    "area": "extension/*",
@@ -2535,10 +2535,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_non_writable_persistent_dir.test"
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_non_writable_persistent_dir_pgscan.test_slow"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "a read-only PostgreSQL store must reject persistent writes and preserve temporary secrets"
   },
   "secrets/create_secret_overwriting.test": {
    "area": "secrets/*",
@@ -2626,10 +2626,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence_error_handling.test"
+     "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence_error_handling_pgscan.test_slow"
     }
    ],
-   "why": "persistence across a restart"
+   "why": "a PostgreSQL storage table exposes corrupt serialized bytes to the persistent reader"
   },
   "secrets/create_secret_r2.test": {
    "area": "secrets/*",
@@ -2845,10 +2845,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/secret_compatibility_httpfs.test"
+     "path": "recovery/duckdb_httpfs/secrets/secret_compatibility_httpfs_pgscan.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "the PostgreSQL secret store reads six historical DuckDB secrets from the pinned test data"
   },
   "secrets/secret_types_function.test": {
    "area": "secrets/*",
