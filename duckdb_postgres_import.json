@@ -1330,11 +1330,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_postgres/scanner/remote_connect_pgscan.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_postgres/scanner/remote_connect_pgscan.test_slow"
     }
    ],
-   "why": "needs postgres, which the references lack: serened's test"
+   "why": "checks hidden catalog counts across connections on a private server"
   },
   "scanner/ssl.test": {
    "area": "*",
@@ -1349,11 +1349,11 @@
    ],
    "parts": [
     {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/scanner/ssl_pgscan.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_postgres/scanner/ssl_pgscan.inc"
     }
    ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   "why": "runs with the subscription test while its PostgreSQL server has TLS enabled"
   },
   "scanner/timestamp_range.test": {
    "area": "*",

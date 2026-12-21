@@ -28008,10 +28008,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/copy/csv/test_csv_remote_lookup.test"
+     "path": "sdb/duck/copy/csv/test_csv_remote_lookup_s3.test_slow"
     }
    ],
-   "why": "needs http, which the references lack: serened's test"
+   "why": "reads the CSV files over HTTP from the MinIO service"
   },
   "copy/csv/test_csv_rendering.test": {
    "area": "copy/*",
@@ -91396,16 +91396,16 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "parallelism/interquery/scan_default_system_tables.test_slow": {
-   "area": "parallelism/interquery/*",
+   "area": "parallelism/interquery/scan_default_system_tables.test_slow",
    "blob": "2f040b9422830c2d4bf2bd8e6674fc8675c7f49d",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parallelism/interquery/scan_default_system_tables.test_slow"
+     "dest": "sdb",
+     "path": "sdb/duck/parallelism/interquery/scan_default_system_tables.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "parallel scans of SereneDB's system views"
   },
   "parallelism/interquery/test_concurrent_sequence.test_slow": {
    "area": "parallelism/interquery/*",
@@ -91640,7 +91640,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parallelism/intraquery/test_transaction_local_parallelism.test": {
-   "area": "*",
+   "area": "parallelism/intraquery/test_transaction_local_parallelism.test",
    "blob": "6144831d02d7b9800cf44a37e68b985e8b9c21a6",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
@@ -91649,11 +91649,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/parallelism/intraquery/test_transaction_local_parallelism.test"
+     "dest": "sdb",
+     "path": "sdb/duck/parallelism/intraquery/test_transaction_local_parallelism.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "SereneDB assigns row IDs within each segment of a transaction-local table"
   },
   "parallelism/intraquery/test_verify_parallelism.test": {
    "area": "*",
@@ -121232,7 +121232,7 @@
    "why": "split: sdb 13 records, duck 8 records"
   },
   "table_function/sqlite_master.test": {
-   "area": "table_function/*",
+   "area": "table_function/sqlite_master.test",
    "blob": "92918569c9b298dc1eb664ce535632a19a03c2f0",
    "edits": [
     "line 49: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -121240,11 +121240,11 @@
    ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/sqlite_master.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/sqlite_master.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "SereneDB exposes table, view and index definitions in separate catalogs"
   },
   "table_function/sqlite_master_connections.test": {
    "area": "table_function/*",
@@ -121261,16 +121261,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "table_function/sqlite_master_quotes.test": {
-   "area": "table_function/*",
+   "area": "table_function/sqlite_master_quotes.test",
    "blob": "901afe154ff55bca5a006cb1d34bf21e26641718",
    "edits": [],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/table_function/sqlite_master_quotes.test"
+     "dest": "sdb",
+     "path": "sdb/duck/table_function/sqlite_master_quotes.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "SereneDB qualifies identifiers in the table definitions in sdb_tables"
   },
   "table_function/table_function_in_select.test": {
    "area": "table_function/*",

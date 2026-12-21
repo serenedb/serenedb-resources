@@ -525,10 +525,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_5968.test"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/parquet_5968_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "reads the original Parquet file from the DuckDB data release"
   },
   "copy/parquet/parquet_boolean_page.test_slow": {
    "area": "copy/*",
@@ -790,10 +790,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/parquet/test_yellow_cab.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/parquet/test_yellow_cab_internet.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "reads the original Parquet file from the DuckDB data release"
   },
   "copy/s3/csv_s3_file_size_bytes.test": {
    "area": "copy/*",
@@ -881,11 +881,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/fully_qualified_s3_url_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes a server-wide S3 URL setting"
   },
   "copy/s3/glob_s3_paging.test_slow": {
    "area": "copy/*",
@@ -975,10 +975,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/copy/s3/glob_s3_recursive.test_slow"
+     "path": "recovery/duckdb_httpfs/copy/s3/glob_s3_recursive_s3.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "needs the MinIO service for recursive listings"
   },
   "copy/s3/hive_partitioned_write_s3.test": {
    "area": "copy/*",
@@ -1502,11 +1502,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_httpfs/copy/s3/url_encode_s3.test_slow"
     }
    ],
-   "why": "needs s3, which the references lack: serened's test"
+   "why": "changes a server-wide S3 URL setting"
   },
   "copy/s3/version_id_pinning.test": {
    "area": "copy/*",
