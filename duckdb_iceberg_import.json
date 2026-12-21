@@ -636,10 +636,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/enable_logging_http/iceberg_catalog_read_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/enable_logging_http/iceberg_catalog_read_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_custom_setup/fixture/enable_logging_http/test_duckdb_catalog_functions_and_iceberg.test": {
    "area": "*",
@@ -770,10 +770,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/nested_namespaces/test_create_if_not_exists_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/nested_namespaces/test_create_if_not_exists_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_custom_setup/fixture/nested_namespaces/test_nested_namespaces.test": {
    "area": "*",
@@ -838,10 +838,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/oauth2/test_create_secret_attach_combinations_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/oauth2/test_create_secret_attach_combinations_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_custom_setup/fixture/oauth2/test_incorrect_secret_and_attach.test": {
    "area": "*",
@@ -1106,10 +1106,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/test_max_table_staleness_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/test_max_table_staleness_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_custom_setup/fixture/test_stage_create_tables.test": {
    "area": "*",
@@ -1180,10 +1180,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/test_use_metadata_location_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/test_use_metadata_location_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_custom_setup/fixture/vended_credentials_refresh.test": {
    "area": "*",
@@ -5289,10 +5289,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/iceberg_catalog_eager_refresh_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/iceberg_catalog_eager_refresh_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "the request log must contain the local REST endpoint and private namespace"
   },
   "local/catalog_test_config_setup/catalog_agnostic/iceberg_load_table_response.test": {
    "area": "*",
@@ -12759,10 +12759,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/delete/test_delete_from_v3_table_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/delete/test_delete_from_v3_table_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/delete/test_spark_can_read_duckdb_table.test": {
    "area": "*",
@@ -12804,10 +12804,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/partitions/bucket/test_bucket_uuid_spark_parity_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/partitions/bucket/test_bucket_uuid_spark_parity_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_insert_into_null_columns.test": {
    "area": "*",
@@ -12828,10 +12828,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_insert_into_null_columns_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_insert_into_null_columns_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_insert_to_v3_tables.test": {
    "area": "*",
@@ -12850,10 +12850,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_insert_to_v3_tables_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_insert_to_v3_tables_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_metadata_for_pyiceberg.test": {
    "area": "*",
@@ -12896,10 +12896,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_read_upper_and_lower_bounds_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_read_upper_and_lower_bounds_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds.test": {
    "area": "*",
@@ -12921,10 +12921,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds_hugeint.test": {
    "area": "*",
@@ -12946,10 +12946,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds_hugeint_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_decimal_bounds_hugeint_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds.test": {
    "area": "*",
@@ -12973,10 +12973,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_all_null.test": {
    "area": "*",
@@ -12998,10 +12998,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_all_null_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_all_null_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_single_values.test": {
    "area": "*",
@@ -13024,10 +13024,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_single_values_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/insert/test_write_upper_and_lower_bounds_single_values_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/irc_catalog_read_deletes.test": {
    "area": "*",
@@ -13055,10 +13055,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/irc_catalog_read_deletes_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/irc_catalog_read_deletes_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_entry_snapshot_ids.test": {
    "area": "*",
@@ -13081,10 +13081,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_entry_snapshot_ids_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_entry_snapshot_ids_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_mor_residual_deletes.test": {
    "area": "*",
@@ -13102,10 +13102,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_mor_residual_deletes_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/maintenance/rewrite_data_files_spark_mor_residual_deletes_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/other_engines/test_create_bounds.test": {
    "area": "*",
@@ -13240,10 +13240,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/partitioned_reads/test_read_spark_days_partition_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/partitioned_reads/test_read_spark_days_partition_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/reads/read_mor_delete_partition_evolution.test": {
    "area": "*",
@@ -13262,10 +13262,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/read_mor_delete_partition_evolution_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/read_mor_delete_partition_evolution_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/reads/test_read_partitioned_table_type_promotion.test": {
    "area": "*",
@@ -13286,10 +13286,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/test_read_partitioned_table_type_promotion_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/reads/test_read_partitioned_table_type_promotion_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/test_basic_variant.test": {
    "area": "*",
@@ -13320,10 +13320,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_basic_variant_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_basic_variant_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/test_row_lineage_read.test": {
    "area": "*",
@@ -13343,10 +13343,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_row_lineage_read_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_row_lineage_read_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/test_row_lineage_read_from_upgraded.test": {
    "area": "*",
@@ -13367,10 +13367,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_row_lineage_read_from_upgraded_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/test_row_lineage_read_from_upgraded_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_interop/update/test_spark_can_read_duckdb_updates.test": {
    "area": "*",
@@ -13411,10 +13411,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/update/test_update_v3_table_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_interop/update/test_update_v3_table_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_specifc/fixture/alter/alter_add_column_v2.test": {
    "area": "*",
@@ -13532,10 +13532,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_specifc/fixture/iceberg_scans/iceberg_scan_schema_evo_timetravel_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_specifc/fixture/iceberg_scans/iceberg_scan_schema_evo_timetravel_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_specifc/fixture/scan_planning/scan_plan_sequence_number.test": {
    "area": "*",
@@ -13601,10 +13601,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_specifc/fixture/time_travel_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_specifc/fixture/time_travel_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/catalog_test_config_setup/catalog_specifc/lakekeeper/alter/alter_add_column_v2.test": {
    "area": "*",
@@ -15256,10 +15256,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/partitioning/foldable_expression_filter_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/partitioning/foldable_expression_filter_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/partitioning/identity/identity_bigint.test": {
    "area": "*",
@@ -15615,10 +15615,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/partitioning/in_filter_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/partitioning/in_filter_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "Spark writes the reference tables to a private namespace in the local REST and MinIO fixture"
   },
   "local/partitioning/year/year_timestamp.test": {
    "area": "*",
