@@ -9650,8 +9650,14 @@
   "attach/attach_to_external_resource.test": {
    "area": "attach/*",
    "blob": "91d87450c5f8304876ea73f6fc6a8f4a027e2a01",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/attach/attach_to_external_resource_pgscan.test_slow"
+    }
+   ],
+   "why": "Use the PostgreSQL fixture for real remote attachments and check resource cleanup on replacement and rollback."
   },
   "attach/attach_transactionality.test": {
    "area": "attach/*",
@@ -9827,14 +9833,26 @@
   "attach/external_resource_lifecycle.test": {
    "area": "attach/*",
    "blob": "e630ed8f832d3d1bd6d7885c243e74b96e214cc8",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/attach/external_resource_lifecycle_pgscan.test_slow"
+    }
+   ],
+   "why": "Test external catalog ownership and lifecycle with the PostgreSQL fixture and qualified callbacks."
   },
   "attach/external_resource_logging.test": {
    "area": "attach/*",
    "blob": "764f71db956163ffed15923e274c6d936eeaf37e",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/attach/external_resource_logging_pgscan.test_slow"
+    }
+   ],
+   "why": "The PostgreSQL fixture makes external-resource events visible without Quack. Rollback retains the original resource."
   },
   "attach/external_resource_option_collision.test": {
    "area": "attach/external_resource_option_collision.test",
@@ -14938,8 +14956,14 @@
   "catalog/comment_on_column_remote_catalog.test": {
    "area": "*",
    "blob": "0683f4c0bbc4b4d1371485b3ad54fb1db2023ef0",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/catalog/comment_on_column_remote_catalog_pgscan.test_slow"
+    }
+   ],
+   "why": "Local comments must stay local when an attached PostgreSQL catalog is available for pushdown."
   },
   "catalog/comment_on_dependencies.test": {
    "area": "*",
@@ -19454,20 +19478,38 @@
   "connect/concurrent_connect_detach.test": {
    "area": "*",
    "blob": "246c23474403d65d42df8941d43471ad9ebf42da",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/connect/concurrent_connect_detach_pgscan.test_slow"
+    }
+   ],
+   "why": "Seven remote readers wait on an advisory lock while another session replaces the catalog."
   },
   "connect/connect_passthrough_quack.test": {
    "area": "*",
    "blob": "437474583bb0274fe3ce9ab1e9dcab9a76852308",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/connect/connect_passthrough_pgscan.test_slow"
+    }
+   ],
+   "why": "Use PostgreSQL to distinguish remote statement errors from local parse failures in simple CONNECT sessions."
   },
   "connect/connect_quack.test": {
    "area": "*",
    "blob": "f7bb9c9b508f2095b544e11c5207e917eefd2f23",
-   "dropped": "`require quack`: serened does not link quack",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/connect/connect_session_pgscan.test_slow"
+    }
+   ],
+   "why": "PostgreSQL pools sessions. A transaction pins the connection while CONNECT and DISCONNECT exercise session state."
   },
   "connect/connect_string_ephemeral.test": {
    "area": "connect/connect_string_ephemeral.test",
@@ -21481,8 +21523,14 @@
   "copy/async_file_lifecycle.test": {
    "area": "copy/*",
    "blob": "1b9116b0ab78832cd104ae4caf573cc5df3a337f",
-   "dropped": "`require debug_fs`: needs DuckDB's debug file system",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/copy/async_file_lifecycle.test"
+    }
+   ],
+   "why": "Fixed local file delays exercise asynchronous COPY operations without the upstream debug_fs test runner."
   },
   "copy/copy_blob.test": {
    "area": "copy/copy_blob.test",
@@ -24189,8 +24237,17 @@
   "copy/csv/csv_windows_mixed_separators.test": {
    "area": "copy/*",
    "blob": "28cc276086f266684bceac19467db07ca2bbae3b",
-   "dropped": "`require windows`: runs only on Windows",
-   "edits": []
+   "data": [
+    "data/csv/test/date.csv"
+   ],
+   "edits": [],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "duck/copy/csv/csv_windows_mixed_separators.test"
+    }
+   ],
+   "why": "Normalize both slash spellings on POSIX. The original CSV, glob and file reopen checks use DuckDB database files."
   },
   "copy/csv/csv_write_gz.test_slow": {
    "area": "copy/*",
@@ -24860,8 +24917,14 @@
   "copy/csv/overwrite/test_overwrite_pipe_windows.test": {
    "area": "copy/*",
    "blob": "a061e330b51f19fef6f51802514454b356e9b6d8",
-   "dropped": "`require windows`: runs only on Windows",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/copy/csv/overwrite/test_overwrite_pipe.test"
+    }
+   ],
+   "why": "A FIFO on POSIX checks that COPY writes to the pipe without replacing it. The Windows console itself needs Windows."
   },
   "copy/csv/parallel/csv_parallel_buffer_size.test": {
    "area": "copy/*",
@@ -28543,8 +28606,14 @@
   "copy/csv/test_encoding_straddle_compressed.test": {
    "area": "copy/*",
    "blob": "cff89cbd0bcc2b994d81a6e5ec9e4b501e7298e7",
-   "dropped": "`require encodings`: serened does not link encodings",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/copy/csv/test_encoding_straddle_compressed.test"
+    }
+   ],
+   "why": "Split UTF-16 surrogate pairs at the two original gzip buffer boundaries. The upstream CP932 and GB18030 codecs require the encodings extension."
   },
   "copy/csv/test_encodings.test_slow": {
    "area": "copy/*",
@@ -51016,8 +51085,14 @@
   "function/string/parse_path_windows.test": {
    "area": "*",
    "blob": "94947b76307bb5cd0122c1ed0c4cf84c26bb4a84",
-   "dropped": "`require windows`: runs only on Windows",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "any/duck/function/string/parse_path.test"
+    }
+   ],
+   "why": "Exercise Windows path strings and explicit separator selection on both readers. System separators follow the host."
   },
   "function/string/path_join.test": {
    "area": "*",
@@ -100508,8 +100583,14 @@
   "sample/same_seed_same_sample_vec_size_2.test": {
    "area": "sample/*",
    "blob": "654a64a9b6da2b32cea30e92a1d0913c4b6f2494",
-   "dropped": "`require exact_vector_size 2`: a DuckDB build configuration",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "sdb",
+     "path": "sdb/duck/sample/same_seed_same_sample_vec_size_2.test"
+    }
+   ],
+   "why": "Two-row Arrow batches preserve both repeatable sample results without recompiling the server for two-row vectors."
   },
   "sample/sample_verification.test_slow": {
    "area": "sample/*",
@@ -101039,8 +101120,14 @@
   "secrets/secret_compatibility_http.test": {
    "area": "secrets/secret_compatibility_http.test",
    "blob": "98df0034d44c23c8b6d32a3d0b8e1e2c13e2d5ee",
-   "dropped": "its expected rows hold Stripe's published test key, which the key scan and GitHub's push protection refuse",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/secrets/secret_compatibility_http.test"
+    }
+   ],
+   "why": "Restart the catalog with synthetic header values and confirm bearer token redaction. DuckDB's old binary secret files are unavailable."
   },
   "secrets/test_secret_type_parameters.test": {
    "area": "secrets/*",
@@ -105905,8 +105992,18 @@
   "storage/compact_block_size/compact_vector_size.test": {
    "area": "storage/*",
    "blob": "61df9b5b8bc2f397f81065c9f1fc4a45d69c3a25",
-   "dropped": "`require exact_vector_size 512`: a DuckDB build configuration",
-   "edits": []
+   "data": [
+    "data/storage/index_0-9-1.db.gz",
+    "data/storage/vector_size_512.db.gz"
+   ],
+   "edits": [],
+   "parts": [
+    {
+     "dest": "duck",
+     "path": "duck/storage/compact_block_size/compact_vector_size.test"
+    }
+   ],
+   "why": "The reference build uses vectors of 2048. Keep both files, reverse the size compatibility check and reopen a matching table containing 42."
   },
   "storage/compact_block_size/create_table_compression.test": {
    "area": "storage/*",
@@ -111227,8 +111324,14 @@
   "storage/external_file_cache/external_file_cache_async_toggle.test": {
    "area": "storage/*",
    "blob": "4f5a3472057ffaf7508204ebf2e66fdd99afeb9f",
-   "dropped": "`require debug_fs`: needs DuckDB's debug file system",
-   "edits": []
+   "edits": [],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb/storage/external_file_cache/external_file_cache_async_toggle.test"
+    }
+   ],
+   "why": "Overlapping reads with fixed delays check the file cache while asynchronous mode changes."
   },
   "storage/external_file_cache/external_file_cache_block_size.test": {
    "area": "storage/*",
@@ -127042,10 +127145,26 @@
   "trigger/create_trigger_parse.test": {
    "area": "*",
    "blob": "303ca14d5c952fff16b998ad6678476c0bdb93f8",
-   "dropped": "`require sqlite_scanner`: serened does not link sqlite_scanner",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped"
-   ]
+   ],
+   "parts": [
+    {
+     "dest": "duck",
+     "lines": [
+      "1-113"
+     ],
+     "path": "any/duck/trigger/create_trigger_parse.test"
+    },
+    {
+     "dest": "recovery",
+     "lines": [
+      "114-133"
+     ],
+     "path": "recovery/duckdb/trigger/create_trigger_external.test"
+    }
+   ],
+   "why": "Run trigger diagnostics on both readers. Attach the isolated PostgreSQL-wire server to check a foreign table without loading SQLite."
   },
   "trigger/create_trigger_wal.test": {
    "area": "*",
