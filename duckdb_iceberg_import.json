@@ -728,10 +728,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/http_proxy_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/http_proxy_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "A local forwarding proxy and the REST catalog are required to check the HTTP requests."
   },
   "local/catalog_custom_setup/fixture/main_namespace.test": {
    "area": "*",
@@ -1262,10 +1262,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/vended_credentials_refresh_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/vended_credentials_refresh_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "A local forwarding proxy and the REST catalog are required to check the HTTP requests."
   },
   "local/catalog_custom_setup/lakekeeper/table_resolution.test": {
    "area": "*",
@@ -8596,10 +8596,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/merge/merge_into_multiple_update_delete_actions_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/merge/merge_into_multiple_update_delete_actions_fixture_iceberg.test_slow"
     }
    ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   "why": "The rollback and merge checks need direct access to the local MinIO warehouse and REST catalog."
   },
   "local/catalog_test_config_setup/catalog_agnostic/merge/merge_into_tpch.test_slow": {
    "area": "*",
@@ -12689,10 +12689,10 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/update/update_rollback_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/update/update_rollback_fixture_iceberg.test_slow"
     }
    ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The rollback and merge checks need direct access to the local MinIO warehouse and REST catalog."
   },
   "local/catalog_test_config_setup/catalog_agnostic/update/update_same_transaction.test": {
    "area": "*",
@@ -13926,11 +13926,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_iceberg/local/iceberg_scans/big_query_read.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_iceberg/local/iceberg_scans/big_query_read.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "Both engines reject the missing map key ID in the BigQuery metadata. Check that error and scan the original data with corrected field IDs."
   },
   "local/iceberg_scans/expression_filter.test": {
    "area": "*",
