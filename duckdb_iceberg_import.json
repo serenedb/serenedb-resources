@@ -2089,13 +2089,7 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/alter/drop_column/alter_drop_column_partition_iceberg.test_slow"
     }
    ],
-   "relaxed": [
-    {
-     "error": "<slt:ignore>Can't drop column 'c' as it is referenced by the current partition spec's field: 'identity_c_3' (field id: 1001)<slt:ignore>",
-     "sql": "ALTER TABLE my_datalake.default_${__DATABASE__}.many_column_tbl DROP COLUMN c;"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The private catalog test checks the partition field that prevents dropping the column."
   },
   "local/catalog_test_config_setup/catalog_agnostic/alter/drop_field.test": {
    "area": "*",
@@ -2292,13 +2286,7 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/alter/rename_table/rename_table_after_modifications_iceberg.test_slow"
     }
    ],
-   "relaxed": [
-    {
-     "error": "Table with name renamed_table does not exist!",
-     "sql": "select * from my_datalake.default_${__DATABASE__}.renamed_table"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The rename must fail in the modified transaction. After rollback the new name must still be absent."
   },
   "local/catalog_test_config_setup/catalog_agnostic/alter/rename_table/rename_table_test.test": {
    "area": "*",
@@ -3493,13 +3481,7 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/create/test_create_missing_schema_iceberg.test_slow"
     }
    ],
-   "relaxed": [
-    {
-     "error": "Schema with name \"missing_schema\" does not exist",
-     "sql": "CREATE TABLE my_datalake.missing_schema_${__DATABASE__}.target (\n\tid INTEGER,\n\tdata VARCHAR\n);"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The catalog test must identify the missing test namespace before creating it."
   },
   "local/catalog_test_config_setup/catalog_agnostic/create/test_create_schema.test": {
    "area": "*",
@@ -11229,13 +11211,7 @@
      "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/table_properties/test_set_table_properties_iceberg.test_slow"
     }
    ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*Invalid Input.*",
-     "sql": "select * from iceberg_table_properties('tbl1');"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   "why": "The private catalog test checks the name of the property function that rejected a local table."
   },
   "local/catalog_test_config_setup/catalog_agnostic/table_properties/test_table_properties_transaction.test": {
    "area": "*",
@@ -11578,7 +11554,6 @@
   "local/catalog_test_config_setup/catalog_agnostic/test_tpch.test": {
    "area": "*",
    "blob": "e3b93c2f538267f3b151f8c8eb06609fd0adc644",
-   "custom": "`foreach` over the SQL variable <variable:tpch_missing>",
    "edits": [
     "runs on the Iceberg REST catalog of the iceberg service, as with DuckDB's test/configs/fixture.json, whose on_init opens the file",
     "line 5: `require-env CATALOG_TEST_CONFIG_SETUP`: holds as in today's CI, dropped",
@@ -11588,7 +11563,14 @@
     "line 5: `require iceberg`: serened links iceberg, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 11: `require tpch`: serened links tpch, dropped"
-   ]
+   ],
+   "parts": [
+    {
+     "dest": "recovery",
+     "path": "recovery/duckdb_iceberg/local/catalog_test_config_setup/catalog_agnostic/test_tpch_iceberg.test_slow"
+    }
+   ],
+   "why": "The REST catalog has a private namespace for SF1. A seeded table and conditional creation exercise partial setup without a loop over a SQL variable."
   },
   "local/catalog_test_config_setup/catalog_agnostic/test_use.test": {
    "area": "*",
@@ -14752,14 +14734,14 @@
      "path": "sdb/duck/duckdb_iceberg/local/legacy_bare_deletion_vector.test"
     },
     {
-     "dest": "duck",
+     "dest": "sdb",
      "lines": [
       "19-27"
      ],
-     "path": "any/duck/duckdb_iceberg/local/legacy_bare_deletion_vector.test"
+     "path": "sdb/duck/duckdb_iceberg/local/legacy_bare_deletion_vector_rejected.test"
     }
    ],
-   "why": "split: sdb 4 records, duck 1 records"
+   "why": "DuckDB 2.0.1 duplicates the relocated data path. SereneDB checks the bare Puffin rejection separately from the isolated compatibility setting."
   },
   "local/maintenance/rewrite_data_files_validation.test": {
    "area": "*",
@@ -14874,21 +14856,7 @@
      "path": "sdb/duck/duckdb_iceberg/local/mapping_failure_variations.test"
     }
    ],
-   "relaxed": [
-    {
-     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
-     "sql": "SELECT * FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1')"
-    },
-    {
-     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
-     "sql": "SELECT id FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1') WHERE payload IS NOT NULL"
-    },
-    {
-     "error": "<slt:ignore>Failed to map file-column of type 'STRUCT(\"value\" VARCHAR)' to result-column of type 'VARCHAR[]'<slt:ignore>",
-     "sql": "SELECT payload FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/mapping_failures/struct_to_list', version='1')"
-    }
-   ],
-   "why": "36 records fail on pg; 9 records fail on duck; no good split"
+   "why": "The relocated fixtures must fail for the specified type mismatch, so a missing file cannot satisfy the error checks."
   },
   "local/metadata_log_clock_skew_setting.test": {
    "area": "*",
@@ -15056,28 +15024,14 @@
      "path": "sdb/duck/duckdb_iceberg/local/missing_map_keys.test"
     },
     {
-     "dest": "pg",
+     "dest": "sdb",
      "lines": [
       "88-158"
      ],
-     "path": "any/pg/duckdb_iceberg/local/missing_map_keys.test"
+     "path": "sdb/duck/duckdb_iceberg/local/missing_manifest_map_keys.test"
     }
    ],
-   "relaxed": [
-    {
-     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
-     "sql": "SELECT * FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1')"
-    },
-    {
-     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
-     "sql": "SELECT id FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1') WHERE payload IS NOT NULL"
-    },
-    {
-     "error": "<slt:ignore>Field \"key\" (field id 3) is missing from the file schema and has no default expression<slt:ignore>",
-     "sql": "SELECT payload FROM iceberg_scan('${TEST_RESOURCES}/duckdb_iceberg/data/persistent/missing_map_keys/map', version='1')"
-    }
-   ],
-   "why": "split: sdb 14 records, pg 12 records"
+   "why": "PostgreSQL has no Iceberg manifest reader. Both sets of missing-key checks require the precise field ID."
   },
   "local/moved_deletion_vector_path.test": {
    "area": "*",
@@ -15215,11 +15169,11 @@
    ],
    "parts": [
     {
-     "dest": "pg",
-     "path": "any/pg/duckdb_iceberg/local/partitioning/bucket_zero.test"
+     "dest": "sdb",
+     "path": "sdb/duck/duckdb_iceberg/local/partitioning/bucket_zero.test"
     }
    ],
-   "why": "the whole file runs on PostgreSQL 18"
+   "why": "Only the Iceberg reader reaches the invalid bucket transform. PostgreSQL rejects the function name."
   },
   "local/partitioning/day/day_timestamp.test": {
    "area": "*",
