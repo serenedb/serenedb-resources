@@ -13,11 +13,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_azure/azure_azure.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb_azure/azure_azure.test_slow"
     }
    ],
-   "why": "needs azurite, which the references lack: serened's test"
+   "why": "the request counts require a private server with the external file cache disabled"
   },
   "azure_etag.test": {
    "area": "*",
