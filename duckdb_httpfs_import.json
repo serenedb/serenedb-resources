@@ -2066,10 +2066,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/duckdb_httpfs/metadata_stats_internet_s3.test_slow"
+     "path": "sdb/duck/duckdb_httpfs/metadata_stats_internet.test_slow"
     }
    ],
-   "why": "checks public HTTP metadata and counts requests against the MinIO service"
+   "why": "reads public HTTP servers, so it runs in the internet suite"
   },
   "s3/connection_caching_s3.test": {
    "area": "*",

@@ -316,7 +316,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_azure/http_log_redaction_azure.test_slow"
+     "path": "recovery/azure_http_log_redaction_azure.test_slow"
     }
    ],
    "why": "changes the logging, which is server-wide in serened: a server of its own"

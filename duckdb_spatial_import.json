@@ -2,7 +2,7 @@
  "duckdb": "2.0.1",
  "files": {
   "crs/crs_propagation.test": {
-   "area": "crs/crs_propagation.test",
+   "area": "*",
    "blob": "0eca26c1963aacae4921698047f378898b64f9a5",
    "edits": [
     "line 1: `require spatial`: serened links spatial, DuckDB loads it",
@@ -10,11 +10,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/crs/crs_propagation.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/crs/crs_propagation.test"
     }
    ],
-   "why": "SereneDB links spatial and resolves list_value in the session search path"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "export_import_csv.test": {
    "area": "*",
@@ -282,7 +282,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_affine.test": {
-   "area": "geometry/st_affine.test",
+   "area": "*",
    "blob": "a3f9a63752f8f6aad55c7d9a45a06b8a0e1156e1",
    "differences": {
     "duck": [
@@ -426,10 +426,10 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_affine.test"
+     "path": "sdb/pg/geometry/st_affine.test"
     }
    ],
-   "why": "SereneDB preserves measure coordinates and transforms the Z coordinate"
+   "why": "SereneDB's ST_Affine family keeps measures and moves the Z coordinate as PostGIS does"
   },
   "geometry/st_area.test": {
    "area": "*",
@@ -916,7 +916,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_collect.test": {
-   "area": "geometry/st_collect.test",
+   "area": "*",
    "blob": "85a3fb9662dbcfc805ca1f513697e34c6f5b7567",
    "differences": {
     "duck": [
@@ -1048,14 +1048,14 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_collect.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_collect.test"
     }
    ],
-   "why": "ST_Collect returns NULL for empty and all-NULL inputs on SereneDB"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_collectionextract.test": {
-   "area": "geometry/st_collectionextract.test",
+   "area": "*",
    "blob": "c9a4aabb5068b675b4fe7709e5b36cf73cac4452",
    "differences": {
     "duck": [
@@ -1086,11 +1086,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_collectionextract.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_collectionextract.test"
     }
    ],
-   "why": "ST_Collect returns NULL for empty input on SereneDB"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_contains.test": {
    "area": "*",
@@ -1165,7 +1165,7 @@
    "why": "1 records fail on pg; 1 records fail on duck; no good split"
   },
   "geometry/st_dump.test": {
-   "area": "geometry/st_dump.test",
+   "area": "*",
    "blob": "c181720ec71ca19e17c9926c53609fbd89a112f1",
    "differences": {
     "duck": [
@@ -1316,11 +1316,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geometry/st_dump.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geometry/st_dump.test"
     }
    ],
-   "why": "SereneDB returns geometry and path pairs over the PostgreSQL wire protocols"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geometry/st_dwithin.test": {
    "area": "*",
@@ -2373,7 +2373,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geos/st_symdifference.test": {
-   "area": "geos/st_symdifference.test",
+   "area": "*",
    "blob": "7396b60bf88ed026e7e3ad159b804baf431f6cab",
    "differences": {
     "duck": [
@@ -2395,11 +2395,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/geos/st_symdifference.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/geos/st_symdifference.test"
     }
    ],
-   "why": "the starting vertices of the unnormalized rings differ between GEOS versions"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "geos/st_voronoidiagram.test": {
    "area": "*",
@@ -2987,7 +2987,7 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "osm/st_readosm.test": {
-   "area": "osm/st_readosm.test",
+   "area": "*",
    "blob": "847e7ab8e0eeed1a7a13b36daa70b02265b1a4bb",
    "data": [
     "test/data/osm/small.osm.pbf",
@@ -3035,11 +3035,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/duckdb_spatial/osm/st_readosm.test"
+     "dest": "duck",
+     "path": "any/duck/duckdb_spatial/osm/st_readosm.test"
     }
    ],
-   "why": "SereneDB reads signed node IDs and checks the decompressed byte count"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "postgis/distance_operator.test": {
    "area": "*",

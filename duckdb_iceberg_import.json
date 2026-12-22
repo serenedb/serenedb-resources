@@ -566,7 +566,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/catalog_uri_options_iceberg.test_slow"
+     "path": "recovery/iceberg_catalog_uri_options_iceberg.test_slow"
     }
    ],
    "why": "changes the logging, which is server-wide in serened: a server of its own"
