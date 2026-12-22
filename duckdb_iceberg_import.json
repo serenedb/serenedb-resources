@@ -728,7 +728,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/http_proxy_fixture_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/http_proxy_iceberg.test_slow"
     }
    ],
    "why": "A local forwarding proxy and the REST catalog are required to check the HTTP requests."
@@ -1262,7 +1262,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/vended_credentials_refresh_fixture_iceberg.test_slow"
+     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/vended_credentials_refresh_iceberg.test_slow"
     }
    ],
    "why": "A local forwarding proxy and the REST catalog are required to check the HTTP requests."

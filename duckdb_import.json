@@ -80244,7 +80244,7 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/markdown/read_markdown_remote_globs_s3.test_slow"
+     "path": "sdb/duck/markdown/read_markdown_remote_globs.test"
     }
    ],
    "relaxed": [
@@ -125950,7 +125950,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb/transactions/statement-preprocessor/copy_from_database_is_transactional.test_slow"
+     "path": "recovery/duckdb/transactions/statement-preprocessor/copy_from_database_is_transactional.test"
     }
    ],
    "why": "creates databases, which are server-wide: a server of its own"
