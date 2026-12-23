@@ -2029,7 +2029,7 @@
    "parts": [
     {
      "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/logging/file_system_logging.test"
+     "path": "recovery/duckdb_httpfs/logging/file_system_logging_s3.test_slow"
     }
    ],
    "why": "checks HTTP requests against the MinIO service"

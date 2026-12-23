@@ -80244,7 +80244,7 @@
    "parts": [
     {
      "dest": "sdb",
-     "path": "sdb/duck/markdown/read_markdown_remote_globs.test"
+     "path": "sdb/duck/markdown/read_markdown_remote_globs_s3.test_slow"
     }
    ],
    "relaxed": [
