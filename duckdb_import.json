@@ -58649,16 +58649,16 @@
    "area": "*",
    "blob": "9ef28f218d2561678045e2c7fd31dd5bf18ac659",
    "edits": [
-    "line 4: `debug_force_no_cross_product`: a DuckDB test configuration, dropped",
+    "line 4: `debug_force_no_cross_product` is a fault point in serened, which is server-wide: the file runs on a server of its own",
     "line 8: the expected error's kind is left out: serened's errors do not carry it"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/fuzzer/pedro/force_no_cross_product.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/fuzzer/pedro/force_no_cross_product.test"
     }
    ],
-   "why": "1 records fail on pg; 1 records fail on duck; no good split"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "fuzzer/pedro/forced_parallelism_empty_select.test": {
    "area": "*",
@@ -68847,14 +68847,16 @@
   "join/asof/test_asof_join_inequalities.test": {
    "area": "*",
    "blob": "48b979e14941cc3bd65da106bdaa10490ad25991",
-   "edits": [],
+   "edits": [
+    "line 34: `debug_asof_iejoin` is a fault point in serened, which is server-wide: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/join/asof/test_asof_join_inequalities.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/join/asof/test_asof_join_inequalities.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "join/asof/test_asof_join_integers.test": {
    "area": "*",
@@ -68885,14 +68887,16 @@
   "join/asof/test_asof_join_missing.test_slow": {
    "area": "*",
    "blob": "900a9112028d3594327f8f38611191d29810bdb1",
-   "edits": [],
+   "edits": [
+    "line 19: `debug_asof_iejoin` is a fault point in serened, which is server-wide: the file runs on a server of its own"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/join/asof/test_asof_join_missing.test_slow"
+     "dest": "recovery",
+     "path": "recovery/duckdb/join/asof/test_asof_join_missing.test_slow"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "join/asof/test_asof_join_nulls.test": {
    "area": "*",
@@ -84340,18 +84344,18 @@
    "area": "optimizer/*",
    "blob": "024ac9b53ec8a599630ae70c509eb94e86cf7bdb",
    "edits": [
-    "line 59: `debug_force_no_cross_product`: a DuckDB test configuration, dropped",
+    "line 59: `debug_force_no_cross_product` is a fault point in serened, which is server-wide: the file runs on a server of its own",
+    "line 77: `debug_force_no_cross_product` is a fault point in serened, which is server-wide: the file runs on a server of its own",
     "line 72: the expected error's kind is left out: serened's errors do not carry it",
-    "line 77: `debug_force_no_cross_product`: a DuckDB test configuration, dropped",
     "line 38: serened's EXPLAIN returns DuckDB's two columns, plan key and plan"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/optimizer/joins/required_cross_product_activation.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/optimizer/joins/required_cross_product_activation.test"
     }
    ],
-   "why": "checks query plans"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "optimizer/joins/single_sided_predicate_reconstruction.test": {
    "area": "optimizer/*",
@@ -139784,51 +139788,19 @@
   "update/force_update_to_del_and_insert.test": {
    "area": "*",
    "blob": "e4360625e0e4b4b263cc3ccc324d367ca2ae8f54",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 6,
-      "reference": [
-       "f"
-      ],
-      "source": [
-       "off"
-      ],
-      "sql": "SELECT current_setting('force_update_to_del_and_insert')"
-     },
-     {
-      "kind": "values",
-      "line": 20,
-      "reference": [
-       "t"
-      ],
-      "source": [
-       "on"
-      ],
-      "sql": "SELECT current_setting('force_update_to_del_and_insert')"
-     },
-     {
-      "kind": "values",
-      "line": 40,
-      "reference": [
-       "f"
-      ],
-      "source": [
-       "off"
-      ],
-      "sql": "SELECT current_setting('force_update_to_del_and_insert')"
-     }
-    ]
-   },
-   "edits": [],
+   "edits": [
+    "line 17: `force_update_to_del_and_insert` is a fault point in serened, which is server-wide: the file runs on a server of its own",
+    "line 6: the setting is a fault point in serened, the check of its value is dropped",
+    "line 20: the setting is a fault point in serened, the check of its value is dropped",
+    "line 40: the setting is a fault point in serened, the check of its value is dropped"
+   ],
    "parts": [
     {
-     "dest": "duck",
-     "path": "any/duck/update/force_update_to_del_and_insert.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/update/force_update_to_del_and_insert.test"
     }
    ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "update/issue_22392.test": {
    "area": "*",
@@ -140679,6 +140651,8 @@
     ]
    },
    "edits": [
+    "line 228: `force_update_to_del_and_insert` is a fault point in serened, which is server-wide: the recovery part runs on a server of its own, in the duck part DuckDB alone runs it",
+    "line 370: `force_update_to_del_and_insert` is a fault point in serened, which is server-wide: the recovery part runs on a server of its own, in the duck part DuckDB alone runs it",
     "line 24: the expected error's kind is left out: serened's errors do not carry it",
     "line 51: the expected error's kind is left out: serened's errors do not carry it",
     "line 100: the expected error's kind is left out: serened's errors do not carry it",
@@ -140734,7 +140708,7 @@
      "path": "any/pg/duckdb/update/test_update_unchanged_index_columns.test"
     },
     {
-     "dest": "sdb",
+     "dest": "recovery",
      "lines": [
       "1-12",
       "29-31",
@@ -140753,7 +140727,7 @@
       "344-356",
       "368-410"
      ],
-     "path": "sdb/duck/update/test_update_unchanged_index_columns.test"
+     "path": "recovery/duckdb/update/test_update_unchanged_index_columns.test"
     }
    ],
    "relaxed": [
@@ -140766,7 +140740,7 @@
      "sql": "UPDATE t SET u = 30, v = 'x' WHERE id = 2;"
     }
    ],
-   "why": "split: duck 91 records, pg 73 records, sdb 70 records"
+   "why": "split: duck 91 records, pg 73 records, recovery 70 records, as they arm a fault point, which is server-wide in serened"
   },
   "update/test_update_with_non_regular_type.test": {
    "area": "*",
@@ -140890,6 +140864,8 @@
     ]
    },
    "edits": [
+    "line 125: `force_update_to_del_and_insert` is a fault point in serened, which is server-wide: the file runs on a server of its own",
+    "line 159: `force_update_to_del_and_insert` is a fault point in serened, which is server-wide: the file runs on a server of its own",
     "line 101: a DML query's count is checked as `statement count`",
     "line 119: a DML query's count is checked as `statement count`",
     "line 128: a DML query's count is checked as `statement count`",
@@ -140897,11 +140873,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/update/update_from_multi_match.test"
+     "dest": "recovery",
+     "path": "recovery/duckdb/update/update_from_multi_match.test"
     }
    ],
-   "why": "serened's `UPDATE ... FROM` updates each row once, as PostgreSQL's does: our own test"
+   "why": "arms a fault point, which is server-wide in serened: a server of its own"
   },
   "update/update_join_nulls.test": {
    "area": "*",
