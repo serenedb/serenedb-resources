@@ -307,10 +307,10 @@
    "parts": [
     {
      "dest": "duck",
-     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_main_internet.test_slow"
+     "path": "any/duck/duckdb_httpfs/copy/csv/test_csv_httpfs_main.test_slow"
     }
    ],
-   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB in the internet suite"
+   "why": "the HTTP CSV reader runs on both DuckDB and SereneDB, against a server the test starts"
   },
   "copy/csv/test_csv_httpfs_prepared.test": {
    "area": "copy/*",
