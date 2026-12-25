@@ -2523,22 +2523,16 @@
    "why": "persistence across a restart"
   },
   "secrets/create_secret_non_writable_persistent_dir.test": {
-   "area": "secrets/*",
+   "area": "secrets/create_secret_non_writable_persistent_dir.test",
    "blob": "09b7547dfaeacb42df0aa6dc5b3196631aa4413a",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 14: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 32: `restart` restarts serened: each connection opens a new session on its next record",
     "line 10: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_non_writable_persistent_dir_pgscan.test_slow"
-    }
-   ],
-   "why": "a read-only PostgreSQL store must reject persistent writes and preserve temporary secrets"
+   ]
   },
   "secrets/create_secret_overwriting.test": {
    "area": "secrets/*",
@@ -2610,8 +2604,9 @@
    "why": "persistence across a restart"
   },
   "secrets/create_secret_persistence_error_handling.test": {
-   "area": "secrets/*",
+   "area": "secrets/create_secret_persistence_error_handling.test",
    "blob": "29815f8e4ef89f5df78b6321cffc22ef255c82a0",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
@@ -2622,14 +2617,7 @@
     "line 38: `autoload_known_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it",
     "line 42: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 13: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_persistence_error_handling_pgscan.test_slow"
-    }
-   ],
-   "why": "a PostgreSQL storage table exposes corrupt serialized bytes to the persistent reader"
+   ]
   },
   "secrets/create_secret_r2.test": {
    "area": "secrets/*",
@@ -2722,8 +2710,9 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "secrets/create_secret_settings.test": {
-   "area": "secrets/*",
+   "area": "secrets/create_secret_settings.test",
    "blob": "f420476ece2032bcc54ff4d2e3158cd36bdfb2a0",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
@@ -2735,18 +2724,12 @@
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 55: `restart` restarts serened: each connection opens a new session on its next record",
     "line 65: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_settings.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "secrets/create_secret_storage_backends.test": {
-   "area": "secrets/*",
+   "area": "secrets/create_secret_storage_backends.test",
    "blob": "55d6ce5972daa7adc9bc5615c77c04f1e2bb2004",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 8: `require httpfs`: serened links httpfs, dropped",
@@ -2761,14 +2744,7 @@
     "line 93: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 101: the expected error's kind is left out: serened's errors do not carry it",
     "line 106: the expected error's kind is left out: serened's errors do not carry it"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/create_secret_storage_backends.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "secrets/create_secret_transactional.test": {
    "area": "secrets/*",
@@ -2834,21 +2810,15 @@
    "why": "changes a server-wide setting: a server of its own"
   },
   "secrets/secret_compatibility_httpfs.test": {
-   "area": "secrets/*",
+   "area": "secrets/secret_compatibility_httpfs.test",
    "blob": "6ae522d904d5a4520b9d29c3cb9620140d787c19",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `require httpfs`: serened links httpfs, dropped",
     "line 7: `require-env TEST_PERSISTENT_SECRETS_AVAILABLE`: holds as in today's CI, dropped",
     "line 10: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 13: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_httpfs/secrets/secret_compatibility_httpfs_pgscan.test_slow"
-    }
-   ],
-   "why": "the PostgreSQL secret store reads six historical DuckDB secrets from the pinned test data"
+   ]
   },
   "secrets/secret_types_function.test": {
    "area": "secrets/*",

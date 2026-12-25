@@ -1320,21 +1320,15 @@
    "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "scanner/remote_connect.test": {
-   "area": "*",
+   "area": "scanner/remote_connect.test",
    "blob": "3aa2fe156d71ac6126602996ed48031a9037c8f7",
+   "dropped": "DuckDB's CONNECT statement, which serened doesn't have: `USE` works in an attached database",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
     "line 43: a DML query's count is checked as `statement count`",
     "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/scanner/remote_connect_pgscan.test_slow"
-    }
-   ],
-   "why": "checks hidden catalog counts across connections on a private server"
+   ]
   },
   "scanner/ssl.test": {
    "area": "*",
@@ -1649,30 +1643,13 @@
    "why": "attaches a catalog, which is server-wide in serened: a server of its own"
   },
   "storage/attach_connect_display.test": {
-   "area": "storage/*",
+   "area": "storage/attach_connect_display.test",
    "blob": "2065259ae49bf60cf19590348ca10dff7140da1c",
+   "dropped": "DuckDB's CONNECT_DISPLAY, the prompt of its CONNECT statement, which serened doesn't have",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 129: a blob literal with \\x escapes is from_hex(): serened reads a string as PostgreSQL's bytea input, where \\x starts one hex string"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-15",
-      "158-162"
-     ],
-     "path": "any/duck/duckdb_postgres/storage/attach_connect_display.test"
-    },
-    {
-     "dest": "sdb",
-     "lines": [
-      "17-156"
-     ],
-     "path": "sdb/duck/duckdb_postgres/storage/attach_connect_display.test"
-    }
-   ],
-   "why": "split: duck 2 records, sdb 24 records"
+   ]
   },
   "storage/attach_connection_init.test": {
    "area": "storage/*",
@@ -2713,8 +2690,9 @@
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "storage/attach_secret_storage.test": {
-   "area": "storage/*",
+   "area": "storage/attach_secret_storage.test",
    "blob": "23175b5bf04bd690313783e3accbb3c36f97b521",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `require postgres_scanner`: serened links postgres_scanner, dropped",
     "line 7: `require-env POSTGRES_TEST_DATABASE_AVAILABLE`: holds as in today's CI, dropped",
@@ -2741,14 +2719,7 @@
     "line 205: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 10: attaches a catalog, which is server-wide in serened: the file runs on a server of its own",
     "the file's PostgreSQL database is a copy of the postgres service's postgresscanner, its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_postgres/storage/attach_secret_storage_pgscan.test_slow"
-    }
-   ],
-   "why": "attaches a catalog, which is server-wide in serened: a server of its own"
+   ]
   },
   "storage/attach_show_all_tables.test": {
    "area": "storage/*",

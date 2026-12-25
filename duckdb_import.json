@@ -7133,22 +7133,16 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "alter/test_alter_database_rename.test": {
-   "area": "*",
+   "area": "alter/test_alter_database_rename.test",
    "blob": "4d2fe4cabbf967a49da4fa4784d35a92f4155b15",
+   "dropped": "DuckDB's aliases of attached databases, which serened doesn't have: `ALTER DATABASE ... RENAME TO` names one",
    "edits": [
     "line 38: the expected error's kind is left out: serened's errors do not carry it",
     "line 43: the expected error's kind is left out: serened's errors do not carry it",
     "line 5: ATTACH creates our database",
     "line 31: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/alter/test_alter_database_rename.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "alter/test_alter_if_exists.test": {
    "area": "*",
@@ -9630,16 +9624,10 @@
    "why": "creates databases, which are server-wide: a server of its own"
   },
   "attach/attach_to_external_resource.test": {
-   "area": "attach/*",
+   "area": "*external_resource*",
    "blob": "91d87450c5f8304876ea73f6fc6a8f4a027e2a01",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/attach_to_external_resource_pgscan.test_slow"
-    }
-   ],
-   "why": "Use the PostgreSQL fixture for real remote attachments and check resource cleanup on replacement and rollback."
+   "dropped": "DuckDB's external resources, which serened doesn't have",
+   "edits": []
   },
   "attach/attach_transactionality.test": {
    "area": "attach/*",
@@ -9795,46 +9783,28 @@
    "edits": []
   },
   "attach/external_resource_discovery.test": {
-   "area": "attach/*",
+   "area": "*external_resource*",
    "blob": "36b2c4648f625a0508bb0323847439a8d6f49bdf",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 28: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 45: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 52: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 38: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/external_resource_discovery.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "attach/external_resource_lifecycle.test": {
-   "area": "attach/*",
+   "area": "*external_resource*",
    "blob": "e630ed8f832d3d1bd6d7885c243e74b96e214cc8",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/external_resource_lifecycle_pgscan.test_slow"
-    }
-   ],
-   "why": "Test external catalog ownership and lifecycle with the PostgreSQL fixture and qualified callbacks."
+   "dropped": "DuckDB's external resources, which serened doesn't have",
+   "edits": []
   },
   "attach/external_resource_logging.test": {
-   "area": "attach/*",
+   "area": "*external_resource*",
    "blob": "764f71db956163ffed15923e274c6d936eeaf37e",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/attach/external_resource_logging_pgscan.test_slow"
-    }
-   ],
-   "why": "The PostgreSQL fixture makes external-resource events visible without Quack. Rollback retains the original resource."
+   "dropped": "DuckDB's external resources, which serened doesn't have",
+   "edits": []
   },
   "attach/external_resource_option_collision.test": {
    "area": "attach/external_resource_option_collision.test",
@@ -9843,16 +9813,10 @@
    "edits": []
   },
   "attach/external_resource_statements.test": {
-   "area": "attach/*",
+   "area": "*external_resource*",
    "blob": "f82341d9708fe1441d66a415a2b11fd0231003f7",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/attach/external_resource_statements.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "DuckDB's external resources, which serened doesn't have",
+   "edits": []
   },
   "attach/in_memory_attach.test": {
    "area": "attach/*",
@@ -16904,25 +16868,20 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "catalog/nested_schema/create_nested_schema.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "7bcf24f4b144e852c4836a5c442d3168d745772b",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 34: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/create_nested_schema.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/deeply_nested_entries.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "e4cdefee13932e7cb402343f985b788151a2039e",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 17: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 92: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -16930,18 +16889,12 @@
     "line 169: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 177: ATTACH creates our database",
     "line 177: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/deeply_nested_entries.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/drop_nested_schema.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "767b28ab0d6e31dbb40a4646f4ee2e1459d26212",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 24: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 46: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -16955,18 +16908,12 @@
     "line 194: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/drop_nested_schema.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/drop_nested_schema_persist.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "375e569c79511c8b4955bb0110251e15b281aad3",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 26: `restart` restarts serened: each connection opens a new session on its next record",
@@ -16976,24 +16923,12 @@
     "line 63: `restart` restarts serened: each connection opens a new session on its next record",
     "line 77: `restart` restarts serened: each connection opens a new session on its next record",
     "line 79: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/drop_nested_schema_persist.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*Cannot drop entry \"child\" because there are entries that depend on it.*",
-     "sql": "DROP SCHEMA parent.child;"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_alter.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "719dcfdeaef53b0a8f4af08bb63054fb03946a38",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 71: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 127: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -17004,86 +16939,21 @@
     "line 196: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_alter.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*primary key.*",
-     "sql": "INSERT INTO s1.s2.t VALUES (1, 99);"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_constraints.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "aa03411f61247f458f3dbda9f423a33599813249",
-   "differences": {
-    "pg": [
-     {
-      "kind": "error",
-      "line": 41,
-      "reference": [
-       "statement error",
-       "db error: ERROR: cross-database references are not implemented: \"s1.s2.pk\""
-      ],
-      "source": [
-       "statement error",
-       "<REGEX>:.*main key table.*"
-      ],
-      "sql": "DROP TABLE s1.s2.pk;"
-     }
-    ]
-   },
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 95: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 95: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
-   ],
-   "parts": [
-    {
-     "dest": "duck",
-     "lines": [
-      "1-38",
-      "46-88"
-     ],
-     "path": "any/duck/catalog/nested_schema/nested_constraints.test"
-    },
-    {
-     "dest": "pg",
-     "lines": [
-      "1-6",
-      "40-44"
-     ],
-     "path": "any/pg/duckdb/catalog/nested_schema/nested_constraints.test"
-    },
-    {
-     "dest": "recovery",
-     "lines": [
-      "1-15",
-      "27-33",
-      "46-55",
-      "67-70",
-      "77-83",
-      "90-98"
-     ],
-     "path": "recovery/duckdb/catalog/nested_schema/nested_constraints.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*primary key.*",
-     "sql": "INSERT INTO s1.s2.pk VALUES (1, 'c');"
-    }
-   ],
-   "why": "split: duck 19 records, pg 2 records, recovery 14 records"
+   ]
   },
   "catalog/nested_schema/nested_entries.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "df48508069821c0fcce20b9010924cf3d86af333",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 31: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 67: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -17103,18 +16973,12 @@
     "line 264: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_entries.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_entries_persist.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "9ce8b220e3119986ae282a732d9db9d906722e79",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 31: CREATE INDEX builds serened's inverted index, not DuckDB's ART",
@@ -17134,18 +16998,12 @@
     "line 200: `restart` restarts serened: each connection opens a new session on its next record",
     "line 202: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 207: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_entries_persist.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_export.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "fa5bc11814cee40419aa2552299d73afd9424fa6",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 103: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 118: DuckDB's `memory` catalog is the file's database",
@@ -17153,18 +17011,12 @@
     "line 67: ATTACH creates our database",
     "line 121: ATTACH creates our database",
     "line 67: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_export.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_schema_limits.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "f74d865d8517cdb7cdbaac25ec45c901b6bd7d07",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 49: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 63: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -17176,35 +17028,23 @@
     "line 98: ATTACH creates our database",
     "line 106: DETACH drops our database",
     "line 39: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_schema_limits.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_schema_storage_version.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "353e52091e110fcafd8a66549dc271bb33725279",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 6: `load`: serened keeps the test's database itself, dropped",
     "line 17: `restart` restarts serened: each connection opens a new session on its next record",
     "line 20: ATTACH creates our database",
     "line 20: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_schema_storage_version.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_table.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "812f3b8e4041dba77c5dbdb204d5aedf3bab86cd",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 21: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 29: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -17216,48 +17056,30 @@
     "line 110: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_table.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_table_columnref.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "032da11cc8a807066f235f0e0edabea34eb80fe1",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/catalog/nested_schema/nested_table_columnref.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
+   "edits": []
   },
   "catalog/nested_schema/nested_table_dml.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "9c348ec70a808abb411546e98e27044647ff966a",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 93: rows without ORDER BY compare sorted: serened keeps no insertion order",
     "line 129: DuckDB's `memory` catalog is the file's database",
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own",
     "line 78: a COPY writes its rows in the order they come, and the file's checks of what it wrote can follow it: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_table_dml.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_table_dml_persist.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "7a3c8e88d6ff5d8313b6eb524183bc414de4e579",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 20: `restart` restarts serened: each connection opens a new session on its next record",
@@ -17266,18 +17088,12 @@
     "line 65: `restart` restarts serened: each connection opens a new session on its next record",
     "line 88: `restart` restarts serened: each connection opens a new session on its next record",
     "line 104: `restart` restarts serened: each connection opens a new session on its next record"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_table_dml_persist.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_table_persist.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "267e177594b286b57efa451634959a631a7a44d7",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 23: `restart` restarts serened: each connection opens a new session on its next record",
@@ -17289,36 +17105,24 @@
     "line 60: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 81: `restart` restarts serened: each connection opens a new session on its next record",
     "line 83: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_table_persist.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_view_attached.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "b0f2e858e7df6f97e917e4cc6d2d95d12de14325",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 6: ATTACH creates our database",
     "line 12: ATTACH creates our database, without DuckDB's STORAGE_VERSION",
     "line 77: DETACH and ATTACH again of a database file: our database stays, the ATTACH restarts serened",
     "line 80: ATTACH creates our database",
     "line 6: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_view_attached.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/nested_schema/nested_wal_replay.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "e78f3b55bd3c935246d4749ab8d5277b06d32879",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 8: `load`: serened keeps the test's database itself, dropped",
     "line 10: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
@@ -17352,24 +17156,12 @@
     "line 283: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 288: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 149: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_wal_replay.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*primary key.*",
-     "sql": "INSERT INTO parent.child.pk VALUES (1);"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/nested_wal_replay_index.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "6c25f46d3e8fba4a28ff4a3af823d6d01e5194fb",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `wal_autocheckpoint`: a DuckDB test configuration, dropped",
@@ -17383,32 +17175,19 @@
     "line 84: `restart` restarts serened: each connection opens a new session on its next record",
     "line 86: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 91: the expected error names only its kind, which serened's errors do not carry: any error"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/nested_wal_replay_index.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/nested_schema/persist.test": {
-   "area": "*",
+   "area": "catalog/nested_schema/*",
    "blob": "9e0eba318a1c762237fad93343f44eaa7dcbc9d5",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 20: `restart` restarts serened: each connection opens a new session on its next record",
     "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 33: `restart` restarts serened: each connection opens a new session on its next record",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/nested_schema/persist.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "catalog/quoted_search_path.test": {
    "area": "catalog/quoted_search_path.test",
@@ -18394,19 +18173,13 @@
    "edits": []
   },
   "catalog/view/nested_view_search_path.test": {
-   "area": "*",
+   "area": "catalog/view/nested_view_search_path.test",
    "blob": "f8f1f5635f5e6333cb5d44a7c8ceb45a6b31f317",
+   "dropped": "DuckDB's schemas in schemas, which serened doesn't have, as PostgreSQL doesn't",
    "edits": [
     "line 5: ATTACH creates our database",
     "line 5: creates databases, which are server-wide: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/catalog/view/nested_view_search_path.test"
-    }
-   ],
-   "why": "creates databases, which are server-wide: a server of its own"
+   ]
   },
   "catalog/view/recursive_view.test": {
    "area": "catalog/view/recursive_view.test",
@@ -19447,40 +19220,22 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "connect/concurrent_connect_detach.test": {
-   "area": "*",
+   "area": "connect/*",
    "blob": "246c23474403d65d42df8941d43471ad9ebf42da",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/connect/concurrent_connect_detach_pgscan.test_slow"
-    }
-   ],
-   "why": "Seven remote readers wait on an advisory lock while another session replaces the catalog."
+   "dropped": "DuckDB's CONNECT statement, which serened doesn't have: `USE` works in an attached database",
+   "edits": []
   },
   "connect/connect_passthrough_quack.test": {
-   "area": "*",
+   "area": "connect/*",
    "blob": "437474583bb0274fe3ce9ab1e9dcab9a76852308",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/connect/connect_passthrough_pgscan.test_slow"
-    }
-   ],
-   "why": "Use PostgreSQL to distinguish remote statement errors from local parse failures in simple CONNECT sessions."
+   "dropped": "DuckDB's CONNECT statement, which serened doesn't have: `USE` works in an attached database",
+   "edits": []
   },
   "connect/connect_quack.test": {
-   "area": "*",
+   "area": "connect/*",
    "blob": "f7bb9c9b508f2095b544e11c5207e917eefd2f23",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/connect/connect_session_pgscan.test_slow"
-    }
-   ],
-   "why": "PostgreSQL pools sessions. A transaction pins the connection while CONNECT and DISCONNECT exercise session state."
+   "dropped": "DuckDB's CONNECT statement, which serened doesn't have: `USE` works in an attached database",
+   "edits": []
   },
   "connect/connect_string_ephemeral.test": {
    "area": "connect/connect_string_ephemeral.test",
@@ -94761,8 +94516,9 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "parser/external_resource_roundtrip.test": {
-   "area": "*",
+   "area": "*external_resource*",
    "blob": "7b243058cab6a246efe834e22c708a8d1219015f",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 18: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 23: the expected error's kind is left out: serened's errors do not carry it",
@@ -94774,14 +94530,7 @@
     "line 107: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 110: `debug_verify_statement`: a DuckDB test configuration, dropped",
     "line 107: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/parser/external_resource_roundtrip.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "parser/fetch_first.test": {
    "area": "*",
@@ -100904,8 +100653,9 @@
    "why": "split: duck 5 records, sdb 6 records"
   },
   "secrets/connection_secret_storage.test": {
-   "area": "secrets/*",
+   "area": "secrets/connection_secret_storage.test",
    "blob": "3b15570de450d25dd215f5d86b8b77706d14fda6",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `require noforcestorage`: a DuckDB test configuration, dropped",
     "line 12: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -100922,14 +100672,7 @@
     "line 129: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 137: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 8: creates a secret, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/secrets/connection_secret_storage.test"
-    }
-   ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   ]
   },
   "secrets/create_secret_expression.test": {
    "area": "secrets/*",
@@ -100989,21 +100732,15 @@
    "edits": []
   },
   "secrets/create_secret_persistence_no_client_context.test": {
-   "area": "secrets/*",
+   "area": "secrets/create_secret_persistence_no_client_context.test",
    "blob": "6f615249f46df5deddee6ebcc9c748dde0804a1d",
+   "dropped": "DuckDB's storages and files of secrets, which serened doesn't have: its catalog keeps the persistent ones",
    "edits": [
     "line 5: `load`: serened keeps the test's database itself, dropped",
     "line 7: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 14: `restart` restarts serened: each connection opens a new session on its next record",
     "line 22: `INSTALL`: feature removed in #2983: extension framework, DuckDB alone runs it"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/secrets/create_secret_persistence_no_client_context.test"
-    }
-   ],
-   "why": "persistence across a restart"
+   ]
   },
   "secrets/create_transaction_secret.test": {
    "area": "secrets/*",
@@ -101650,16 +101387,10 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "settings/access_mode.test": {
-   "area": "settings/*",
+   "area": "settings/access_mode.test",
    "blob": "f5c4c5eaf0a4e2c4c9edb05f6e1e7db77251326c",
-   "edits": [],
-   "parts": [
-    {
-     "dest": "duck",
-     "path": "any/duck/settings/access_mode.test"
-    }
-   ],
-   "why": "the whole file runs on DuckDB 2.0.1"
+   "dropped": "DuckDB's access_mode setting, which serened doesn't have: `ATTACH ... (READ_ONLY)` opens a database read-only",
+   "edits": []
   },
   "settings/allowed_configs.test": {
    "area": "settings/*",
@@ -101804,18 +101535,12 @@
    "why": "Check live settings, bad values and resets with warnings promoted to errors after deprecated names were removed."
   },
   "settings/dialect_compatibility_mode.test": {
-   "area": "settings/*",
+   "area": "settings/dialect_compatibility_mode.test",
    "blob": "3f456ae8c9c851fbf1fc9e3433bdc4922f90588c",
+   "dropped": "DuckDB's dialect_compatibility_mode setting, which serened doesn't have",
    "edits": [
     "line 34: `dialect_compatibility_mode` is a server-wide setting in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/settings/dialect_compatibility_mode.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   ]
   },
   "settings/drop_set_schema.test": {
    "area": "settings/*",
@@ -102173,27 +101898,6 @@
     "line 17: lists every database's catalog, which is server-wide in serened: the sections that list run on a server of their own"
    ],
    "parts": [
-    {
-     "dest": "sdb",
-     "lines": [
-      "1-15",
-      "22-38",
-      "45-56",
-      "63-68",
-      "75-76",
-      "92-93",
-      "100-148"
-     ],
-     "path": "sdb/duck/settings/setting_preserve_identifier_case.test"
-    },
-    {
-     "dest": "recovery",
-     "lines": [
-      "10-27",
-      "34-73"
-     ],
-     "path": "recovery/duckdb/settings/setting_preserve_identifier_case.test"
-    },
     {
      "dest": "duck",
      "lines": [
@@ -120240,39 +119944,21 @@
    "why": "the whole file runs on PostgreSQL 18"
   },
   "table_function/create_external_resource.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "4d3a11cb7c908f4735165ef0120d6a28e7017ae3",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 16: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own",
     "line 339: a LIMIT or OFFSET without ORDER BY takes the rows that come first: the file keeps insertion order, DuckDB's default, in each session"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/create_external_resource.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/create_external_resource_timeout.test_slow": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "a2b03aa828f6e85c1123a9f4f3d1480026040bf5",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 11: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/create_external_resource_timeout.test_slow"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*timed out awaiting readiness.*",
-     "sql": "SELECT * FROM create_external_resource('stuck_timeout@local', timeout_seconds := 1, poll_interval_seconds := 1);"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/database_oid.test": {
    "area": "table_function/*",
@@ -120749,8 +120435,9 @@
    "why": "lists every database's catalog, which is server-wide in serened: a server of its own"
   },
   "table_function/external_resource_discovery.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "4170e8c43c75635f7c957f9ab0627a59ea38f2c7",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 19: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 25: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -120761,18 +120448,12 @@
     "line 74: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 85: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 25: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/external_resource_discovery.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/external_resource_discovery_error.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "30babca45547091395dddc6a81631221761a8c75",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 10: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 22: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -120780,32 +120461,12 @@
     "line 50: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 60: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 10: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/external_resource_discovery_error.test"
-    }
-   ],
-   "relaxed": [
-    {
-     "error": "<REGEX>:.*list callback \"no_such_list_fn\" failed.*",
-     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
-    },
-    {
-     "error": "<REGEX>:.*list callback \"nohandle_list\" did not return a \"handle\" column.*",
-     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
-    },
-    {
-     "error": "<REGEX>:.*must return a MAP in its 'handle' column.*",
-     "sql": "SELECT * FROM sdb_external_resources(discover := true);"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/external_resource_logging.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "6dc94c163ca79fd44af0cc4edb9b3ca11c1531f7",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 27: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 35: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -120816,18 +120477,12 @@
     "line 116: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 126: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 20: changes the logging, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/external_resource_logging.test"
-    }
-   ],
-   "why": "changes the logging, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/external_resource_types.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "f96b6dc2b3012b19992ae7f7857594b3b2d4d7eb",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 6: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 15: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -120837,14 +120492,7 @@
     "line 112: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 121: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 6: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/external_resource_types.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/generate_series_integer.test": {
    "area": "table_function/generate_series_integer.test",
@@ -121273,8 +120921,9 @@
    "why": "the whole file runs on DuckDB 2.0.1"
   },
   "table_function/register_external_resource.test": {
-   "area": "table_function/*",
+   "area": "*external_resource*",
    "blob": "5953905bad2feb015ed3ace1ee655238a7e2572f",
+   "dropped": "DuckDB's external resources, which serened doesn't have",
    "edits": [
     "line 6: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 16: DuckDB's duckdb_* system functions are serened's sdb_*",
@@ -121283,14 +120932,7 @@
     "line 82: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 100: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 6: uses the registry of external resources, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/table_function/register_external_resource.test"
-    }
-   ],
-   "why": "uses the registry of external resources, which is server-wide in serened: a server of its own"
+   ]
   },
   "table_function/set_returning_call_once_per_row.test": {
    "area": "table_function/*",

@@ -518,8 +518,9 @@
    "why": "creates a secret, which is server-wide in serened: a server of its own"
   },
   "local/catalog_custom_setup/fixture/case_sensitivity/unquoted_uppercase_identifier_cache.test": {
-   "area": "*",
+   "area": "local/catalog_custom_setup/fixture/case_sensitivity/unquoted_uppercase_identifier_cache.test",
    "blob": "9eb06656fc3d9b8bdb1a1062105a2fef8ce9177b",
+   "dropped": "DuckDB's preserve_identifier_case setting, which serened doesn't have: it folds an unquoted name to lower case, as PostgreSQL does",
    "edits": [
     "line 5: `require-env FIXTURE_SERVER_AVAILABLE`: holds as in today's CI, dropped",
     "line 7: `require avro`: serened links avro, dropped",
@@ -530,14 +531,7 @@
     "line 122: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 216: DuckDB's `memory` catalog is the file's database",
     "line 20: creates a secret, which is server-wide in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb_iceberg/local/catalog_custom_setup/fixture/case_sensitivity/unquoted_uppercase_identifier_cache_iceberg.test_slow"
-    }
-   ],
-   "why": "creates a secret, which is server-wide in serened: a server of its own"
+   ]
   },
   "local/catalog_custom_setup/fixture/catalog_uri_options.test": {
    "area": "*",
