@@ -15206,11 +15206,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/catalog/dependencies/rename_view_referenced_by_table_macro.test"
+     "dest": "duck",
+     "path": "any/duck/catalog/dependencies/rename_view_referenced_by_table_macro.test"
     }
    ],
-   "why": "serened's macro follows a view it reads to the view's new name: our own test"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "catalog/dependencies/set_default_of_table_column_referenced_by_index.test": {
    "area": "*",
@@ -43356,11 +43356,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/formats/value_text_timetz_tzns.test"
+     "dest": "duck",
+     "path": "any/duck/formats/value_text_timetz_tzns.test"
     }
    ],
-   "why": "serened's cast to VARCHAR drops the seconds of a historical zone offset, which its CSV keeps (serenedb/serenedb#1965): our own test"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/array/array_and_map.test": {
    "area": "*",
@@ -54821,157 +54821,6 @@
   "function/timestamp/test_icu_strftime.test": {
    "area": "function/timestamp/test_icu_strftime.test",
    "blob": "3706c6f9c2262ef184d63a76877f99724b520898",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 31,
-      "reference": [
-       "-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52:58",
-       "1962-07-31 05:20:48.123456-07",
-       "1969-12-31 16:00:00-08",
-       "2020-12-31 16:00:00-08",
-       "2021-02-01 16:00:00-08"
-      ],
-      "source": [
-       "-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52",
-       "1962-07-31 05:20:48.123456-07",
-       "1969-12-31 16:00:00-08",
-       "2020-12-31 16:00:00-08",
-       "2021-02-01 16:00:00-08"
-      ],
-      "sql": "SELECT ts::VARCHAR FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 47,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52:58\t-43-03-13 01:40:43.987654 America/Los_Angeles",
-       "1962-07-31 05:20:48.123456-07\t1962-07-31 05:20:48.123456 America/Los_Angeles",
-       "1969-12-31 16:00:00-08\t1969-12-31 16:00:00.000000 America/Los_Angeles",
-       "2020-12-31 16:00:00-08\t2020-12-31 16:00:00.000000 America/Los_Angeles",
-       "2021-02-01 16:00:00-08\t2021-02-01 16:00:00.000000 America/Los_Angeles"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52\t-43-03-13 01:40:43.987654 America/Los_Angeles",
-       "1962-07-31 05:20:48.123456-07\t1962-07-31 05:20:48.123456 America/Los_Angeles",
-       "1969-12-31 16:00:00-08\t1969-12-31 16:00:00.000000 America/Los_Angeles",
-       "2020-12-31 16:00:00-08\t2020-12-31 16:00:00.000000 America/Los_Angeles",
-       "2021-02-01 16:00:00-08\t2021-02-01 16:00:00.000000 America/Los_Angeles"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Y-%m-%d %H:%M:%S.%f %Z') FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 64,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52:58\tAmerica/Los_Angeles -43-03-13 01:40:43.987654",
-       "1962-07-31 05:20:48.123456-07\tAmerica/Los_Angeles 1962-07-31 05:20:48.123456",
-       "1969-12-31 16:00:00-08\tAmerica/Los_Angeles 1969-12-31 16:00:00.000000",
-       "2020-12-31 16:00:00-08\tAmerica/Los_Angeles 2020-12-31 16:00:00.000000",
-       "2021-02-01 16:00:00-08\tAmerica/Los_Angeles 2021-02-01 16:00:00.000000"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 01:40:43.987654-07:52\tAmerica/Los_Angeles -43-03-13 01:40:43.987654",
-       "1962-07-31 05:20:48.123456-07\tAmerica/Los_Angeles 1962-07-31 05:20:48.123456",
-       "1969-12-31 16:00:00-08\tAmerica/Los_Angeles 1969-12-31 16:00:00.000000",
-       "2020-12-31 16:00:00-08\tAmerica/Los_Angeles 2020-12-31 16:00:00.000000",
-       "2021-02-01 16:00:00-08\tAmerica/Los_Angeles 2021-02-01 16:00:00.000000"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Z %Y-%m-%d %H:%M:%S.%f') FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 210,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 15:14:57.987654+05:41:16\t-43-03-13 15:14:57.987654 Asia/Kathmandu",
-       "1962-07-31 17:50:48.123456+05:30\t1962-07-31 17:50:48.123456 Asia/Kathmandu",
-       "1970-01-01 05:30:00+05:30\t1970-01-01 05:30:00.000000 Asia/Kathmandu",
-       "2021-01-01 05:45:00+05:45\t2021-01-01 05:45:00.000000 Asia/Kathmandu",
-       "2021-02-02 05:45:00+05:45\t2021-02-02 05:45:00.000000 Asia/Kathmandu"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 15:14:57.987654+05:41\t-43-03-13 15:14:57.987654 Asia/Kathmandu",
-       "1962-07-31 17:50:48.123456+05:30\t1962-07-31 17:50:48.123456 Asia/Kathmandu",
-       "1970-01-01 05:30:00+05:30\t1970-01-01 05:30:00.000000 Asia/Kathmandu",
-       "2021-01-01 05:45:00+05:45\t2021-01-01 05:45:00.000000 Asia/Kathmandu",
-       "2021-02-02 05:45:00+05:45\t2021-02-02 05:45:00.000000 Asia/Kathmandu"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Y-%m-%d %H:%M:%S.%f %Z') FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 226,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 15:14:57.987654+05:41:16\t-43-03-13 15:14:57.987654 +05:41:16",
-       "1962-07-31 17:50:48.123456+05:30\t1962-07-31 17:50:48.123456 +05:30",
-       "1970-01-01 05:30:00+05:30\t1970-01-01 05:30:00.000000 +05:30",
-       "2021-01-01 05:45:00+05:45\t2021-01-01 05:45:00.000000 +05:45",
-       "2021-02-02 05:45:00+05:45\t2021-02-02 05:45:00.000000 +05:45"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 15:14:57.987654+05:41\t-43-03-13 15:14:57.987654 +05:41:16",
-       "1962-07-31 17:50:48.123456+05:30\t1962-07-31 17:50:48.123456 +05:30",
-       "1970-01-01 05:30:00+05:30\t1970-01-01 05:30:00.000000 +05:30",
-       "2021-01-01 05:45:00+05:45\t2021-01-01 05:45:00.000000 +05:45",
-       "2021-02-02 05:45:00+05:45\t2021-02-02 05:45:00.000000 +05:45"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Y-%m-%d %H:%M:%S.%f %z') FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 245,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 06:02:49.987654-03:30:52\t-43-03-13 06:02:49.987654 Canada/Newfoundland",
-       "1962-07-31 09:50:48.123456-02:30\t1962-07-31 09:50:48.123456 Canada/Newfoundland",
-       "1969-12-31 20:30:00-03:30\t1969-12-31 20:30:00.000000 Canada/Newfoundland",
-       "2020-12-31 20:30:00-03:30\t2020-12-31 20:30:00.000000 Canada/Newfoundland",
-       "2021-02-01 20:30:00-03:30\t2021-02-01 20:30:00.000000 Canada/Newfoundland"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 06:02:49.987654-03:30\t-43-03-13 06:02:49.987654 Canada/Newfoundland",
-       "1962-07-31 09:50:48.123456-02:30\t1962-07-31 09:50:48.123456 Canada/Newfoundland",
-       "1969-12-31 20:30:00-03:30\t1969-12-31 20:30:00.000000 Canada/Newfoundland",
-       "2020-12-31 20:30:00-03:30\t2020-12-31 20:30:00.000000 Canada/Newfoundland",
-       "2021-02-01 20:30:00-03:30\t2021-02-01 20:30:00.000000 Canada/Newfoundland"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Y-%m-%d %H:%M:%S.%f %Z') FROM timestamps;"
-     },
-     {
-      "kind": "values",
-      "line": 261,
-      "reference": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 06:02:49.987654-03:30:52\t-43-03-13 06:02:49.987654 -03:30:52",
-       "1962-07-31 09:50:48.123456-02:30\t1962-07-31 09:50:48.123456 -02:30",
-       "1969-12-31 20:30:00-03:30\t1969-12-31 20:30:00.000000 -03:30",
-       "2020-12-31 20:30:00-03:30\t2020-12-31 20:30:00.000000 -03:30",
-       "2021-02-01 20:30:00-03:30\t2021-02-01 20:30:00.000000 -03:30"
-      ],
-      "source": [
-       "-infinity\t-infinity",
-       "0044-03-13 (BC) 06:02:49.987654-03:30\t-43-03-13 06:02:49.987654 -03:30:52",
-       "1962-07-31 09:50:48.123456-02:30\t1962-07-31 09:50:48.123456 -02:30",
-       "1969-12-31 20:30:00-03:30\t1969-12-31 20:30:00.000000 -03:30",
-       "2020-12-31 20:30:00-03:30\t2020-12-31 20:30:00.000000 -03:30",
-       "2021-02-01 20:30:00-03:30\t2021-02-01 20:30:00.000000 -03:30"
-      ],
-      "sql": "SELECT ts, strftime(ts, '%Y-%m-%d %H:%M:%S.%f %z') FROM timestamps;"
-     }
-    ]
-   },
    "edits": [
     "line 287: a record of several statements is one record each: the extended protocol takes one statement a message",
     "line 291: a record of several statements is one record each: the extended protocol takes one statement a message",
@@ -54996,11 +54845,11 @@
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/function/timestamp/test_icu_strftime.test"
+     "dest": "duck",
+     "path": "any/duck/function/timestamp/test_icu_strftime.test"
     }
    ],
-   "why": "serened's text drops the seconds of a local mean time offset (serenedb/serenedb#1965): our own test"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "function/timestamp/test_icu_strptime.test": {
    "area": "function/timestamp/test_icu_strptime.test",
@@ -101983,55 +101832,34 @@
    "why": "2 records fail on duck; no good split"
   },
   "settings/test_disabled_file_systems.test": {
-   "area": "settings/*",
+   "area": "settings/test_disabled_file_systems.test",
    "blob": "ae4d3f07f90b022e19b203d1151c7bc168e17d43",
-   "data": [
-    "data/csv/auto/skip_row.csv"
-   ],
+   "dropped": "DuckDB's disabled_filesystems setting, which serened doesn't have",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 13: `disabled_filesystems` is a server-wide setting in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/settings/test_disabled_file_systems.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   ]
   },
   "settings/test_disabled_local_filesystem_metadata.test": {
-   "area": "settings/*",
+   "area": "settings/test_disabled_local_filesystem_metadata.test",
    "blob": "0d31a09202e6935c0d1bebf8ca11e4db8da3b426",
+   "dropped": "DuckDB's disabled_filesystems setting, which serened doesn't have",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own",
     "line 14: DuckDB's duckdb_* system functions are serened's sdb_*",
     "line 18: `duckdb_extensions`: feature removed in #2983: extension framework, DuckDB alone runs it"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/settings/test_disabled_local_filesystem_metadata.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   ]
   },
   "settings/test_disabled_local_filesystem_secrets.test": {
-   "area": "settings/*",
+   "area": "settings/test_disabled_local_filesystem_secrets.test",
    "blob": "c3118434c48856a01e20283cff5271b347d1fac6",
+   "dropped": "DuckDB's disabled_filesystems setting, which serened doesn't have",
    "edits": [
     "line 5: `require skip_reload`: a DuckDB test configuration, dropped",
     "line 7: `require httpfs`: serened links httpfs, dropped",
     "line 9: `secret_directory` is a server-wide setting in serened: the file runs on a server of its own"
-   ],
-   "parts": [
-    {
-     "dest": "recovery",
-     "path": "recovery/duckdb/settings/test_disabled_local_filesystem_secrets.test"
-    }
-   ],
-   "why": "changes a server-wide setting: a server of its own"
+   ]
   },
   "settings/test_external_access_metadata.test": {
    "area": "settings/test_external_access_metadata.test",
@@ -123387,42 +123215,16 @@
   "timezone/timestamptz_text_zones.test": {
    "area": "timezone/timestamptz_text_zones.test",
    "blob": "372a4b2047da12914478ed139d5b405534245fd2",
-   "differences": {
-    "duck": [
-     {
-      "kind": "values",
-      "line": 18,
-      "reference": [
-       "['2024-03-10 01:59:59.999999-05', '2024-03-10 03:00:00-04', '2024-11-03 01:59:59.999999-04', '2024-11-03 01:00:00-05', '1883-11-18 12:03:57-04:56:02']"
-      ],
-      "source": [
-       "['2024-03-10 01:59:59.999999-05', '2024-03-10 03:00:00-04', '2024-11-03 01:59:59.999999-04', '2024-11-03 01:00:00-05', '1883-11-18 12:03:57-04:56']"
-      ],
-      "sql": "SELECT [TIMESTAMPTZ '2024-03-10 06:59:59.999999+00', TIMESTAMPTZ '2024-03-10 07:00:00+00', TIMESTAMPTZ '2024-11-03 05:59"
-     },
-     {
-      "kind": "values",
-      "line": 47,
-      "reference": [
-       "['1900-06-01 11:16:52-00:43:08', '1972-01-06 23:59:59-00:44:30', '1972-01-07 00:44:30+00']"
-      ],
-      "source": [
-       "['1900-06-01 11:16:52-00:43', '1972-01-06 23:59:59-00:44', '1972-01-07 00:44:30+00']"
-      ],
-      "sql": "SELECT [TIMESTAMPTZ '1900-06-01 12:00:00+00', TIMESTAMPTZ '1972-01-07 00:44:29+00', TIMESTAMPTZ '1972-01-07 00:44:30+00'"
-     }
-    ]
-   },
    "edits": [
     "line 5: `require icu`: serened links icu, dropped"
    ],
    "parts": [
     {
-     "dest": "sdb",
-     "path": "sdb/duck/timezone/timestamptz_text_zones.test"
+     "dest": "duck",
+     "path": "any/duck/timezone/timestamptz_text_zones.test"
     }
    ],
-   "why": "serened's text drops the seconds of a local mean time offset (serenedb/serenedb#1965): our own test"
+   "why": "the whole file runs on DuckDB 2.0.1"
   },
   "topn/concurrent_topn_insert.test_slow": {
    "area": "*",
